@@ -6,6 +6,7 @@ Nothing is worked that is not a row here, and no done row stays in the queue. Pe
 
 | Row | What |
 |---|---|
+| P4 | Hold v15 on the Legion Y700, both ways up: thumb reach to the inner end of the sliders and to the top rows, and whether full screen behaves. |
 | P1 | Listen to v12 on the phone (site and APK) and say what is off: melody voice, pad, thump, each effect, the wave shape, the Drive loudness balance. None of it has been tuned by ear beyond the design chat. |
 | P2 | Share the friend's app whose sounds are the reference. R6 waits on it. |
 | P3 | Look at the icon (`store/icon-512.png`). It was drawn without options to choose from; say if it should change before a store release. |
@@ -24,8 +25,8 @@ Empty. The rows below are proposed; the first one not vetoed is next.
 | R5 | A control for per-bar transpose (the engine already supports it), so a second bar can answer a fifth up. | In the engine since v01, never exposed. |
 | R6 | Sounds pass, against the friend's app. Stays inside the small-library rule. | Blocked on P2. |
 | R7 | Asymmetric range: more reach above the centre than below, or the reverse. | Asked for at v07; Centre and Gap cover most of it. |
-| R8 | Tab labels as icons or shorter names. | Five tabs is the limit at this size. |
-| R10 | Play Store release: private signing key, AAB, privacy policy page, tablet screenshots, content rating. | The store kit is ready; the release build is not. |
+| R8 | Tab labels as icons. | Five tabs is the limit on a phone. Short names (MEL, HAR, SND, FX, DRM) are already used on a tablet on its side. |
+| R10 | Play Store release: private signing key, AAB, privacy policy page, tablet screenshots (the layouts exist since R14), content rating. | The store kit is ready; the release build is not. |
 | R11 | In free drum tempo with Effects on "song", time the echo to the drum, or bypass it. | Known limit from v09. |
 
 ## Carried

@@ -21,10 +21,15 @@ Download the new `rdr-debug.apk` and install it over the old one. Every build is
 
 The key is a debug key with the standard public passwords (alias `androiddebugkey`, passwords `android`). It is not a secret and is good only for this debug build. It must never sign a Play Store release, which needs its own private key kept out of the repo.
 
+## On the web
+
+The site (https://apcanario.github.io/rdr/) runs in the browser with the browser's bars. To run it full screen, open it in Chrome, choose Add to Home screen, and start it from the new icon.
+
 ## What to expect
 
 - No network needed: the app and its font are inside the APK.
-- Portrait only.
+- Full screen: no status bar or navigation bar. Swipe in from the edge to see them for a moment.
+- Phones are upright only. Tablets (600 dp or more on the short side) turn freely and get their own layouts.
 - The screen stays on while the app is in front.
 - No background audio: the music stops when you leave the app or lock the phone.
 - Nothing is saved yet. Settings go back to the defaults each time the app opens.

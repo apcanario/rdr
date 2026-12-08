@@ -2,6 +2,20 @@
 
 Newest first. One entry per session or version: what was done, decided, rejected and why, and the model that ran.
 
+## 2026-12-08 · R14 · tablet layouts and full screen (v15)
+
+Model: Claude Fable 5.2. Player, page and Android wrapper; the engines are untouched.
+
+- **Asked by Pedro.** Build the approved mockups (E landscape, F portrait) so the app is responsive on his Legion Y700, and on both tablet and phone get rid of the Android bar with the clock and battery and go full screen.
+- **Three layouts from one page.** `arrange()` picks one from the window size and sets it as a class on `<main>`. **phone**: as before. **port** (600 px or wider, upright): the phone layout at full width with the sliders in two columns, grouped under their headings; nothing scrolls, FX included. **land** (900 px or wider, on its side, at least 560 px tall): three equal columns, the radar in the middle, a panel under each thumb with sliders from the top, Play on the left and Dice and Reset on the right, each side's five tabs at the bottom with short names.
+- **Two panels, one set of controls.** In landscape each side has its own tabs, so two layers are open at once. Every control still exists once: a card lives in one panel, and picking a tab that is open on the other side swaps the two. Sliders are now wrapped in a group per heading so a group stays whole in a column.
+- **Full screen, APK.** `MainActivity` hides the status and navigation bars (a swipe from the edge shows them briefly), hides them again when the app regains focus, and draws under a camera cut-out; the page pads itself with the safe-area insets. Phones stay upright; tablets (600 dp or more on the short side) turn freely. The manifest's portrait lock is gone, replaced by that rule in code.
+- **Full screen, web.** A browser cannot hide the system bar for a page. Added `manifest.webmanifest` (display: fullscreen) and home-screen icons, so the site added to the home screen opens without browser or system bars. `tools/build.mjs` copies them; `tools/make_icon.py` draws the icons.
+- **Rejected on the way** (all in `docs/archive/2026-12-08-tablet-mockups/`): faders (B), a wide radar with thin columns (A), everything anchored to the bottom (D).
+- **Checked.** `npm test`; smoke (12 pitches, no errors, four cases); screenshots at 412 x 915, 800 x 1280 and 1280 x 800, and the tab swap in landscape, in `docs/archive/2026-12-08-v15-layout-shots/`. No panel scrolls in either tablet layout with the default or the longest tab.
+- **A bug caught by the screenshot.** The first landscape render put the radar in the right column and Play above the sliders: the phone layout's ordering rules were still applying. Fixed before commit.
+- **Not checked.** The Java cannot be compiled here; the APK workflow is its first test. Nothing was seen on a real tablet, and thumb reach is a guess until Pedro holds it.
+
 ## 2026-12-08 · merge and push of the held work
 
 Model: Claude Fable 5.2. No change to the app beyond R12 and R13 below.

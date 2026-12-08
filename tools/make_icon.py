@@ -13,6 +13,7 @@ Writes:
   android/app/src/main/res/values/ic_launcher_background.xml
   store/icon-512.png                    Play Store icon, full bleed, no alpha
   store/feature-graphic-1024x500.png    Play Store feature graphic
+  icons/icon-192.png, icon-512.png      home-screen icons for the web app
 Run from the repo root: python3 tools/make_icon.py   (needs Pillow)
 """
 import math
@@ -125,6 +126,8 @@ def main():
         '<?xml version="1.0" encoding="utf-8"?>\n<!-- Written by tools/make_icon.py. -->\n<resources>\n'
         '    <color name="ic_launcher_background">#0A0A0C</color>\n</resources>\n')
     save(store_icon(512), "store/icon-512.png")
+    save(store_icon(512), "icons/icon-512.png")   # the web app's home-screen icons (manifest.webmanifest)
+    save(store_icon(192), "icons/icon-192.png")
     save(feature_graphic(), "store/feature-graphic-1024x500.png")
     print(f"{len(written)} images written")
 

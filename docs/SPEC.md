@@ -62,6 +62,8 @@ Holds everything the engines must not: the clock, the audio, the screen, and "wh
 - Chart furniture: a tick scale round the rim, faint cross hairs, square markers for the trigger bars.
 - A hit lives as long as its note: the ring brightens, an echo ring spreads outward, and the dot leaves a fading trail from the bar it crossed.
 - The pad strip is a pitch ruler: chord notes are taller ticks, each voice a small square, low on the left.
+- Three layouts, chosen from the window size. Phone: the radar on top, one panel scrolling beneath. Tablet upright: the same, with the sliders in two columns so nothing scrolls. Tablet on its side: three equal columns, the radar in the middle, a panel under each thumb with sliders from the top and Play, Dice, Reset and the tabs at the bottom. In that layout each side has its own tabs; a layer is open on one side only, and picking it on the other side swaps the two.
+- Full screen in the APK: no status or navigation bar. Phones stay upright; tablets turn freely.
 - Five tabs, one colour each: Melody red, Harmony orange, Sound yellow, FX green, Drum blue.
 - The range controls (Centre, Octaves, Gap) are the same three on Melody and Harmony. Centre is shown as low to high, never as a number.
 

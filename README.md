@@ -23,6 +23,8 @@ Rings that play themselves. rdr is a small self-playing instrument for the phone
 
 **The pad and the bass.** Under the pad sits one held bass note, the root of the current chord, as the foundation. Eight held voices start on one note, bloom into the first chord, and then glide from chord to chord. Voices move as little as possible; notes two chords share do not move. During a glide the rings switch to the new chord one by one, low rings first, so the melody blurs for a moment and then resolves. Changing the root, scale, progression or range by hand glides the same way.
 
+**Three layouts.** On a phone the radar sits on top and the controls scroll beneath it. On a tablet held upright the sliders sit in two columns and nothing scrolls. On a tablet on its side the radar is in the middle with a panel of controls under each thumb; each side has its own tabs, so two layers are open at once. The APK runs full screen, with no status bar.
+
 **Dice** deals a new pattern of dots (melody and drum). **Reset** goes back to the start and replays the bloom.
 
 ## How it is built
@@ -34,7 +36,7 @@ Three engines that are pure maths, and one page that plays them.
 | `engine.js` | 119 | Which melody notes fire in this slice of time? |
 | `harmony.js` | 80 | Where is each pad voice and the bass note right now, and which chord does each ring read? |
 | `pulse.js` | 40 | Which drum hits fire in this slice of time? |
-| `index.html` | | The player: clock, test-tone synths, effects chain, radar drawing and controls |
+| `index.html` | | The player: clock, test-tone synths, effects chain, radar drawing, controls and the three layouts |
 
 The engines hold no state, make no sound, draw nothing and do not know each other. The same settings and the same time always give the same answer. Time is measured in turns (one turn is one lap of the loop), so one tempo control stretches everything together. No framework, no runtime dependency, no build step: `npm run build` only copies the files into `dist/`. The formulas are in [docs/SPEC.md](docs/SPEC.md).
 
