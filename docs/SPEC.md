@@ -55,6 +55,17 @@ Holds everything the engines must not: the clock, the audio, the screen, and "wh
 - **Waves.** The noise bed can swell: each wave rises quickly and falls slowly, louder and brighter at the crest, with a slightly different height and length each time.
 - **Drum routing.** One bus with two exits. "Song" sends the thump through the whole effects chain. "Own" takes it out of the chain and gives it a private drive, tone and reverb.
 
+### The touch pad
+
+The radar's tile can be switched to a pad. It adds no engine and no settings.
+
+- Up and down is pitch across the Melody range; left to right opens a low-pass filter.
+- A finger's target is the nearest note of the scale. The sounding pitch is `target + (finger - target) * lean`, where `lean = 0.34 * e^(-t / 0.35)` and `t` is the time since the finger last moved. Moving is loose; stopping resolves.
+- A vibrato of about 12 cents at 5.2 Hz grows over the first 1.2 s of a held note. Pitch changes glide with a 45 ms time constant.
+- Up to four fingers, each one held voice, through the same effects and ducking as the melody.
+- The pad shows one line per scale note, the current chord's notes brighter and named, and lights a line whenever a ring plays that note.
+- It does not record, loop, or offer a choice of sound.
+
 ## 7. The screen
 
 - One dark world. Space Mono throughout, square corners, 1px outlines, pastel layer colours, a 5% tint for the selected thing.

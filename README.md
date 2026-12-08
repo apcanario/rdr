@@ -23,6 +23,8 @@ Rings that play themselves. rdr is a small self-playing instrument for the phone
 
 **The pad and the bass.** Under the pad sits one held bass note, the root of the current chord, as the foundation. Eight held voices start on one note, bloom into the first chord, and then glide from chord to chord. Voices move as little as possible; notes two chords share do not move. During a glide the rings switch to the new chord one by one, low rings first, so the melody blurs for a moment and then resolves. Changing the root, scale, progression or range by hand glides the same way.
 
+**The touch pad.** A switch in the corner of the radar turns it into a pad you play with your fingers, up to four at once. Up and down is pitch, left to right is brightness. A finger always lands on a note of the scale, and the current chord's notes are marked, so it cannot go wrong; but while a finger moves, the pitch leans and wobbles a little, like a theremin, and settles when it stops. The rings keep playing underneath and light their notes on the pad.
+
 **Three layouts.** On a phone the radar sits on top and the controls scroll beneath it. On a tablet held upright the sliders sit in two columns and nothing scrolls. On a tablet on its side the radar is in the middle with a panel of controls under each thumb; each side has its own tabs, so two layers are open at once. The APK runs full screen, with no status bar.
 
 **Dice** deals a new pattern of dots (melody and drum). **Reset** goes back to the start and replays the bloom.

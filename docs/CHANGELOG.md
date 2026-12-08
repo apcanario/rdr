@@ -2,6 +2,20 @@
 
 Newest first. One entry per session or version: what was done, decided, rejected and why, and the model that ran.
 
+## 2026-12-08 · R15 · the touch pad (v16)
+
+Model: Claude Fable 5.2. Player only; the engines are untouched, still 239 lines.
+
+- **Asked by Pedro.** A toggle between the radar and a pad to slide fingers on, multi-touch, drawing melodies by feel, always landing on the notes of the scale or chord. He asked whether that made sense or was "going back to Groovebox and making it super heavyweight". Answer given: it makes sense and is light, because the notes, the range and the glide already exist; it turns into Groovebox only with recording or looping, a second sound, or its own settings tab. He agreed with all of it and added: theremin-like, inside those constraints, "with a little bit of flair that still creates that little bit of dissonance that makes it interesting". Playing it in the middle of the tablet, on his lap, is fine.
+- **Built.** A small switch in the corner of the radar tile turns it into the pad. Up and down is pitch across the Melody tab's range; left to right is brightness. One line per note of the scale; the current chord's notes are brighter and named. Up to four fingers, each a held voice (triangle plus a little sawtooth) through the song's effects, ducked like the rest.
+- **The flair.** A finger always aims at the nearest scale note, so it cannot rest out of key. While it moves the pitch leans towards where the finger really is, by up to a third of the way, and that lean dies away in about a third of a second once the finger stops. A vibrato grows over the first second of a held note. Pitch changes glide. So sweeping is loose and slightly sour, and stopping resolves.
+- **The rings keep playing underneath.** Each note they fire lights its line on the pad for as long as it sounds, so the machine's melody is visible while you play over it. The pad also works with Play stopped.
+- **Decided.** Snap to the scale, highlight the chord: chord notes alone are four per octave and too sparse to play. A held note therefore does not move when the chord changes; only the bright lines do. This corrects what I told Pedro beforehand ("a held note glides to its new place"), which would only be true if the pad snapped to the chord.
+- **Not built, on purpose.** No recording, no looping, no sound choice, no settings of its own.
+- **Checked.** Smoke gained a pad case: with Play stopped, two touches each start three held oscillators, and a slide from low to high moved the voice from 223 Hz to 587 Hz, no errors. Peak: nothing over 1.0. Screenshots of the pad being played, phone and tablet, are with the v15 layout shots.
+- **Not checked.** Real multi-touch (the test drives one pointer), how the lean and vibrato feel under a finger, and how it sounds. The 0.34 lean, the 0.35 s settle and the vibrato depth are first guesses.
+- **Archived.** v15 as `docs/archive/2026-12-08-v15-tablet-fullscreen/`.
+
 ## 2026-12-08 · R14 · tablet layouts and full screen (v15)
 
 Model: Claude Fable 5.2. Player, page and Android wrapper; the engines are untouched.
