@@ -2,7 +2,7 @@
 
 Why: Pedro plays rdr, he does not set it and leave it. He changes effects and settings while it sounds, so the load goes up and down, and on the phone it crackles and pops as things stack. Three fixes so far (v19, v22) were guesses that could not be measured on the phone. This finds out, on a desktop, what can be found out, and leaves one short listening script for the phone.
 
-A first reading, 8 Dec 2026, v22, desktop headless Chrome: the audio thread used 16% of one core at the defaults and 32% with every effect up and many notes. A phone core is several times slower. So cost is the lead suspect, and T2 is the test that matters most.
+A first reading, 8 Dec 2026, v22, desktop headless Chrome: the audio thread used 16% of one core at the defaults and 32% with every effect up and many notes. A phone core is several times slower. So cost is the lead suspect, and T1 is the test that matters most.
 
 ## How it runs
 
