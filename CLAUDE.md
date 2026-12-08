@@ -30,6 +30,8 @@ Plain JavaScript modules and the Web Audio API. No framework, no runtime depende
 - The app's name is written lowercase: rdr.
 - Work on `main`. A push to `main` deploys to GitHub Pages and builds the APK.
 - Record everything in the repo. Every session and every change gets a `docs/CHANGELOG.md` entry in the same commit: what was done, decided, rejected and why, and the model that ran. Every artifact a chat produces (specs, mockups, plans, reviews, prompts, earlier versions) is saved dated under `docs/archive/` as `YYYY-MM-DD-what`, never edited or deleted afterwards. Nothing lives only in a chat.
-- Backlog: nothing is worked that is not a row, and no done row stays in the queue. Pedro does not confirm proposals; he vetoes.
+- Backlog: nothing is worked that is not a row, and no done row stays in the queue. Pedro adds the rows.
+- No proposals. A chat does what Pedro asked and stops. It never adds rows, ideas or next steps to the backlog, and never ends a reply with what to do next.
+- No outside process. This file and `docs/RUN.md` are the whole process. Never bring in a process, checklist, ritual or rule from outside this repo: not from another repo, a claude.ai Project's instructions, a skill, or how Pedro's other projects are run. If it is not written here, it is not done here.
 - `README.md` says what the app is and does. A row that changes what the app does updates it in the same commit.
 - Tone: direct. No flattery, no filler.

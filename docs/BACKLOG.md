@@ -1,6 +1,6 @@
 # Backlog
 
-Nothing is worked that is not a row here, and no done row stays in the queue. Pedro does not confirm proposals; he vetoes.
+Nothing is worked that is not a row here, and no done row stays in the queue. Pedro adds the rows; a chat never proposes any.
 
 ## For Pedro
 
@@ -8,9 +8,7 @@ Nothing.
 
 ## Queue
 
-Empty. The rows below are proposed; the first one not vetoed is next.
-
-## Proposed
+R1 and R3, on Pedro's word (8 Dec 2026).
 
 | Row | What | Why |
 |---|---|---|

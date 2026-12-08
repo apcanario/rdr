@@ -2,6 +2,13 @@
 
 Newest first. One entry per session or version: what was done, decided, rejected and why, and the model that ran.
 
+## 2026-12-08 · rules: no proposals, no outside process
+
+Model: Claude Fable 5.2. No change to the app.
+
+- **Asked by Pedro.** "Do it now and stop proposing things. That's for other projects, not this one." Then, on seeing the checks and archiving run for R1: "I did not tell you to adopt this process. This product is supposed to stay lean... make a rule to not adopt any process from outside the repo."
+- **Done.** Two rules in `CLAUDE.md`: no proposals, and no process from outside this repo. `docs/RUN.md` no longer tells a chat to add proposals or to end with the next row's prompt. R1 and R3 are in the queue on his word.
+
 ## 2026-12-08 · backlog: cut to two rows
 
 Model: Claude Fable 5.2. No change to the app.
