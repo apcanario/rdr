@@ -2,6 +2,14 @@
 
 Newest first. One entry per session or version: what was done, decided, rejected and why, and the model that ran.
 
+## 2026-12-08 · the play test, planned
+
+Model: Claude Fable 5.2. No change to the app.
+
+- **Asked by Pedro,** v22 still crackling as things stack: a plan for a full suite of tests in a Sonnet chat with Sonnet agents, a thin main chat, low token use, and nothing lost if a chat drops. "I want to mess around with it and change effects... loads are going to go up and down, and the app should be able to handle it."
+- **Done.** `docs/TEST.md`: five tests and a summary, one agent each, every result pushed as its own file under `docs/tests/` the moment it exists. Tests only: no fixes, no proposals. Row TEST is in the queue.
+- **A first reading, while checking the method works.** Desktop headless Chrome, v22: the audio thread takes 16% of one core at the defaults and 32% with every effect up and many notes. That makes cost the lead suspect on a phone.
+
 ## 2026-12-08 · crackle when effects are stacked (v22)
 
 Model: Claude Fable 5.2.

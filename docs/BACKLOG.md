@@ -8,7 +8,9 @@ Nothing.
 
 ## Queue
 
-Empty.
+| Row | What |
+|---|---|
+| TEST | Run `docs/TEST.md`: the play test, in a Sonnet chat with one Sonnet agent per test. Asked by Pedro, 8 Dec 2026. |
 
 
 ## Carried
