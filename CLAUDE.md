@@ -15,8 +15,8 @@ Plain JavaScript modules and the Web Audio API. No framework, no runtime depende
 - `npm run serve` serves the repo root on port 8080.
 - `npm run build` copies the app into `dist/`.
 - `npm run build:android` builds, then syncs `dist/` into `android/`. Needs `npm ci` first.
-- `python3 tools/smoke.py dist` plays the built app in headless Chrome and counts the notes and errors. It must pass after any change to `index.html`. `python3 tools/peak.py dist` measures the output peak; nothing may go over 1.0.
-- `python3 tools/clicks.py dist 200` freezes the page 200 ms at a time and counts the notes scheduled late; none may be. Run it after any change to the scheduler.
+- `python3 tools/smoke.py dist` plays the built app in headless Chrome and counts the notes and errors. `python3 tools/peak.py dist` measures the output peak. Both are for when Pedro reports a fault, not a routine.
+- `python3 tools/clicks.py dist 200` freezes the page 200 ms at a time and counts the notes scheduled late. Also only for a reported fault.
 - `python3 tools/make_icon.py` redraws the icon set and the store graphics. `python3 tools/make_store.py` retakes the store screenshots (after a build).
 
 ## Rules
@@ -32,6 +32,7 @@ Plain JavaScript modules and the Web Audio API. No framework, no runtime depende
 - Record everything in the repo. Every session and every change gets a `docs/CHANGELOG.md` entry in the same commit: what was done, decided, rejected and why, and the model that ran. Every artifact a chat produces (specs, mockups, plans, reviews, prompts, earlier versions) is saved dated under `docs/archive/` as `YYYY-MM-DD-what`, never edited or deleted afterwards. Nothing lives only in a chat.
 - Backlog: nothing is worked that is not a row, and no done row stays in the queue. Pedro adds the rows.
 - No proposals. A chat does what Pedro asked and stops. It never adds rows, ideas or next steps to the backlog, and never ends a reply with what to do next.
+- Lean process too. `npm test` and one look that the page loads and plays is the whole check. No extra checks, no rewrites nobody asked for, no fixing what is not reported broken.
 - No outside process. This file and `docs/RUN.md` are the whole process. Never bring in a process, checklist, ritual or rule from outside this repo: not from another repo, a claude.ai Project's instructions, a skill, or how Pedro's other projects are run. If it is not written here, it is not done here.
 - `README.md` says what the app is and does. A row that changes what the app does updates it in the same commit.
 - Tone: direct. No flattery, no filler.

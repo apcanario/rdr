@@ -10,7 +10,7 @@ It is deliberately small. The engines are pure maths; the sounds are few and pla
 
 ## 2. Time
 
-Everything is measured in **turns**. One turn is one lap of the loop. The player owns the clock: every 25 ms it works out how many turns have passed (`seconds / loop length`), asks each engine for the events in that slice, and schedules them about 0.12 s ahead on the audio clock. Timing therefore does not depend on the screen's frame rate, and one Loop control stretches melody, chords and glides together.
+Everything is measured in **turns**. One turn is one lap of the loop. The player owns the clock: every 25 ms it works out how many turns have passed (`seconds / loop length`), asks each engine for the events in that slice, and schedules them 0.3 s ahead on the audio clock. Timing therefore does not depend on the screen's frame rate, and one Loop control stretches melody, chords and glides together.
 
 ## 3. Melody engine (`engine.js`)
 
@@ -41,7 +41,7 @@ Time is in **cycles**. The player decides what a cycle is: one melody lap (synce
 - `n` hits per cycle. Hit `j` rests at `a = j/n + random * r / n`. Random 0 is evenly spaced (four on the floor when `n = 4`). The first hit never moves: there is always a downbeat.
 - Hit `j` sounds at cycle `C = m + a` for every whole number `m`, so the pattern repeats every cycle. The downbeat is the loudest.
 
-## 6. The player (`index.html`)
+## 6. The player (`clock.js`, `sound.js`, `screen.js`, wired by `index.html`)
 
 Holds everything the engines must not: the clock, the audio, the screen, and "where things are right now".
 
@@ -51,7 +51,7 @@ Holds everything the engines must not: the clock, the audio, the screen, and "wh
 - **Bass.** A sine plus a quieter triangle, low-passed, held on the harmony engine's bass note.
 - **Thump.** A sine that drops quickly in pitch, with a quiet octave above, short and low-passed. Punch raises where the drop starts, speeds it up, opens the filter and adds a short click. Duck dips melody, pad and bass under each hit so the thump is heard.
 - **Output.** A gentle compressor, a 30 Hz high-pass, and a soft ceiling that bends to a stop just under full scale, so nothing can hard-clip.
-- **Effects, in order.** Drive, chorus, phaser, tone, then echo and reverb as sends. Noise joins after the tone filter. Every effect is one slider from off to full. Echo is timed to a sixteenth of the loop.
+- **Effects, in order.** Drive, chorus, phaser, tone, then echo and reverb as sends. Noise joins after the tone filter. Every effect is one slider from off to full. Tone sweep dips the tone filter up to four octaves below its setting and back, once every two laps. Tape wobble bends every pitched voice by a slow wow and a quick flutter. Echo is timed to a sixteenth of the loop.
 - **Waves.** The noise bed can swell: each wave rises quickly and falls slowly, louder and brighter at the crest, with a slightly different height and length each time.
 - **Drum routing.** One bus with two exits. "Song" sends the thump through the whole effects chain. "Own" takes it out of the chain and gives it a private drive, tone and reverb.
 

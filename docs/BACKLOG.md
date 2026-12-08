@@ -8,12 +8,8 @@ Nothing.
 
 ## Queue
 
-R1 and R3, on Pedro's word (8 Dec 2026).
+Empty.
 
-| Row | What | Why |
-|---|---|---|
-| R1 | Split the player out of `index.html` into `clock.js`, `sound.js` and `screen.js`, with the two-message sound interface from the spec. No change in behaviour. | The engines are modular; the player is one 200-line script. Sounds and screen cannot be worked on separately yet. |
-| R3 | Two more effects on the one-slider rule: tape wobble and an auto-sweep of Tone. | Offered at v08; the two that suit slow music best. |
 
 ## Carried
 

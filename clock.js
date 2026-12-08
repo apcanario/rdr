@@ -5,7 +5,7 @@ import * as H from './harmony.js';
 import * as K from './pulse.js';
 import * as S from './sound.js';
 export const PROG={'i · VI · III · VII':[0,5,2,6],'i · iv':[0,3],'i · VII · VI · VII':[0,6,5,6],'i only':[0]};
-export const fresh=()=>({...DEFAULTS,bars:[...DEFAULTS.bars],seed:2,centre:66,span:2,gap:0,loop:8,len:2.5,space:0.5,pad:0.5,tone:1,drive:0,chorus:0,phaser:0,echo:0,noise:0,ncol:0.2,waves:0,wlen:10,drum:0,dHits:4,dRand:0,dSync:1,dBpm:100,dPunch:0.4,dLen:0.3,dOwn:0,dDrive:0,dTone:0.6,dRev:0.1,chordLaps:4,glide:2,hCentre:57,hSpan:3,hGap:0,bass:0.6,duck:0});
+export const fresh=()=>({...DEFAULTS,bars:[...DEFAULTS.bars],seed:2,centre:66,span:2,gap:0,loop:8,len:2.5,space:0.5,pad:0.5,tone:1,drive:0,chorus:0,phaser:0,sweep:0,wobble:0,echo:0,noise:0,ncol:0.2,waves:0,wlen:10,drum:0,dHits:4,dRand:0,dSync:1,dBpm:100,dPunch:0.4,dLen:0.3,dOwn:0,dDrive:0,dTone:0.6,dRev:0.1,chordLaps:4,glide:2,hCentre:57,hSpan:3,hGap:0,bass:0.6,duck:0});
 // C is the one shared state. T counts turns, tS is the audio time everything is scheduled up to, D is the free drum's own count.
 export const C={P:fresh(),scaleKey:'minor',progKey:'i · VI · III · VII',T:0,tS:0,D:0,manual:null,playing:false,view:'radar',flashes:[],thumps:[],touches:new Map()};
 // Harmony settings are derived from the controls; the two engines never touch each other.

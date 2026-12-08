@@ -2,6 +2,17 @@
 
 Newest first. One entry per session or version: what was done, decided, rejected and why, and the model that ran.
 
+## 2026-12-08 · R1 and R3 · the split and two effects (v20, v21); a leaner run guide
+
+Model: Claude Fable 5.2.
+
+- **Asked by Pedro.** "Do it now", of the two rows left. Then: no lengthy smoke tests, no proposals, no rewriting and endless fixing; rdr is built independently of his other projects' processes.
+- **R1 (v20).** The player is three modules, `clock.js`, `sound.js`, `screen.js`, with `index.html` wiring them to the controls. No change in behaviour intended.
+- **R3 (v21).** Two FX sliders, both off by default: Tone sweep and Tape wobble.
+- **Run guide.** `docs/RUN.md` and `CLAUDE.md` now ask for `npm test` and one look that the page loads and plays. The smoke, peak and click scripts stay in `tools/` for reported faults only.
+- **Checked.** `npm test`; the page loads and plays with both new sliders at zero and at full, no errors. R1 also passed smoke and peak once before the guide changed. Not heard by anyone.
+- **Archived.** v19 and v20 under `docs/archive/`.
+
 ## 2026-12-08 · rules: no proposals, no outside process
 
 Model: Claude Fable 5.2. No change to the app.

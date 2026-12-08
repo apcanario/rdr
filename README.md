@@ -38,7 +38,10 @@ Three engines that are pure maths, and one page that plays them.
 | `engine.js` | 119 | Which melody notes fire in this slice of time? |
 | `harmony.js` | 80 | Where is each pad voice and the bass note right now, and which chord does each ring read? |
 | `pulse.js` | 40 | Which drum hits fire in this slice of time? |
-| `index.html` | | The player: clock, test-tone synths, effects chain, radar drawing, controls and the three layouts |
+| `clock.js` | 52 | Where are we now, and what gets scheduled next? The only caller of the engines. |
+| `sound.js` | 110 | The audio: voices, effects chain, output. |
+| `screen.js` | 87 | The drawing: radar, touch pad, voice strip. |
+| `index.html` | | The page: controls, the three layouts, touches, and the wiring between the three above |
 
 The engines hold no state, make no sound, draw nothing and do not know each other. The same settings and the same time always give the same answer. Time is measured in turns (one turn is one lap of the loop), so one tempo control stretches everything together. No framework, no runtime dependency, no build step: `npm run build` only copies the files into `dist/`. The formulas are in [docs/SPEC.md](docs/SPEC.md).
 
