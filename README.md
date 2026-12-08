@@ -27,6 +27,8 @@ Rings that play themselves. rdr is a small self-playing instrument for the phone
 
 **Three layouts.** On a phone the radar sits on top and the controls scroll beneath it. On a tablet held upright the sliders sit in two columns and nothing scrolls. On a tablet on its side the radar is in the middle with a panel of controls under each thumb; each side has its own tabs, so two layers are open at once. The APK runs full screen, with no status bar.
 
+**Haptics.** On Android the interface taps back: Play and Stop, Dice, Reset, the tabs, the radar's trigger bars, the switch between radar and pad, and the pad (a finger landing, and each new note it crosses, firmer on a chord note). Nothing on the sliders, nothing from the notes themselves.
+
 **Dice** deals a new pattern of dots (melody and drum). **Reset** goes back to the start and replays the bloom.
 
 ## How it is built

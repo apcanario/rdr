@@ -109,7 +109,7 @@ main.land .tabs button::after{content:attr(data-short)}
 import { SCALES } from './engine.js';
 import * as H from './harmony.js';
 import * as S from './sound.js';
-import { C, PROG, change, derive, reset, start, stop, padNow, padRange, scalePcs, padPitch } from './clock.js';
+import { C, PROG, change, derive, reset, start, stop, padNow, padRange, scalePcs, padPitch, hp, turnNow } from './clock.js';
 import { NAMES, cv, draw, size } from './screen.js';
 const where=(lo,hi)=>v=>['low','low-mid','mid','mid-high','high'][Math.min(4,Math.floor(5*(v-lo)/(hi-lo+1)))];
 const oct=v=>v+' oct',gapf=v=>v?Math.round(v*100)+'%':'even',pct=v=>Math.round(v*100)+'%',off=v=>v?Math.round(v*100)+'%':'off';
@@ -165,7 +165,7 @@ function pick(side,t){
   if(mode==='land'&&side==='R'){if(t===tabL)tabL=tabR;tabR=t;}else{if(mode==='land'&&t===tabR)tabR=tabL;tabL=t;}
   render();$(side==='R'?'panelR':'panel').scrollTop=0;
 }
-for(const side of ['L','R'])[...$('tabs'+side).children].forEach(b=>b.onclick=()=>pick(side,b.dataset.tab));
+for(const side of ['L','R'])[...$('tabs'+side).children].forEach(b=>b.onclick=()=>{buzz(10);pick(side,b.dataset.tab);});
 function arrange(){
   const w=innerWidth,hh=innerHeight,m=(w>hh&&w>=900&&hh>=560)?'land':(w>=600&&hh>=w)?'port':'phone';
   if(m!==mode){mode=m;main.className=m;render();}
@@ -187,11 +187,11 @@ function play(){start();
   try{const q=navigator.wakeLock&&navigator.wakeLock.request('screen');if(q&&q.then)q.then(l=>{wake=l}).catch(()=>{});}catch(e){}   // keep the screen on while it plays, where the browser allows
   $('play').textContent='Stop';kick();}
 function halt(){stop();if(wake){try{wake.release().catch(()=>{});}catch(e){}wake=null;}$('play').textContent='Play';draw();}
-$('play').onclick=()=>{try{C.playing?halt():play()}catch(e){$('play').textContent='Audio blocked'}};
-$('reset').onclick=()=>{reset();sync();};
-$('dice').onclick=()=>{C.P.seed=1+Math.floor(Math.random()*9999);draw();};
+$('play').onclick=()=>{buzz(C.playing?15:25);try{C.playing?halt():play()}catch(e){$('play').textContent='Audio blocked'}};
+$('reset').onclick=()=>{buzz(40);reset();sync();};
+$('dice').onclick=()=>{buzz(25);C.P.seed=1+Math.floor(Math.random()*9999);draw();};
 cv.addEventListener('pointerdown',e=>{if(C.view!=='radar')return;const P=C.P,r=cv.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;
-  if(Math.hypot(x,y)<Math.min(r.width,r.height)*0.3)return;let t=(Math.atan2(y,x)+Math.PI/2)/(2*Math.PI);t=((t%1)+1)%1;const k=Math.round(t*8)%8;P.bars[k]=P.bars[k]?0:1;draw();});
+  if(Math.hypot(x,y)<Math.min(r.width,r.height)*0.3)return;let t=(Math.atan2(y,x)+Math.PI/2)/(2*Math.PI);t=((t%1)+1)%1;const k=Math.round(t*8)%8;P.bars[k]=P.bars[k]?0:1;buzz(P.bars[k]?12:8);draw();});
 // ---------- The touch pad: the radar's tile turned into something to play.
 // Up and down is pitch across the Melody range; left to right is brightness. A finger always aims at the nearest note
 // of the scale, so it cannot rest out of key. But while it moves it is loose: the pitch leans towards where the finger
@@ -199,9 +199,13 @@ cv.addEventListener('pointerdown',e=>{if(C.view!=='radar')return;const P=C.P,r=c
 // that grows while a note is held, and the glide between notes are the theremin in it. Up to four fingers.
 // While the pad is showing, the rings do not play: the chords, the bass and the drum carry on, and the melody is yours.
 const touches=C.touches;
+// Haptics: navigator.vibrate in the Android WebView, a tap is a length in ms. Interface events only, never the audio path.
+// One tap at a time, at least 30 ms apart, so four fingers on the pad cannot buzz.
+let buzzAt=0;const buzz=ms=>{const n=performance.now();if(n-buzzAt<30)return;buzzAt=n;try{navigator.vibrate&&navigator.vibrate(ms);}catch(e){}};
 function aim(t,e){
   const r=cv.getBoundingClientRect(),[lo,hi]=padRange(),now=S.now();t.x=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));t.y=Math.min(1,Math.max(0,(e.clientY-r.top)/r.height));
-  t.p=hi-t.y*(hi-lo);t.target=H.nearest(t.p,scalePcs());t.moved=now;t.trail.push([t.x,t.y,now]);if(t.trail.length>60)t.trail.shift();
+  t.p=hi-t.y*(hi-lo);const was=t.target;t.target=H.nearest(t.p,scalePcs());
+  if(t.on&&t.target!==was){const h=hp();buzz(H.chordPcs(h,H.progress(h,turnNow()).n).includes(((t.target%12)+12)%12)?18:10);}t.moved=now;t.trail.push([t.x,t.y,now]);if(t.trail.length>60)t.trail.shift();
   S.bright(t.v,t.x);
 }
 function bendTouches(){if(!S.ready())return;const now=S.now();for(const t of touches.values())S.bend(t.v,padPitch(t,now));}
@@ -210,13 +214,13 @@ cv.addEventListener('pointerdown',e=>{
   if(!S.ready())S.init(C.P,padNow(C.T));S.wake();if(!C.playing)S.apply(C.P,false);
   try{cv.setPointerCapture(e.pointerId);}catch(x){}
   const v=S.touch(),used=[...touches.values()].map(t=>t.col),col=[0,3,4,5].find(c=>!used.includes(c));
-  const t={v,moved:v.born,trail:[],col:col===undefined?0:col,x:0,y:0,p:0,target:0};aim(t,e);
+  const t={v,moved:v.born,trail:[],col:col===undefined?0:col,x:0,y:0,p:0,target:0};aim(t,e);t.on=1;buzz(15);
   S.begin(v,t.target);touches.set(e.pointerId,t);kick();
 });
 cv.addEventListener('pointermove',e=>{const t=touches.get(e.pointerId);if(t)aim(t,e);});
 function lift(e){const t=touches.get(e.pointerId);if(!t)return;touches.delete(e.pointerId);S.lift(t.v);draw();}
 cv.addEventListener('pointerup',lift);cv.addEventListener('pointercancel',lift);
-$('view').onclick=()=>{C.view=C.view==='radar'?'pad':'radar';$('view').textContent=C.view==='radar'?'Pad':'Radar';$('view').className=C.view==='pad'?'on':'';
+$('view').onclick=()=>{buzz(15);C.view=C.view==='radar'?'pad':'radar';$('view').textContent=C.view==='radar'?'Pad':'Radar';$('view').className=C.view==='pad'?'on':'';
   for(const id of [...touches.keys()])lift({pointerId:id});draw();};
 function frame(){bendTouches();draw();if(C.playing||touches.size)requestAnimationFrame(frame);else looping=false;}
 function kick(){if(!looping){looping=true;requestAnimationFrame(frame);}}

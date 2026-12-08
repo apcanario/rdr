@@ -2,6 +2,16 @@
 
 Newest first. One entry per session or version: what was done, decided, rejected and why, and the model that ran.
 
+## 2026-12-08 · haptics (v23)
+
+Model: Claude Sonnet 5.5.
+
+- **Asked by Pedro,** after the play test: haptics for Play/Pause, the pad, the radar's interactions and the principal functions. Row added and closed in this commit at his request; a chat did not propose it.
+- **Done.** `navigator.vibrate` in `index.html`, no dependency: one `buzz(ms)` helper, one tap at a time and at least 30 ms apart. Play 25 ms, Stop 15, Dice 25, Reset 40, tabs 10, radar and pad switch 15, radar trigger bar 12 on and 8 off, pad finger landing 15, a new scale note under a finger 10, a chord note 18. Nothing on sliders, nothing on note hits, nothing in `sound.js` or the engines.
+- **Decided.** The Capacitor haptics plugin (light, medium, heavy impacts) was left out: it is a dependency and needs a sync. If `vibrate`'s one-strength buzz feels too crude on the phone, that is the next step, and Pedro's to call.
+- **Checked.** `npm test`; headless Chrome with `navigator.vibrate` stubbed: play, view switch, a finger drawn up the pad, view back, dice, reset, stop gave the expected taps and no errors. Not checked: how it feels on the phone, whether Android's WebView honours taps of 8 to 12 ms, and whether it changes the crackle (the play-test script on the phone should be run with and without it).
+- **Archived.** v22, with a screenshot.
+
 ## 2026-12-08 · the play test, run
 
 Model: Claude Sonnet 5.5 main chat (thin); one Sonnet 5.5 agent per test. No change to the app.

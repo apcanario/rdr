@@ -331,3 +331,14 @@ R1 and R3 landed in one push at 12:08. R1 split the player into `clock.js`, `sou
 - Player: one 310-line script, now three modules (52, 110 and 87 lines) and the wiring.
 - 0 lines changed in the engines.
 
+
+# Part five: the play test and haptics
+
+## The play test
+Pedro asked for the play test in `docs/TEST.md` to be run as written: five tests and a summary, one Sonnet agent each, the main chat thin. All five landed as files under `docs/tests/`. On the desktop the audio thread used 12.8% of a core at the defaults and 31.8% with everything on, no note was late in two minutes of random play, nothing went above 0.9 (peak 0.892), and the only control that clicked when moved in a way that mattered was Drive (16 clicks in a sweep). Pedro does not use Drive, so it was not his crackle.
+
+## What it could not find
+The crackle on the phone. The sandbox has no phone: cost on a phone core, and what the ears hear, are outside it. The test said so, and left an eight-step listening script for Pedro to run by hand. The row TEST was closed without the crackle being found.
+
+## Haptics
+Asked next: haptics for Play/Pause, the pad, the radar and the principal functions. Done in `index.html` with `navigator.vibrate`, one helper, no dependency; sliders and note hits left out on purpose. Unconfirmed until it is felt on the phone, and it could be a new variable in the crackle hunt.
