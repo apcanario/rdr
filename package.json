@@ -1,0 +1,18 @@
+{
+  "name": "rdr",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "test": "node tests/engines.test.mjs",
+    "build": "node tools/build.mjs",
+    "build:android": "npm run build && cap sync android",
+    "icon": "python3 tools/make_icon.py",
+    "serve": "python3 -m http.server 8080"
+  },
+  "devDependencies": {
+    "@capacitor/android": "8.6.3",
+    "@capacitor/cli": "8.6.3",
+    "@capacitor/core": "8.6.3"
+  }
+}

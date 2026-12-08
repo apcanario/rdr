@@ -1,0 +1,69 @@
+# rdr · spec
+
+What the app is, and the formulas behind it. Settled on 8 December 2026 unless a later changelog entry says otherwise.
+
+## 1. What it is
+
+A self-playing instrument. You build a small machine (rings, a chord progression, texture), press Play, and it makes slow, blooming, melodic music. You shape it while it plays. It is for playing with and for listening to, on a phone, for relaxing.
+
+It is deliberately small. The engines are pure maths; the sounds are few and plain; anything that would need a new engine waits.
+
+## 2. Time
+
+Everything is measured in **turns**. One turn is one lap of the loop. The player owns the clock: every 25 ms it works out how many turns have passed (`seconds / loop length`), asks each engine for the events in that slice, and schedules them about 0.12 s ahead on the audio clock. Timing therefore does not depend on the screen's frame rate, and one Loop control stretches melody, chords and glides together.
+
+## 3. Melody engine (`engine.js`)
+
+`events(params, T0, T1)` returns every note with `T0 <= turn < T1`.
+
+- **Rings.** `N` rings, one note each, ring 0 in the centre.
+- **Dots.** Ring `i` carries `n_i` dots, between 1 and `maxDots`, dealt by the seed. The centre ring always has 1; outer rings may have more.
+- **Place.** Dot `j` of ring `i` rests at `a = j/n_i - i/N + spread * r / n_i`, where `r` is a fixed random number in -0.4..0.4 from the seed. Spread 0 gives evenly spaced dots with the rings staggered into a rising arpeggio. Spread 1 scatters each dot inside its own slice of the ring, so dots on one ring never collide or swap order. `grid > 0` snaps `a` to that many steps per turn; two dots snapped onto one step count once.
+- **Speed.** `v_i = max(0.05, 1 + drift * i/(N-1))`. Drift makes outer rings turn faster (or slower) than inner ones, so the order in which rings fire changes every lap.
+- **Fire.** There are eight trigger bars at `b = k/8`. A dot crosses bar `b` at turn `T = (m + b - a) / v_i` for every whole number `m`.
+- **Range.** Ring `i` has a home pitch. With `x = 2i/(N-1) - 1`, `home_i = centre + sign(x) * |x|^(1 - 0.75*gap) * span * 6`. Span is in octaves, half below the centre and half above. Gap 0 spreads the rings evenly; gap 1 pushes them to the edges, leaving a bass group and a bright group.
+- **Pitch.** A ring plays the allowed note nearest its home, skipping the note names of the two rings inside it (otherwise evenly spaced homes land on the same one or two notes). Allowed notes are the scale, or, when the player passes `chord(turn, ring)`, the notes of that chord. The engine does not know where chords come from.
+- **Probability.** Each possible hit is kept or dropped by a seeded hash of (ring, bar, dot, lap), so a pattern with gaps is still repeatable.
+
+## 4. Harmony engine (`harmony.js`)
+
+- **Chord.** Built on scale degree `d` by stacking every other scale note: `tone_j = scale[d + 2j]`, `j = 0..tones-1`. The progression is a list of degrees.
+- **Timeline.** Chord number `n = floor(T / chordLaps)`. Before turn 0 there is no chord, only the root note: everything starts in unison and blooms.
+- **Voices.** A fixed set of held voices (eight). Each has a home pitch from the same range formula as the rings. A voice's target in a chord is the chord note nearest its home; voice 0 always takes the chord's root. Notes two chords share do not move, and the rest move as little as possible.
+- **Glide.** `g = clamp((T - n*chordLaps) / glide, 0, 1)` and `pitch_k = from + (to - from) * (3g² - 2g³)`. Glide is measured in laps, so it can be a quick slide or a slow morph as long as the chord itself.
+- **Staggered switch.** Ring `i` of `N` reads the new chord once `g >= i/N`, and the old chord before that. Low rings switch first and the top ring last, which gives a moment of dissonance during the morph that resolves as the pad lands.
+
+## 5. Pulse engine (`pulse.js`)
+
+Time is in **cycles**. The player decides what a cycle is: one melody lap (synced) or one bar at the drum's own tempo (free).
+
+- `n` hits per cycle. Hit `j` rests at `a = j/n + random * r / n`. Random 0 is evenly spaced (four on the floor when `n = 4`). The first hit never moves: there is always a downbeat.
+- Hit `j` sounds at cycle `C = m + a` for every whole number `m`, so the pattern repeats every cycle. The downbeat is the loudest.
+
+## 6. The player (`index.html`)
+
+Holds everything the engines must not: the clock, the audio, the screen, and "where things are right now".
+
+- **Hand changes glide.** When root, scale, progression or the pad's range is changed by hand, the pad does not jump. The player remembers where the voices were and blends to where the new settings put them over the Glide time (at least a quarter of a lap), and the rings switch over low to high as at a chord change. This lives in the player because the engines keep no state.
+- **Melody voice.** A triangle wave plus a quiet sine an octave up, low-passed, with a short attack and a decay as long as Note length.
+- **Pad.** Eight triangle waves, slightly detuned in pairs, low-passed. They are never restarted; only their pitch moves.
+- **Thump.** A sine that drops quickly in pitch, short and low-passed.
+- **Effects, in order.** Drive, chorus, phaser, tone, then echo and reverb as sends. Noise joins after the tone filter. Every effect is one slider from off to full. Echo is timed to a sixteenth of the loop.
+- **Waves.** The noise bed can swell: each wave rises quickly and falls slowly, louder and brighter at the crest, with a slightly different height and length each time.
+- **Drum routing.** One bus with two exits. "Song" sends the thump through the whole effects chain. "Own" takes it out of the chain and gives it a private drive, tone and reverb.
+
+## 7. The screen
+
+- One dark world. Space Mono throughout, square corners, 1px outlines, pastel layer colours, a 5% tint for the selected thing.
+- The radar is fixed at the top; one panel of controls scrolls beneath it. Nothing on screen changes height while it plays.
+- Chart furniture: a tick scale round the rim, faint cross hairs, square markers for the trigger bars.
+- A hit lives as long as its note: the ring brightens, an echo ring spreads outward, and the dot leaves a fading trail from the bar it crossed.
+- The pad strip is a pitch ruler: chord notes are taller ticks, each voice a small square, low on the left.
+- Five tabs, one colour each: Melody red, Harmony orange, Sound yellow, FX green, Drum blue.
+- The range controls (Centre, Octaves, Gap) are the same three on Melody and Harmony. Centre is shown as low to high, never as a number.
+
+## 8. What it is not
+
+- Not a DAW, not a MIDI tool, no sync to anything outside itself.
+- Not a sound library. The sounds stay few.
+- Not a copy of Harmony Bloom. It shares the idea of dots on rings crossing a line, which is older than that plugin, and nothing else.

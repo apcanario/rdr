@@ -1,0 +1,29 @@
+# Archive
+
+Every earlier version of rdr, runnable, with a screenshot taken while it plays (412 x 915, Play pressed, 3.3 s in). Nothing here is edited or deleted. To run one, serve its folder (`python3 -m http.server`) and open it; v00 to v09 load their fonts from Google and fall back to system fonts offline.
+
+| Folder | Time (8 Dec 2026) | What it is |
+|---|---|---|
+| `2026-12-08-v00-spiral-spike` | 00:22 | Teardown of Harmony Bloom with a playable reconstruction |
+| `2026-12-08-v01-engine-bench` | 00:46 | First engine (one dot per ring, a spiral) and a test bench |
+| `2026-12-08-v02-shapes` | 00:50 | Dots per ring, drawn as polygons |
+| `2026-12-08-v03-mixed` | 00:54 | Single dots for melody plus two shaped rings as pulse |
+| `2026-12-08-v04-one-model` | 00:58 | The model that stuck: dots on rings, Spread and Grid, rings glow |
+| `2026-12-08-v05-harmony` | 01:10 | Eight pad voices, chords that glide, chords drive the melody |
+| `2026-12-08-v06-hand-glide` | 01:14 | Hand changes glide too |
+| `2026-12-08-v07-range-tabs` | 01:20 | Range controls and three tabs. Also `pedro-phone-0122.jpg`, Pedro's own screenshot of this version on his phone |
+| `2026-12-08-v08-fx` | 01:24 | FX tab; status line removed |
+| `2026-12-08-v09-drum-waves` | 01:30 | Drum tab, pulse engine, noise waves |
+| `2026-12-08-v10-restyle` | 01:37 | The look: Space Mono, square, 1px, trails |
+| `2026-12-08-v11-full-width-radar` | 01:39 | Radar tile spans the width. Last version of the design chat |
+| `2026-12-08-rebuild` | | How this archive was rebuilt: `replay.py`, the edit scripts in `patches/`, the original files in `base/`, and `shots.py` |
+
+The version after v11 is the repo itself (v12, entry R0 in the changelog).
+
+## How far to trust it
+
+The design chat overwrote each version with the next. The archive was rebuilt afterwards by replaying the saved edit scripts over the original files. The replay ends byte-identical to the live app for `index.html`, `engine.js`, `harmony.js` and `pulse.js`.
+
+- **Proven end to end:** the engine files from v04 on, `harmony.js` throughout, and the page from v07 on.
+- **Retyped from the chat, consistent but not proven:** v01 to v03 (engine and page), and the page of v04 to v06. Every later edit script found its exact anchors in them.
+- **Original file, untouched:** v00.

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spiral spike · Harmony Bloom teardown</title>
+<meta name="claude:search" content="A playable generative music prototype and a teardown of the Harmony Bloom MIDI plugin. Dots orbit on concentric rings and sound a note when they cross a trigger bar; sliders change note count, loop length, speed offset and spread. Dark, mobile-first page with a spiral canvas, similar to a Whitney music box or polyrhythm spiral sequencer, followed by notes on rebuilding the idea as a phone app.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Mono&display=swap">
+<style>
+/* plan: near-black page, cards one shade up, coral primary, the spiral is the hero */
+:root{--bg:#0a0a0c;--card:#131316;--line:#26262c;--tx:#ececf1;--mut:#a3a3b2;--a:#ff6b6b;--b:#f4a261;--c:#2a9d8f;--d:#457b9d;--e:#9b5de5;--f:#e9c46a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 "DM Sans",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:560px;margin:0 auto;padding:20px 16px 56px}
+h1{font-size:26px;line-height:1.15;margin:0 0 6px;letter-spacing:-.02em}
+h2{font-size:19px;margin:36px 0 10px;letter-spacing:-.01em}
+p{margin:0 0 12px}.mut{color:var(--mut)}
+.mono{font-family:"Space Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 12px}
+a{color:var(--b)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<p class="mono" style="color:var(--a);margin:0 0 8px">Teardown + playable spike</p>
+<h1>Harmony Bloom, taken apart</h1>
+<p class="mut">The mechanism rebuilt in the browser so you can hear it before reading about it. Press play, then tap the dots on the rim.</p>
+
+<style>
+#stage{position:relative;margin:14px 0 10px}
+canvas{display:block;width:100%;aspect-ratio:1;border-radius:14px;background:#0e0e11;border:1px solid var(--line);touch-action:manipulation}
+.row{display:flex;gap:8px;margin:0 0 10px}
+button,select{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--line);border-radius:12px;min-height:48px;padding:0 14px}
+#play{flex:1;background:var(--a);border-color:var(--a);color:#16070a;font-weight:700}
+#dice{flex:0 0 auto;font-weight:500}
+select{flex:1;min-width:0;padding:0 8px}
+.sl{display:grid;grid-template-columns:92px 1fr 52px;align-items:center;gap:10px;min-height:44px}
+.sl label{font-size:14px}.sl output{font-family:"Space Mono",monospace;font-size:12px;color:var(--f);text-align:right}
+input[type=range]{width:100%;accent-color:var(--a);height:32px}
+</style>
+<div id="stage"><canvas id="cv" aria-label="Spiral sequencer: dots on rings, eight trigger points on the rim"></canvas></div>
+<div class="row"><button id="play">Play</button><button id="dice">Dice</button></div>
+<div class="row">
+  <select id="root" aria-label="Root"></select>
+  <select id="scale" aria-label="Scale"></select>
+  <select id="coll" aria-label="Note collection"></select>
+</div>
+<div class="card" id="sliders"></div>
+<p class="mut" style="font-size:14px">Rim dots are the trigger bars. One bar and speed offset 0 is a plain arpeggio. Add a second bar, then move speed offset off zero: that drift is the whole trick.</p>
+
+<h2>What the original is</h2>
+<style>
+ul{margin:0;padding-left:18px}li{margin:0 0 8px}
+.k{color:var(--f);font-weight:500}
+</style>
+<div class="card"><ul>
+<li><span class="k">A MIDI generator, not a synth.</span> The plugin makes no sound; it drives whatever instrument you route it to. Only the standalone has built-in sounds (five).</li>
+<li><span class="k">Already on iPad.</span> Standalone + AUv3, about €9.99. I found no Android version.</li>
+<li><span class="k">Reputation.</span> KVR Readers' Choice 2024, "Most Innovative". Users file it under ambient and generative first, dance second.</li>
+</ul></div>
+
+<h2>How it makes notes</h2>
+<div class="card"><ul>
+<li><span class="k">Rings.</span> 2 to 82 concentric rings, one dot per ring, one note per dot. At rest the dots line up as a spiral.</li>
+<li><span class="k">Trigger bars.</span> Eight fixed points on the rim. Switch one on and a bar runs from it to the centre. A dot crossing an active bar plays its note. A probability control thins the hits.</li>
+<li><span class="k">Pitch, stage 1: note collection.</span> 50+ interval sets (chords, scales, hand-picked stacks). The centre dot takes the lowest note; intervals stack upward ring by ring until the maximum note.</li>
+<li><span class="k">Pitch, stage 2: scale filter.</span> 57 scales, applied last. Whatever the collection produced is forced into the scale, and it is editable per key. This is why it never sounds wrong.</li>
+<li><span class="k">Time.</span> Loop length = one full turn. Then five offsets reshape the spiral: speed (outer rings faster or slower than inner), free (delay between neighbours), quantized (dots grouped into N equal time points), even (delays every second dot, swing), global (shifts everything).</li>
+<li><span class="k">Chords vs melody.</span> There is no chord engine. Dots that hit a bar together are a chord; dots that hit it in turn are a melody. Quantized offset = block chords, free offset = arpeggio, speed offset = both, drifting.</li>
+<li><span class="k">Per bar.</span> Own MIDI channel, transpose and random octave, so one bar can be a bass and another a bell.</li>
+<li><span class="k">Dice everywhere.</span> Every parameter has a randomise button, plus one global.</li>
+</ul></div>
+<p class="mut" style="font-size:14px">The exact motion formula is not published. The spike above is my reconstruction from the manual's parameter descriptions; it behaves the same way, it is not his code. From memory, unverified here: the idea descends from John Whitney's "digital harmony" and Jim Bumgardner's Whitney Music Box (2006), which is why a Reaktor ensemble called Spiral does something similar.</p>
+
+<h2>Why it sounds like "blooming"</h2>
+<div class="card"><ul>
+<li>Every dot loops at a slightly different rate, so the same few notes keep re-ordering. Theme and variation for free, which is exactly what the grv lead planners had to fake.</li>
+<li>Pitch rises with radius and speed rises with radius, so fast notes are high and slow notes are low. That is how real arrangements are voiced.</li>
+<li>All randomness is in the setup, none in playback. It repeats, so the ear finds a pattern, then loses it as the rings drift.</li>
+</ul></div>
+
+<h2>Rebuilding it for a phone</h2>
+<div class="card"><ul>
+<li><span class="k">Keep.</span> Rings, bars, the two-stage pitch (collection, then scale), speed + spread, dice. That is the whole engine and it is about 60 lines above.</li>
+<li><span class="k">Drop.</span> MIDI out, DAW sync, 82 notes, per-bar channels, grids. Desktop-producer features.</li>
+<li><span class="k">Add: its own voice.</span> The original is silent; this app is the instrument. Soft-attack pads and bells with a long reverb, the part of grv that already works.</li>
+<li><span class="k">Add: slow drift.</span> Let speed, spread and active bars wander on their own over minutes. Harmony Bloom needs a hand on it; a relaxing app should not.</li>
+<li><span class="k">Add: touch on the spiral itself.</span> Tap rim = bar. Pinch = number of rings. Twist = speed offset. Hold a ring = mute it. The screen is the spiral; controls come up from a sheet.</li>
+<li><span class="k">Per-bar timbre</span> instead of per-bar channel: bar 1 pad, bar 5 bell an octave up.</li>
+<li><span class="k">Stack.</span> Same as grv: one web page, Web Audio, wrapped as an APK. Notes are scheduled ahead from the exact crossing time (done in the spike), so timing does not depend on frame rate.</li>
+</ul></div>
+<div class="card"><ul>
+<li><span class="k">Risk: voices.</span> 24 rings × several bars × 4-second tails is a lot of oscillators. Needs a hard voice cap.</li>
+<li><span class="k">Risk: screen off.</span> A wrapped web page stops scheduling when the screen sleeps. Fine for grv; for a relaxing app it probably matters.</li>
+<li><span class="k">Line not to cross.</span> Own name, own look, own presets. The mechanism is older than the plugin; his skin and collections are his.</li>
+</ul></div>
+
+<h2>Sources</h2>
+<p class="mut" style="font-size:14px">
+<a href="https://harmonybloom.s3.eu-north-1.amazonaws.com/Harmony+Bloom+1.3.9/Harmony+Bloom+1.3.9+Manual.pdf">Manual v1.3.9</a> ·
+<a href="https://www.audiopluginguy.com/review-harmony-bloom-from-mario-nieto-world/">Audio Plugin Guy review</a> ·
+<a href="https://www.kvraudio.com/product/harmony-bloom-by-mario-nieto-world">KVR product page</a> ·
+<a href="https://apps.apple.com/app/harmony-bloom/id6480587217">App Store listing</a> ·
+<a href="https://isotonikstudios.com/product/harmony-bloom-by-mario-nieto/">Isotonik listing</a>.
+The developer's Gearspace thread blocks automated reading; only search snippets of it were used.</p>
+
+</main>
+<script>
+(function(){
+var SC={'Minor pent':[0,3,5,7,10],'Major pent':[0,2,4,7,9],'Dorian':[0,2,3,5,7,9,10],'Lydian':[0,2,4,6,7,9,11],'Minor':[0,2,3,5,7,8,10],'Major':[0,2,4,5,7,9,11],'Chromatic':[0,1,2,3,4,5,6,7,8,9,10,11]};
+var CO={'Scale steps':null,'Fifths':[0,7],'Sus2':[0,2,7],'Maj9':[0,4,7,11,14],'Min11':[0,3,7,10,14,17],'Quartal':[0,5,10,15]};
+var RO=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+var COL=['#ff6b6b','#f4a261','#e9c46a','#2a9d8f','#457b9d','#9b5de5'];
+var P={n:12,loop:16,s:0,f:0.5,dur:3,space:0.6,prob:100,root:9,scale:'Minor pent',coll:'Min11',bars:[1,0,0,0,0,0,0,0]};
+var DEF=[
+ ['n','Notes',3,24,1,function(v){return v}],
+ ['loop','Loop',4,32,1,function(v){return v+'s'}],
+ ['s','Speed offset',-1,1,0.125,function(v){return (v>0?'+':'')+v}],
+ ['f','Spread',0,1,0.01,function(v){return Math.round(v*100)+'%'}],
+ ['dur','Note length',0.3,6,0.1,function(v){return v.toFixed(1)+'s'}],
+ ['space','Space',0,1,0.01,function(v){return Math.round(v*100)+'%'}],
+ ['prob','Probability',10,100,5,function(v){return v+'%'}]
+];
+var $=function(id){return document.getElementById(id)};
+var cv=$('cv'),g=cv.getContext('2d'),W=0;
+var base=[],flashes=[],playing=false,ac=null,out=null,wet=null,schedT=0,timer=null,voices=0;
+for(var i=0;i<24;i++)base.push(0);
+
+function fill(sel,arr,val){arr.forEach(function(k,ix){var o=document.createElement('option');o.textContent=k;o.value=typeof val==='number'?ix:k;sel.appendChild(o)});}
+fill($('root'),RO,0);fill($('scale'),Object.keys(SC));fill($('coll'),Object.keys(CO));
+var inputs={};
+DEF.forEach(function(d){
+  var r=document.createElement('div');r.className='sl';
+  var l=document.createElement('label');l.textContent=d[1];l.htmlFor='s_'+d[0];
+  var inp=document.createElement('input');inp.type='range';inp.id='s_'+d[0];inp.min=d[2];inp.max=d[3];inp.step=d[4];
+  var o=document.createElement('output');
+  inp.addEventListener('input',function(){P[d[0]]=parseFloat(inp.value);o.textContent=d[5](P[d[0]]);if(d[0]==='space'&&wet)wet.gain.value=P.space;draw();});
+  r.appendChild(l);r.appendChild(inp);r.appendChild(o);$('sliders').appendChild(r);inputs[d[0]]=[inp,o,d[5]];
+});
+function sync(){
+  DEF.forEach(function(d){inputs[d[0]][0].value=P[d[0]];inputs[d[0]][1].textContent=d[5](P[d[0]]);});
+  $('root').value=P.root;$('scale').value=P.scale;$('coll').value=P.coll;if(wet)wet.gain.value=P.space;
+}
+$('root').addEventListener('change',function(){P.root=parseInt(this.value,10)});
+$('scale').addEventListener('change',function(){P.scale=this.value});
+$('coll').addEventListener('change',function(){P.coll=this.value});
+
+function midi(i){
+  var b=45+P.root,sc=SC[P.scale],co=CO[P.coll]||sc,L=co.length;
+  var n=b+co[i%L]+12*Math.floor(i/L);
+  while(n>93)n-=12;
+  var guard=0;while(sc.indexOf(((n-b)%12+12)%12)<0&&guard++<12)n--;
+  return n;
+}
+function speed(i){var v=1+P.s*(P.n>1?i/(P.n-1):0);return Math.max(0.05,v)/P.loop;}
+function off(i){return P.f*i/P.n;}
+
+function initAudio(){
+  var AC=window.AudioContext||window.webkitAudioContext;ac=new AC();
+  var comp=ac.createDynamicsCompressor();comp.connect(ac.destination);
+  out=ac.createGain();out.gain.value=0.9;out.connect(comp);
+  var len=Math.floor(ac.sampleRate*4),buf=ac.createBuffer(2,len,ac.sampleRate);
+  for(var c=0;c<2;c++){var d=buf.getChannelData(c);for(var k=0;k<len;k++)d[k]=(Math.random()*2-1)*Math.pow(1-k/len,3);}
+  var rv=ac.createConvolver();rv.buffer=buf;wet=ac.createGain();wet.gain.value=P.space;
+  out.connect(rv);rv.connect(wet);wet.connect(comp);
+}
+function fire(i,when){
+  if(Math.random()*100>P.prob||voices>36)return;
+  var f=440*Math.pow(2,(midi(i)-69)/12),vel=0.10+Math.random()*0.06,d=P.dur;
+  var o1=ac.createOscillator(),o2=ac.createOscillator(),g2=ac.createGain(),lp=ac.createBiquadFilter(),env=ac.createGain();
+  o1.type='triangle';o1.frequency.value=f;o2.type='sine';o2.frequency.value=f*2.003;g2.gain.value=0.2;
+  lp.type='lowpass';lp.frequency.value=2200;
+  env.gain.setValueAtTime(0.0001,when);env.gain.exponentialRampToValueAtTime(vel,when+0.04);env.gain.exponentialRampToValueAtTime(0.0001,when+d);
+  o1.connect(lp);o2.connect(g2);g2.connect(lp);lp.connect(env);env.connect(out);
+  o1.start(when);o2.start(when);o1.stop(when+d+0.05);o2.stop(when+d+0.05);
+  voices++;o1.onended=function(){voices--;env.disconnect();};
+  flashes.push({i:i,at:when});
+}
+function tick(){
+  var end=ac.currentTime+0.12,dt=end-schedT;if(dt<=0)return;
+  for(var i=0;i<P.n;i++){
+    var v=speed(i),p0=base[i]+off(i),p1=p0+v*dt;
+    for(var k=0;k<8;k++){if(!P.bars[k])continue;
+      var x0=p0-k/8,x1=p1-k/8;
+      for(var m=Math.floor(x0)+1;m<=x1;m++)fire(i,schedT+(m-x0)/v);
+    }
+    base[i]+=v*dt;
+  }
+  for(var j=P.n;j<24;j++)base[j]=base[0];
+  schedT=end;
+}
+function start(){
+  if(!ac)initAudio();
+  var p=ac.resume?ac.resume():null;if(p&&p.catch)p.catch(function(){});
+  schedT=ac.currentTime+0.05;playing=true;timer=setInterval(tick,25);$('play').textContent='Stop';requestAnimationFrame(frame);
+}
+function stop(){playing=false;clearInterval(timer);$('play').textContent='Play';}
+$('play').addEventListener('click',function(){try{playing?stop():start();}catch(e){$('play').textContent='Audio blocked';}});
+$('dice').addEventListener('click',function(){
+  var pick=function(a){return a[Math.floor(Math.random()*a.length)]};
+  P.n=6+Math.floor(Math.random()*13);P.loop=pick([8,12,16,20,24]);P.s=pick([-0.5,-0.25,0,0.125,0.25,0.5,1]);
+  P.f=Math.round(Math.random()*100)/100;P.root=Math.floor(Math.random()*12);
+  P.scale=pick(Object.keys(SC).slice(0,6));P.coll=pick(Object.keys(CO));
+  P.bars=[0,0,0,0,0,0,0,0];var c=1+Math.floor(Math.random()*3);while(c--)P.bars[Math.floor(Math.random()*8)]=1;
+  sync();draw();
+});
+cv.addEventListener('pointerdown',function(e){
+  var r=cv.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;
+  if(Math.sqrt(x*x+y*y)<r.width*0.3)return;
+  var t=(Math.atan2(y,x)+Math.PI/2)/(2*Math.PI);t=((t%1)+1)%1;
+  var k=Math.round(t*8)%8;P.bars[k]=P.bars[k]?0:1;draw();
+});
+function size(){var d=window.devicePixelRatio||1,w=cv.clientWidth;if(!w)return;W=w;cv.width=Math.round(w*d);cv.height=Math.round(w*d);g.setTransform(d,0,0,d,0,0);draw();}
+function draw(){
+  if(!W)return;var c=W/2,R=W*0.42,now=ac?ac.currentTime:0,lag=playing?schedT-now:0;
+  g.clearRect(0,0,W,W);
+  for(var k=0;k<8;k++){var a=k/8*2*Math.PI-Math.PI/2,x=c+Math.cos(a)*(R+W*0.04),y=c+Math.sin(a)*(R+W*0.04);
+    if(P.bars[k]){g.strokeStyle='rgba(255,107,107,.55)';g.lineWidth=1.5;g.beginPath();g.moveTo(c,c);g.lineTo(x,y);g.stroke();}
+    g.beginPath();g.arc(x,y,P.bars[k]?8:6,0,7);g.fillStyle=P.bars[k]?'#ff6b6b':'#2c2c34';g.fill();}
+  var pts=[];
+  for(var i=0;i<P.n;i++){var rr=R*(i+1)/P.n;
+    g.strokeStyle='rgba(255,255,255,.06)';g.lineWidth=1;g.beginPath();g.arc(c,c,rr,0,7);g.stroke();
+    var ph=base[i]+off(i)-speed(i)*lag,an=ph*2*Math.PI-Math.PI/2;pts.push([c+Math.cos(an)*rr,c+Math.sin(an)*rr]);}
+  g.strokeStyle='rgba(233,196,106,.35)';g.lineWidth=1;g.beginPath();pts.forEach(function(p,ix){ix?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])});g.stroke();
+  var glow={};flashes=flashes.filter(function(f){var age=now-f.at;if(age>0.7)return false;if(age>=0)glow[f.i]=Math.max(glow[f.i]||0,1-age/0.7);return true;});
+  pts.forEach(function(p,ix){var gl=glow[ix]||0;g.beginPath();g.arc(p[0],p[1],4+gl*7,0,7);g.fillStyle=COL[ix%COL.length];g.globalAlpha=0.75+gl*0.25;g.fill();g.globalAlpha=1;
+    if(gl){g.beginPath();g.arc(p[0],p[1],6+gl*16,0,7);g.strokeStyle=COL[ix%COL.length];g.globalAlpha=gl*0.5;g.lineWidth=2;g.stroke();g.globalAlpha=1;}});
+}
+function frame(){draw();if(playing)requestAnimationFrame(frame);}
+window.addEventListener('resize',size);sync();size();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spiral engine · test bench</title>
+<meta name="claude:search" content="A test bench for a generative melody engine. A few concentric rings each hold one to three dots; the rings turn, and a ring lights up in its colour and plays its note whenever one of its dots crosses a trigger bar. Sliders set rings, dots, spread, grid, drift, probability and loop length, and a dice reshuffles the pattern. Dark mobile page with a plain test tone, in the style of a polyrhythm ring sequencer.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Mono&display=swap">
+<style>
+:root{--bg:#0a0a0c;--card:#131316;--line:#26262c;--tx:#ececf1;--mut:#a3a3b2;--a:#ff6b6b;--f:#e9c46a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 "DM Sans",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:560px;margin:0 auto;padding:16px 16px 48px}
+h1{font-size:22px;margin:0 0 4px;letter-spacing:-.02em}.mut{color:var(--mut);font-size:14px;margin:0 0 12px}
+canvas{display:block;width:100%;aspect-ratio:1;border-radius:14px;background:#0e0e11;border:1px solid var(--line);touch-action:manipulation;margin:0 0 10px}
+.row{display:flex;gap:8px;margin:0 0 10px}
+button,select{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--line);border-radius:12px;min-height:48px;padding:0 12px}
+#play{flex:1;background:var(--a);border-color:var(--a);color:#16070a;font-weight:700}
+select{flex:1;min-width:0;padding:0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 12px}
+.sl{display:grid;grid-template-columns:96px 1fr 54px;align-items:center;gap:10px;min-height:44px}
+.sl label{font-size:14px}.sl output,#log{font-family:"Space Mono",monospace;font-size:12px;color:var(--f);text-align:right}
+#log{text-align:left;min-height:18px;margin:0 0 10px}
+input[type=range]{width:100%;accent-color:var(--a);height:32px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>Melody engine · test bench</h1>
+<p class="mut">Runs engine.js unchanged. Plain test tone, not the final sound. A ring lights up when one of its dots crosses a bar. Tap the rim dots to switch bars.</p>
+<canvas id="cv" aria-label="Concentric rings with one to three dots each, and eight trigger points on the rim"></canvas>
+<div id="log">stopped</div>
+<div class="row"><button id="play">Play</button><button id="dice">Dice</button><button id="reset">Reset</button></div>
+<div class="row"><select id="root" aria-label="Root"></select><select id="scale" aria-label="Scale"></select><select id="coll" aria-label="Collection"></select></div>
+<div class="card" id="sliders"></div>
+<p class="mut"><b>Spread</b> 0 is an even rising arpeggio; 1 is scattered. <b>Grid</b> pulls scattered dots back onto a beat. <b>Dice</b> deals new dots and positions; the seed number brings a pattern back. <b>Drift</b> off zero makes the order change every lap.</p>
+</main>
+<script type="module">
+import { events, layout, angle, SCALES, COLLECTIONS, DEFAULTS } from './engine.js';
+const NAMES=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+const COL=['#ff6b6b','#f4a261','#e9c46a','#2a9d8f','#457b9d','#9b5de5'];
+const fresh=()=>({...DEFAULTS,bars:[...DEFAULTS.bars],seed:2,loop:8,len:2.5,space:0.5});
+let P=fresh(),scaleKey='minorPent',collKey='min11';
+const DEF=[
+ ['rings','Rings',2,12,1,v=>v],['maxDots','Max dots',1,4,1,v=>v],
+ ['spread','Spread',0,1,0.01,v=>v.toFixed(2)],['grid','Grid',0,16,4,v=>v||'off'],
+ ['drift','Drift',-1,1,0.05,v=>(v>0?'+':'')+v.toFixed(2)],
+ ['probability','Probability',0.1,1,0.05,v=>Math.round(v*100)+'%'],
+ ['loop','Loop',2,40,1,v=>v+'s'],['len','Note length',0.2,6,0.1,v=>v.toFixed(1)+'s'],['space','Reverb',0,1,0.01,v=>Math.round(v*100)+'%']];
+const $=id=>document.getElementById(id),cv=$('cv'),g=cv.getContext('2d');
+let W=0,ac=null,out=null,wet=null,playing=false,timer=null,T=0,tS=0,voices=0,flashes=[];
+const ui={};
+for(const [k,label,min,max,step,fmt] of DEF){
+  const r=document.createElement('div');r.className='sl';
+  const l=document.createElement('label');l.textContent=label;l.htmlFor='s_'+k;
+  const i=document.createElement('input');Object.assign(i,{type:'range',id:'s_'+k,min,max,step});
+  const o=document.createElement('output');
+  i.addEventListener('input',()=>{P[k]=parseFloat(i.value);o.textContent=fmt(P[k]);if(k==='space'&&wet)wet.gain.value=P.space;draw();});
+  r.append(l,i,o);$('sliders').append(r);ui[k]=[i,o,fmt];
+}
+const opts=(sel,list,vals)=>list.forEach((t,n)=>{const o=document.createElement('option');o.textContent=t;o.value=vals?vals[n]:t;sel.append(o)});
+opts($('root'),NAMES,NAMES.map((_,n)=>n));opts($('scale'),Object.keys(SCALES));opts($('coll'),Object.keys(COLLECTIONS));
+function sync(){for(const k in ui){ui[k][0].value=P[k];ui[k][1].textContent=ui[k][2](P[k]);}
+  $('root').value=P.root;$('scale').value=scaleKey;$('coll').value=collKey;P.scale=SCALES[scaleKey];P.collection=COLLECTIONS[collKey];P.low=48+P.root;if(wet)wet.gain.value=P.space;draw();}
+$('root').onchange=e=>{P.root=+e.target.value;sync()};
+$('scale').onchange=e=>{scaleKey=e.target.value;sync()};
+$('coll').onchange=e=>{collKey=e.target.value;sync()};
+
+function initAudio(){
+  ac=new (window.AudioContext||window.webkitAudioContext)();
+  const comp=ac.createDynamicsCompressor();comp.connect(ac.destination);
+  out=ac.createGain();out.gain.value=0.9;out.connect(comp);
+  const len=Math.floor(ac.sampleRate*4),buf=ac.createBuffer(2,len,ac.sampleRate);
+  for(let c=0;c<2;c++){const d=buf.getChannelData(c);for(let k=0;k<len;k++)d[k]=(Math.random()*2-1)*Math.pow(1-k/len,3);}
+  const rv=ac.createConvolver();rv.buffer=buf;wet=ac.createGain();wet.gain.value=P.space;out.connect(rv);rv.connect(wet);wet.connect(comp);
+}
+function voice(ev,when){
+  if(voices>40)return;
+  const f=440*Math.pow(2,(ev.note-69)/12),o1=ac.createOscillator(),o2=ac.createOscillator(),g2=ac.createGain(),lp=ac.createBiquadFilter(),env=ac.createGain();
+  o1.type='triangle';o1.frequency.value=f;o2.frequency.value=f*2.003;g2.gain.value=0.2;lp.type='lowpass';lp.frequency.value=2200;
+  env.gain.setValueAtTime(0.0001,when);env.gain.exponentialRampToValueAtTime(0.14*ev.velocity,when+0.04);env.gain.exponentialRampToValueAtTime(0.0001,when+P.len);
+  o1.connect(lp);o2.connect(g2);g2.connect(lp);lp.connect(env);env.connect(out);
+  o1.start(when);o2.start(when);o1.stop(when+P.len+0.05);o2.stop(when+P.len+0.05);
+  voices++;o1.onended=()=>{voices--;env.disconnect();};
+  flashes.push({ring:ev.ring,dot:ev.dot,at:when,note:ev.note});
+}
+// The only place the engine is called: ask for the next slice of turns, convert to seconds.
+function tick(){
+  const end=ac.currentTime+0.12,dt=end-tS;if(dt<=0)return;
+  const dT=dt/P.loop;
+  for(const ev of events(P,T,T+dT))voice(ev,tS+(ev.turn-T)*P.loop);
+  T+=dT;tS=end;
+}
+function start(){if(!ac)initAudio();const p=ac.resume&&ac.resume();if(p&&p.catch)p.catch(()=>{});
+  tS=ac.currentTime+0.05;playing=true;timer=setInterval(tick,25);$('play').textContent='Stop';requestAnimationFrame(frame);}
+function stop(){playing=false;clearInterval(timer);$('play').textContent='Play';draw();}
+$('play').onclick=()=>{try{playing?stop():start()}catch(e){$('log').textContent='audio blocked: '+e.message}};
+$('reset').onclick=()=>{P=fresh();scaleKey='minorPent';collKey='min11';T=0;sync();};
+$('dice').onclick=()=>{P.seed=1+Math.floor(Math.random()*9999);draw();};
+cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;
+  if(Math.hypot(x,y)<r.width*0.3)return;let t=(Math.atan2(y,x)+Math.PI/2)/(2*Math.PI);t=((t%1)+1)%1;const k=Math.round(t*8)%8;P.bars[k]=P.bars[k]?0:1;draw();});
+function size(){const d=window.devicePixelRatio||1,w=cv.clientWidth;if(!w)return;W=w;cv.width=cv.height=Math.round(w*d);g.setTransform(d,0,0,d,0,0);draw();}
+function draw(){
+  if(!W)return;const c=W/2,R=W*0.42,now=ac?ac.currentTime:0,Tn=playing?T-(tS-now)/P.loop:T,lay=layout(P);
+  g.clearRect(0,0,W,W);
+  for(let k=0;k<8;k++){const a=k/8*2*Math.PI-Math.PI/2,x=c+Math.cos(a)*(R+W*0.04),y=c+Math.sin(a)*(R+W*0.04);
+    if(P.bars[k]){g.strokeStyle='rgba(255,255,255,.28)';g.lineWidth=1;g.beginPath();g.moveTo(c,c);g.lineTo(x,y);g.stroke();}
+    g.beginPath();g.arc(x,y,P.bars[k]?8:6,0,7);g.fillStyle=P.bars[k]?'#ececf1':'#2c2c34';g.fill();}
+  const ringGlow={},dotGlow={};let last=null;
+  flashes=flashes.filter(f=>{const age=now-f.at;if(age>0.9)return false;if(age>=0){const v=1-age/0.9;ringGlow[f.ring]=Math.max(ringGlow[f.ring]||0,v);dotGlow[f.ring+':'+f.dot]=v;last=f;}return true;});
+  for(let i=0;i<P.rings;i++){const rr=R*(i+1)/P.rings,col=COL[i%6],gl=ringGlow[i]||0;
+    g.strokeStyle=col;g.globalAlpha=0.16+gl*0.84;g.lineWidth=1+gl*5;g.beginPath();g.arc(c,c,rr,0,7);g.stroke();g.globalAlpha=1;
+    lay[i].forEach((a,j)=>{const an=angle(P,i,Tn,a)*2*Math.PI-Math.PI/2,d=dotGlow[i+':'+j]||0;
+      g.beginPath();g.arc(c+Math.cos(an)*rr,c+Math.sin(an)*rr,5+d*5,0,7);g.fillStyle=col;g.fill();});}
+  $('log').textContent='seed '+P.seed+' · dots '+lay.map(r=>r.length).join(' ')+(playing?' · lap '+(Math.floor(Tn)+1)+(last?' · '+NAMES[last.note%12]+(Math.floor(last.note/12)-1):''):'');
+}
+function frame(){draw();if(playing)requestAnimationFrame(frame);}
+addEventListener('resize',size);sync();size();
+</script>
+</body>
+</html>

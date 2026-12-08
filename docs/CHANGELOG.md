@@ -1,0 +1,31 @@
+# Changelog
+
+Newest first. One entry per session or version: what was done, decided, rejected and why, and the model that ran.
+
+## 2026-12-08 · R0 · the repo (v12)
+
+Model: Claude Fable 5.2, one claude.ai Project chat, no agents.
+
+- **Done.** The app from the design chat moved into this repo and named rdr. README, CLAUDE.md, SPEC, HISTORY, RUN, INSTALL, this changelog and the backlog written. Every earlier version saved under `docs/archive/` with a screenshot. Icon set, Play Store icon, feature graphic, four store screenshots and listing text. Capacitor Android wrapper (`com.apcanario.rdr`), Pages and APK workflows on the groovebox recipe.
+- **App changes against v11.** Space Mono is bundled in `fonts/` instead of loaded from Google, so the app needs no network. Title is `rdr`. Safe-area padding for edge-to-edge screens. The screen is asked to stay on while playing (web wake lock where the browser allows it; in the APK the window flag keeps it on whenever the app is in front). The APK is locked to portrait.
+- **Decided.** The app's name is written lowercase, `rdr`, like grv, rstr and rlx. No build step: `npm run build` only copies files. Tests run on Node alone. Debug-signed APK only, with a committed debug key so updates install over each other.
+- **Archive, how it was made.** The chat overwrote each version with the next. The archive was rebuilt by replaying the saved edit scripts over the original files; the replay ends byte-identical to the live app (index.html, engine.js, harmony.js, pulse.js), which proves v04 to v11. v01 to v03 and the page of v04 to v06 were retyped from the chat and are consistent with every later script but have no end-to-end proof. Scripts and base files: `docs/archive/2026-12-08-rebuild/`.
+- **Not done.** No Play Store release build (needs a private signing key and an AAB). No tablet screenshots. Nothing is saved between sessions.
+- **Not checked.** How anything sounds. Claude cannot hear; only Pedro's listening during the chat stands behind the sound.
+
+## 2026-12-08 · the design chat (v00 to v11)
+
+Model: Claude Fable 5.2. The story is in `docs/HISTORY.md`; each version is in `docs/archive/`.
+
+- **v11 · 01:39 · full-width radar.** The radar tile spans the screen width like every other element; the circle stays centred.
+- **v10 · 01:37 · restyle.** Space Mono, square corners, 1px outlines, one colour per tab with a 5% tint when selected, sliders as a line and a square, title and help text removed, radar fixed with the controls scrolling beneath. Radar gains a rim scale, cross hairs, square bar markers, a fading trail behind a dot that fired and an echo ring. Rejected: a topographic background behind the rings. Changed from Pedro's palette: green, blue and purple use the brighter Cinema Atlas values, because the darker ones were hard to read as 1px lines.
+- **v09 · 01:30 · drum and waves.** `pulse.js`. Drum tab: level, punch, length, hits, random; tempo synced to the lap or free at its own bpm; effects from the song or three of its own. Noise can swell like waves. Decided by Pedro: the thump starts routed through the song's effects, with a toggle. Not built: ducking.
+- **v08 · 01:24 · effects.** FX tab: tone, drive (warm to fuzz on one slider), chorus, phaser, echo timed to the loop, reverb, noise and noise colour (brown to white on one slider). The status line under the rings deleted, because its changing length moved the controls.
+- **v07 · 01:20 · range and tabs.** Centre, Octaves and Gap on both layers; Melody, Harmony and Sound tabs. Removed: the note-collection picker and the chromatic scale. Fixed: evenly spaced rings collapsing onto the same note names. Not built: asymmetric range.
+- **v06 · 01:14 · hand changes glide.** Changing root, scale or progression glides the pad and staggers the rings, as at a chord change. Lives in the player, since the engines keep no state.
+- **v05 · 01:10 · harmony.** `harmony.js`: eight held voices, chords stacked from the scale, nearest-note voice leading, glide measured in laps, rings switching chord low to high. Decided: chords drive the melody; the melody controls are untouched.
+- **v04 · 00:58 · one model.** Melody engine rewritten: a few rings, one to three dots each dealt by a seed, Spread and Grid, a ring glows when it plays. Removed: fan, groups, swing, shift, shapes and their picker.
+- **v03 · 00:54 · mixed.** Single dots for melody plus two shaped rings as a quieter pulse, as a default. Superseded by v04 within minutes.
+- **v02 · 00:50 · shapes.** Dots per ring, drawn as polygons in the ring's colour. Looked better, sounded more chaotic.
+- **v01 · 00:46 · engine and bench.** First `engine.js` (one dot per ring, speed, fan, groups, swing, shift, eight bars) and a test page to hear it.
+- **v00 · 00:22 · spiral spike.** Research on Harmony Bloom published as a teardown page with a playable reconstruction.

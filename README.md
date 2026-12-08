@@ -1,0 +1,75 @@
+# rdr
+
+Rings that play themselves. rdr is a small self-playing instrument for the phone: you set up a few rings, a chord progression and some texture, press Play, and it makes slow, blooming, melodic music that you can keep shaping while it runs.
+
+- **Play it:** https://apcanario.github.io/rdr/
+- **Android APK:** release `latest`, see [docs/INSTALL.md](docs/INSTALL.md)
+
+![rdr playing](store/phone/01-melody.png)
+
+## What it does today
+
+**The radar.** A few concentric rings, one note each, low in the centre and high outside. Each ring carries one to three dots. The rings turn; when a dot crosses a trigger bar, its ring plays its note, lights up in its colour and the dot leaves a fading trail. Tap the square markers on the rim to switch the eight trigger bars on and off.
+
+**Five tabs of controls.**
+
+| Tab | What it shapes |
+|---|---|
+| Melody | Rings, dots per ring, how evenly or randomly the dots are spread, a grid to pull them onto a beat, drift (outer rings turning faster or slower), probability, and the pitch range |
+| Harmony | Root, scale, chord progression, how many laps a chord lasts, how long the glide between chords takes, and the pad's pitch range |
+| Sound | Loop length (the tempo), note length, pad level |
+| FX | Tone, drive, chorus, phaser, echo, reverb, and a noise bed that can sit still or swell like waves |
+| Drum | A soft bass-drum thump: level, punch, length, hits, randomness. Tempo is synced to the melody's lap or free at its own bpm. Effects are the song's or three of its own |
+
+**The pad.** Eight held voices that start on one note, bloom into the first chord, and then glide from chord to chord. Voices move as little as possible; notes two chords share do not move. During a glide the rings switch to the new chord one by one, low rings first, so the melody blurs for a moment and then resolves. Changing the root, scale, progression or range by hand glides the same way.
+
+**Dice** deals a new pattern of dots (melody and drum). **Reset** goes back to the start and replays the bloom.
+
+## How it is built
+
+Three engines that are pure maths, and one page that plays them.
+
+| File | Lines | What it answers |
+|---|---|---|
+| `engine.js` | 119 | Which melody notes fire in this slice of time? |
+| `harmony.js` | 72 | Where is each pad voice right now, and which chord does each ring read? |
+| `pulse.js` | 40 | Which drum hits fire in this slice of time? |
+| `index.html` | | The player: clock, test-tone synths, effects chain, radar drawing and controls |
+
+The engines hold no state, make no sound, draw nothing and do not know each other. The same settings and the same time always give the same answer. Time is measured in turns (one turn is one lap of the loop), so one tempo control stretches everything together. No framework, no runtime dependency, no build step: `npm run build` only copies the files into `dist/`. The formulas are in [docs/SPEC.md](docs/SPEC.md).
+
+## Run it
+
+```
+npm test          # the engines' checks, Node only
+npm run serve     # http://localhost:8080
+npm run build     # copies the app into dist/ (what Pages serves and the APK wraps)
+```
+
+A push to `main` deploys the site and builds the APK.
+
+## The repo
+
+| Path | What is there |
+|---|---|
+| `docs/SPEC.md` | What the app is and the formulas behind it |
+| `docs/HISTORY.md` | How it came to be, step by step, for the case study |
+| `docs/CHANGELOG.md` | The record, newest first |
+| `docs/BACKLOG.md` | The queue and what is proposed |
+| `docs/RUN.md` | How a chat works a row |
+| `docs/archive/` | Every earlier version, runnable, with a screenshot |
+| `store/` | Play Store kit: icon, feature graphic, screenshots, listing text |
+| `android/` | The Capacitor wrapper that becomes the APK |
+| `tools/` | Build copy, icon and store-shot scripts |
+
+## Status
+
+First version, built in one sitting on 8 December 2026. It plays, and the engines are tested. The sounds are plain test tones (triangle and sine waves) kept deliberately small. Nothing has been tuned by ear beyond Pedro's listening during that session.
+
+## Where it is going
+
+See [docs/BACKLOG.md](docs/BACKLOG.md). In short: listening notes from the phone, splitting the player into clock, sound and screen modules, ducking the pad under the thump, and a sounds pass.
+
+## Where the idea came from
+
+The starting reference was Harmony Bloom, a MIDI plugin by Mario Nieto, and a "Bloom · Line cliché" short from the bpmcalc channel showing chords gliding into each other. rdr copies neither: it shares no code, name, look or presets with them. The formulas here were written from scratch to produce that family of behaviour, then changed where Pedro's ears and eyes wanted something else. The interface borrows the chart furniture of Pedro's own Cinema Atlas. Space Mono is bundled under the SIL Open Font License (`fonts/OFL.txt`).

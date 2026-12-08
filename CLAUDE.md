@@ -1,0 +1,33 @@
+# rdr
+
+A self-playing instrument for Pedro's phone: melody rings, blooming chords, a few effects and a soft thump. A web page wrapped in an APK. One user, one phone, headphones.
+
+## Read first
+- `docs/SPEC.md` is what the app is and the formulas behind it. Decisions there are settled; do not reopen them.
+- `docs/RUN.md` is how a chat works a row. Follow it.
+- `docs/BACKLOG.md` is the queue. `docs/CHANGELOG.md` is the record. `docs/HISTORY.md` is the story for the case study.
+
+## Stack
+Plain JavaScript modules and the Web Audio API. No framework, no runtime dependency, no build step. Capacitor is a dev dependency used only to wrap `dist/` into the APK. Adding any dependency needs a changelog line saying why.
+
+## Commands
+- `npm test` runs the engines' checks with Node alone. It must pass before any commit.
+- `npm run serve` serves the repo root on port 8080.
+- `npm run build` copies the app into `dist/`.
+- `npm run build:android` builds, then syncs `dist/` into `android/`. Needs `npm ci` first.
+- `python3 tools/make_icon.py` redraws the icon set and the store graphics. `python3 tools/make_store.py` retakes the store screenshots (after a build).
+
+## Rules
+- Lean is the point. This app exists because grv grew too big. Before adding anything, ask: is it a new number in an existing formula? Then it goes in. Does it need a new formula? Then it is a new module, or it waits.
+- The three engines (`engine.js`, `harmony.js`, `pulse.js`) are pure: no state, no audio, no DOM, no clock, no imports from each other. The player passes one engine's answers to another.
+- Every random choice in an engine comes from the seed, never `Math.random()`.
+- The sound library stays very small. Sounds receive two kinds of message only: play this note at this time, and move this voice to this pitch by this time.
+- Tests prove the maths. They cannot judge how it sounds. Only Pedro's ears do that, so never claim a sound is good.
+- The interface stays still: nothing on screen may change height while it plays.
+- Look: square corners, 1px outlines, Space Mono, the pastel layer colours, a 2 to 5% tint for selected things. No rounded corners, no thick-edge highlights.
+- The app's name is written lowercase: rdr.
+- Work on `main`. A push to `main` deploys to GitHub Pages and builds the APK.
+- Record everything in the repo. Every session and every change gets a `docs/CHANGELOG.md` entry in the same commit: what was done, decided, rejected and why, and the model that ran. Every artifact a chat produces (specs, mockups, plans, reviews, prompts, earlier versions) is saved dated under `docs/archive/` as `YYYY-MM-DD-what`, never edited or deleted afterwards. Nothing lives only in a chat.
+- Backlog: nothing is worked that is not a row, and no done row stays in the queue. Pedro does not confirm proposals; he vetoes.
+- `README.md` says what the app is and does. A row that changes what the app does updates it in the same commit.
+- Tone: direct. No flattery, no filler.
