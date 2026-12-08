@@ -2,6 +2,15 @@
 
 Newest first. One entry per session or version: what was done, decided, rejected and why, and the model that ran.
 
+## 2026-12-08 · backlog: the five checks deleted
+
+Model: Claude Fable 5.2. No change to the app.
+
+- **Asked by Pedro.** On hearing the backlog held 15 open rows: "How did we go from lean architecture to a 16 row backlog?" Then: "Delete the five listening holds".
+- **Done.** Deleted from "For Pedro": P1 (listen to v12), P3 (look at the icon), P4 (hold v15 on the Y700), P5 (play the touch pad), P6 (listen to v19 for the crackle). None was done; they are dropped, not closed. What they asked is still unconfirmed by his ears and hands.
+- **Kept.** P2 (share the friend's app): it is not a check, and R6 waits on it. Veto it too if wrong.
+- **Why the list grew.** `docs/RUN.md` step 6 tells every chat to add proposals, and nothing leaves without a veto. The rule is unchanged; changing it was offered, not asked for.
+
 ## 2026-12-08 · R18 · crackles on note hits (v19)
 
 Model: Claude Fable 5.2. Player only; the engines are untouched.
