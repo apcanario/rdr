@@ -2,6 +2,18 @@
 
 Newest first. One entry per session or version: what was done, decided, rejected and why, and the model that ran.
 
+## 2026-12-08 · R12 · thump crackle (v13)
+
+Model: Claude Fable 5.2. Player only; the engines are untouched. Held locally at Pedro's request while another task works in the repo; pushed when he says.
+
+- **Reported by Pedro (from P1).** With the drum up, on the phone's speakers, clipping and cracks.
+- **Measured first.** The signal reaching the output was tapped in headless Chrome for 9 s in four settings. Peaks before the fix: 0.42 with no drum, 0.78 with the drum at 100%, 0.86 with the drum on its own effects. No sample went over 1.0, so it was not digital clipping.
+- **Most likely cause, not proven.** A near full-scale sine sweeping down to 42 Hz. Phone speakers cannot play that and distort trying. A second suspect: the default compressor, whose fast attack bends bass.
+- **Done.** Thump: peak 0.9 to 0.5, onset 4 ms to 8 ms, resting pitch 42 Hz to 52 Hz, and a quiet octave above so small speakers have something to play. Output: a gentler compressor (threshold -14 dB, ratio 4, attack 12 ms), a 30 Hz high-pass, make-up gain, and a soft ceiling that bends to a stop just under 1. Drive curves are rebuilt only when their own slider moves, because swapping a curve under sound can click.
+- **Measured after.** Peaks 0.30, 0.74, 0.79, and 0.95 in the heaviest case (drum, pad and drive all up). Nothing over 1.0.
+- **Not checked.** Whether the crackle is gone. That needs Pedro's phone. Overall level is a little lower than v12 at the defaults.
+- **Archived.** v12 as `docs/archive/2026-12-08-v12-repo/` before the change.
+
 ## 2026-12-08 · after R0 · two decisions
 
 Model: Claude Fable 5.2. No change to the app.

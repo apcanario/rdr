@@ -145,7 +145,12 @@ $('dOwn').onclick=()=>{P.dOwn=P.dOwn?0:1;sync();};
 function initAudio(){
   ac=new (window.AudioContext||window.webkitAudioContext)();
   const G=v=>{const n=ac.createGain();n.gain.value=v;return n},lfo=(rate,depth,param)=>{const o=ac.createOscillator(),d=G(depth);o.frequency.value=rate;o.connect(d);d.connect(param);o.start();};
-  const comp=ac.createDynamicsCompressor();comp.connect(ac.destination);
+  const comp=ac.createDynamicsCompressor(),sub=ac.createBiquadFilter();comp.threshold.value=-14;comp.knee.value=8;comp.ratio.value=4;comp.attack.value=0.012;comp.release.value=0.22;
+  sub.type='highpass';sub.frequency.value=30;sub.Q.value=0.5;comp.connect(sub);
+  // make-up gain, then a soft ceiling: straight up to 0.6, bending to a stop just under 1, so nothing can hard-clip
+  const post=G(1.5),ceil=ac.createWaveShaper(),cc=new Float32Array(2049);for(let i=0;i<2049;i++){const x=(i/1024-1)*2,a=Math.abs(x);cc[i]=Math.sign(x)*(a<0.6?a:0.6+0.38*Math.tanh((a-0.6)/0.38));}
+  // the curve spans inputs -2..2, so halve on the way in
+  const half=G(0.5);ceil.curve=cc;ceil.oversample='2x';sub.connect(post);post.connect(half);half.connect(ceil);ceil.connect(ac.destination);
   out=G(0.9);                                                   // every voice and the pad arrive here
   const shaper=ac.createWaveShaper(),level=G(1);shaper.oversample='2x';out.connect(shaper);shaper.connect(level);          // drive
   const mix1=G(1),chD=ac.createDelay(0.1),chWet=G(0);chD.delayTime.value=0.022;lfo(0.31,0.004,chD.delayTime);
@@ -172,7 +177,7 @@ function initAudio(){
 function applyFx(){
   if(!fx)return;const t=ac.currentTime,set=(p,v)=>p.setTargetAtTime(v,t,0.05);
   const curve=d=>{if(!(d>0))return null;const k=1+d*40,c=new Float32Array(1024);for(let i=0;i<1024;i++){const x=i/511.5-1;c[i]=Math.tanh(k*x)/Math.tanh(k);}return c;};
-  fx.shaper.curve=curve(P.drive);
+  if(fx.d1!==P.drive){fx.d1=P.drive;fx.shaper.curve=curve(P.drive);}
   set(fx.level.gain,1/(1+P.drive*5));
   set(fx.chWet.gain,P.chorus*0.7);set(fx.phWet.gain,P.phaser*0.9);
   set(fx.tone.frequency,200*Math.pow(100,P.tone));
@@ -180,7 +185,7 @@ function applyFx(){
   set(wet.gain,P.space);
   if(!playing){set(fx.nG.gain,0);}                                  // while playing, the noise level and colour are driven by waves() below
   set(fx.dBus.gain,P.drum);set(fx.dSong.gain,P.dOwn?0:1);set(fx.dPriv.gain,P.dOwn?1:0);
-  fx.dSh.curve=curve(P.dDrive);set(fx.dLev.gain,1/(1+P.dDrive*5));set(fx.dLP.frequency,80*Math.pow(100,P.dTone));set(fx.dWet.gain,P.dRev);
+  if(fx.d2!==P.dDrive){fx.d2=P.dDrive;fx.dSh.curve=curve(P.dDrive);}set(fx.dLev.gain,1/(1+P.dDrive*5));set(fx.dLP.frequency,80*Math.pow(100,P.dTone));set(fx.dWet.gain,P.dRev);
 }
 // Noise that breathes: each wave rises quickly and falls slowly, louder and brighter at the crest, and no two are quite alike.
 const wr=n=>{let h=Math.imul(n+1,2654435761);h^=h>>>15;return((h>>>0)%1000)/1000;};
@@ -191,22 +196,14 @@ function waves(dt,end){
 }
 // The thump: a sine that drops in pitch, short and dark.
 function thump(ev,when){
-  const o=ac.createOscillator(),lp=ac.createBiquadFilter(),g1=ac.createGain();
-  o.frequency.setValueAtTime(48+P.dPunch*170,when);o.frequency.exponentialRampToValueAtTime(42,when+0.09);
-  lp.type='lowpass';lp.frequency.value=90+P.dPunch*900;
-  g1.gain.setValueAtTime(0.0001,when);g1.gain.exponentialRampToValueAtTime(0.9*ev.velocity,when+0.004);g1.gain.exponentialRampToValueAtTime(0.0001,when+P.dLen);
-  o.connect(lp);lp.connect(g1);g1.connect(fx.dBus);o.start(when);o.stop(when+P.dLen+0.05);o.onended=()=>g1.disconnect();
+  const o=ac.createOscillator(),o2=ac.createOscillator(),g2=ac.createGain(),lp=ac.createBiquadFilter(),g1=ac.createGain(),f0=58+P.dPunch*150,f1=52;
+  o.frequency.setValueAtTime(f0,when);o.frequency.exponentialRampToValueAtTime(f1,when+0.09);
+  o2.frequency.setValueAtTime(f0*2,when);o2.frequency.exponentialRampToValueAtTime(f1*2,when+0.09);g2.gain.value=0.22;
+  lp.type='lowpass';lp.frequency.value=140+P.dPunch*900;
+  g1.gain.setValueAtTime(0.0001,when);g1.gain.exponentialRampToValueAtTime(0.5*ev.velocity,when+0.008);g1.gain.exponentialRampToValueAtTime(0.0001,when+P.dLen);
+  o.connect(lp);o2.connect(g2);g2.connect(lp);lp.connect(g1);g1.connect(fx.dBus);
+  o.start(when);o2.start(when);o.stop(when+P.dLen+0.05);o2.stop(when+P.dLen+0.05);o.onended=()=>g1.disconnect();
   thumps.push(when);
-}
-function voice(ev,when){
-  if(voices>40)return;
-  const f=hz(ev.note),o1=ac.createOscillator(),o2=ac.createOscillator(),g2=ac.createGain(),lp=ac.createBiquadFilter(),env=ac.createGain();
-  o1.type='triangle';o1.frequency.value=f;o2.frequency.value=f*2.003;g2.gain.value=0.2;lp.type='lowpass';lp.frequency.value=2200;
-  env.gain.setValueAtTime(0.0001,when);env.gain.exponentialRampToValueAtTime(0.14*ev.velocity,when+0.04);env.gain.exponentialRampToValueAtTime(0.0001,when+P.len);
-  o1.connect(lp);o2.connect(g2);g2.connect(lp);lp.connect(env);env.connect(out);
-  o1.start(when);o2.start(when);o1.stop(when+P.len+0.05);o2.stop(when+P.len+0.05);
-  voices++;o1.onended=()=>{voices--;env.disconnect();};
-  flashes.push({ring:ev.ring,dot:ev.dot,at:when,turn:ev.turn});
 }
 // The only place the engines are called: ask for the next slice of turns, convert to seconds.
 function tick(){

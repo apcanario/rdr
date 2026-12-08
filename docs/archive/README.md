@@ -16,9 +16,10 @@ Every earlier version of rdr, runnable, with a screenshot taken while it plays (
 | `2026-12-08-v09-drum-waves` | 01:30 | Drum tab, pulse engine, noise waves |
 | `2026-12-08-v10-restyle` | 01:37 | The look: Space Mono, square, 1px, trails |
 | `2026-12-08-v11-full-width-radar` | 01:39 | Radar tile spans the width. Last version of the design chat |
+| `2026-12-08-v12-repo` | 01:53 | First version in the repo: bundled font, safe areas, wake lock. Screenshot is the store shot |
 | `2026-12-08-rebuild` | | How this archive was rebuilt: `replay.py`, the edit scripts in `patches/`, the original files in `base/`, and `shots.py` |
 
-The version after v11 is the repo itself (v12, entry R0 in the changelog).
+From v12 on, versions are archived from the repo before each change, as `docs/RUN.md` says.
 
 ## How far to trust it
 
