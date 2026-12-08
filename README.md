@@ -16,12 +16,12 @@ Rings that play themselves. rdr is a small self-playing instrument for the phone
 | Tab | What it shapes |
 |---|---|
 | Melody | Rings, dots per ring, how evenly or randomly the dots are spread, a grid to pull them onto a beat, drift (outer rings turning faster or slower), probability, and the pitch range |
-| Harmony | Root, scale, chord progression, how many laps a chord lasts, how long the glide between chords takes, and the pad's pitch range |
+| Harmony | Root, scale, chord progression, how many laps a chord lasts, how long the glide between chords takes, the bass note's level, and the pad's pitch range |
 | Sound | Loop length (the tempo), note length, pad level |
 | FX | Tone, drive, chorus, phaser, echo, reverb, and a noise bed that can sit still or swell like waves |
-| Drum | A soft bass-drum thump: level, punch, length, hits, randomness. Tempo is synced to the melody's lap or free at its own bpm. Effects are the song's or three of its own |
+| Drum | A bass-drum thump, from soft to punchy: level, punch, length, hits, randomness, and Duck, which dips the music under each hit. Tempo is synced to the melody's lap or free at its own bpm. Effects are the song's or three of its own |
 
-**The pad.** Eight held voices that start on one note, bloom into the first chord, and then glide from chord to chord. Voices move as little as possible; notes two chords share do not move. During a glide the rings switch to the new chord one by one, low rings first, so the melody blurs for a moment and then resolves. Changing the root, scale, progression or range by hand glides the same way.
+**The pad and the bass.** Under the pad sits one held bass note, the root of the current chord, as the foundation. Eight held voices start on one note, bloom into the first chord, and then glide from chord to chord. Voices move as little as possible; notes two chords share do not move. During a glide the rings switch to the new chord one by one, low rings first, so the melody blurs for a moment and then resolves. Changing the root, scale, progression or range by hand glides the same way.
 
 **Dice** deals a new pattern of dots (melody and drum). **Reset** goes back to the start and replays the bloom.
 
@@ -32,7 +32,7 @@ Three engines that are pure maths, and one page that plays them.
 | File | Lines | What it answers |
 |---|---|---|
 | `engine.js` | 119 | Which melody notes fire in this slice of time? |
-| `harmony.js` | 72 | Where is each pad voice right now, and which chord does each ring read? |
+| `harmony.js` | 80 | Where is each pad voice and the bass note right now, and which chord does each ring read? |
 | `pulse.js` | 40 | Which drum hits fire in this slice of time? |
 | `index.html` | | The player: clock, test-tone synths, effects chain, radar drawing and controls |
 

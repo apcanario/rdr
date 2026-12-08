@@ -2,6 +2,19 @@
 
 Newest first. One entry per session or version: what was done, decided, rejected and why, and the model that ran.
 
+## 2026-12-08 · R13 · a thump that can be heard, and a bass note (v14)
+
+Model: Claude Fable 5.2. Held locally with R12; nothing pushed.
+
+- **Asked by Pedro.** The drum should be able to be punchier, or louder when not punchy, or have some side-chaining so the thumps are heard. And the chords need a bass note as a deep foundation.
+- **Drum.** All three. Punch now reaches further: at the top it starts the pitch drop higher, drops faster, opens the filter and adds a 20 ms click. Level reaches 30% higher. A new Duck slider dips melody, pad and bass under each hit (up to 75%) and lets them back over about a tenth of a second plus a share of the thump's length. This was proposed row R2, now done. Melody, pad and bass pass through one gain node so the thump can duck them without ducking itself.
+- **Bass.** `harmony.js` gains `bassAt`: the chord's root in the octave nearest C2, gliding with the same curve as the pad voices (8 lines; the file is 80). The player holds a sine plus a quieter triangle on it. A Bass note slider sits in the Harmony tab under "Foundation", on by default at 60%. On the pad strip it is the tall white mark. It follows hand changes with the same glide, and it is ducked with the rest.
+- **Decided.** The bass octave is fixed, not another dial. Punch stays one slider.
+- **Checked.** Tests: the bass is always the chord's root after a glide (A1, F2, C2, G1 in the default progression), stays between G1 and G2, and never jumps. Smoke: 12 pitches, no errors, all four cases. Peaks: 0.68 at the defaults, 0.86 to 0.90 with the drum at 100% in every combination tried; nothing over 1.0.
+- **Rebalanced to fit.** Bass, drum and bus levels were lowered after the first measurement put the defaults at 0.80. At 0.68 the defaults sit slightly inside the soft ceiling's bend, which starts at 0.6.
+- **Not checked.** How any of it sounds, whether the thump now cuts through, and whether the bass is deep enough or too much on phone speakers.
+- **Archived.** v13 as `docs/archive/2026-12-08-v13-thump-fix/` before the change (no screenshot: nothing on screen changed from v12).
+
 ## 2026-12-08 · R12 · thump crackle (v13)
 
 Model: Claude Fable 5.2. Player only; the engines are untouched. Held locally at Pedro's request while another task works in the repo; pushed when he says.

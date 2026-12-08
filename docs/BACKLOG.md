@@ -19,7 +19,6 @@ Empty. The rows below are proposed; the first one not vetoed is next.
 | Row | What | Why |
 |---|---|---|
 | R1 | Split the player out of `index.html` into `clock.js`, `sound.js` and `screen.js`, with the two-message sound interface from the spec. No change in behaviour. | The engines are modular; the player is one 200-line script. Sounds and screen cannot be worked on separately yet. |
-| R2 | Ducking: one Drum slider that dips the pad on each thump. | Discussed at v09, not built. |
 | R3 | Two more effects on the one-slider rule: tape wobble and an auto-sweep of Tone. | Offered at v08; the two that suit slow music best. |
 | R4 | Save and recall: the whole piece is a small settings object and a seed. Keep the last state, and a handful of named slots. | Settings reset every time the app opens. |
 | R5 | A control for per-bar transpose (the engine already supports it), so a second bar can answer a fifth up. | In the engine since v01, never exposed. |

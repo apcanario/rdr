@@ -8,6 +8,7 @@
 //            Its target in a chord is the chord note nearest its home (voice 0 always takes the chord root),
 //            so notes two chords share do not move, and the rest move as little as possible.
 //   glide    g = clamp((T - n*chordLaps) / glide, 0, 1);  pitch_k = from + (to - from) * (3g^2 - 2g^3)
+//   bass     one more voice: the chord's root, in the octave nearest `bass`, gliding with the same curve as the rest
 //   melody   ring i of N reads the new chord once g >= i/N, the old one before that: low rings switch first
 
 export const DEFAULTS = {
@@ -16,6 +17,7 @@ export const DEFAULTS = {
   degrees: [0, 5, 2, 6],         // the progression, as scale degrees
   tones: 4,                      // notes per chord
   voices: 8,
+  bass: 36,                      // the pitch the bass note stays near (36 = C2)
   centre: 57, span: 3, gap: 0,   // where the voices sit: middle pitch, octaves covered, hollow middle
   chordLaps: 4,                  // laps per chord
   glide: 2,                      // laps a chord change takes (capped at chordLaps)
@@ -63,6 +65,12 @@ export function progress(h, T) {
 export function voicesAt(h, T) {
   const { n, g } = progress(h, T), e = g * g * (3 - 2 * g), a = targets(h, n - 1), b = targets(h, n);
   return a.map((p, k) => p + (b[k] - p) * e);
+}
+
+// Pitch of the bass note at turn T: the root of the chord, near `bass`, gliding like the voices.
+export function bassAt(h, T) {
+  const { n, g } = progress(h, T), e = g * g * (3 - 2 * g), at = (m) => nearest(h.bass, [chordPcs(h, m)[0]]);
+  return at(n - 1) + (at(n) - at(n - 1)) * e;
 }
 
 // The chord a melody ring reads at turn T. Low rings switch first, the top ring last.

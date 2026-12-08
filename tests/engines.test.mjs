@@ -23,6 +23,12 @@ for (let t = 0; t < 12 - 1e-9; t += 0.01) n += events(p, t, Math.min(12, t + 0.0
 ok(bad === 0, 'geometry'); ok(Math.abs(n - e.length) <= 1, 'windows'); ok(e.every(x => H.poolAt(h, x.turn, x.ring, 6).includes(x.note % 12)), 'melody in chord');
 let prev = H.voicesAt(h, -0.001), mx = 0; for (let T = 0; T < 20; T += 0.001) { const v = H.voicesAt(h, T); v.forEach((q, k) => mx = Math.max(mx, Math.abs(q - prev[k]))); prev = v; } ok(mx < 0.05, 'pad continuous');
 console.log(process.exitCode ? 'FAILED' : 'ok'); 
+// bass: always the chord's root once the glide is over, never jumps, stays low
+{ const hb = { ...H.DEFAULTS }; let pv = H.bassAt(hb, -0.001), jump = 0;
+  for (let T = 0; T < 20; T += 0.001) { const b = H.bassAt(hb, T); jump = Math.max(jump, Math.abs(b - pv)); pv = b; }
+  ok(jump < 0.05, 'bass continuous');
+  for (let n = 0; n < 4; n++) { const b = H.bassAt(hb, n * 4 + 3.9); ok(((b % 12) + 12) % 12 === H.chordPcs(hb, n)[0] && b >= 29 && b <= 43, 'bass is the root, low'); }
+  console.log('bass          ', [0, 1, 2, 3].map(n => nm(H.bassAt(hb, n * 4 + 3.9))).join(' ')); }
 // pulse: even spacing, a fixed downbeat, repeatable, windows add up
 import * as K from '../pulse.js';
 ok(K.events({ hits: 4 }, 0, 1).every((x, i) => Math.abs(x.cycle - i / 4) < 1e-9), 'four on the floor');

@@ -17,6 +17,7 @@ Every earlier version of rdr, runnable, with a screenshot taken while it plays (
 | `2026-12-08-v10-restyle` | 01:37 | The look: Space Mono, square, 1px, trails |
 | `2026-12-08-v11-full-width-radar` | 01:39 | Radar tile spans the width. Last version of the design chat |
 | `2026-12-08-v12-repo` | 01:53 | First version in the repo: bundled font, safe areas, wake lock. Screenshot is the store shot |
+| `2026-12-08-v13-thump-fix` | 02:25 | Softer thump and a safer output stage. Never deployed; no screenshot, the screen is as v12 |
 | `2026-12-08-rebuild` | | How this archive was rebuilt: `replay.py`, the edit scripts in `patches/`, the original files in `base/`, and `shots.py` |
 
 From v12 on, versions are archived from the repo before each change, as `docs/RUN.md` says.

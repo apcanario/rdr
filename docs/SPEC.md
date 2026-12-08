@@ -31,6 +31,7 @@ Everything is measured in **turns**. One turn is one lap of the loop. The player
 - **Timeline.** Chord number `n = floor(T / chordLaps)`. Before turn 0 there is no chord, only the root note: everything starts in unison and blooms.
 - **Voices.** A fixed set of held voices (eight). Each has a home pitch from the same range formula as the rings. A voice's target in a chord is the chord note nearest its home; voice 0 always takes the chord's root. Notes two chords share do not move, and the rest move as little as possible.
 - **Glide.** `g = clamp((T - n*chordLaps) / glide, 0, 1)` and `pitch_k = from + (to - from) * (3g² - 2g³)`. Glide is measured in laps, so it can be a quick slide or a slow morph as long as the chord itself.
+- **Bass.** One more voice: the chord's root in the octave nearest `bass` (C2), gliding with the same curve. It is the foundation under the pad.
 - **Staggered switch.** Ring `i` of `N` reads the new chord once `g >= i/N`, and the old chord before that. Low rings switch first and the top ring last, which gives a moment of dissonance during the morph that resolves as the pad lands.
 
 ## 5. Pulse engine (`pulse.js`)
@@ -47,7 +48,9 @@ Holds everything the engines must not: the clock, the audio, the screen, and "wh
 - **Hand changes glide.** When root, scale, progression or the pad's range is changed by hand, the pad does not jump. The player remembers where the voices were and blends to where the new settings put them over the Glide time (at least a quarter of a lap), and the rings switch over low to high as at a chord change. This lives in the player because the engines keep no state.
 - **Melody voice.** A triangle wave plus a quiet sine an octave up, low-passed, with a short attack and a decay as long as Note length.
 - **Pad.** Eight triangle waves, slightly detuned in pairs, low-passed. They are never restarted; only their pitch moves.
-- **Thump.** A sine that drops quickly in pitch, short and low-passed.
+- **Bass.** A sine plus a quieter triangle, low-passed, held on the harmony engine's bass note.
+- **Thump.** A sine that drops quickly in pitch, with a quiet octave above, short and low-passed. Punch raises where the drop starts, speeds it up, opens the filter and adds a short click. Duck dips melody, pad and bass under each hit so the thump is heard.
+- **Output.** A gentle compressor, a 30 Hz high-pass, and a soft ceiling that bends to a stop just under full scale, so nothing can hard-clip.
 - **Effects, in order.** Drive, chorus, phaser, tone, then echo and reverb as sends. Noise joins after the tone filter. Every effect is one slider from off to full. Echo is timed to a sixteenth of the loop.
 - **Waves.** The noise bed can swell: each wave rises quickly and falls slowly, louder and brighter at the crest, with a slightly different height and length each time.
 - **Drum routing.** One bus with two exits. "Song" sends the thump through the whole effects chain. "Own" takes it out of the chain and gives it a private drive, tone and reverb.

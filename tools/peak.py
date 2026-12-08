@@ -20,7 +20,7 @@ with socketserver.TCPServer(("127.0.0.1",0),functools.partial(Q,directory=d)) as
     threading.Thread(target=srv.serve_forever,daemon=True).start()
     with sync_playwright() as p:
         b=p.chromium.launch(args=["--autoplay-policy=no-user-gesture-required"])
-        for name,sets in [("defaults, no drum",{}),("drum level 100%, 8 hits",{"drum":1,"dHits":8}),("drum 100% punchy long + pad 100% + drive 60%",{"drum":1,"dHits":16,"dPunch":1,"dLen":0.6,"pad":1,"drive":0.6}),("drum 100% own fx + reverb",{"drum":1,"dHits":8,"dRev":0.6,"own":1})]:
+        for name,sets in [("defaults, no drum",{}),("drum level 100%, 8 hits",{"drum":1,"dHits":8}),("drum 100% punchy long + pad 100% + drive 60%",{"drum":1,"dHits":16,"dPunch":1,"dLen":0.6,"pad":1,"drive":0.6}),("drum 100% own fx + reverb",{"drum":1,"dHits":8,"dRev":0.6,"own":1}),("drum 100% full punch + duck 100% + bass 100%",{"drum":1,"dHits":8,"dPunch":1,"duck":1,"bass":1})]:
             pg=b.new_page(); pg.add_init_script(TAP); pg.goto(f"http://127.0.0.1:{srv.server_address[1]}/index.html"); pg.wait_for_timeout(500)
             for k,v in sets.items():
                 if k=="own": pg.evaluate("document.getElementById('dOwn').click()")
