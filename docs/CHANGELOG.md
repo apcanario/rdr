@@ -2,6 +2,22 @@
 
 Newest first. One entry per session or version: what was done, decided, rejected and why, and the model that ran.
 
+## 2026-12-08 · R18 · crackles on note hits (v19)
+
+Model: Claude Fable 5.2. Player only; the engines are untouched.
+
+- **Reported by Pedro.** "I still hear crackles and pops when certain notes hit, even on my anker liberty 5 pro earphones." So it is not the phone speaker, which was R12's suspect.
+- **Measured first.** A new tool, `tools/clicks.py`, records what reaches the output, flags sample jumps that stand out from the audio around them, and logs how far ahead of the audio clock each note is scheduled. On a desktop, v18 at the defaults: no clicks in 24 s, peak 0.69. So the signal itself is clean; whatever crackles happens on the phone.
+- **Found: notes scheduled late.** The player looked 0.12 s ahead from a 25 ms timer on the same thread that draws the radar. With the page frozen 200 ms at a time (what a busy phone does), 6 of 48 notes were scheduled in the past, the worst by 34 ms; at 400 ms, 16 of 48, the worst by 229 ms. A note scheduled in the past has already passed its 40 ms attack, so it starts at or near full level: a tick on that note only. Even on an idle desktop, with the drum on, some hits had 6 to 18 ms to spare. v18 added six large gradients a frame, and its frame rate on the phone was never checked.
+- **Found: the ceiling could be beaten.** One run in four of the heaviest peak case (drum 100%, full punch, duck and bass at 100%) read 1.03, two samples over 1.0. The soft ceiling stopped at 0.98 and its 2x oversampling can overshoot the curve.
+- **Not found.** Clicks from the duck (none with Punch at 0), or from note ends. The ceiling is only touched at the defaults once a lap, when three rings hit together, and then barely.
+- **Done.** The scheduler looks 0.3 s ahead instead of 0.12, and no note or thump is ever given a time in the past (at least 5 ms ahead), so a late one keeps its attack. The audio context asks for the `playback` buffer instead of the smallest one: steadier output on a phone, the usual cure for dropouts. The ceiling stops at 0.9 instead of 0.98.
+- **Costs.** A change to the melody, the chord or the view is heard up to 0.3 s later (was 0.12); notes already scheduled still sound for 0.3 s after Stop. The touch pad answers a little later because of the larger buffer; how much is the phone's choice and was not measured. If the pad feels slow, the buffer is one word in `initAudio`. The very top of the loudness range is slightly lower.
+- **Measured after.** Frozen 200 ms: no note late, least lead 178 ms. Frozen 400 ms: none late (6 pushed to the 5 ms floor). Peaks 0.65 at the defaults, 0.85 to 0.87 with the drum at 100%, heaviest case 0.81 to 0.85 over six runs, nothing over 1.0. `npm test` passes; smoke: STOP, 12 pitches, no errors in all four cases, pad case unchanged.
+- **Not checked.** Whether the crackle is gone. Late notes are proven possible, not proven to be what Pedro hears; dropouts from a small buffer cannot be reproduced off the phone. Nothing on screen changed, so the page was not looked at again.
+- **Rejected.** Lowering levels or touching the voices: the signal measured clean, and the sounds are settled. Lightening the radar drawing: unmeasured on the phone, and with 0.3 s of lead it no longer reaches the sound.
+- **Archived.** v18 as `docs/archive/2026-12-08-v18-radar-look/`, with its screenshot.
+
 ## 2026-12-08 · R17 · the radar look (v18)
 
 Model: Claude Opus 5.5. Player only (the drawing); engines and sound untouched.

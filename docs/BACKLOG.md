@@ -6,6 +6,7 @@ Nothing is worked that is not a row here, and no done row stays in the queue. Pe
 
 | Row | What |
 |---|---|
+| P6 | Listen to v19 on the earphones: are the crackles on note hits gone? If one remains, say which layer was sounding (melody, pad, bass, thump) and whether the screen stuttered. Then the touch pad: does it answer later than before. |
 | P4 | Hold v15 on the Legion Y700, both ways up: thumb reach to the inner end of the sliders and to the top rows, and whether full screen behaves. |
 | P5 | Play the touch pad (v16) with real fingers: is the lean too much or too little, does the vibrato suit it, is four fingers right, does it cut through the rings. |
 | P1 | Listen to v12 on the phone (site and APK) and say what is off: melody voice, pad, thump, each effect, the wave shape, the Drive loudness balance. None of it has been tuned by ear beyond the design chat. |

@@ -195,12 +195,12 @@ $('dSync').onclick=()=>{P.dSync=P.dSync?0:1;D=0;sync();};
 $('dOwn').onclick=()=>{P.dOwn=P.dOwn?0:1;sync();};
 
 function initAudio(){
-  ac=new (window.AudioContext||window.webkitAudioContext)();
+  ac=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'playback'});   // a bigger output buffer: steadier on a phone, a touch slower under the finger
   const G=v=>{const n=ac.createGain();n.gain.value=v;return n},lfo=(rate,depth,param)=>{const o=ac.createOscillator(),d=G(depth);o.frequency.value=rate;o.connect(d);d.connect(param);o.start();};
   const comp=ac.createDynamicsCompressor(),sub=ac.createBiquadFilter();comp.threshold.value=-14;comp.knee.value=8;comp.ratio.value=4;comp.attack.value=0.012;comp.release.value=0.22;
   sub.type='highpass';sub.frequency.value=30;sub.Q.value=0.5;comp.connect(sub);
-  // make-up gain, then a soft ceiling: straight up to 0.6, bending to a stop just under 1, so nothing can hard-clip
-  const post=G(1),ceil=ac.createWaveShaper(),cc=new Float32Array(2049);for(let i=0;i<2049;i++){const x=(i/1024-1)*2,a=Math.abs(x);cc[i]=Math.sign(x)*(a<0.6?a:0.6+0.38*Math.tanh((a-0.6)/0.38));}
+  // make-up gain, then a soft ceiling: straight up to 0.6, bending to a stop at 0.9 (the 2x oversampling can overshoot the curve a little), so nothing can hard-clip
+  const post=G(1),ceil=ac.createWaveShaper(),cc=new Float32Array(2049);for(let i=0;i<2049;i++){const x=(i/1024-1)*2,a=Math.abs(x);cc[i]=Math.sign(x)*(a<0.6?a:0.6+0.3*Math.tanh((a-0.6)/0.3));}
   // the curve spans inputs -2..2, so halve on the way in
   const half=G(0.5);ceil.curve=cc;ceil.oversample='2x';sub.connect(post);post.connect(half);half.connect(ceil);ceil.connect(ac.destination);
   out=G(0.8);                                                   // everything arrives here
@@ -252,7 +252,7 @@ function waves(dt,end){
 }
 // The thump: a sine that drops in pitch, with a quiet octave above. Punch raises where the drop starts, speeds it up,
 // opens the filter and adds a short click on top. Duck dips the music under each hit so the thump is heard.
-function thump(ev,when){
+function thump(ev,when){when=Math.max(when,ac.currentTime+0.005);   // never in the past: a late hit keeps its onset
   const k=P.dPunch,o=ac.createOscillator(),o2=ac.createOscillator(),g2=ac.createGain(),lp=ac.createBiquadFilter(),g1=ac.createGain(),f0=58+k*240,f1=52,drop=0.09-0.045*k;
   o.frequency.setValueAtTime(f0,when);o.frequency.exponentialRampToValueAtTime(f1,when+drop);
   o2.frequency.setValueAtTime(f0*2,when);o2.frequency.exponentialRampToValueAtTime(f1*2,when+drop);g2.gain.value=0.22+k*0.2;
@@ -267,7 +267,7 @@ function thump(ev,when){
   thumps.push(when);
 }
 function voice(ev,when){
-  if(voices>40)return;
+  if(voices>40)return;when=Math.max(when,ac.currentTime+0.005);   // never in the past: a late note keeps its attack instead of starting at full level
   const f=hz(ev.note),o1=ac.createOscillator(),o2=ac.createOscillator(),g2=ac.createGain(),lp=ac.createBiquadFilter(),env=ac.createGain();
   o1.type='triangle';o1.frequency.value=f;o2.frequency.value=f*2.003;g2.gain.value=0.2;lp.type='lowpass';lp.frequency.value=2200;
   env.gain.setValueAtTime(0.0001,when);env.gain.exponentialRampToValueAtTime(0.14*ev.velocity,when+0.04);env.gain.exponentialRampToValueAtTime(0.0001,when+P.len);
@@ -278,7 +278,8 @@ function voice(ev,when){
 }
 // The only place the engines are called: ask for the next slice of turns, convert to seconds.
 function tick(){
-  const end=ac.currentTime+0.12,dt=end-tS;if(dt<=0)return;
+  const end=ac.currentTime+0.3,dt=end-tS;   // 0.3 s ahead, so a busy screen cannot make a note late
+  if(dt<=0)return;
   const dT=dt/P.loop;
   if(view!=='pad')for(const ev of events(P,T,T+dT))voice(ev,tS+(ev.turn-T)*P.loop);   // on the touch pad the rings are silent: you are the melody
   // drum: synced, a cycle is one melody lap; free, a cycle is one bar at its own tempo and it drifts against the melody
