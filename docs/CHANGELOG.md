@@ -2,6 +2,13 @@
 
 Newest first. One entry per session or version: what was done, decided, rejected and why, and the model that ran.
 
+## 2026-12-08 · after R0 · two decisions
+
+Model: Claude Fable 5.2. No change to the app.
+
+- **Decided by Pedro.** The lowercase name `rdr` stands. Music stopping with the screen off is fine as it is; proposed row R9 is withdrawn and noted under Carried.
+- **Checked.** The first APK build succeeded (run 47966292969, `rdr-debug.apk`, 4.3 MB) and contains the app files and the bundled font. Pages deploy succeeded. Neither was opened on a device by Claude.
+
 ## 2026-12-08 · R0 · the repo (v12)
 
 Model: Claude Fable 5.2, one claude.ai Project chat, no agents.

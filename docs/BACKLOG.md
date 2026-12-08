@@ -26,7 +26,6 @@ Empty. The rows below are proposed; the first one not vetoed is next.
 | R6 | Sounds pass, against the friend's app. Stays inside the small-library rule. | Blocked on P2. |
 | R7 | Asymmetric range: more reach above the centre than below, or the reverse. | Asked for at v07; Centre and Gap cover most of it. |
 | R8 | Tab labels as icons or shorter names. | Five tabs is the limit at this size. |
-| R9 | Decide whether the music should keep playing with the screen off. Needs a native audio service in the APK; the web version cannot. | A relaxing app may want it; grv did not. |
 | R10 | Play Store release: private signing key, AAB, privacy policy page, tablet screenshots, content rating. | The store kit is ready; the release build is not. |
 | R11 | In free drum tempo with Effects on "song", time the echo to the drum, or bypass it. | Known limit from v09. |
 
@@ -37,3 +36,4 @@ Known and not yet a row of their own.
 - Dots on different rings can land on the same grid step and sound together. This is by design; say so if it bothers.
 - With Glide at 0, a hand change still takes a quarter of a lap.
 - The first chord blooms from one note only after Reset or a fresh start.
+- The music stops when the screen is off or the app is left. Settled as fine on 8 Dec 2026 (was proposed row R9).
