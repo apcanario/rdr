@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>rdr tablet mockup</title>
+<style>
+/* Static mockup, not the app. Legion Y700 landscape, 1280 x 800. ?v=a rows (recommended), ?v=b faders. */
+@font-face{font-family:"Space Mono";font-weight:400;src:url(../../../fonts/space-mono-400.woff2) format("woff2")}
+@font-face{font-family:"Space Mono";font-weight:700;src:url(../../../fonts/space-mono-700.woff2) format("woff2")}
+:root{--bg:#0a0a0c;--rule:#26262d;--tx:#ececf1;--mut:#8d8d99;--red:#ff6b6b;--orange:#f4a261;--yellow:#e9c46a;--green:#14b383;--blue:#5d95b8;--purple:#aa75e9}
+*{box-sizing:border-box}html,body{margin:0;width:1280px;height:800px;background:var(--bg);color:var(--tx);font:400 12px/1.4 "Space Mono",monospace;overflow:hidden}
+main{display:grid;grid-template-columns:288px 1fr 288px;gap:12px;padding:12px;height:800px}
+.col{display:flex;flex-direction:column;gap:8px;min-height:0}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.b{border:1px solid var(--rule);color:var(--mut);display:grid;place-items:center;height:44px;font-size:10px;letter-spacing:.06em;text-transform:uppercase}
+.b.on{color:var(--c);border-color:var(--c);background:color-mix(in srgb,var(--c) 5%,var(--bg))}
+.panel{flex:1;min-height:0;display:flex;flex-direction:column;gap:1px}
+.sub{display:flex;align-items:center;gap:10px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--c);margin:10px 0 2px}
+.sub::after{content:"";flex:1;height:1px;background:var(--rule)}
+.sl{display:grid;grid-template-columns:92px 1fr 58px;align-items:center;gap:10px;height:40px}
+.sl label{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}.sl output{font-size:11px;text-align:right}
+.tr{position:relative;height:1px;background:var(--mut)}.tr i{position:absolute;top:-5px;width:11px;height:11px;background:var(--c);margin-left:-5px}
+.foot{display:flex;gap:8px}.foot .b{flex:1;height:64px;font-size:13px;letter-spacing:.1em}.foot .play{font-weight:700}
+.mid{display:flex;flex-direction:column;gap:8px;min-height:0}
+canvas{display:block;width:100%;border:1px solid var(--rule)}#cv{flex:1;min-height:0}#strip{height:28px}
+/* faders (variant b) */
+.bank{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;flex:1;min-height:0}
+.fd{display:flex;flex-direction:column;align-items:center;gap:8px;min-height:0;border:1px solid var(--rule);padding:8px 0}
+.fd output{font-size:10px}.fd label{font-size:9px;letter-spacing:.04em;text-transform:uppercase;color:var(--mut)}
+.fd .v{flex:1;width:1px;background:var(--mut);position:relative}.fd .v i{position:absolute;left:-7px;width:15px;height:11px;background:var(--c)}
+.chips{display:flex;gap:4px}.chips .b{flex:1;height:34px}
+</style></head><body><main id="m"></main>
+<script>
+const V=new URLSearchParams(location.search).get('v')||'a';
+const TABS=[['Mel','red'],['Har','orange'],['Snd','yellow'],['FX','green'],['Drm','blue']];
+const DATA={
+ Mel:[['Pattern',[['Rings',.3,'5'],['Max dots',.33,'2'],['Spread',.4,'0.40'],['Grid',1,'16'],['Drift',.5,'0.00'],['Probability',1,'100%']]],['Range',[['Centre',.5,'mid'],['Octaves',.25,'2 oct'],['Gap',0,'even']]]],
+ Har:[['Movement',[['Chord length',.43,'4 laps'],['Glide',.25,'2 laps']]],['Foundation',[['Bass note',.6,'60%']]],['Range',[['Centre',.5,'mid'],['Octaves',.5,'3 oct'],['Gap',0,'even']]]],
+ FX:[['Colour',[['Tone',.8,'bright'],['Drive',.2,'warm']]],['Movement',[['Chorus',.3,'30%'],['Phaser',0,'off']]],['Space',[['Echo',.25,'25%'],['Reverb',.5,'50%']]],['Texture',[['Noise',.3,'30%'],['Colour',.2,'brown'],['Waves',.7,'70%'],['Wave len',.35,'10s']]]],
+ Drm:[['Thump',[['Level',.7,'70%'],['Punch',.6,'round'],['Length',.3,'0.30s'],['Duck',.4,'40%']]],['Pattern',[['Hits',.25,'8 · 60bpm'],['Random',.2,'20%']]]]};
+const tabs=on=>'<div class="tabs">'+TABS.map(([t,c])=>`<div class="b ${t===on?'on':''}" style="--c:var(--${c})">${t}</div>`).join('')+'</div>';
+const col=t=>TABS.find(x=>x[0]===t)[1];
+const rows=t=>DATA[t].map(([h,rs])=>`<div class="sub">${h}</div>`+rs.map(([l,p,v])=>`<div class="sl"><label>${l}</label><div class="tr"><i style="left:${p*100}%"></i></div><output>${v}</output></div>`).join('')).join('');
+const sel=t=>t==='Har'?'<div style="display:flex;gap:4px"><div class="b" style="flex:1;color:var(--tx);height:40px">A ▾</div><div class="b" style="flex:1;color:var(--tx);height:40px">minor ▾</div></div><div class="b" style="color:var(--tx);height:40px;margin-top:4px">i · VI · III · VII ▾</div>':'';
+const bank=(t,g)=>{const rs=DATA[t][g][1].slice(0,5);return `<div class="chips">${DATA[t].map(([h],i)=>`<div class="b ${i===g?'on':''}" style="--c:var(--${col(t)})">${h}</div>`).join('')}</div><div class="bank">`+rs.map(([l,p,v])=>`<div class="fd"><output>${v}</output><div class="v"><i style="top:calc(${(1-p)*100}% - 5px)"></i></div><label>${l}</label></div>`).join('')+'</div>';};
+const side=(t,g,foot)=>`<div class="col" style="--c:var(--${col(t)})">${tabs(t)}<div class="panel">${V==='a'?sel(t)+rows(t):bank(t,g)}</div><div class="foot">${foot}</div></div>`;
+const L=V==='a'?'Mel':'Mel',R=V==='a'?'FX':'FX';
+document.getElementById('m').innerHTML=side(L,0,'<div class="b on play" style="--c:var(--red)">Stop</div>')+'<div class="mid"><canvas id="cv"></canvas><canvas id="strip"></canvas></div>'+side(R,3,'<div class="b" style="--c:var(--purple)">Dice</div><div class="b">Reset</div>');
+// radar, drawn the way the app draws it, frozen mid-play
+const COL=['#ff6b6b','#f4a261','#e9c46a','#14b383','#5d95b8','#aa75e9'],cv=document.getElementById('cv'),g=cv.getContext('2d'),d=2,CW=cv.clientWidth,CH=cv.clientHeight;cv.width=CW*d;cv.height=CH*d;g.scale(d,d);
+const W=Math.min(CW,CH),c=W/2,Rr=W*0.4,TAU=Math.PI*2,A=t=>t*TAU-Math.PI/2;g.translate((CW-W)/2,(CH-W)/2);g.lineWidth=1;
+for(let k=0;k<64;k++){const a=A(k/64),r0=Rr+W*0.022,r1=r0+(k%8?W*0.008:W*0.02);g.strokeStyle=k%8?'rgba(255,255,255,.10)':'rgba(255,255,255,.22)';g.beginPath();g.moveTo(c+Math.cos(a)*r0,c+Math.sin(a)*r0);g.lineTo(c+Math.cos(a)*r1,c+Math.sin(a)*r1);g.stroke();}
+g.strokeStyle='rgba(255,255,255,.05)';g.beginPath();g.moveTo(c-Rr,c);g.lineTo(c+Rr,c);g.moveTo(c,c-Rr);g.lineTo(c,c+Rr);g.stroke();
+const bars=[1,0,0,0,1,0,0,0];for(let k=0;k<8;k++){const a=A(k/8),mr=Rr+W*0.065,x=c+Math.cos(a)*mr,y=c+Math.sin(a)*mr,s=bars[k]?11:9;if(bars[k]){g.strokeStyle='rgba(236,236,241,.38)';g.beginPath();g.moveTo(c,c);g.lineTo(c+Math.cos(a)*(Rr+W*0.022),c+Math.sin(a)*(Rr+W*0.022));g.stroke();g.fillStyle='#ececf1';g.fillRect(x-s/2,y-s/2,s,s);}else{g.strokeStyle='rgba(255,255,255,.28)';g.strokeRect(Math.round(x-s/2)+.5,Math.round(y-s/2)+.5,s,s);}}
+const dots=[[.58],[.36,.86],[.09,.61],[.80,.3],[.22]],hit={2:.09,3:.55};
+dots.forEach((ds,i)=>{const rr=Rr*(i+1)/5,gl=hit[i]!==undefined?.8:0;g.strokeStyle=COL[i];g.globalAlpha=.2+gl*.6;g.beginPath();g.arc(c,c,rr,0,7);g.stroke();if(gl){g.globalAlpha=.3;g.beginPath();g.arc(c,c,rr+8,0,7);g.stroke();}g.globalAlpha=1;});
+[[2,0,.09],[3,.5,.61-.5+.19]].forEach(([i,from,len])=>{const rr=Rr*(i+1)/5;g.strokeStyle=COL[i];g.lineWidth=2;for(let s=0;s<14;s++){g.globalAlpha=(s+1)/14*.9;g.beginPath();g.arc(c,c,rr,A(from+len*s/14),A(from+len*(s+1)/14)+.002);g.stroke();}g.globalAlpha=1;g.lineWidth=1;});
+dots.forEach((ds,i)=>ds.forEach(t=>{const rr=Rr*(i+1)/5,a=A(t);g.beginPath();g.arc(c+Math.cos(a)*rr,c+Math.sin(a)*rr,5,0,7);g.fillStyle=COL[i];g.fill();}));
+const sc=document.getElementById('strip'),sg=sc.getContext('2d'),sw=sc.clientWidth;sc.width=sw*d;sc.height=28*d;sg.scale(d,d);
+for(let n=0;n<=48;n++){const on=[0,3,7,10].includes(n%12);sg.fillStyle=on?'rgba(255,255,255,.30)':'rgba(255,255,255,.09)';sg.fillRect(Math.round(10+(sw-20)*n/48),on?6:11,1,on?16:6);}
+[[2,'w'],[9,0],[15,1],[19,2],[24,3],[31,4],[36,5],[43,0],[46,1]].forEach(([n,k])=>{const x=Math.round(10+(sw-20)*n/48);sg.fillStyle=k==='w'?'#ececf1':COL[k];k==='w'?sg.fillRect(x-4,5,9,18):sg.fillRect(x-3,10,7,7);});
+</script></body></html>

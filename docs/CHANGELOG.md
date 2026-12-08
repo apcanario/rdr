@@ -2,6 +2,15 @@
 
 Newest first. One entry per session or version: what was done, decided, rejected and why, and the model that ran.
 
+## 2026-12-08 · tablet layout, mockups only
+
+Model: Claude Fable 5.2. No change to the app. Held locally.
+
+- **Asked by Pedro.** A suggestion, as a JPEG or two, for playing rdr on his Lenovo Legion Y700 in landscape with both thumbs. Not to be developed yet.
+- **Made.** Two static mockups at 1280 x 800 in `docs/archive/2026-12-08-tablet-mockups/`. Both put the radar in the centre, a column of controls under each thumb, Play at the bottom left and Dice and Reset at the bottom right. Each column has its own five tabs, so two different tabs are open at once. A keeps the phone's rows; B turns them into vertical faders in banks of five.
+- **Recommended: A.** Every control of a tab fits without scrolling or banks, it reuses the phone's panel, and a 4 cm sideways slide is inside a thumb's reach where an 8 cm fader is not.
+- **Pedro also asked** that v12, v13 and v14 be kept in the archive while nothing is pushed. v12 and v13 are there; v14 is the working version and is archived before the next change, as the run guide says.
+
 ## 2026-12-08 · R13 · a thump that can be heard, and a bass note (v14)
 
 Model: Claude Fable 5.2. Held locally with R12; nothing pushed.
