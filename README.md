@@ -9,7 +9,7 @@ Rings that play themselves. rdr is a small self-playing instrument for the phone
 
 ## What it does today
 
-**The radar.** A few concentric rings, one note each, low in the centre and high outside. Each ring carries one to three dots. The rings turn; when a dot crosses a trigger bar, its ring plays its note, lights up in its colour and the dot leaves a fading trail. Tap the square markers on the rim to switch the eight trigger bars on and off.
+**The radar.** A few concentric rings, one note each, low in the centre and high outside. Each ring carries one to three dots. The rings turn; when a dot crosses a trigger bar, its ring plays its note, lights up in its colour and the dot's comet tail swells, then thins back over the note. Ring outlines warp while the chord glides, and the chord itself colours the background as a faint nebula behind a muted radar grid and sweep. Tap the square markers on the rim to switch the eight trigger bars on and off.
 
 **Five tabs of controls.**
 

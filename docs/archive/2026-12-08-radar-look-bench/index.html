@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>rdr radar test</title>
+<meta name="claude:search" content="A silent test bench for the radar visual of a generative music app. Coloured dots orbit concentric rings with comet tails that swell on each hit and ring outlines that warp as chords morph, over a faint radar grid with a slow sweep and a near-black nebula that shifts colour with the chord progression. Tap to add the visual layers one by one and switch between slow, medium and fast tempos. Dark, square-cornered, monospace, like an oscilloscope or sonar screen.">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+/* VOICE calm, instrument-like · IDEA a sonar screen that keeps its own long exposure
+   PICTURE the radar itself, full width · COLOUR rdr's black and pastel ring colours, one palette in both themes
+   TYPE Space Mono, small · LAYOUT radar tile, then two 1px buttons */
+:root{color-scheme:dark;--bg:#0a0a0c;--rule:#26262d;--tx:#ececf1;--mut:#8d8d99}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--tx);font:13px/1.5 "Space Mono",ui-monospace,monospace;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.wrap{max-width:720px;margin:0 auto;padding:16px}
+.tile{position:relative;width:100%;aspect-ratio:1;border:1px solid var(--rule)}
+.tile canvas{position:absolute;inset:0;width:100%;height:100%}
+.ctl{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:8px;margin-top:12px}
+button{font:inherit;color:var(--tx);background:transparent;border:1px solid var(--rule);border-radius:0;min-height:44px;padding:0 12px;text-align:left;cursor:pointer}
+button:active{background:rgba(255,255,255,.04)}
+button span{color:var(--mut)}
+.lay{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.lay i{font-style:normal;color:var(--mut);border:1px solid var(--rule);padding:2px 6px}
+.lay i.on{color:var(--tx);border-color:#55555f;background:rgba(255,255,255,.04)}
+.note{color:var(--mut);margin-top:10px}
+</style>
+<div class="wrap">
+  <div class="tile"><canvas id="cv"></canvas></div>
+  <div class="ctl">
+    <button id="bl">Layers <span id="ll"></span></button>
+    <button id="bs">Tempo <span id="sl"></span></button>
+  </div>
+  <div class="lay" id="lay"></div>
+  <p class="note">Test bench: a fake note stream, no sound. The layer button adds one treatment per tap.</p>
+</div>
+<script>
+{
+const cv=document.getElementById('cv'),g=cv.getContext('2d'),mem=document.createElement('canvas'),mg=mem.getContext('2d');
+const COL=['#ff6b6b','#f4a261','#e9c46a','#14b383','#5d95b8','#aa75e9'];
+const LAYERS=['Tail','Glide','Nebula','Grid','Breath','Thump','Memory'];
+const CHORDS=[[0,2,4],[4,5,3],[1,3,0],[2,5,4]],RGB=COL.map(h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16)));
+const rgba=(i,a)=>'rgba('+RGB[i].join(',')+','+a+')',sm=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
+const SPEEDS=[['Slow',0.5,4.2],['Mid',1,2.6],['Fast',1.8,1.4]];
+const TAU=Math.PI*2,A=t=>t*TAU-Math.PI/2;
+let L=5,S=0,W=0,d=1;
+const RATES=[3,5,7,4],DOTS=[[0],[0,0.5],[0.31],[0.12,0.62]],BARS=[1,0,1,1,0,1,1,0];
+let phase=RATES.map(()=>0),hits=[],thumps=[],t=0,last=performance.now(),beatAcc=0,frame=0;
+const lay=document.getElementById('lay');
+function ui(){document.getElementById('ll').textContent=L+'/7';document.getElementById('sl').textContent=SPEEDS[S][0];
+  lay.innerHTML=LAYERS.map((n,i)=>'<i class="'+(i<L?'on':'')+'">'+n+'</i>').join('');}
+document.getElementById('bl').onclick=()=>{L=L%7+1;if(L<7)mg.clearRect(0,0,mem.width,mem.height);ui();};
+document.getElementById('bs').onclick=()=>{S=(S+1)%3;ui();};
+const on=n=>LAYERS.indexOf(n)<L;
+function size(){d=window.devicePixelRatio||1;W=cv.clientWidth;cv.width=mem.width=Math.round(W*d);cv.height=mem.height=Math.round(W*d);
+  g.setTransform(d,0,0,d,0,0);mg.setTransform(d,0,0,d,0,0);}
+const ro=new ResizeObserver(size);ro.observe(cv);
+// glide: a slow chord morph every ~20 s of loop time, alternating direction
+function glide(){const P=20,len=7,p=(t%P)/len;if(p>1)return 0;const dir=Math.floor(t/P)%2?1:-1;return dir*Math.sin(Math.PI*p);}
+function ringPath(c,rr,i,amp,gl){g.beginPath();const N=144;
+  for(let k=0;k<=N;k++){const th=k/N*TAU,r=rr+amp*Math.sin(6*th+t*1.3+i*1.7)+gl*Math.sin(3*th-t*2+i);
+    const x=c+Math.cos(th)*r,y=c+Math.sin(th)*r;k?g.lineTo(x,y):g.moveTo(x,y);}g.stroke();}
+function step(now){
+  const dt=Math.min(0.05,(now-last)/1000);last=now;if(!W){requestAnimationFrame(step);return;}
+  const [,sp,life]=SPEEDS[S],LOOP=24,c=W/2,R=W*0.4,N=RATES.length;t+=dt*sp;frame++;
+  // advance rings, detect crossings of active trigger bars
+  for(let i=0;i<N;i++){const prev=phase[i];phase[i]+=dt*sp*RATES[i]/LOOP/2;
+    DOTS[i].forEach((o,j)=>{const a0=(prev+o)*8,a1=(phase[i]+o)*8;
+      if(Math.floor(a1)!==Math.floor(a0)){const k=((Math.floor(a1)%8)+8)%8;if(BARS[k])hits.push({i,j,at:t,k});}});}
+  beatAcc+=dt*sp;if(beatAcc>=LOOP/16){beatAcc-=LOOP/16;thumps.push(t);}
+  hits=hits.filter(h=>t-h.at<life*1.6);thumps=thumps.filter(x=>t-x<2.4);
+  const gl=on('Glide')?glide():0;
+  const glow=new Array(N).fill(0);for(const h of hits){const v=1-(t-h.at)/life;if(v>0)glow[h.i]=Math.max(glow[h.i],v);}
+  g.clearRect(0,0,W,W);g.lineWidth=1;
+  // nebula: the chord progression as faint colour clouds over the whole square; tones bloom in turn and cross-fade on each change
+  if(on('Nebula')){const P=20,k=Math.floor(t/P),mix=sm((t%P)/7);g.globalCompositeOperation='lighter';
+    [[k-1,1-mix],[k,mix]].forEach(([ck,w])=>{if(w<=0.001)return;const ch=CHORDS[((ck%4)+4)%4];
+      ch.forEach((ci,j)=>{const x=W*(0.5+0.34*Math.sin(t*0.045*(j+1)+j*2.3+ck)),y=W*(0.5+0.34*Math.cos(t*0.037*(j+1.4)+j*1.1-ck)),
+        rad=W*(0.55+0.12*Math.sin(t*0.09+j)),a=w*0.075*(0.55+0.45*Math.sin(t*0.35-j*2.1)),gr=g.createRadialGradient(x,y,0,x,y,rad);
+        gr.addColorStop(0,rgba(ci,a));gr.addColorStop(0.5,rgba(ci,a*0.35));gr.addColorStop(1,rgba(ci,0));g.fillStyle=gr;g.fillRect(0,0,W,W);});});
+    g.globalCompositeOperation='source-over';}
+  // grid: a muted radar scope, square lattice, range rings, bearing spokes and a slow sweep
+  if(on('Grid')){const st=W/16;g.strokeStyle='rgba(236,236,241,.035)';g.beginPath();
+    for(let x=st;x<W;x+=st){g.moveTo(Math.round(x)+.5,0);g.lineTo(Math.round(x)+.5,W);g.moveTo(0,Math.round(x)+.5);g.lineTo(W,Math.round(x)+.5);}g.stroke();
+    g.setLineDash([2,5]);g.strokeStyle='rgba(236,236,241,.07)';for(let q=1;q<=8;q++){if(q%2===0)continue;g.beginPath();g.arc(c,c,R*q/8,0,TAU);g.stroke();}g.setLineDash([]);
+    g.beginPath();for(let q=0;q<24;q++){const a=q/24*TAU;g.moveTo(c+Math.cos(a)*R*0.06,c+Math.sin(a)*R*0.06);g.lineTo(c+Math.cos(a)*R,c+Math.sin(a)*R);}
+    g.strokeStyle='rgba(236,236,241,.035)';g.stroke();
+    if(g.createConicGradient){const sa=(t/6)%1*TAU-Math.PI/2,cg=g.createConicGradient(sa-0.7,c,c);
+      cg.addColorStop(0,'rgba(236,236,241,0)');cg.addColorStop(0.11,'rgba(236,236,241,.022)');cg.addColorStop(0.112,'rgba(236,236,241,0)');cg.addColorStop(1,'rgba(236,236,241,0)');
+      g.save();g.beginPath();g.arc(c,c,R,0,TAU);g.clip();g.fillStyle=cg;g.fillRect(0,0,W,W);g.restore();
+      g.strokeStyle='rgba(236,236,241,.12)';g.beginPath();g.moveTo(c,c);g.lineTo(c+Math.cos(sa)*R,c+Math.sin(sa)*R);g.stroke();}}
+  // memory: a long exposure that fades over ~25 s
+  if(on('Memory')){if(frame%6===0){mg.globalCompositeOperation='destination-out';mg.fillStyle='rgba(0,0,0,0.028)';mg.fillRect(0,0,W,W);mg.globalCompositeOperation='source-over';}
+    for(let i=0;i<N;i++){const rr=R*(i+1)/N;DOTS[i].forEach(o=>{const an=A(phase[i]+o);mg.fillStyle=COL[i%6];mg.globalAlpha=0.18;mg.fillRect(c+Math.cos(an)*rr-0.5,c+Math.sin(an)*rr-0.5,1,1);});}
+    mg.globalAlpha=1;g.drawImage(mem,0,0,W,W);}
+  // furniture: rim scale, cross hairs, trigger bars
+  for(let k=0;k<64;k++){const a=A(k/64),r0=R+W*0.022,r1=r0+(k%8?W*0.008:W*0.02);g.strokeStyle=k%8?'rgba(255,255,255,.10)':'rgba(255,255,255,.22)';
+    g.beginPath();g.moveTo(c+Math.cos(a)*r0,c+Math.sin(a)*r0);g.lineTo(c+Math.cos(a)*r1,c+Math.sin(a)*r1);g.stroke();}
+  g.strokeStyle='rgba(255,255,255,.05)';g.beginPath();g.moveTo(c-R,c);g.lineTo(c+R,c);g.moveTo(c,c-R);g.lineTo(c,c+R);g.stroke();
+  for(let k=0;k<8;k++){const a=A(k/8),mr=R+W*0.065,x=c+Math.cos(a)*mr,y=c+Math.sin(a)*mr,s=BARS[k]?9:7;
+    if(BARS[k]){g.strokeStyle='rgba(236,236,241,.22)';g.beginPath();g.moveTo(c,c);g.lineTo(c+Math.cos(a)*(R+W*0.022),c+Math.sin(a)*(R+W*0.022));g.stroke();g.fillStyle='rgba(236,236,241,.38)';g.fillRect(x-s/2,y-s/2,s,s);}
+    else{g.strokeStyle='rgba(255,255,255,.28)';g.strokeRect(Math.round(x-s/2)+.5,Math.round(y-s/2)+.5,s,s);}}
+  // thump: one faint wide ripple from the centre
+  if(on('Thump'))for(const x of thumps){const p=(t-x)/2.4;g.strokeStyle='#ececf1';g.globalAlpha=(1-p)*0.10;g.beginPath();g.arc(c,c,R*0.05+p*R*1.05,0,TAU);g.stroke();}
+  g.globalAlpha=1;
+  // rings: breathing outlines, warped by the glide
+  for(let i=0;i<N;i++){const rr=R*(i+1)/N;g.strokeStyle=COL[i%6];g.globalAlpha=0.2+glow[i]*glow[i]*0.5;
+    if(on('Breath')||gl)ringPath(c,rr,i,on('Breath')?glow[i]*R*0.018:0,gl*R*0.014);else{g.beginPath();g.arc(c,c,rr,0,TAU);g.stroke();}}
+  g.globalAlpha=1;
+  // comet tail: every dot trails an arc; a hit swells it, and it thins back over the note's length
+  if(on('Tail'))for(let i=0;i<N;i++){const rr=R*(i+1)/N;DOTS[i].forEach((o,j)=>{let v=0;
+    for(const h of hits)if(h.i===i&&h.j===j)v=Math.max(v,1-(t-h.at)/life);v=Math.max(0,v);
+    const e=v*v*(3-2*v),head=phase[i]+o,len=0.07+0.05*e,M=20,lw=1.2+3.6*e;g.strokeStyle=COL[i%6];g.lineCap='round';
+    for(let s=0;s<M;s++){const f=(s+1)/M;g.globalAlpha=f*f*(0.45+0.5*e);g.lineWidth=lw*(0.35+0.65*f);
+      g.beginPath();g.arc(c,c,rr,A(head-len*(1-s/M)),A(head-len*(1-(s+1)/M))+0.002);g.stroke();}});}
+  g.globalAlpha=1;g.lineWidth=1;g.lineCap='butt';
+  // dots
+  for(let i=0;i<N;i++){const rr=R*(i+1)/N;DOTS[i].forEach((o,j)=>{const an=A(phase[i]+o);let dg=0;
+    for(const h of hits)if(h.i===i&&h.j===j)dg=Math.max(dg,1-(t-h.at)/life);
+    g.fillStyle=COL[i%6];g.beginPath();g.arc(c+Math.cos(an)*rr,c+Math.sin(an)*rr,3.5+Math.max(0,dg)*2.5,0,TAU);g.fill();
+    if(on('Memory')&&dg>0.97){mg.strokeStyle=COL[i%6];mg.globalAlpha=0.5;mg.beginPath();mg.arc(c+Math.cos(an)*rr,c+Math.sin(an)*rr,5,0,TAU);mg.stroke();mg.globalAlpha=1;}});}
+  requestAnimationFrame(step);}
+ui();requestAnimationFrame(step);
+}
+</script>
+</body></html>

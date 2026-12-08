@@ -2,6 +2,20 @@
 
 Newest first. One entry per session or version: what was done, decided, rejected and why, and the model that ran.
 
+## 2026-12-08 · R17 · the radar look (v18)
+
+Model: Claude Opus 5.5. Player only (the drawing); engines and sound untouched.
+
+- **Asked by Pedro.** Make the radar something people keep looking at; the trail he asked for at the restyle had come out as a pulsing ring. Visual only, calm, no letters or numbers, drawn from the music's own settings with no controls: "the way that we are visualizing the sound, not a visualizer of the sound".
+- **How.** A silent test page first (`docs/archive/2026-12-08-radar-look-bench/`), the cheapest way to iterate on looks without the audio. Four rounds on it, then built into the app.
+- **The chat, 09:52 to 10:13.** Videos vs a test page: test page (no render or encode, tweakable, ports back). Note names and labels proposed, rejected. Contour field and user-stepped layers proposed, rejected: not a visualizer, no controls. Bench round 1 (09:56): kept glide warp and tail, tail to swell and thin with the note, ripples cut, asked for a black-based background gradient. Round 2 (09:59): the gradient must follow the chord progression over the whole square, not the notes; asked for a muted Tron-ish grid. Round 3 (10:02): squares and sweep wedge too bright. Round 4 (10:04): "Yep, this is it." Built at 10:05; the first push was blocked by the session's permissions and went through once Pedro accepted it.
+- **History.** `docs/HISTORY.md` gains Part three: the radar look.
+- **Done.** Every dot drags a comet tail that swells on a hit and thins back over the note's length. Ring outlines breathe with their notes and warp while the chord glides, alternating direction per change. The chord colours the whole tile as a faint nebula (one cloud per chord tone, pitch class mod 6 picks the colour), cross-fading over the glide. A muted scope grid: lattice, dashed range rings, bearing spokes, a sweep with a faint wedge. Trigger squares translucent instead of white. The echo ring is gone. Works in all three layouts; the pad view is unchanged.
+- **Rejected.** Note names and interval labels ("Nobody cares about that"). A per-pixel contour field (a visualizer, and heavy). Ripples spreading from each hit ("too much confusion"). A background glow that followed the notes (he wanted it to follow the chords).
+- **Left out, to be vetoed if wrong.** The long-exposure memory trace and the wide centre thump ripple from the bench; he passed over both. The existing small thump ripple stays.
+- **Checked.** `npm test` passes; smoke: STOP, 12 pitches, no errors in all four cases, pad case unchanged. Looked at phone (412 x 915) and tablet on its side. Not checked: frame rate on the phone and the Y700 (six large gradients a frame).
+- **Archived.** v17 as `docs/archive/2026-12-08-v17-pad-rings-stop/`, with its screenshot.
+
 ## 2026-12-08 · the history, part two
 
 Model: Claude Fable 5.2. No change to the app.

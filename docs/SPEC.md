@@ -71,8 +71,11 @@ The radar's tile can be switched to a pad. It adds no engine and no settings.
 
 - One dark world. Space Mono throughout, square corners, 1px outlines, pastel layer colours, a 5% tint for the selected thing.
 - The radar is fixed at the top; one panel of controls scrolls beneath it. Nothing on screen changes height while it plays.
-- Chart furniture: a tick scale round the rim, faint cross hairs, square markers for the trigger bars.
-- A hit lives as long as its note: the ring brightens, an echo ring spreads outward, and the dot leaves a fading trail from the bar it crossed.
+- Chart furniture, all muted: a tick scale round the rim, faint cross hairs, a square lattice across the whole tile, dashed range rings, 24 bearing spokes, and a sweep line with a faint wedge turning four times a loop. The trigger-bar squares are translucent, never solid white.
+- Every dot drags a thin comet tail. A hit lives as long as its note: the tail swells to about four times its width and thins back over the note's length, the dot grows, and the ring brightens and breathes (its outline ripples slightly). No echo ring.
+- While the chord glides, every ring outline warps, the bend alternating direction from one chord change to the next.
+- Behind it all, the chord as a nebula: each chord tone a faint colour cloud (pitch class mod 6 picks the layer colour) drifting over the whole tile, blooming in turn, cross-fading to the next chord over the glide. It stays mostly black so the notes and rings are the brightest things.
+- The visuals are drawn from the engines' own answers (hits, chord, glide); nothing analyses the audio and none of it has a control.
 - The pad strip is a pitch ruler: chord notes are taller ticks, each voice a small square, low on the left.
 - Three layouts, chosen from the window size. Phone: the radar on top, one panel scrolling beneath. Tablet upright: the same, with the sliders in two columns so nothing scrolls. Tablet on its side: three equal columns, the radar in the middle, a panel under each thumb with sliders from the top and Play, Dice, Reset and the tabs at the bottom. In that layout each side has its own tabs; a layer is open on one side only, and picking it on the other side swaps the two.
 - Full screen in the APK: no status or navigation bar. Phones stay upright; tablets turn freely.

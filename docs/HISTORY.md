@@ -215,3 +215,50 @@ The pattern across both parts holds: maths and layout errors were caught by test
 - 6 mockups, 4 rejected, 0 built before approval.
 - 2 new checks, both written because of something that went wrong: one counts the notes, one measures the peak.
 - 0 runtime dependencies, still.
+
+
+# Part three: the radar look
+
+The morning after, 8 December, 09:52 to 10:13. One chat in the Learning Project, Claude Opus 5.5, no agents. The sound was settled; this was only about what the top half of the screen does while you listen.
+
+## The ask
+
+Pedro: the radar was "just pulsating notes going through a radar". He had asked for a trail when a note hits the bar, "which you didn't do. You just created the pulsating ring." The question was what would make people "want to keep looking at, to see the flourishing of the notes ticking through the radar", and, before building anything, what the cheapest way to try it was: a couple of short videos, or the radar alone on a test page.
+
+## Cheapest first
+
+Claude answered with a pick: a silent test page with only the radar, fed by a fake note stream. Videos need the same drawing code plus rendering and encoding, and cannot be tweaked. The page lifts the radar's own drawing from the repo so the winner ports straight back. It cost one page and four small edits to it.
+
+## Three corrections before a line of code
+
+- **No type.** Claude proposed note names blooming in Space Mono and interval labels. Pedro: "Nobody cares about that. I just want it to be visual, very simple... I don't want numbers and letters." He wanted wavelengths, the topographic feel of his Cinema Atlas, "to just be absorbed into the pulsating and sweeping nature of the rhythms that oscillate and drift apart and come together... that pseudo sound galaxy that is moving."
+- **No visualizer.** Claude proposed a contour field computed across the whole tile and a tap to step through layers. Pedro: it is not something the user controls; it must be "just the way that we are visualizing the sound, not a visualizer of the sound." So: drawn from the engines' own events (hits, chord, glide), no audio analysis, no new control, nothing per pixel.
+- Then: "Okay, let's see it."
+
+## Four rounds on the bench
+
+| Time | Round | Pedro |
+|---|---|---|
+| 09:56 | Tail, ripples, breathing rings, glide warp, thump ripple, long-exposure memory | "I like the fact that the circles become deformed as it morphs." Keep the tail, but it should thicken on the hit and thin back over the note. "The ripples just create too much confusion." Add a subtle background gradient "that has black always in it". |
+| 09:59 | Ripples cut; tail always on, swelling on hits; a glow behind each ring's lead dot | The glow is wrong: it should follow the chord progression, a flow over the whole square, "almost like seeing shades of a galaxy and the notes are the stars that you see in the night sky." And a grid: "something Tron-ish or Star Wars-ish... very muted, very thin." |
+| 10:02 | Chord nebula (one faint cloud per chord tone, cross-fading over the glide); scope lattice, range rings, spokes, sweep | "Pretty much it." The trigger squares are too white; the sweep wedge, with the nebula, is too bright: "we still want to keep some of the darkness below so that the notes and the rings shine." |
+| 10:04 | Squares to 38%, wedge to 40% of what it was | "Yep, this is it." |
+
+## Into the app
+
+Built as v18 in the same chat: the radar's drawing replaced, colours of the nebula taken from the real chord (pitch class mod 6 picks the layer colour), the glide warp driven by the harmony engine's own glide progress, the sweep turning four times a loop. The memory trace and the big centre thump were left out because he passed over both. Engines untouched.
+
+## Where the AI was wrong in part three
+
+- **The trail asked for at the restyle** had shipped as a short arc only on a hit, beside a pulsing echo ring that took the eye. Pedro read it as not done.
+- **It reached for type** on a typographer's app, and for a visualizer when he wanted a way of drawing. Both corrected before any code.
+- **The background glow followed the notes.** He meant the chords.
+- **It made the grid too bright** on first try; the darkness is the point.
+- **It tried to push without access** and was stopped by the permission check; the push went through after Pedro accepted it.
+
+## Numbers, part three
+
+- 21 minutes from the question to "this is it" (09:52 to 10:05).
+- 4 versions of one test page, 0 videos.
+- 6 treatments tried, 4 kept (tail, glide warp, nebula, grid), 2 cut (ripples, memory), 1 never built (note names).
+- 0 lines changed in the engines.
