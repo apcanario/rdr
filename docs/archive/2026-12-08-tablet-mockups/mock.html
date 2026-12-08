@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>rdr tablet mockup</title>
 <style>
-/* Static mockup, not the app. Legion Y700 landscape, 1280 x 800. ?v=a rows, ?v=b faders, ?v=c rows in three equal columns. */
+/* Static mockup, not the app. Legion Y700 landscape, 1280 x 800. ?v=a rows, ?v=b faders, ?v=c rows in three equal columns, ?v=d the same with everything pushed to the bottom: sliders, then transport, then tabs. */
+body.d .panel{justify-content:flex-end}body.d .foot .b{height:56px}body.d .tabs .b{height:52px}
 body.c main{grid-template-columns:repeat(3,1fr)}body.c .sl{grid-template-columns:112px 1fr 68px;height:44px}body.c .sl label{font-size:11.5px}body.c .sl output{font-size:12px}body.c .b{font-size:11px}
 @font-face{font-family:"Space Mono";font-weight:400;src:url(../../../fonts/space-mono-400.woff2) format("woff2")}
 @font-face{font-family:"Space Mono";font-weight:700;src:url(../../../fonts/space-mono-700.woff2) format("woff2")}
@@ -29,7 +30,7 @@ canvas{display:block;width:100%;border:1px solid var(--rule)}#cv{flex:1;min-heig
 .chips{display:flex;gap:4px}.chips .b{flex:1;height:34px}
 </style></head><body><main id="m"></main>
 <script>
-const V0=new URLSearchParams(location.search).get('v')||'a',V=V0==='c'?'a':V0;if(V0==='c')document.body.className='c';
+const V0=new URLSearchParams(location.search).get('v')||'a',V=(V0==='c'||V0==='d')?'a':V0;if(V0==='c')document.body.className='c';if(V0==='d')document.body.className='c d';
 const TABS=[['Mel','red'],['Har','orange'],['Snd','yellow'],['FX','green'],['Drm','blue']];
 const DATA={
  Mel:[['Pattern',[['Rings',.3,'5'],['Max dots',.33,'2'],['Spread',.4,'0.40'],['Grid',1,'16'],['Drift',.5,'0.00'],['Probability',1,'100%']]],['Range',[['Centre',.5,'mid'],['Octaves',.25,'2 oct'],['Gap',0,'even']]]],
@@ -41,7 +42,7 @@ const col=t=>TABS.find(x=>x[0]===t)[1];
 const rows=t=>DATA[t].map(([h,rs])=>`<div class="sub">${h}</div>`+rs.map(([l,p,v])=>`<div class="sl"><label>${l}</label><div class="tr"><i style="left:${p*100}%"></i></div><output>${v}</output></div>`).join('')).join('');
 const sel=t=>t==='Har'?'<div style="display:flex;gap:4px"><div class="b" style="flex:1;color:var(--tx);height:40px">A ▾</div><div class="b" style="flex:1;color:var(--tx);height:40px">minor ▾</div></div><div class="b" style="color:var(--tx);height:40px;margin-top:4px">i · VI · III · VII ▾</div>':'';
 const bank=(t,g)=>{const rs=DATA[t][g][1].slice(0,5);return `<div class="chips">${DATA[t].map(([h],i)=>`<div class="b ${i===g?'on':''}" style="--c:var(--${col(t)})">${h}</div>`).join('')}</div><div class="bank">`+rs.map(([l,p,v])=>`<div class="fd"><output>${v}</output><div class="v"><i style="top:calc(${(1-p)*100}% - 5px)"></i></div><label>${l}</label></div>`).join('')+'</div>';};
-const side=(t,g,foot)=>`<div class="col" style="--c:var(--${col(t)})">${tabs(t)}<div class="panel">${V==='a'?sel(t)+rows(t):bank(t,g)}</div><div class="foot">${foot}</div></div>`;
+const side=(t,g,foot)=>V0==='d'?`<div class="col" style="--c:var(--${col(t)})"><div class="panel">${sel(t)+rows(t)}</div><div class="foot">${foot}</div>${tabs(t)}</div>`:`<div class="col" style="--c:var(--${col(t)})">${tabs(t)}<div class="panel">${V==='a'?sel(t)+rows(t):bank(t,g)}</div><div class="foot">${foot}</div></div>`;
 const L=V==='a'?'Mel':'Mel',R=V==='a'?'FX':'FX';
 document.getElementById('m').innerHTML=side(L,0,'<div class="b on play" style="--c:var(--red)">Stop</div>')+'<div class="mid"><canvas id="cv"></canvas><canvas id="strip"></canvas></div>'+side(R,3,'<div class="b" style="--c:var(--purple)">Dice</div><div class="b">Reset</div>');
 // radar, drawn the way the app draws it, frozen mid-play
