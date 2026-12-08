@@ -5,6 +5,7 @@ let ac=null,out=null,mus=null,bassOsc=[],bassGain=null,wet=null,fx=null,wob=null
 export const hz=p=>440*Math.pow(2,(p-69)/12);
 export const ready=()=>!!ac,now=()=>ac?ac.currentTime:0;
 export function wake(){const p=ac.resume&&ac.resume();if(p&&p.catch)p.catch(()=>{});}
+// Slow modulations (phaser, tone sweep, wobble) are worked out once per audio block, not per sample: the same sound for far less work.
 // Builds the whole graph once. pitches: the eight pad voices and the bass note, where they are right now.
 export function init(P,pitches){
   ac=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'playback'});   // a bigger output buffer: steadier on a phone, a touch slower under the finger
@@ -12,19 +13,19 @@ export function init(P,pitches){
   wob=G(0);lfo(0.43,22,wob);lfo(6.3,5,wob);   // tape wobble: a slow wow and a quick flutter, in cents, fed to every pitched voice
   const comp=ac.createDynamicsCompressor(),sub=ac.createBiquadFilter();comp.threshold.value=-14;comp.knee.value=8;comp.ratio.value=4;comp.attack.value=0.012;comp.release.value=0.22;
   sub.type='highpass';sub.frequency.value=30;sub.Q.value=0.5;comp.connect(sub);
-  // make-up gain, then a soft ceiling: straight up to 0.6, bending to a stop at 0.9 (the 2x oversampling can overshoot the curve a little), so nothing can hard-clip
+  // make-up gain, then a soft ceiling: straight up to 0.6, bending to a stop at 0.9, so nothing can hard-clip
   const post=G(1),ceil=ac.createWaveShaper(),cc=new Float32Array(2049);for(let i=0;i<2049;i++){const x=(i/1024-1)*2,a=Math.abs(x);cc[i]=Math.sign(x)*(a<0.6?a:0.6+0.3*Math.tanh((a-0.6)/0.3));}
   // the curve spans inputs -2..2, so halve on the way in
-  const half=G(0.5);ceil.curve=cc;ceil.oversample='2x';sub.connect(post);post.connect(half);half.connect(ceil);ceil.connect(ac.destination);
+  const half=G(0.5);ceil.curve=cc;sub.connect(post);post.connect(half);half.connect(ceil);ceil.connect(ac.destination);
   out=G(0.8);                                                   // everything arrives here
   mus=G(1);mus.connect(out);                                    // melody, pad and bass pass through this first, so the thump can duck them
   const shaper=ac.createWaveShaper(),level=G(1);shaper.oversample='2x';out.connect(shaper);shaper.connect(level);          // drive
   const mix1=G(1),chD=ac.createDelay(0.1),chWet=G(0);chD.delayTime.value=0.022;lfo(0.31,0.004,chD.delayTime);
   level.connect(mix1);level.connect(chD);chD.connect(chWet);chWet.connect(mix1);                                            // chorus
   const mix2=G(1),phWet=G(0);let node=mix1;mix1.connect(mix2);
-  for(let k=0;k<4;k++){const ap=ac.createBiquadFilter();ap.type='allpass';ap.frequency.value=500+k*350;lfo(0.13,300,ap.frequency);node.connect(ap);node=ap;}
+  for(let k=0;k<4;k++){const ap=ac.createBiquadFilter();ap.type='allpass';ap.frequency.value=500+k*350;ap.frequency.automationRate='k-rate';lfo(0.13,300,ap.frequency);node.connect(ap);node=ap;}
   node.connect(phWet);phWet.connect(mix2);                                                                                  // phaser
-  const tone=ac.createBiquadFilter(),master=G(1);tone.type='lowpass';tone.Q.value=0.5;mix2.connect(tone);tone.connect(master);master.connect(comp);   // tone
+  const tone=ac.createBiquadFilter(),master=G(1);tone.type='lowpass';tone.Q.value=0.5;tone.detune.automationRate='k-rate';mix2.connect(tone);tone.connect(master);master.connect(comp);   // tone
   const sw=ac.createOscillator(),swG=G(0);sw.frequency.value=1/(P.loop*2);sw.connect(swG);swG.connect(tone.detune);sw.start();   // tone sweep: the filter dips below the Tone setting and comes back, once every two laps
   const len=Math.floor(ac.sampleRate*4),buf=ac.createBuffer(2,len,ac.sampleRate);
   for(let c=0;c<2;c++){const d=buf.getChannelData(c);for(let k=0;k<len;k++)d[k]=(Math.random()*2-1)*Math.pow(1-k/len,3);}
@@ -37,11 +38,11 @@ export function init(P,pitches){
   dLP.type='lowpass';dRv.buffer=buf;dBus.connect(dSong);dSong.connect(out);dBus.connect(dPriv);dPriv.connect(dSh);dSh.connect(dLev);dLev.connect(dLP);dLP.connect(comp);dLP.connect(dRv);dRv.connect(dWet);dWet.connect(comp);
   // bass: one held note under the chord, a sine for depth and a quieter triangle so small speakers can find it
   const bLP=ac.createBiquadFilter();bLP.type='lowpass';bLP.frequency.value=320;bassGain=G(0);bLP.connect(bassGain);bassGain.connect(mus);
-  [['sine',1],['triangle',0.35]].forEach(([type,lv])=>{const o=ac.createOscillator(),g1=G(lv);o.type=type;o.frequency.value=hz(pitches[8]);wob.connect(o.detune);o.connect(g1);g1.connect(bLP);o.start();bassOsc.push(o);});
+  [['sine',1],['triangle',0.35]].forEach(([type,lv])=>{const o=ac.createOscillator(),g1=G(lv);o.type=type;o.frequency.value=hz(pitches[8]);o.detune.automationRate='k-rate';wob.connect(o.detune);o.connect(g1);g1.connect(bLP);o.start();bassOsc.push(o);});
   fx={nb,shaper,level,chWet,phWet,tone,sw,swG,eSend,eD,nLP,nG,dBus,dSong,dPriv,dSh,dLev,dLP,dWet};apply(P,false);
   // pad: eight held voices whose pitch is moved, never restarted
   const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;padGain=ac.createGain();padGain.gain.value=0;lp.connect(padGain);padGain.connect(mus);
-  pitches.slice(0,8).forEach((p,k)=>{const o=ac.createOscillator(),g1=ac.createGain();o.type='triangle';o.detune.value=k%2?5:-5;o.frequency.value=hz(p);g1.gain.value=0.125;wob.connect(o.detune);o.connect(g1);g1.connect(lp);o.start();pads.push(o);});
+  pitches.slice(0,8).forEach((p,k)=>{const o=ac.createOscillator(),g1=ac.createGain();o.type='triangle';o.detune.value=k%2?5:-5;o.frequency.value=hz(p);g1.gain.value=0.125;o.detune.automationRate='k-rate';wob.connect(o.detune);o.connect(g1);g1.connect(lp);o.start();pads.push(o);});
 }
 // Every effect is one slider from off to full, so it can be slid in and out while playing.
 export function apply(P,playing){
@@ -82,7 +83,7 @@ export function note(ev,when,P){
   const f=hz(ev.note),o1=ac.createOscillator(),o2=ac.createOscillator(),g2=ac.createGain(),lp=ac.createBiquadFilter(),env=ac.createGain();
   o1.type='triangle';o1.frequency.value=f;o2.frequency.value=f*2.003;g2.gain.value=0.2;lp.type='lowpass';lp.frequency.value=2200;
   env.gain.setValueAtTime(0.0001,when);env.gain.exponentialRampToValueAtTime(0.14*ev.velocity,when+0.04);env.gain.exponentialRampToValueAtTime(0.0001,when+P.len);
-  wob.connect(o1.detune);wob.connect(o2.detune);o1.connect(lp);o2.connect(g2);g2.connect(lp);lp.connect(env);env.connect(mus);
+  o1.detune.automationRate=o2.detune.automationRate='k-rate';wob.connect(o1.detune);wob.connect(o2.detune);o1.connect(lp);o2.connect(g2);g2.connect(lp);lp.connect(env);env.connect(mus);
   o1.start(when);o2.start(when);o1.stop(when+P.len+0.05);o2.stop(when+P.len+0.05);
   voices++;o1.onended=()=>{voices--;env.disconnect();};
   return when;
@@ -101,7 +102,7 @@ export function touch(){
   lp.type='lowpass';lp.Q.value=0.8;g1.gain.setValueAtTime(0.0001,t);g1.gain.setTargetAtTime(0.11,t,0.03);
   lfo.frequency.value=5.2;vib.gain.value=0;lfo.connect(vib);lfo.start();
   o[0].type='triangle';o[1].type='sawtooth';const mix=[1,0.22];
-  o.forEach((x,k)=>{const lv=ac.createGain();lv.gain.value=mix[k];vib.connect(x.frequency);wob.connect(x.detune);x.connect(lv);lv.connect(lp);});
+  o.forEach((x,k)=>{const lv=ac.createGain();lv.gain.value=mix[k];vib.connect(x.frequency);x.detune.automationRate='k-rate';wob.connect(x.detune);x.connect(lv);lv.connect(lp);});
   lp.connect(g1);g1.connect(mus);return {o,lp,g1,lfo,vib,born:t};
 }
 export function bright(v,x){v.lp.frequency.setTargetAtTime(500*Math.pow(12,x),ac.currentTime,0.04);}

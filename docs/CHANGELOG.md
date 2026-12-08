@@ -2,6 +2,16 @@
 
 Newest first. One entry per session or version: what was done, decided, rejected and why, and the model that ran.
 
+## 2026-12-08 · crackle when effects are stacked (v22)
+
+Model: Claude Fable 5.2.
+
+- **Reported by Pedro,** after testing v21: "as you start stacking effects and more things, the sound starts to crackle and pop."
+- **Measured once.** With every effect at full, 3% of samples reach the bend of the ceiling, peak 0.88; with effects at 60%, none. So it is not level. That leaves the phone's audio thread running out of time, which cannot be measured off the phone.
+- **Done.** Less work per sample, same sound intended: the phaser's four filters, the tone sweep and the wobble on every oscillator are now worked out once per audio block instead of once per sample (v21 had added the last two at the costly rate), and the output ceiling no longer oversamples.
+- **Checked.** `npm test`, and the page loads and plays with every effect up, no errors. Not checked: the phone.
+- **Archived.** v21.
+
 ## 2026-12-08 · the history, part four
 
 Model: Claude Fable 5.2. No change to the app.
