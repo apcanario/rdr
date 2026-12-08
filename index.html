@@ -279,7 +279,7 @@ function voice(ev,when){
 function tick(){
   const end=ac.currentTime+0.12,dt=end-tS;if(dt<=0)return;
   const dT=dt/P.loop;
-  for(const ev of events(P,T,T+dT))voice(ev,tS+(ev.turn-T)*P.loop);
+  if(view!=='pad')for(const ev of events(P,T,T+dT))voice(ev,tS+(ev.turn-T)*P.loop);   // on the touch pad the rings are silent: you are the melody
   // drum: synced, a cycle is one melody lap; free, a cycle is one bar at its own tempo and it drifts against the melody
   const cyc=P.dSync?P.loop:240/P.dBpm,c0=P.dSync?T:D,dC=dt/cyc;
   if(P.drum>0)for(const ev of K.events({hits:P.dHits,random:P.dRand,seed:P.seed+100},c0,c0+dC))thump(ev,tS+(ev.cycle-c0)*cyc);
@@ -302,6 +302,7 @@ cv.addEventListener('pointerdown',e=>{if(view!=='radar')return;const r=cv.getBou
 // of the scale, so it cannot rest out of key. But while it moves it is loose: the pitch leans towards where the finger
 // really is, by up to a third of the way, and settles onto the note when the finger stops. That lean, a slow vibrato
 // that grows while a note is held, and the glide between notes are the theremin in it. Up to four fingers.
+// While the pad is showing, the rings do not play: the chords, the bass and the drum carry on, and the melody is yours.
 const touches=new Map();
 const padRange=()=>[P.centre-P.span*6-1,P.centre+P.span*6+1];
 const scalePcs=()=>P.scale.map(s=>((P.root+s)%12+12)%12);
@@ -341,11 +342,7 @@ function drawPad(now){
   for(let n=Math.ceil(lo);n<=hi;n++){const pc=((n%12)+12)%12;if(!sc.includes(pc))continue;const y=Math.round(Y(n))+.5,inCh=ch.includes(pc);
     g.strokeStyle=inCh?'rgba(255,255,255,.30)':'rgba(255,255,255,.09)';g.beginPath();g.moveTo(inCh?34:0,y);g.lineTo(CW,y);g.stroke();
     if(inCh&&y>8&&y<CH-8){g.fillStyle='rgba(141,141,153,.9)';g.fillText(NAMES[pc]+(Math.floor(n/12)-1),8,y);}}
-  // the rings keep playing underneath: each note they fire lights its line for as long as it sounds
-  const life=Math.min(4,Math.max(0.6,P.len));flashes=flashes.filter(f=>now-f.at<life);
-  for(const f of flashes){const age=now-f.at;if(age<0||f.note===undefined)continue;const v=1-age/life,y=Math.round(Y(f.note))+.5;
-    g.strokeStyle=COL[f.ring%6];g.globalAlpha=v*0.7;g.beginPath();g.moveTo(34,y);g.lineTo(CW,y);g.stroke();g.globalAlpha=1;}
-  thumps=thumps.filter(t=>now-t<0.45);
+  flashes=[];  thumps=thumps.filter(t=>now-t<0.45);
   // fingers: a fading trail, a ring where the finger is, and a short bar at the pitch that is actually sounding
   for(const t of touches.values()){const col=COL[t.col];g.strokeStyle=col;g.lineWidth=2;
     for(let k=1;k<t.trail.length;k++){const a=t.trail[k-1],b=t.trail[k],v=1-(now-b[2])/0.7;if(v<=0)continue;g.globalAlpha=v*0.8;g.beginPath();g.moveTo(a[0]*CW,a[1]*CH);g.lineTo(b[0]*CW,b[1]*CH);g.stroke();}

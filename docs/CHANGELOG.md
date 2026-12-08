@@ -2,6 +2,16 @@
 
 Newest first. One entry per session or version: what was done, decided, rejected and why, and the model that ran.
 
+## 2026-12-08 · R16 · on the pad, the rings stop (v17)
+
+Model: Claude Fable 5.2. Player only.
+
+- **Pedro, on v16:** "When i switch to pad, the idea is that the ring notes stop. Only the chord pads stay. So it's either automated or vibey." I had built the opposite (rings playing underneath) on my own suggestion, which he had agreed to before hearing it.
+- **Done.** While the pad is showing, the rings fire no notes. The chords and the bass carry on, and so do the drum and the noise if they are up. Switching back to the radar brings the rings in again from wherever the loop is. The lines no longer light for ring notes, since there are none.
+- **Kept, to be vetoed if wrong.** The drum keeps playing on the pad. He named only the ring notes and the chord pads; the drum is off unless he raised it.
+- **Checked.** Smoke: 5 seconds of Play on the pad start no ring note; the touch still plays and slides. `npm test` passes.
+- **Archived.** v16 as `docs/archive/2026-12-08-v16-touch-pad/`.
+
 ## 2026-12-08 · R15 · the touch pad (v16)
 
 Model: Claude Fable 5.2. Player only; the engines are untouched, still 239 lines.

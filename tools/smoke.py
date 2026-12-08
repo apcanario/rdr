@@ -22,11 +22,13 @@ with socketserver.TCPServer(("127.0.0.1",0),functools.partial(Q,directory=sys.ar
         # the touch pad: without pressing Play, switch to it and drag a finger twice; each touch must start three held
         # oscillators (two voices and a vibrato), move in pitch as it slides, and leave no error
         pg=b.new_page(viewport={'width':412,'height':915}); errs=[]; pg.on('pageerror',lambda e: errs.append(str(e)[:120]))
-        pg.add_init_script("const s=OscillatorNode.prototype.start;OscillatorNode.prototype.start=function(t){if(!t){window.__h=(window.__h||0)+1;(window.__o=window.__o||[]).push(this)}return s.apply(this,arguments)}")
+        pg.add_init_script("const s=OscillatorNode.prototype.start;OscillatorNode.prototype.start=function(t){if(!t){window.__h=(window.__h||0)+1;(window.__o=window.__o||[]).push(this)}else if(this.type==='triangle')window.__t=(window.__t||0)+1;return s.apply(this,arguments)}")
         pg.goto(f"http://127.0.0.1:{srv.server_address[1]}/index.html"); pg.wait_for_timeout(400); pg.click("#view")
         box=pg.locator("#cv").bounding_box(); x=box['x']+box['width']*0.5; y0=box['y']+box['height']*0.8; y1=box['y']+box['height']*0.2
         pg.mouse.move(x,y0); pg.mouse.down(); pg.wait_for_timeout(300); base=pg.evaluate("__h"); f0=pg.evaluate("__o[__o.length-2].frequency.value")
         pg.mouse.move(x,y1,steps=12); pg.wait_for_timeout(700); f1=pg.evaluate("__o[__o.length-2].frequency.value"); pg.mouse.up(); pg.wait_for_timeout(200)
         pg.mouse.move(x,y0); pg.mouse.down(); pg.wait_for_timeout(200); after=pg.evaluate("__h"); pg.mouse.up(); pg.wait_for_timeout(900)
-        print(f"{'touch pad, not playing':28s} view={pg.inner_text('#view'):6s} held oscillators per touch={after-base} slid {f0:.0f}Hz -> {f1:.0f}Hz errors={errs[:2]}"); pg.close()
+        # and with Play pressed on the pad, the rings must stay silent: no timed note may start
+        n0=pg.evaluate("(window.__t||0)"); pg.click("#play"); pg.wait_for_timeout(5000); ring_notes=pg.evaluate("(window.__t||0)")-n0
+        print(f"{'touch pad, not playing':28s} view={pg.inner_text('#view'):6s} held oscillators per touch={after-base} slid {f0:.0f}Hz -> {f1:.0f}Hz ring notes while on the pad={ring_notes} errors={errs[:2]}"); pg.close()
         b.close(); srv.shutdown()

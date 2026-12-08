@@ -21,6 +21,7 @@ Every earlier version of rdr, runnable, with a screenshot taken while it plays (
 | `2026-12-08-v14-thump-bass` | 02:35 | Punchier, louder, ducking thump and a bass note under the chords |
 | `2026-12-08-tablet-mockups` | 02:38 | Two static mockups for the Legion Y700 in landscape (1280 x 800): A rows, B faders, C rows in three equal columns (Pedro's proposal), D the same anchored to the bottom (rejected), E sliders on top with transport and tabs at the bottom, F portrait with two-column sliders, and the page that draws them. Not the app |
 | `2026-12-08-v15-tablet-fullscreen` | 03:00 | Three layouts and full screen |
+| `2026-12-08-v16-touch-pad` | 03:15 | The touch pad, with the rings still playing underneath |
 | `2026-12-08-v15-layout-shots` | 03:00 | Screenshots of v15 in its three layouts (phone, tablet upright, tablet on its side) and after a tab swap; plus the v16 touch pad being played (`pad-phone.jpg`, `pad-landscape.jpg`) |
 | `2026-12-08-rebuild` | | How this archive was rebuilt: `replay.py`, the edit scripts in `patches/`, the original files in `base/`, and `shots.py` |
 

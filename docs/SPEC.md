@@ -63,7 +63,8 @@ The radar's tile can be switched to a pad. It adds no engine and no settings.
 - A finger's target is the nearest note of the scale. The sounding pitch is `target + (finger - target) * lean`, where `lean = 0.34 * e^(-t / 0.35)` and `t` is the time since the finger last moved. Moving is loose; stopping resolves.
 - A vibrato of about 12 cents at 5.2 Hz grows over the first 1.2 s of a held note. Pitch changes glide with a 45 ms time constant.
 - Up to four fingers, each one held voice, through the same effects and ducking as the melody.
-- The pad shows one line per scale note, the current chord's notes brighter and named, and lights a line whenever a ring plays that note.
+- The pad shows one line per scale note, the current chord's notes brighter and named.
+- While the pad is showing, the rings fire no notes. Chords, bass, drum and noise carry on. It is one or the other: the machine's melody, or yours.
 - It does not record, loop, or offer a choice of sound.
 
 ## 7. The screen
