@@ -2,6 +2,15 @@
 
 Newest first. One entry per session or version: what was done, decided, rejected and why, and the model that ran.
 
+## 2026-12-08 · the history, part two
+
+Model: Claude Fable 5.2. No change to the app.
+
+- **Asked by Pedro.** "Tell what's left as a story, go through the chat and push."
+- **Done.** `docs/HISTORY.md` gains Part two: after the repo, covering 01:53 to 03:25 and v12 to v17. Timeline by the minute, the crackle and the measurement, the deleted melody, the bass, six mockups in six minutes, three layouts, the merge with the portfolio chat, the touch pad, "automated or vibey", where the AI was wrong, what is still unconfirmed, and the numbers. Pedro's words are quoted as he wrote them, spelling included.
+- **Screenshots added** for v13 and v14, the two versions that had none.
+- **Not done.** `portfolio/case.toml` and `case.md` still tell the story up to the first push. Their structure is checked by the portfolio repo's own tests, which this chat cannot run; `portfolio/notes.md` points the next rewrite at Part two.
+
 ## 2026-12-08 · R16 · on the pad, the rings stop (v17)
 
 Model: Claude Fable 5.2. Player only.

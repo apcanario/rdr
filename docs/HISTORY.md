@@ -1,6 +1,6 @@
 # How rdr came to be
 
-One chat, on a phone, on the night of 8 December 2026 (Lisbon time), from a question at 00:19 to a repo at about 02:00. This file is the story of that chat, written for the case study. Every version named here is runnable in `docs/archive/`, each with a screenshot taken while it plays.
+One chat, on a phone, on the night of 8 December 2026 (Lisbon time), from a question at 00:19 to a repo at about 02:00, and on to 03:25. This file is the story of that chat, written for the case study, in two parts: how the app was designed, and what happened once it was in a repo and on a phone. Every version named here is runnable in `docs/archive/`, each with a screenshot taken while it plays.
 
 Who did what: Pedro set the direction, judged everything by ear and eye on his phone, and made every decision recorded below. Claude (model: Claude Fable 5.2, in a claude.ai Project chat) did the research, wrote the formulas and the code, tested the maths, and proposed options where asked. No other agent or model took part.
 
@@ -97,3 +97,121 @@ Two constraints came early and shaped everything after:
 - 12 versions.
 - 231 lines of engine code across three files.
 - 0 runtime dependencies.
+
+---
+
+# Part two: after the repo
+
+The same chat, the same night, from the first push at 01:53 to 03:25. Part one ended with an app that played. Part two is what happened when Pedro started living with it: he installed it, heard things, held a tablet, and had one more idea. Six more versions, v12 to v17. From here on the versions were copied out of the repo before each change, so the archive is exact.
+
+Who did what is unchanged: Pedro decided and judged by ear and eye; Claude (Fable 5.2, one chat, no agents) built, measured and recorded. One other chat touched the repo in this stretch: a Claude Opus 5.5 chat that Pedro started in parallel to write the portfolio case study.
+
+## Timeline
+
+| Time | Version | What happened |
+|---|---|---|
+| 01:53 | v12 | The repo is pushed. The site deploys and the first APK builds. |
+| 01:57 | | "Rdr is good, music with screen off fine as is. Give me the apk to install please." Two open questions closed in one line. |
+| 02:10 | | "Dont push to the repo as something is working there. When i push the drums, at least in the phone speakers, i here clipping, cracks." |
+| 02:14 | v13 | Claude measures before changing anything, softens the thump and adds a safety stage to the output. Published to the test bench only. |
+| 02:20 | | "Its playing a single note, nothing is changing." The fix had deleted the melody. |
+| 02:25 | v13 | Melody restored. A check that counts the notes is added so it cannot happen silently again. |
+| 02:30 | | Pedro asks for a thump that can be heard and a bass note under the chords. |
+| 02:35 | v14 | Punch, level, Duck, and a bass voice in the harmony engine. |
+| 02:37 | | Pedro asks for a suggestion, not a build: how should this sit on his Legion Y700, held in both hands? |
+| 02:38 to 02:44 | | Six mockups in six minutes, A to F. He rejects four of them. |
+| 02:44 | | "Yep, that's it." And: full screen, no Android status bar. |
+| 02:45 | | The hold is lifted: "be non-destructive and make sure that everything is copacetic." The portfolio chat's two commits are merged in; nothing is dropped. |
+| 03:00 | v15 | Three layouts from one page, and a full-screen APK. |
+| 03:04 | | "Okay, how crazy is this?" The touch pad. |
+| 03:15 | v16 | The pad is built, with the rings playing underneath. |
+| 03:20 | | "When i switch to pad, the idea is that the ring notes stop. Only the chord pads stay. So it's either automated or vibey." |
+| 03:24 | v17 | On the pad, the rings stop. |
+
+## The crackle, and the measurement that came first
+
+Pedro's report was two words: clipping, cracks. The obvious move was to turn things down. Instead Claude tapped the signal reaching the output in a headless browser and measured it: peak 0.78 with the drum at full, and not one sample over the limit. It was not digital clipping.
+
+That changed the diagnosis. The likely cause, never proven, was the thump itself: a near full-volume sine wave falling to 42 Hz, which a phone speaker cannot reproduce and distorts trying. So the fix was about the speaker, not the level: the thump was made quieter and softer at its onset, its resting pitch was raised to 52 Hz, and a quiet octave was added above so small speakers have something to play. The output gained a gentler compressor, a 30 Hz cut, and a soft ceiling so nothing can hard-clip whatever is turned up.
+
+## The mistake Pedro caught by ear
+
+The edit that rewrote the thump sliced away the function next to it, the one that plays melody notes. The pad droned on a single note. Claude's check passed, because it measured loudness and there was still plenty of that. It reported the fix with confidence and with numbers.
+
+Six minutes later: "Its playing a single note, nothing is changing."
+
+Two things came out of it. The numbers Claude had quoted were void, taken with no melody playing, and it said so. And the repo gained `tools/smoke.py`, which plays the app in a headless browser and counts the distinct pitches it starts. From then on every change to the page had to show about a dozen pitches and no errors before it went anywhere. The lesson is in the run guide: a check that passes is only worth what it measures.
+
+## A thump that can be heard, and a foundation
+
+Pedro offered three ways to make the drum audible, "more punchy, or if not in punchy mode, be louder, or have a bit of side chaining", and asked if any was possible. All three were small, so all three were built: Punch now reaches further and adds a click, Level goes higher, and a new Duck slider dips the music under each hit. Duck had been a proposed row since v09.
+
+The bass note was the one real addition to the maths that night after the repo: eight lines in the harmony engine. The chord's root, kept low, gliding with the same curve as the pad voices. On the pad strip it is the tall white mark. The engines went from 231 lines to 239.
+
+## Six mockups in six minutes
+
+Pedro asked for a suggestion, not a build: "Don't develop just now." What followed is the clearest example in the project of deciding by looking.
+
+- **A and B.** Radar in the middle, a column of controls under each thumb. A kept the phone's rows; B turned them into tall faders. Claude recommended A: a thumb cannot travel an 8 cm fader without shifting grip.
+- **C.** "Yeah, I like A, but the center radar is too big. I fear that the columns for me to move around the sliders are too thin." His fix: three equal columns. It solved the weakness Claude had flagged in its own recommendation.
+- **D.** He wanted everything anchored to the bottom, because "I don't want to have to move my fingers up and down to switch controls."
+- **Then he saw D.** "Nah, turns out I don't like it. Move the sliders to the top. Keep the controls on the bottom. It's more balanced as a page."
+- **E and F.** Landscape with sliders on top and controls at the bottom; portrait as the phone layout with sliders in two columns. "Yep, that's it."
+
+Four of six were thrown away, one of them his own idea, reversed a minute after he asked for it. Nothing had been built yet. All six are in the archive, with the page that draws them.
+
+## Three layouts from one page
+
+The build that followed kept the lean rule. It is one page with three arrangements chosen from the window size, not three apps. In landscape each side has its own tabs, so two layers are open at once, but every control still exists once: a card lives in one panel, and picking a tab that is open on the other side swaps the two.
+
+Full screen split in two. In the APK the status and navigation bars are hidden and tablets may rotate. On the web a page cannot hide the system bar, so the site gained a home-screen manifest that opens it full screen from an icon. The first is native code that could not be compiled in the chat; its first test was the build server, and it passed.
+
+The first landscape render came out wrong: the radar in the right column and Play above the sliders, because the phone layout's ordering rules were still applying. This time the screenshot caught it before commit.
+
+## Merging with another chat
+
+While this chat was fixing the thump, a second chat was writing the portfolio case study into the same repo. Pedro held this chat's pushes for half an hour, then lifted the hold with one instruction: be non-destructive.
+
+The two histories were merged, not rebased. The changelog kept every entry from both sides. The other chat had also corrected an error in part one of this file: Claude had written "about 100 minutes" for a span that was 77. The correction stood and is acknowledged in the changelog. Claude in turn updated the portfolio's line count for the bass note and added dated notes there for each step, so the case study's source material stayed true.
+
+## The touch pad, and the question that tested the rule
+
+At 03:04: "Okay, how crazy is this?" A toggle between the radar and a pad to slide fingers on, drawing melodies by feel, always landing on notes of the scale. And then the question that mattered: "Does this make any sense, or is it just going back to Groovebox and making it super heavyweight?"
+
+The lean rule from part one answered it. The notes already existed (the rings ask the same question of the harmony engine). The range already existed. Gliding a voice to a pitch already existed. The pad needed one switch and one held voice in the player, and no lines in the engines. Claude also drew the line in advance: it becomes Groovebox with recording or looping, a second sound, or a settings tab of its own. None of those were built.
+
+His brief for the feel: theremin-like, inside those constraints, "with a little bit of flair that still creates that little bit of dissonance that makes it interesting." It was built as a lean. A finger always aims at the nearest scale note, so it cannot rest out of key; but while it moves, the pitch drifts toward where the finger really is, up to a third of the way, and settles when the finger stops. A vibrato grows on a held note. Moving is loose and slightly sour; stopping resolves.
+
+## Automated or vibey
+
+Claude had suggested the rings keep playing under the pad, and Pedro had agreed with the whole proposal before hearing it. One listen reversed it: "When i switch to pad, the idea is that the ring notes stop. Only the chord pads stay. So it's either automated or vibey."
+
+It was one line in the player. It is also the cleanest statement of what the app is: a machine that plays itself, or an instrument you play over its chords, and a switch between the two.
+
+## Where the AI was wrong in part two
+
+- **It deleted the melody** while fixing the drum, and reported success. Caught by Pedro's ear.
+- **Its first loudness numbers were void,** measured with the melody missing. Corrected in the next message.
+- **"About 100 minutes"** in part one was 77. Caught by the other chat.
+- **The first landscape layout** had its columns in the wrong order. Caught by Claude's own screenshot.
+- **It promised a held pad note would follow the chord.** It does not, because the pad snaps to the scale. Claude said so when it delivered.
+- **It guessed the rings should play under the pad.** Wrong; reversed on first listen.
+- **It guessed at the cause of the crackle.** The measurement ruled out clipping; the speaker theory is plausible and still unproven.
+
+The pattern across both parts holds: maths and layout errors were caught by tests and screenshots, and everything about sound was caught, or is still waiting to be caught, by Pedro.
+
+## Still unconfirmed at the end of the night
+
+- Whether the crackle is gone on the phone's speakers.
+- Whether the thump now cuts through, and whether the bass is too much or too little.
+- Thumb reach on the tablet, and whether full screen behaves on a real device.
+- How the pad's lean and vibrato feel under a finger, and real multi-touch.
+
+## Numbers, part two
+
+- 92 minutes, from the first push at 01:53 to "automated or vibey" at 03:25.
+- 6 more versions, v12 to v17, each archived from the repo.
+- 239 lines of engine code. The engines grew by 8 lines in this stretch; the tablet layouts, full screen and the touch pad added none.
+- 6 mockups, 4 rejected, 0 built before approval.
+- 2 new checks, both written because of something that went wrong: one counts the notes, one measures the peak.
+- 0 runtime dependencies, still.
