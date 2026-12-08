@@ -2,6 +2,17 @@
 
 Newest first. One entry per session or version: what was done, decided, rejected and why, and the model that ran.
 
+## 2026-12-08 · the play test, run
+
+Model: Claude Sonnet 5.5 main chat (thin); one Sonnet 5.5 agent per test. No change to the app.
+
+- **Asked by Pedro:** run `docs/TEST.md` as written.
+- **Done.** T1 to T5 and the summary, all under `docs/tests/` (scripts in `tools/tests/`). The summary agent could not write its file (subagents may not write report files); the main chat wrote `summary.md` from the agent's returned text.
+- **Found, desktop headless Chrome.** Audio thread 9.1% of a core stopped, 12.8% at defaults, 31.8% with everything on; drum 0.6 is the largest single cost. No late notes in 120 s of jam (0 of 1,454 clean, 0 of 1,436 frozen). No sample above 0.9 (peak 0.892). Moving Drive clicks (16 in a sweep, jump 0.283; `apply()` swaps the shaper curve); hSpan and loop one click each. 82 clicks outside control moves in the clean jam, 71 frozen, cause per move not found.
+- **Not found.** The cause of the crackle on the phone. Nothing here can hear the phone or time its audio thread; cost stays the lead suspect, unconfirmed. `tools/tests/` T5 left the 8-step listening script in `docs/tests/phone.md` for Pedro. `AudioContext.playbackStats` exists in headless Chromium 158; not added to the app.
+- **Rejected.** Fixing anything or adding rows: no row asks for it.
+- **Row TEST closed.**
+
 ## 2026-12-08 · the play test, planned
 
 Model: Claude Fable 5.2. No change to the app.
