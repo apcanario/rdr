@@ -40,6 +40,13 @@ Model: Claude Fable 5.2. Player only; the engines are untouched. Held locally at
 - **Measured after, with the melody playing.** Peaks 0.54 at the defaults, 0.73 with the drum at 100%, 0.78 on its own effects, 0.82 in the heaviest case (drum, pad and drive all up). Nothing over 1.0. Smoke: 12 distinct pitches in 12 s, no errors, in all four wake-lock cases.
 - **Not checked.** Whether the crackle is gone. That needs Pedro's phone. The defaults are slightly louder than v12 (0.54 against 0.42).
 - **Archived.** v12 as `docs/archive/2026-12-08-v12-repo/` before the change.
+## 2026-12-08 · the portfolio case study
+
+Model: Claude Opus 5.5, one claude.ai chat in the Learning Project, no agents. Run from `docs/CASE-PROMPT.md` of apcanario/portfolio on Pedro's word ("Add rdr as a new project to the Portfolio"). No change to the app.
+
+- **Done.** `portfolio/`: case.toml (four stats, eleven timeline points, nine decisions: six held, three need work, three key), case.md, notes.md, five diagrams (screens, the lean rule, the chord switch, the system, the loop) and eight shots (the four store screenshots and v01, v02, v04, v09 from the archive, at 720 px). The system diagram was redrawn forward-only and the loop's last role renamed Deploy after the portfolio's tests failed on routing and on a name too long for the brief. `docs/RUN.md` gains the portfolio line at step 6. `tools/build.mjs` copies named files only, so `portfolio/` never reaches `dist/` or the APK.
+- **Corrected.** `docs/HISTORY.md`, Numbers: "about 100 minutes" from 00:19 to 01:36 is 77 minutes, and the restyle came at 01:37, not "about 20 more". The case uses 77.
+- **Not done.** The opening passage (`why`) is pending: Pedro writes it in the portfolio's `docs/NARRATIVE.md`.
 
 ## 2026-12-08 · after R0 · two decisions
 

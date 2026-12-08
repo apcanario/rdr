@@ -93,7 +93,7 @@ Two constraints came early and shaped everything after:
 
 ## Numbers
 
-- About 100 minutes from first question to "this is it" (00:19 to 01:36), and about 20 more to a restyled app.
+- 77 minutes from first question to "this is it" (00:19 to 01:36). The restyle followed at 01:37, and the repo was pushed at 01:53.
 - 12 versions.
 - 231 lines of engine code across three files.
 - 0 runtime dependencies.
