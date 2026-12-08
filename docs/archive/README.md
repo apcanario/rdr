@@ -18,6 +18,7 @@ Every earlier version of rdr, runnable, with a screenshot taken while it plays (
 | `2026-12-08-v11-full-width-radar` | 01:39 | Radar tile spans the width. Last version of the design chat |
 | `2026-12-08-v12-repo` | 01:53 | First version in the repo: bundled font, safe areas, wake lock. Screenshot is the store shot |
 | `2026-12-08-v13-thump-fix` | 02:25 | Softer thump and a safer output stage. Never deployed; no screenshot, the screen is as v12 |
+| `2026-12-08-v14-thump-bass` | 02:35 | Punchier, louder, ducking thump and a bass note under the chords |
 | `2026-12-08-tablet-mockups` | 02:38 | Two static mockups for the Legion Y700 in landscape (1280 x 800): A rows, B faders, C rows in three equal columns (Pedro's proposal), D the same anchored to the bottom (rejected), E sliders on top with transport and tabs at the bottom, F portrait with two-column sliders, and the page that draws them. Not the app |
 | `2026-12-08-rebuild` | | How this archive was rebuilt: `replay.py`, the edit scripts in `patches/`, the original files in `base/`, and `shots.py` |
 

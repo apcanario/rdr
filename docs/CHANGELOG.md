@@ -2,6 +2,16 @@
 
 Newest first. One entry per session or version: what was done, decided, rejected and why, and the model that ran.
 
+## 2026-12-08 · merge and push of the held work
+
+Model: Claude Fable 5.2. No change to the app beyond R12 and R13 below.
+
+- **Pedro lifted the hold** ("the repo is already available... be non-destructive"). The remote had two commits from the portfolio case-study chat. Merged, not rebased; nothing dropped. The changelog keeps every entry from both sides; `docs/RUN.md` keeps the smoke step and the portfolio line.
+- **Portfolio kept true.** `portfolio/case.toml`: the engine-lines stat goes from 231 to 239 (the bass note added 8 lines to `harmony.js`). `portfolio/notes.md` gains four dated lines: the crackle, the deleted voice Pedro caught by ear, the bass and duck, and the tablet mockups.
+- **Acknowledged.** The portfolio chat corrected my "about 100 minutes" in `docs/HISTORY.md` to 77. It was right.
+- **Checked before pushing.** `npm test`, `tools/smoke.py` (12 pitches, no errors, four cases) and `tools/peak.py` (nothing over 1.0) on the merged tree.
+- **Archived.** v14 as `docs/archive/2026-12-08-v14-thump-bass/`.
+
 ## 2026-12-08 · tablet layout, mockups only
 
 Model: Claude Fable 5.2. No change to the app. Held locally.
