@@ -2,6 +2,15 @@
 
 Newest first. One entry per session or version: what was done, decided, rejected and why, and the model that ran.
 
+## 2026-12-08 · backlog: cut to two rows
+
+Model: Claude Fable 5.2. No change to the app.
+
+- **Asked by Pedro.** Given the list of what each remaining row delivers: "I didn't ask for r4 throught to r11 and p2. Delete."
+- **Done.** Deleted R4 (save and recall), R5 (per-bar transpose control), R6 (sounds pass against the friend's app), R7 (asymmetric range), R8 (tab labels as icons), R10 (Play Store release), R11 (echo timed to the free drum) and P2 (share the friend's app). Vetoed, not done.
+- **Left.** R1 (split the player) and R3 (tape wobble and Tone auto-sweep), proposed. Nothing waits on Pedro.
+- **Still in the repo.** The store kit under `store/` and the per-bar transpose in `engine.js` are untouched; only the rows are gone.
+
 ## 2026-12-08 · backlog: the five checks deleted
 
 Model: Claude Fable 5.2. No change to the app.

@@ -4,9 +4,7 @@ Nothing is worked that is not a row here, and no done row stays in the queue. Pe
 
 ## For Pedro
 
-| Row | What |
-|---|---|
-| P2 | Share the friend's app whose sounds are the reference. R6 waits on it. |
+Nothing.
 
 ## Queue
 
@@ -18,13 +16,6 @@ Empty. The rows below are proposed; the first one not vetoed is next.
 |---|---|---|
 | R1 | Split the player out of `index.html` into `clock.js`, `sound.js` and `screen.js`, with the two-message sound interface from the spec. No change in behaviour. | The engines are modular; the player is one 200-line script. Sounds and screen cannot be worked on separately yet. |
 | R3 | Two more effects on the one-slider rule: tape wobble and an auto-sweep of Tone. | Offered at v08; the two that suit slow music best. |
-| R4 | Save and recall: the whole piece is a small settings object and a seed. Keep the last state, and a handful of named slots. | Settings reset every time the app opens. |
-| R5 | A control for per-bar transpose (the engine already supports it), so a second bar can answer a fifth up. | In the engine since v01, never exposed. |
-| R6 | Sounds pass, against the friend's app. Stays inside the small-library rule. | Blocked on P2. |
-| R7 | Asymmetric range: more reach above the centre than below, or the reverse. | Asked for at v07; Centre and Gap cover most of it. |
-| R8 | Tab labels as icons. | Five tabs is the limit on a phone. Short names (MEL, HAR, SND, FX, DRM) are already used on a tablet on its side. |
-| R10 | Play Store release: private signing key, AAB, privacy policy page, tablet screenshots (the layouts exist since R14), content rating. | The store kit is ready; the release build is not. |
-| R11 | In free drum tempo with Effects on "song", time the echo to the drum, or bypass it. | Known limit from v09. |
 
 ## Carried
 
