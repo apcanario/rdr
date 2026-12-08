@@ -54,9 +54,9 @@ Run: `npm run build`, then `PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers python3 to
 | 1 | 1 | 1 | 0.6 | 1 | 0.890 | 24.80% | 0.00% | 0.00% |
 
 Findings
-- Over 5% of samples above 0.6 in 25 of 48 rows: 21 of the 24 rows with drive 0.6 (all but 3 with fx 0.5), and 4 of the 24 with drive 0 (pad 0.5/bass 1/fx 1/drum 1 22.4%; pad 1/bass 1/fx 1/drum 0 13.2%; pad 1/bass 1/fx 0.5/drum 0 7.8%; pad 1/bass 1/fx 1/drum 1 5.3%).
+- Over 5% of samples above 0.6 in 25 of 48 rows: 21 of the 24 rows with drive 0.6 (the 3 under: pad 1 with fx 0.5 and drum 0/1 at bass 0.5, drum 0 at bass 1), and 4 of the 24 with drive 0 (pad 0.5/bass 1/fx 1/drum 1 22.4%; pad 1/bass 1/fx 1/drum 0 13.2%; pad 1/bass 1/fx 0.5/drum 0 7.8%; pad 1/bass 1/fx 1/drum 1 5.3%).
 - Highest shares: pad 1, bass 1, fx 1, drive 0.6 with drum 1 (24.8%) and drum 0 (23.6%); drive 0.6, fx 0 with bass 1 is 21.9 to 22.9% at either pad level.
 - No sample above 0.9 or above 1.0 in any row; highest peak 0.892 (the ceiling stops at 0.9).
-- Drive 0, fx 0 and fx 0.5 rows (without pad 1/bass 1/fx 0.5/drum 0) stay under 5%; bass 1 is in 15 of the 25 flagged rows, bass 0.5 in 10.
+- Drive 0 rows not flagged stay at or under 4.6%; drive 0.6 alone (fx 0) puts 13.9 to 22.9% above 0.6, so drive is the main push, fx 1 with bass 1 second.
 
 Not measured: sample rate was assumed 48 kHz only for the seconds printed in the json; shares are of samples recorded (about 11 s, the first block after the worklet loads is missed). Signal before the ceiling not recorded, so how far the pre-ceiling mix goes beyond 0.9 is not known. One run per row, so no spread; the reverb noise and the random start differ per page. Other sliders (tone, noise, punch, duck) not varied.
