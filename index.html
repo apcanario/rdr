@@ -148,7 +148,7 @@ function initAudio(){
   const comp=ac.createDynamicsCompressor(),sub=ac.createBiquadFilter();comp.threshold.value=-14;comp.knee.value=8;comp.ratio.value=4;comp.attack.value=0.012;comp.release.value=0.22;
   sub.type='highpass';sub.frequency.value=30;sub.Q.value=0.5;comp.connect(sub);
   // make-up gain, then a soft ceiling: straight up to 0.6, bending to a stop just under 1, so nothing can hard-clip
-  const post=G(1.5),ceil=ac.createWaveShaper(),cc=new Float32Array(2049);for(let i=0;i<2049;i++){const x=(i/1024-1)*2,a=Math.abs(x);cc[i]=Math.sign(x)*(a<0.6?a:0.6+0.38*Math.tanh((a-0.6)/0.38));}
+  const post=G(1),ceil=ac.createWaveShaper(),cc=new Float32Array(2049);for(let i=0;i<2049;i++){const x=(i/1024-1)*2,a=Math.abs(x);cc[i]=Math.sign(x)*(a<0.6?a:0.6+0.38*Math.tanh((a-0.6)/0.38));}
   // the curve spans inputs -2..2, so halve on the way in
   const half=G(0.5);ceil.curve=cc;ceil.oversample='2x';sub.connect(post);post.connect(half);half.connect(ceil);ceil.connect(ac.destination);
   out=G(0.9);                                                   // every voice and the pad arrive here
@@ -205,6 +205,16 @@ function thump(ev,when){
   o.start(when);o2.start(when);o.stop(when+P.dLen+0.05);o2.stop(when+P.dLen+0.05);o.onended=()=>g1.disconnect();
   thumps.push(when);
 }
+function voice(ev,when){
+  if(voices>40)return;
+  const f=hz(ev.note),o1=ac.createOscillator(),o2=ac.createOscillator(),g2=ac.createGain(),lp=ac.createBiquadFilter(),env=ac.createGain();
+  o1.type='triangle';o1.frequency.value=f;o2.frequency.value=f*2.003;g2.gain.value=0.2;lp.type='lowpass';lp.frequency.value=2200;
+  env.gain.setValueAtTime(0.0001,when);env.gain.exponentialRampToValueAtTime(0.14*ev.velocity,when+0.04);env.gain.exponentialRampToValueAtTime(0.0001,when+P.len);
+  o1.connect(lp);o2.connect(g2);g2.connect(lp);lp.connect(env);env.connect(out);
+  o1.start(when);o2.start(when);o1.stop(when+P.len+0.05);o2.stop(when+P.len+0.05);
+  voices++;o1.onended=()=>{voices--;env.disconnect();};
+  flashes.push({ring:ev.ring,dot:ev.dot,at:when,turn:ev.turn});
+}
 // The only place the engines are called: ask for the next slice of turns, convert to seconds.
 function tick(){
   const end=ac.currentTime+0.12,dt=end-tS;if(dt<=0)return;
@@ -219,9 +229,9 @@ function tick(){
 }
 function start(){if(!ac)initAudio();const p=ac.resume&&ac.resume();if(p&&p.catch)p.catch(()=>{});
   tS=ac.currentTime+0.05;padNow(T).forEach((p,k)=>{pads[k].frequency.cancelScheduledValues(tS);pads[k].frequency.setValueAtTime(hz(p),tS);});padGain.gain.setTargetAtTime(P.pad*0.3,tS,0.5);
-  if(navigator.wakeLock)navigator.wakeLock.request('screen').then(l=>{wake=l}).catch(()=>{});   // keep the screen on while it plays, where the browser allows
+  try{const q=navigator.wakeLock&&navigator.wakeLock.request('screen');if(q&&q.then)q.then(l=>{wake=l}).catch(()=>{});}catch(e){}   // keep the screen on while it plays, where the browser allows
   playing=true;applyFx();timer=setInterval(tick,25);$('play').textContent='Stop';requestAnimationFrame(frame);}
-function stop(){playing=false;clearInterval(timer);if(wake){wake.release().catch(()=>{});wake=null;}padGain.gain.setTargetAtTime(0,ac.currentTime,0.15);applyFx();$('play').textContent='Play';draw();}
+function stop(){playing=false;clearInterval(timer);if(wake){try{wake.release().catch(()=>{});}catch(e){}wake=null;}padGain.gain.setTargetAtTime(0,ac.currentTime,0.15);applyFx();$('play').textContent='Play';draw();}
 $('play').onclick=()=>{try{playing?stop():start()}catch(e){$('play').textContent='Audio blocked'}};
 $('reset').onclick=()=>{P=fresh();scaleKey='minor';progKey='i · VI · III · VII';T=0;D=0;manual=null;sync();};
 $('dice').onclick=()=>{P.seed=1+Math.floor(Math.random()*9999);draw();};

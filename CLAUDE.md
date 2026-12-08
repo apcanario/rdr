@@ -15,6 +15,7 @@ Plain JavaScript modules and the Web Audio API. No framework, no runtime depende
 - `npm run serve` serves the repo root on port 8080.
 - `npm run build` copies the app into `dist/`.
 - `npm run build:android` builds, then syncs `dist/` into `android/`. Needs `npm ci` first.
+- `python3 tools/smoke.py dist` plays the built app in headless Chrome and counts the notes and errors. It must pass after any change to `index.html`. `python3 tools/peak.py dist` measures the output peak; nothing may go over 1.0.
 - `python3 tools/make_icon.py` redraws the icon set and the store graphics. `python3 tools/make_store.py` retakes the store screenshots (after a build).
 
 ## Rules
