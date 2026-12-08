@@ -2,6 +2,13 @@
 
 Newest first. One entry per session or version: what was done, decided, rejected and why, and the model that ran.
 
+## 2026-12-08 · the history, part four
+
+Model: Claude Fable 5.2. No change to the app.
+
+- **Asked by Pedro.** Changelog and history updated, "especially for this lean process adoption and test, because that'll be important for the portfolio".
+- **Done.** `docs/HISTORY.md` gains Part four: the crackle on earphones, the backlog cut from 15 rows to none, the process he did not ask for, the lean process as now written, its first test, where the AI was wrong, what is unconfirmed, the numbers. One line in `portfolio/notes.md` pointing at it.
+
 ## 2026-12-08 · R1 and R3 · the split and two effects (v20, v21); a leaner run guide
 
 Model: Claude Fable 5.2.

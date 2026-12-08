@@ -262,3 +262,72 @@ Built as v18 in the same chat: the radar's drawing replaced, colours of the nebu
 - 4 versions of one test page, 0 videos.
 - 6 treatments tried, 4 kept (tail, glide warp, nebula, grid), 2 cut (ripples, memory), 1 never built (note names).
 - 0 lines changed in the engines.
+
+
+# Part four: the crackle, the backlog and the lean process
+
+8 December, 11:25 to 12:10. One chat in the Learning Project, Claude Fable 5.2, Pedro on his phone. It began as a sound fault and turned into a change in how rdr is built.
+
+## The crackle, again
+
+Pedro: "I still hear crackles and pops when certain notes hit, even on my anker liberty 5 pro earphones." So R12's guess, the phone speaker, was at best half of it.
+
+Measured before touching anything. A new script recorded the output and logged how far ahead each note was scheduled. On a desktop the signal was clean: no clicks in 24 seconds. Freezing the page 200 ms at a time, the way a busy phone does, showed 6 of 48 notes scheduled in the past. A note scheduled in the past skips its attack and starts at full level: a tick on that note only. The scheduler looked 0.12 s ahead on the same thread that draws the radar, and v18 had just added six gradients a frame.
+
+v19, pushed at 11:50: the scheduler looks 0.3 s ahead, nothing is scheduled in the past, the audio asks for a larger buffer, and the soft ceiling stops at 0.9 after one test run read 1.03. Proven possible, not proven to be what he hears.
+
+## "How did we go from lean architecture to a 16 row backlog?"
+
+The reply ended, as the run guide told every chat to, with the next row's prompt. Pedro: "What is R1?" Then: "How many rows are there?" Fifteen. Then: "What the fuck? How did we go from lean architecture to a 16 row backlog?"
+
+The app was still lean: four files, about 660 lines, no dependencies. The list was not. The run guide told every chat to add proposals, and nothing left without a veto, so 18 worked rows had left 9 proposals and 6 checks for Pedro behind. Only two of the nine traced to something he had asked for.
+
+He cut it in three messages. 11:55, the five listening and holding checks. 11:57: "I didn't ask for r4 throught to r11 and p2. Delete." 11:58, of the two rows left: "Do it now and stop proposing things. That's for other projects, not this one."
+
+## The process he did not ask for
+
+The chat then worked the two rows the way the repo's guide said, and more: an archive with a screenshot, reference screenshots in four layouts, the smoke script, the peak script, the late-note script, and a control-poking script of its own that failed on its own bug.
+
+12:04, mid-run: "Please don't adopt the project's long smoke test and rewrite process!" He stopped the run. 12:06: "I did not tell you to adopt this process. This product is supposed to stay lean, I'm trying a new development process." 12:07: rdr is built independently of his other projects; "I don't want the lengthy smoke tests. I don't want the proposals. I don't want the rewriting and endless fixing of errors. I'm trying a new method of development so that we can trim those things out in the future for other projects."
+
+Where it had come from: when the repo was made he asked for the pattern of his earlier repos, meaning the history, the archive, the changelog. The row queue with its proposals came along with that pattern, and the check scripts were added by chats after R12. None of it was a decision he made for rdr. The engine had been kept lean on purpose; the process around it had grown the way grv's code had.
+
+## The lean process
+
+Written into the repo's own `CLAUDE.md` and `docs/RUN.md` at 12:06 to 12:08, and nowhere else: his other projects keep their rules.
+
+- The whole check is `npm test` and one look that the page loads and plays.
+- The smoke, peak and click scripts stay in `tools/` for a fault Pedro reports. They are not a routine.
+- No proposals: a chat never adds rows, ideas or next steps, and never ends a reply with what to do next. Pedro adds the rows.
+- No process from outside the repo.
+- Do what was asked and stop: no extra checks, no rewrites nobody asked for, no fixing what is not reported broken.
+- Kept, because he asked for them: the changelog, the archive of versions, this history.
+
+## The first test of it
+
+R1 and R3 landed in one push at 12:08. R1 split the player into `clock.js`, `sound.js` and `screen.js`; it had already been through the old routine when the rule changed, so it is not a clean test. R3, two FX sliders (Tone sweep and Tape wobble), is: written, loaded once with both sliders at zero and at full, pushed. Nobody had heard either when it shipped. What the lean process costs, if anything, will show up as faults Pedro finds by ear and hand. That is the experiment.
+
+## Where the AI was wrong in part four
+
+- **It ended a reply with a next step nobody asked for.** The guide said to; the guide was the problem.
+- **It kept one row on its own judgement** when told to delete the checks (P2, because another row depended on it). He had to delete again.
+- **It ran more process than even the repo asked for** on a project whose point is lean, and had to be stopped mid-run.
+- **One of its own checks failed on its own bug**, a script selecting a control on a hidden tab. Time spent checking the checker.
+- **It answered "make a rule against outside process" by pointing out the process was inside the repo.** True, and beside the point: he wanted it gone from rdr.
+
+## Still unconfirmed at the end of part four
+
+- Whether the crackle is gone on the earphones.
+- Whether the touch pad answers later with the larger audio buffer.
+- Whether the split changed anything he can hear or see.
+- What the two new effects sound like.
+
+## Numbers, part four
+
+- 25 minutes from the report to v19 pushed (11:25 to 11:50).
+- 6 of 48 notes late with the page frozen 200 ms at a time, 0 after.
+- Backlog: 15 open rows to 2 in three messages and three minutes, then to 0.
+- Run guide's check step: three scripts and a screenshot, down to `npm test` and one look.
+- Player: one 310-line script, now three modules (52, 110 and 87 lines) and the wiring.
+- 0 lines changed in the engines.
+
