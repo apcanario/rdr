@@ -1,17 +1,15 @@
 {
   "kind": "system",
-  "caption": "Three pure engines and one player. The engines never see each other; the player passes one engine's answer to another.",
+  "caption": "Three pure engines and one player. The engines never call each other; the player hands the chord from harmony.js to the melody engine.",
   "source": "docs/SPEC.md §2 to §6 and README.md, 8 Dec 2026",
   "lanes": [
-    {"name": "Engines", "nodes": [{"id": "eng", "label": "engine.js: melody notes"}, {"id": "har", "label": "harmony.js: pad voices, chord per ring"}, {"id": "pul", "label": "pulse.js: drum hits"}]},
-    {"name": "Player", "nodes": [{"id": "clk", "label": "clock, every 25 ms, in turns"}, {"id": "mem", "label": "glide memory for hand changes"}]},
-    {"name": "Out", "nodes": [{"id": "snd", "label": "test-tone synths and effects"}, {"id": "scr", "label": "radar and controls"}]}
+    {"name": "Player", "nodes": [{"id": "clk", "label": "clock, in turns"}]},
+    {"name": "Engines", "nodes": [{"id": "eng", "label": "engine.js: melody"}, {"id": "har", "label": "harmony.js: chords"}, {"id": "pul", "label": "pulse.js: drum"}]},
+    {"name": "Out", "nodes": [{"id": "snd", "label": "sound"}, {"id": "scr", "label": "screen"}]}
   ],
   "edges": [
-    {"from": "clk", "to": "eng", "label": "a slice of time"}, {"from": "clk", "to": "har"}, {"from": "clk", "to": "pul"},
-    {"from": "har", "to": "eng", "label": "allowed notes, via the player"},
-    {"from": "mem", "to": "har"},
+    {"from": "clk", "to": "eng"}, {"from": "clk", "to": "har"}, {"from": "clk", "to": "pul"},
     {"from": "eng", "to": "snd"}, {"from": "har", "to": "snd"}, {"from": "pul", "to": "snd"},
-    {"from": "eng", "to": "scr"}
+    {"from": "eng", "to": "scr"}, {"from": "har", "to": "scr"}
   ]
 }

@@ -6,6 +6,6 @@
     {"who": "Me", "job": "The brief, every call, the listening on my phone"},
     {"who": "Chat", "job": "One row: archives the version, changes the app, keeps the records"},
     {"who": "npm test", "job": "Proves the maths: timing, chords, glides; never the sound"},
-    {"who": "Workflows", "job": "A push deploys the site and builds the APK"}
+    {"who": "Deploy", "job": "A push publishes the site and builds the APK"}
   ]
 }
