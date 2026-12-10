@@ -8,7 +8,7 @@
 //            off_k = stagger * glide * rank_k / 7; glide is shortened so glide * (1 + stagger) fits inside the stage
 //   order    rank_k: together, low to high, high to low, largest leap first, largest leap last, random (from the seed)
 //   bass     the lowest pitch class of the stage, in the octave nearest `bass`, on voice 0's curve
-//   pool     the stage's pitch classes for the rings; the old stage's until the change is halfway
+//   pool     the stage's pitch classes for the rings; ring i of N reads the old stage's until the change is i/N through (halfway with no ring)
 
 export const ORDERS = ['together', 'low to high', 'high to low', 'largest leap first', 'largest leap last', 'random'];
 
@@ -108,9 +108,11 @@ export function bassAt(b, T) {
   return a + (at(c.to) - a) * shape(c, T, 0);
 }
 
-// The pitch classes the rings read at turn T: the old stage's until the change is halfway.
-export function poolAt(b, T) {
+// The pitch classes ring `ring` of `rings` reads at turn T: the old stage's until the change is ring/rings of the way through,
+// so low rings switch first and the top ring last, as on the radar. With no ring given: the old stage's until the change is halfway.
+export function poolAt(b, T, ring, rings) {
   const n = Math.floor(T / b.stageLaps);
   if (n < 0) return pcs(b, -1);
-  return T - n * b.stageLaps < glideLaps(b) * (1 + lag(b)) / 2 ? pcs(b, n - 1) : pcs(b, n);
+  const span = glideLaps(b) * (1 + lag(b)), at = rings ? ring / Math.max(1, rings) : 0.5;
+  return (span > 0 ? (T - n * b.stageLaps) / span : 1) < at ? pcs(b, n - 1) : pcs(b, n);
 }

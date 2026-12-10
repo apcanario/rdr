@@ -41,7 +41,7 @@ export function bloomHit(px,py){const b=bp(),G=bloomGeo(b,turnNow()),t=G.T(px),n
 function drawBloom(now,Tn){
   const b=bp(),L=b.stageLaps,n=Math.floor(Tn/L),lag=b.order==='together'?0:b.stagger,gl=B.glideLaps(b)*(1+lag),
     x=gl>0?Math.min(1,Math.max(0,(Tn-n*L)/gl)):1,ge=x*x*(3-2*x),{span,x0,X,Y}=bloomGeo(b,Tn),sel=C.sel,len=stagesOf(b);
-  C.thumps=C.thumps.filter(t=>now-t<0.45);
+  C.flashes=[];C.thumps=C.thumps.filter(t=>now-t<0.45);   // the rings are heard here, not drawn
   nebula([[B.pcs(b,n-1),1-ge,n-1],[B.pcs(b,n),ge,n]],now*0.7);
   lattice();
   // the selected stage: a 4% tint wherever it comes round

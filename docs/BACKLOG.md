@@ -10,7 +10,6 @@ Nothing.
 
 | Row | What |
 |---|---|
-| B4 | Bloom side: colour. Rings over the stages, cents per voice. |
 | B5 | Saw: a separate module with an on/off switch. |
 | B6 | Bloom side: close and ship. One push to main, one APK. |
 

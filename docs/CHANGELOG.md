@@ -2,6 +2,14 @@
 
 Newest first. One entry per session or version: what was done, decided, rejected and why, and the model that ran.
 
+## 2026-12-10 · B4 · bloom side: colour
+
+Model: Claude Opus 5.5 (agent). On branch `bloom-side`.
+
+- **Done.** Rings over it: a switch in the Bloom tab's Start row (as in mockup 2). With it on, the melody rings play on the bloom side and read the stage's pitch classes. `bloom.js` `poolAt(b, T, ring, rings)`: ring i of N reads the old stage until the change (glide × (1 + stagger)) is i/N through, so low rings switch first, as `harmony.js` does on the radar; with no ring given it is still halfway, for the colour clouds. A hand change on the bloom side switches the rings low to high as on the radar. The Melody tab is unchanged. The bloom canvas forgets ring hits (they are heard there, not drawn). Fine: a slider under the editor buttons, -50 to +50 cents, for the selected voice in the selected stage. It is always shown and greyed out until a voice is selected, so the panel keeps its height. Test added: rings switch low to high on every change of every progression. README updated.
+- **Decided.** Cents belong to one voice in one stage, written into the stage's pitch (61.75 is D4 at -25), so a third can be pure in one chord and not in the next, and Mine keeps them with no new field. A pitch is its nearest half step plus the cents; 62.5 counts as D4 at +50. − ½ and + ½ keep the cents. Fine edits glide while it plays and make a Mine copy of a built-in progression, like any edit. Rings over it is off by default and off after Reset; switching it is not a glide. The rings read whole pitch classes, so cents do not move the melody.
+- **Not checked.** How any of it sounds. The phone itself. Checked: `npm test`; the built page in headless Chrome plays on the radar side and on the bloom side, with the rings silent, then playing with Rings over it; a voice selected, Fine moved, a half step after it, the panel height unchanged, without an error.
+
 ## 2026-12-10 · B3 · bloom side: make
 
 Model: Claude Opus 5.5 (agent). On branch `bloom-side`.

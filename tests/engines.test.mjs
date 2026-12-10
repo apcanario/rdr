@@ -58,7 +58,9 @@ import * as B from '../bloom.js';
     for (let n = 0; n < L; n++) { const s = B.stage(b, n), bb = B.bassAt(b, n * 4 + 3.99);
       ok(pc(bb) === pc(Math.min(...s)) && Math.abs(bb - b.bass) <= 6, pr.name + ': bass is the lowest pitch class, near the bass pitch');
       const half = n * 4 + B.glideLaps(b) * 1.6 / 2;
-      ok(B.poolAt(b, half - 0.01).join() === B.pcs(b, n - 1).join() && B.poolAt(b, half + 0.01).join() === B.pcs(b, n).join(), pr.name + ': pool switches halfway'); }
+      ok(B.poolAt(b, half - 0.01).join() === B.pcs(b, n - 1).join() && B.poolAt(b, half + 0.01).join() === B.pcs(b, n).join(), pr.name + ': pool switches halfway');
+      const span = B.glideLaps(b) * 1.6, at = (i) => n * 4 + span * i / 5;
+      ok([0, 1, 2, 3, 4].every((i) => (i === 0 || B.poolAt(b, at(i) - 0.01, i, 5).join() === B.pcs(b, n - 1).join()) && B.poolAt(b, at(i) + 0.01, i, 5).join() === B.pcs(b, n).join()), pr.name + ': rings switch low to high'); }
     const u = B.voicesAt(b, -0.5); ok(Math.max(...u) - Math.min(...u) <= 0.5, pr.name + ': unison start');
     ok(B.voicesAt({ ...b, unison: false }, -0.5).join() === pr.stages[0].join(), pr.name + ': unison off starts on stage 1'); });
   const b = { ...B.DEFAULTS, progression: 1 }, offs = (order, n) => B.change({ ...b, order }, n).offs;

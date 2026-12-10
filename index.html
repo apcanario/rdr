@@ -33,7 +33,7 @@ canvas{display:block;width:100%;border:1px solid var(--rule);touch-action:none}
 button,select{font:400 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);background:transparent;border:1px solid var(--rule);min-height:44px;padding:0 8px;min-width:0;flex:1;cursor:pointer}
 select{color:var(--tx);text-transform:none;letter-spacing:0;appearance:none;-webkit-appearance:none;padding:0 10px;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='6'%3E%3Cpath d='M0 0h9L4.5 6z' fill='%238d8d99'/%3E%3C/svg%3E") no-repeat right 10px center}
 button.on,.tabs button[aria-selected=true],#play{color:var(--c);border-color:var(--c);background:color-mix(in srgb,var(--c) 5%,var(--bg))}
-button:disabled{opacity:.35;cursor:default}
+button:disabled,input:disabled{opacity:.35;cursor:default}
 button:active{background:color-mix(in srgb,var(--c) 10%,var(--bg))}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:1px solid var(--tx);outline-offset:2px}
 #play{flex:2;font-weight:700}
@@ -154,16 +154,18 @@ for(const [k,label,min,max,step,fmt,tab,glides,head,show] of DEF){
     if(C.playing)S.level(k,C.P);S.apply(C.P,C.playing);draw();});
   r.append(l,i,o);grp[tab].append(r);ui[k]=[i,o,fmt,r,show,hd];
 }
-// The rest of the Bloom tab: the order the voices leave in, and the unison start.
+// The rest of the Bloom tab: the order the voices leave in, the unison start, and the melody rings over the stages.
 {const row=document.createElement('div');row.className='row';const o=document.createElement('select');o.id='border';o.setAttribute('aria-label','Order');row.append(o);grp.bloom.append(row);
  const g2=document.createElement('div');g2.className='grp';const hd=document.createElement('div');hd.className='sub';hd.textContent='Start';
- const r2=document.createElement('div');r2.className='row';const u=document.createElement('button');u.id='unison';u.textContent='Unison start';r2.append(u);g2.append(hd,r2);$('t_bloom').append(g2);}
+ const r2=document.createElement('div');r2.className='row';const u=document.createElement('button');u.id='unison';u.textContent='Unison start';const ro=document.createElement('button');ro.id='rover';ro.textContent='Rings over it';r2.append(u,ro);g2.append(hd,r2);$('t_bloom').append(g2);}
 // The editor: the stage and voice picked on the canvas, a half step down or up, copy, add and delete a stage.
-// With a voice picked the steps move that voice; with none they move the whole stage.
+// With a voice picked the steps move that voice; with none they move the whole stage. Fine sets the picked voice's cents in that stage.
 {const g3=document.createElement('div');g3.className='grp';const hd=document.createElement('div');hd.className='sub';hd.id='bsel';
  const r3=document.createElement('div');r3.className='row';
  for(const [id,t,l] of [['bdn','− ½','Down a half step'],['bup','+ ½','Up a half step'],['bcopy','Copy','Copy stage'],['badd','Add','Add stage'],['bdel','Del','Delete stage']]){const b=document.createElement('button');b.id=id;b.textContent=t;b.setAttribute('aria-label',l);r3.append(b);}
- g3.append(hd,r3);$('t_bloom').insertBefore(g3,$('t_bloom').children[1]);}
+ const fr=document.createElement('div');fr.className='sl';const fl=document.createElement('label');fl.textContent='Fine';fl.htmlFor='s_fine';
+ const fi=document.createElement('input');Object.assign(fi,{type:'range',id:'s_fine',min:-50,max:50,step:1});const fo=document.createElement('output');fo.id='o_fine';fr.append(fl,fi,fo);
+ g3.append(hd,r3,fr);$('t_bloom').insertBefore(g3,$('t_bloom').children[1]);}
 // "Mine": edited progressions, kept on the phone. If storage fails they live until the app closes.
 // The six built-in ones are never changed: editing one makes a copy, and the copy is what plays.
 const MAXST=12,NB=B.PROGRESSIONS.length;
@@ -172,17 +174,21 @@ try{const m=JSON.parse(localStorage.getItem('rdr.mine')||'[]');if(Array.isArray(
 const keep=()=>{try{localStorage.setItem('rdr.mine',JSON.stringify(C.mine));}catch(e){}};
 function fillB(){const s=$('bprog');s.textContent='';opts(s,B.PROGRESSIONS.map(p=>p.name+' · '+p.key),B.PROGRESSIONS.map((_,n)=>n));
   if(C.mine.length){const og=document.createElement('optgroup');og.label='Mine';C.mine.forEach((p,i)=>{const o=document.createElement('option');o.textContent='Mine · '+p.name+' · '+p.key;o.value=NB+i;og.append(o);});s.append(og);}}
-function edit(fn){const P=C.P;if(!C.sel)return;buzz(10);
+function edit(fn,quiet){const P=C.P;if(!C.sel)return;if(!quiet)buzz(10);
   hand(()=>{if(P.bProg<NB){const o=B.PROGRESSIONS[P.bProg],n=C.mine.filter(p=>p.name===o.name||p.name.startsWith(o.name+' ')).length;
       C.mine.push({name:n?o.name+' '+(n+1):o.name,key:o.key,start:Array.isArray(o.start)?o.start.slice():o.start,stages:o.stages.map(s=>s.slice())});P.bProg=NB+C.mine.length-1;fillB();}
     fn(C.mine[P.bProg-NB]);});
   keep();}
+// Cents: a pitch is its nearest half step plus the cents, so 61.75 is D4 at -25. Kept in the stage like any edit.
+const base=p=>Math.ceil(Math.round(p*100)/100-0.5),cents=p=>Math.round((p-base(p))*100);let fining=false;   // a tie (62.5) counts as the lower note at +50
 const step=d=>edit(p=>{const st=p.stages[C.sel.s],m=q=>Math.min(108,Math.max(21,q+d));if(C.sel.v>=0)st[C.sel.v]=m(st[C.sel.v]);else st.forEach((q,k)=>st[k]=m(q));});
 function editUI(){const b=bProgOf(C.P.bProg),len=(typeof b==='object'?b:B.PROGRESSIONS[b]).stages.length,s=C.sel;
   if(s&&s.s>=len)C.sel=null;const on=!!C.sel;
   $('bsel').textContent=on?'Stage '+(C.sel.s+1)+' of '+len+(C.sel.v>=0?' · Voice '+(C.sel.v+1):''):'Stage · tap the canvas';
   $('bdn').disabled=$('bup').disabled=!on;$('bcopy').disabled=$('badd').disabled=!on||len>=MAXST;$('bdel').disabled=!on||len<=1;
-  $('bdn').className=$('bup').className=on?'on':'';}
+  $('bdn').className=$('bup').className=on?'on':'';
+  const fv=on&&C.sel.v>=0,fi=$('s_fine');fi.disabled=!fv;const c=fv?cents((typeof b==='object'?b:B.PROGRESSIONS[b]).stages[C.sel.s][C.sel.v]):0;
+  if(!fining)fi.value=c;$('o_fine').textContent=fv?(c>0?'+':'')+c+' ct':'—';}
 // Layout. On a tablet on its side there are two panels, each with its own tabs, so two layers are open at once.
 // A card lives in one place: picking a tab that is open on the other side swaps the two.
 const main=document.querySelector('main'),TABS=['melody','harmony','sound','fx','drum'];
@@ -214,7 +220,7 @@ fillB();opts($('border'),B.ORDERS.map(o=>'Order · '+o),B.ORDERS);
 function sync(){const P=C.P;for(const k in ui){const u=ui[k];u[0].value=P[k];u[1].textContent=u[2](P[k]);if(u[4]){u[3].hidden=!u[4]();if(u[5])u[5].hidden=!u[4]();}}
   $('dSync').textContent=P.dSync?'Tempo: synced':'Tempo: free';$('dOwn').textContent=P.dOwn?'Effects: own':'Effects: song';$('dSync').className=P.dSync?'':'on';$('dOwn').className=P.dOwn?'on':'';
   $('root').value=P.root;$('scale').value=C.scaleKey;$('prog').value=C.progKey;derive();
-  if(P.bProg>=NB+C.mine.length)P.bProg=0;$('bprog').value=P.bProg;$('border').value=P.bOrder;$('unison').className=P.unison?'on':'';editUI();
+  if(P.bProg>=NB+C.mine.length)P.bProg=0;$('bprog').value=P.bProg;$('border').value=P.bOrder;$('unison').className=P.unison?'on':'';$('rover').className=P.rOver?'on':'';editUI();
   S.apply(P,C.playing);draw();}
 const hand=apply=>{change(apply);sync();};   // a Harmony change made by hand glides (see clock.js)
 $('root').onchange=e=>hand(()=>{C.P.root=+e.target.value});
@@ -225,8 +231,11 @@ $('bdn').onclick=()=>step(-1);$('bup').onclick=()=>step(1);
 $('bcopy').onclick=()=>edit(p=>{if(p.stages.length>=MAXST)return;p.stages.splice(C.sel.s+1,0,p.stages[C.sel.s].slice());C.sel={s:C.sel.s+1,v:C.sel.v};});
 $('badd').onclick=()=>edit(p=>{if(p.stages.length>=MAXST)return;p.stages.push(p.stages[0].slice());C.sel={s:p.stages.length-1,v:C.sel.v};});
 $('bdel').onclick=()=>edit(p=>{if(p.stages.length<=1)return;p.stages.splice(C.sel.s,1);C.sel={s:Math.min(C.sel.s,p.stages.length-1),v:C.sel.v};});
+$('s_fine').addEventListener('input',e=>{if(!C.sel||C.sel.v<0)return;const c=+e.target.value;fining=true;
+  edit(p=>{const st=p.stages[C.sel.s],v=C.sel.v;st[v]=Math.min(108,Math.max(21,base(st[v])+c/100));},true);fining=false;});
 $('border').onchange=e=>hand(()=>{C.P.bOrder=e.target.value});
 $('unison').onclick=()=>{buzz(12);hand(()=>{C.P.unison=C.P.unison?0:1});};
+$('rover').onclick=()=>{buzz(12);C.P.rOver=C.P.rOver?0:1;sync();};
 $('dSync').onclick=()=>{C.P.dSync=C.P.dSync?0:1;C.D=0;sync();};
 $('dOwn').onclick=()=>{C.P.dOwn=C.P.dOwn?0:1;sync();};
 let wake=null,looping=false;
