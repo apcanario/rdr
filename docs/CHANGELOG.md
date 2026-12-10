@@ -2,6 +2,14 @@
 
 Newest first. One entry per session or version: what was done, decided, rejected and why, and the model that ran.
 
+## 2026-12-10 · proposal: a bloom side
+
+Model: Claude Fable 5.2. No change to the app.
+
+- **Asked by Pedro:** study bpmcalc Bloom and Chord Glide, then a quick proposal and a plan for a flip side to the radar, with the same UI language and ideally the same sound engine. He approves before anything is built.
+- **Done.** `docs/archive/2026-12-10-bloom-side-proposal.md`: staged chords he writes, one new pure module, the pad voices as they are, three steps. Chord Glide's page refused the fetch a third time.
+- **Pushed** the v24 commit to `main` on his word.
+
 ## 2026-12-10 · sound engine: drive click, one reverb, one note filter (v24)
 
 Model: Claude Fable 5.2.
