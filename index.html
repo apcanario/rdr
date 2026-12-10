@@ -77,6 +77,9 @@ main.land .tabs button::after{content:attr(data-short)}
       <div class="row"><select id="root" aria-label="Root"></select><select id="scale" aria-label="Scale"></select></div>
       <div class="row"><select id="prog" aria-label="Chord progression"></select></div>
     </div>
+    <div class="card" id="t_bloom" hidden>
+      <div class="row"><select id="bprog" aria-label="Bloom progression"></select></div>
+    </div>
     <div class="card" id="t_sound" hidden></div>
     <div class="card" id="t_fx" hidden></div>
     <div class="card" id="t_drum" hidden>
@@ -93,7 +96,7 @@ main.land .tabs button::after{content:attr(data-short)}
   </div>
 </div>
 <div class="stage">
-  <button id="view" aria-label="Switch between the radar and the touch pad">Pad</button>
+  <button id="view" aria-label="Switch between the radar, the touch pad and the bloom side">Pad</button>
   <canvas id="cv" aria-label="Radar: concentric rings with one to three dots each, and eight trigger points on the rim"></canvas>
   <canvas id="strip" aria-label="The eight pad voices and the bass note; left is low, right is high"></canvas>
 </div>
@@ -108,8 +111,9 @@ main.land .tabs button::after{content:attr(data-short)}
 // plays (sound.js), the screen draws (screen.js); this file only wires them to the page.
 import { SCALES } from './engine.js';
 import * as H from './harmony.js';
+import * as B from './bloom.js';
 import * as S from './sound.js';
-import { C, PROG, change, derive, reset, start, stop, padNow, padRange, scalePcs, padPitch, hp, turnNow } from './clock.js';
+import { C, PROG, bloomSide, change, derive, reset, start, stop, padNow, padRange, scalePcs, padPitch, hp, turnNow } from './clock.js';
 import { NAMES, cv, draw, size } from './screen.js';
 const where=(lo,hi)=>v=>['low','low-mid','mid','mid-high','high'][Math.min(4,Math.floor(5*(v-lo)/(hi-lo+1)))];
 const oct=v=>v+' oct',gapf=v=>v?Math.round(v*100)+'%':'even',pct=v=>Math.round(v*100)+'%',off=v=>v?Math.round(v*100)+'%':'off';
@@ -122,6 +126,7 @@ const DEF=[
  ['chordLaps','Chord length',1,8,1,v=>v+' laps','harmony',0,'Movement'],['glide','Glide',0,8,0.25,v=>v+' laps','harmony'],
  ['bass','Bass note',0,1,0.01,off,'harmony',0,'Foundation'],
  ['hCentre','Centre',36,78,1,where(36,78),'harmony',1,'Range'],['hSpan','Octaves',1,5,1,oct,'harmony',1],['hGap','Gap',0,1,0.05,gapf,'harmony',1],
+ ['stageLaps','Stage length',1,8,1,v=>v+(v>1?' laps':' lap'),'bloom',1,'Movement'],['bGlide','Glide',0,8,0.25,v=>v+' laps','bloom'],['stagger','Stagger',0,1,0.01,pct,'bloom'],
  ['loop','Loop',2,40,1,v=>v+'s','sound'],['len','Note length',0.2,6,0.1,v=>v.toFixed(1)+'s','sound'],
  ['pad','Pad level',0,1,0.01,pct,'sound'],
  ['tone','Tone',0,1,0.01,v=>v>=0.98?'open':v<0.35?'dark':v<0.7?'warm':'bright','fx',0,'Colour'],['sweep','Tone sweep',0,1,0.01,off,'fx'],['drive','Drive',0,1,0.01,v=>!v?'off':v<0.5?'warm':'fuzz','fx'],
@@ -148,6 +153,10 @@ for(const [k,label,min,max,step,fmt,tab,glides,head,show] of DEF){
     if(C.playing)S.level(k,C.P);S.apply(C.P,C.playing);draw();});
   r.append(l,i,o);grp[tab].append(r);ui[k]=[i,o,fmt,r,show,hd];
 }
+// The rest of the Bloom tab: the order the voices leave in, and the unison start.
+{const row=document.createElement('div');row.className='row';const o=document.createElement('select');o.id='border';o.setAttribute('aria-label','Order');row.append(o);grp.bloom.append(row);
+ const g2=document.createElement('div');g2.className='grp';const hd=document.createElement('div');hd.className='sub';hd.textContent='Start';
+ const r2=document.createElement('div');r2.className='row';const u=document.createElement('button');u.id='unison';u.textContent='Unison start';r2.append(u);g2.append(hd,r2);$('t_bloom').append(g2);}
 // Layout. On a tablet on its side there are two panels, each with its own tabs, so two layers are open at once.
 // A card lives in one place: picking a tab that is open on the other side swaps the two.
 const main=document.querySelector('main'),TABS=['melody','harmony','sound','fx','drum'];
@@ -156,7 +165,10 @@ let mode='',tabL='melody',tabR='fx';
 const tint=t=>$('tabsL').querySelector('[data-tab='+t+']').style.getPropertyValue('--c');
 function render(){
   const land=mode==='land';if(land&&tabR===tabL)tabR=tabL==='fx'?'melody':'fx';
-  for(const t of TABS){const card=$('t_'+t),inR=land&&t===tabR,home=$(inR?'panelR':'panel');if(card.parentNode!==home)home.append(card);card.hidden=!(t===tabL||inR);}
+  // on the bloom side the Harmony tab is the Bloom tab: its own card, its own name
+  const bl=bloomSide();$('t_'+(bl?'harmony':'bloom')).hidden=true;
+  for(const t of TABS){const card=$('t_'+(t==='harmony'&&bl?'bloom':t)),inR=land&&t===tabR,home=$(inR?'panelR':'panel');if(card.parentNode!==home)home.append(card);card.hidden=!(t===tabL||inR);}
+  for(const b of document.querySelectorAll('[data-tab=harmony]')){b.dataset.full=bl?'Bloom':'Harmony';b.dataset.short=bl?'Blm':'Har';b.setAttribute('aria-label',bl?'Bloom':'Harmony');}
   for(const [id,on] of [['tabsL',tabL],['tabsR',tabR]])[...$(id).children].forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===on));
   $('panel').style.setProperty('--c',tint(tabL));$('panelR').style.setProperty('--c',tint(tabR));
   $(land?'trR':'trL').append($('dice'),$('reset'));
@@ -172,14 +184,19 @@ function arrange(){
 }
 const opts=(sel,list,vals)=>list.forEach((t,n)=>{const o=document.createElement('option');o.textContent=t;o.value=vals?vals[n]:t;sel.append(o)});
 opts($('root'),NAMES,NAMES.map((_,n)=>n));opts($('scale'),Object.keys(SCALES).filter(k=>k!=='chromatic'));opts($('prog'),Object.keys(PROG));
+opts($('bprog'),B.PROGRESSIONS.map(p=>p.name+' · '+p.key),B.PROGRESSIONS.map((_,n)=>n));opts($('border'),B.ORDERS.map(o=>'Order · '+o),B.ORDERS);
 function sync(){const P=C.P;for(const k in ui){const u=ui[k];u[0].value=P[k];u[1].textContent=u[2](P[k]);if(u[4]){u[3].hidden=!u[4]();if(u[5])u[5].hidden=!u[4]();}}
   $('dSync').textContent=P.dSync?'Tempo: synced':'Tempo: free';$('dOwn').textContent=P.dOwn?'Effects: own':'Effects: song';$('dSync').className=P.dSync?'':'on';$('dOwn').className=P.dOwn?'on':'';
   $('root').value=P.root;$('scale').value=C.scaleKey;$('prog').value=C.progKey;derive();
+  $('bprog').value=P.bProg;$('border').value=P.bOrder;$('unison').className=P.unison?'on':'';
   S.apply(P,C.playing);draw();}
 const hand=apply=>{change(apply);sync();};   // a Harmony change made by hand glides (see clock.js)
 $('root').onchange=e=>hand(()=>{C.P.root=+e.target.value});
 $('scale').onchange=e=>hand(()=>{C.scaleKey=e.target.value});
 $('prog').onchange=e=>hand(()=>{C.progKey=e.target.value});
+$('bprog').onchange=e=>hand(()=>{C.P.bProg=+e.target.value});
+$('border').onchange=e=>hand(()=>{C.P.bOrder=e.target.value});
+$('unison').onclick=()=>{buzz(12);hand(()=>{C.P.unison=C.P.unison?0:1});};
 $('dSync').onclick=()=>{C.P.dSync=C.P.dSync?0:1;C.D=0;sync();};
 $('dOwn').onclick=()=>{C.P.dOwn=C.P.dOwn?0:1;sync();};
 let wake=null,looping=false;
@@ -220,8 +237,13 @@ cv.addEventListener('pointerdown',e=>{
 cv.addEventListener('pointermove',e=>{const t=touches.get(e.pointerId);if(t)aim(t,e);});
 function lift(e){const t=touches.get(e.pointerId);if(!t)return;touches.delete(e.pointerId);S.lift(t.v);draw();}
 cv.addEventListener('pointerup',lift);cv.addEventListener('pointercancel',lift);
-$('view').onclick=()=>{buzz(15);C.view=C.view==='radar'?'pad':'radar';$('view').textContent=C.view==='radar'?'Pad':'Radar';$('view').className=C.view==='pad'?'on':'';
-  for(const id of [...touches.keys()])lift({pointerId:id});draw();};
+// The view button cycles Radar, Pad, Bloom. Into or out of the bloom side the pad changes what it follows (chords or stages),
+// so that flip is a hand change: the voices glide from where they are (clock.js). The button names the view that comes next.
+const NEXT={radar:'pad',pad:'bloom',bloom:'radar'},LABEL={radar:'Radar',pad:'Pad',bloom:'Bloom'};
+$('view').onclick=()=>{buzz(15);const to=NEXT[C.view];
+  for(const id of [...touches.keys()])lift({pointerId:id});
+  if(to==='bloom'||C.view==='bloom')change(()=>{C.view=to});else C.view=to;
+  $('view').textContent=LABEL[NEXT[C.view]];$('view').className=C.view==='radar'?'':'on';render();sync();};
 function frame(){bendTouches();draw();if(C.playing||touches.size)requestAnimationFrame(frame);else looping=false;}
 function kick(){if(!looping){looping=true;requestAnimationFrame(frame);}}
 addEventListener('resize',()=>{arrange();size();});arrange();sync();size();

@@ -2,6 +2,14 @@
 
 Newest first. One entry per session or version: what was done, decided, rejected and why, and the model that ran.
 
+## 2026-12-10 · B2 · bloom side: play
+
+Model: Claude Opus 5.5 (agent). On branch `bloom-side`.
+
+- **Done.** The view button cycles Radar, Pad, Bloom and names the view that comes next. On the bloom side `clock.js` gives the pad voices and the bass the pitches from `bloom.js` in place of `harmony.js`; the rings fire no notes. A flip into or out of the bloom side is a hand change: the voices glide from where they are over the new side's Glide (at least a quarter of a lap). The canvas draws time left to right (six stages across, the playhead in the middle), pitch bottom to top, one line per voice in the layer colours, the past bright and the future dim, dotted stage rules with a mark at the foot, a glowing square per voice on the playhead, and the radar's lattice and colour clouds (the stage's pitch classes, cross-fading through the change). No note names, letters or numbers. On the bloom side the Harmony tab is named Bloom and shows its own card: progression select, Stage length, Glide, Stagger, Order select, Unison start. The panel keeps its height. `tools/build.mjs` copies `bloom.js`. v24 archived as `docs/archive/2026-12-10-v24-sound-engine/` (the screenshot is the mockups' real v24 shot). README says what the bloom side does.
+- **Decided.** The bloom settings live in the same settings object (`bProg`, `stageLaps`, `bGlide`, `stagger`, `bOrder`, `unison`); the bass pitch stays the engine's C2 default, since `bass` there is the bass level. Changing the progression, order, unison or stage length by hand glides like a flip. The lines are drawn from the pad's own pitches, so right after a flip the past shows the voices held where the flip began. The pitch range of the canvas is the progression's, widened to take in where a flip began. The voice strip on the bloom side marks the stage's notes.
+- **Not checked.** How any of it sounds. The phone itself.
+
 ## 2026-12-10 · B1 · bloom side: engine
 
 Model: Claude Opus 5.5 (agent). On branch `bloom-side`; the page does not use it yet.

@@ -10,7 +10,6 @@ Nothing.
 
 | Row | What |
 |---|---|
-| B2 | Bloom side: play. The flip, the canvas, the Bloom tab. |
 | B3 | Bloom side: make. The stage editor. |
 | B4 | Bloom side: colour. Rings over the stages, cents per voice. |
 | B5 | Saw: a separate module with an on/off switch. |

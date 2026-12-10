@@ -16,7 +16,7 @@ Rings that play themselves. rdr is a small self-playing instrument for the phone
 | Tab | What it shapes |
 |---|---|
 | Melody | Rings, dots per ring, how evenly or randomly the dots are spread, a grid to pull them onto a beat, drift (outer rings turning faster or slower), probability, and the pitch range |
-| Harmony | Root, scale, chord progression, how many laps a chord lasts, how long the glide between chords takes, the bass note's level, and the pad's pitch range |
+| Harmony (Bloom on the bloom side) | Root, scale, chord progression, how many laps a chord lasts, how long the glide between chords takes, the bass note's level, and the pad's pitch range |
 | Sound | Loop length (the tempo), note length, pad level |
 | FX | Tone, drive, chorus, phaser, echo, reverb, and a noise bed that can sit still or swell like waves |
 | Drum | A bass-drum thump, from soft to punchy: level, punch, length, hits, randomness, and Duck, which dips the music under each hit. Tempo is synced to the melody's lap or free at its own bpm. Effects are the song's or three of its own |
@@ -24,6 +24,8 @@ Rings that play themselves. rdr is a small self-playing instrument for the phone
 **The pad and the bass.** Under the pad sits one held bass note, the root of the current chord, as the foundation. Eight held voices start on one note, bloom into the first chord, and then glide from chord to chord. Voices move as little as possible; notes two chords share do not move. During a glide the rings switch to the new chord one by one, low rings first, so the melody blurs for a moment and then resolves. Changing the root, scale, progression or range by hand glides the same way.
 
 **The touch pad.** A switch in the corner of the radar turns it into a pad you play with your fingers, up to four at once. Up and down is pitch, left to right is brightness. A finger always lands on a note of the scale, and the current chord's notes are marked, so it cannot go wrong; but while a finger moves, the pitch leans and wobbles a little, like a theremin, and settles when it stops. While the pad is showing the rings fall silent: the chords and the bass carry on and the melody is yours. So it is one or the other, automated or played.
+
+**The bloom side.** The same corner button cycles Radar, Pad, Bloom. On the bloom side you hear written chords: a progression is a list of stages, each a note for every one of the eight pad voices, and each voice glides to its next note in turn. The canvas shows time from left to right and pitch from bottom to top, one line per voice, the past bright and the future dim, with a playhead in the middle. The rings are silent there; the pad, the bass, the drum, the sound and the effects are the same. On this side the Harmony tab becomes the Bloom tab: one of six progressions, stage length, glide, stagger, the order the voices leave in, and a unison start. A flip between the sides while it plays glides the voices from where they are.
 
 **Three layouts.** On a phone the radar sits on top and the controls scroll beneath it. On a tablet held upright the sliders sit in two columns and nothing scrolls. On a tablet on its side the radar is in the middle with a panel of controls under each thumb; each side has its own tabs, so two layers are open at once. The APK runs full screen, with no status bar.
 
@@ -33,16 +35,17 @@ Rings that play themselves. rdr is a small self-playing instrument for the phone
 
 ## How it is built
 
-Three engines that are pure maths, and one page that plays them.
+Four engines that are pure maths, and one page that plays them.
 
 | File | Lines | What it answers |
 |---|---|---|
 | `engine.js` | 119 | Which melody notes fire in this slice of time? |
 | `harmony.js` | 80 | Where is each pad voice and the bass note right now, and which chord does each ring read? |
 | `pulse.js` | 40 | Which drum hits fire in this slice of time? |
-| `clock.js` | 52 | Where are we now, and what gets scheduled next? The only caller of the engines. |
+| `bloom.js` | 116 | On the bloom side: where is each pad voice and the bass note in the written stages right now? |
+| `clock.js` | 61 | Where are we now, and what gets scheduled next? The only caller of the engines. |
 | `sound.js` | 110 | The audio: voices, effects chain, output. |
-| `screen.js` | 87 | The drawing: radar, touch pad, voice strip. |
+| `screen.js` | 123 | The drawing: radar, touch pad, bloom side, voice strip. |
 | `index.html` | | The page: controls, the three layouts, touches, and the wiring between the three above |
 
 The engines hold no state, make no sound, draw nothing and do not know each other. The same settings and the same time always give the same answer. Time is measured in turns (one turn is one lap of the loop), so one tempo control stretches everything together. No framework, no runtime dependency, no build step: `npm run build` only copies the files into `dist/`. The formulas are in [docs/SPEC.md](docs/SPEC.md).
