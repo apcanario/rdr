@@ -8,10 +8,7 @@ Nothing.
 
 ## Queue
 
-| Row | What |
-|---|---|
-| B6 | Bloom side: close and ship. One push to main, one APK. |
-
+Nothing.
 
 ## Carried
 

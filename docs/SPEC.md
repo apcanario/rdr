@@ -4,7 +4,7 @@ What the app is, and the formulas behind it. Settled on 8 December 2026 unless a
 
 ## 1. What it is
 
-A self-playing instrument. You build a small machine (rings, a chord progression, texture), press Play, and it makes slow, blooming, melodic music. You shape it while it plays. It is for playing with and for listening to, on a phone, for relaxing.
+A self-playing instrument with two sides. On the radar side you build a small machine (rings, a chord progression, texture), press Play, and it makes slow, blooming, melodic music. On the bloom side you write the chords yourself, a note for each pad voice in each stage, and the voices glide from stage to stage. You shape both while they play. It is for playing with and for listening to, on a phone, for relaxing.
 
 It is deliberately small. The engines are pure maths; the sounds are few and plain; anything that would need a new engine waits.
 
@@ -41,13 +41,27 @@ Time is in **cycles**. The player decides what a cycle is: one melody lap (synce
 - `n` hits per cycle. Hit `j` rests at `a = j/n + random * r / n`. Random 0 is evenly spaced (four on the floor when `n = 4`). The first hit never moves: there is always a downbeat.
 - Hit `j` sounds at cycle `C = m + a` for every whole number `m`, so the pattern repeats every cycle. The downbeat is the loudest.
 
-## 6. The player (`clock.js`, `sound.js`, `screen.js`, wired by `index.html`)
+## 6. Bloom engine (`bloom.js`)
+
+Added on 10 December 2026 (rows B1 to B6). The bloom side's engine. It gives the same pad voices and bass their pitches from written stages in place of chords. No voice-leading maths: voice k stays voice k, so a line is what was written.
+
+- **Stage.** 8 pitches, one per pad voice, low to high, in MIDI notes; fractions allowed (61.75 is D4 at -25 cents). A progression is a list of stages and a start.
+- **Timeline.** Stage number `n = floor(T / stageLaps)`, looping through the progression. Before turn 0: with Unison start on, every voice is on the start (one note, or a cluster of 8 pitches); with it off, on stage 1.
+- **Change.** Into stage n, voice k: `x = clamp((T - n*stageLaps - off_k) / glide, 0, 1)` and `pitch_k = from + (to - from) * (3x² - 2x³)`, the curve `harmony.js` uses.
+- **Stagger.** `off_k = stagger * glide * rank_k / 7`. The glide is shortened to `stageLaps / (1 + stagger)` when needed, so every change ends inside its stage.
+- **Order.** `rank_k` (0 leaves first): together (stagger ignored), low to high, high to low, largest leap first, largest leap last, or random from the seed.
+- **Bass.** The stage's lowest pitch class in the octave nearest `bass` (C2), on voice 0's curve.
+- **Rings.** Ring i of N reads the old stage's pitch classes until the change (`glide * (1 + stagger)`) is i/N through, then the new stage's, so low rings switch first, as on the radar.
+- **Progressions.** Six, written for rdr as data: line cliché, modal bloom, top-note pedal, planing, ii-V-I, cluster. The cluster is the start (8 pitches within a quarter tone around D4), not a stage.
+
+## 7. The player (`clock.js`, `sound.js`, `saw.js`, `screen.js`, wired by `index.html`)
 
 Holds everything the engines must not: the clock, the audio, the screen, and "where things are right now".
 
-- **Hand changes glide.** When root, scale, progression or the pad's range is changed by hand, the pad does not jump. The player remembers where the voices were and blends to where the new settings put them over the Glide time (at least a quarter of a lap), and the rings switch over low to high as at a chord change. This lives in the player because the engines keep no state.
+- **Hand changes glide.** When root, scale, progression or the pad's range is changed by hand, or the bloom side's progression, stages, order, unison or stage length, the pad does not jump. The player remembers where the voices were and blends to where the new settings put them over the Glide time (at least a quarter of a lap), and the rings switch over low to high as at a chord change. This lives in the player because the engines keep no state.
 - **Melody voice.** A triangle wave plus a quiet sine an octave up, low-passed, with a short attack and a decay as long as Note length.
 - **Pad.** Eight triangle waves, slightly detuned in pairs, low-passed. They are never restarted; only their pitch moves.
+- **Saw** (`saw.js`, on the bloom tab, off by default). Eight sawtooth waves, one per pad voice, detuned ±7 cents in pairs, with the tape wobble, through one low-pass (1400 Hz, Q 0.7) into the pad's level, at 0.07 each. On, the triangles fade out as the saws fade in (time constant 0.12 s), and back. Off, no saw node exists. It takes the pad's own move messages, so it follows whichever side plays.
 - **Bass.** A sine plus a quieter triangle, low-passed, held on the harmony engine's bass note.
 - **Thump.** A sine that drops quickly in pitch, with a quiet octave above, short and low-passed. Punch raises where the drop starts, speeds it up, opens the filter and adds a short click. Duck dips melody, pad and bass under each hit so the thump is heard.
 - **Output.** A gentle compressor, a 30 Hz high-pass, and a soft ceiling that bends to a stop just under full scale, so nothing can hard-clip.
@@ -67,7 +81,16 @@ The radar's tile can be switched to a pad. It adds no engine and no settings.
 - While the pad is showing, the rings fire no notes. Chords, bass, drum and noise carry on. It is one or the other: the machine's melody, or yours.
 - It does not record, loop, or offer a choice of sound.
 
-## 7. The screen
+### The bloom side
+
+The view button cycles Radar, Pad, Bloom. A flip into or out of the bloom side is a hand change: the voices glide from where they are over the new side's Glide (at least a quarter of a lap).
+
+- The pad and the bass take their pitches from `bloom.js`. The rings are silent unless Rings over it is on; then they play and read the stage's pitch classes. Drum, sound and effects are the same as on the radar.
+- The Harmony tab becomes the Bloom tab: progression (the six, then Mine), Stage length, Glide, Stagger, Order, Unison start, Rings over it, Saw, and the editor.
+- Editor: a tap on the canvas selects the stage under the finger; a tap within 14 px of a line also selects that voice. − ½ and + ½ move the voice (or, with no voice selected, the whole stage) by a half step and keep its cents; Copy puts a duplicate after the stage; Add puts a copy of stage 1 at the end; Del removes the stage, never the last one. At most 12 stages; pitches stay within MIDI 21 to 108. Fine sets the selected voice's cents in that stage, -50 to +50. Every edit glides while it plays.
+- Edited progressions are Mine, kept in `localStorage`. The six built-in ones never change: the first edit of one makes a copy, and the copy plays.
+
+## 8. The screen
 
 - One dark world. Space Mono throughout, square corners, 1px outlines, pastel layer colours, a 5% tint for the selected thing.
 - The radar is fixed at the top; one panel of controls scrolls beneath it. Nothing on screen changes height while it plays.
@@ -76,13 +99,14 @@ The radar's tile can be switched to a pad. It adds no engine and no settings.
 - While the chord glides, every ring outline warps, the bend alternating direction from one chord change to the next.
 - Behind it all, the chord as a nebula: each chord tone a faint colour cloud (pitch class mod 6 picks the layer colour) drifting over the whole tile, blooming in turn, cross-fading to the next chord over the glide. It stays mostly black so the notes and rings are the brightest things.
 - The visuals are drawn from the engines' own answers (hits, chord, glide); nothing analyses the audio and none of it has a control.
+- The bloom side: time left to right (six stages across, the playhead in the middle), pitch bottom to top, one line per voice in the layer colours, the past bright and the future dim, dotted stage rules with a mark at the foot, a glowing square per voice on the playhead, and the radar's lattice and colour clouds (the stage's pitch classes). No note names, letters or numbers. A selected stage has a 4% orange tint; a selected voice has a thicker line and a square outline on the playhead.
 - The pad strip is a pitch ruler: chord notes are taller ticks, each voice a small square, low on the left.
 - Three layouts, chosen from the window size. Phone: the radar on top, one panel scrolling beneath. Tablet upright: the same, with the sliders in two columns so nothing scrolls. Tablet on its side: three equal columns, the radar in the middle, a panel under each thumb with sliders from the top and Play, Dice, Reset and the tabs at the bottom. In that layout each side has its own tabs; a layer is open on one side only, and picking it on the other side swaps the two.
 - Full screen in the APK: no status or navigation bar. Phones stay upright; tablets turn freely.
-- Five tabs, one colour each: Melody red, Harmony orange, Sound yellow, FX green, Drum blue.
+- Five tabs, one colour each: Melody red, Harmony (Bloom on the bloom side) orange, Sound yellow, FX green, Drum blue.
 - The range controls (Centre, Octaves, Gap) are the same three on Melody and Harmony. Centre is shown as low to high, never as a number.
 
-## 8. What it is not
+## 9. What it is not
 
 - Not a DAW, not a MIDI tool, no sync to anything outside itself.
 - Not a sound library. The sounds stay few.

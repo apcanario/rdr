@@ -2,6 +2,15 @@
 
 Newest first. One entry per session or version: what was done, decided, rejected and why, and the model that ran.
 
+## 2026-12-10 · B6 · close and ship
+
+Model: Claude Opus 5.5 (agent). On branch `bloom-side`, then merged into `main`.
+
+- **Done.** `README.md` says the app has two sides; its Status and Where it is going are brought up to date. `docs/SPEC.md`: section 1 says what the app now is; new section 6, the bloom engine and its formulas; the bloom side, Saw and the bloom canvas under the player and the screen (the old sections 6 to 8 are now 7 to 9). v24's `clock.js`, `screen.js` and `sound.js`, as on `main`, added to `docs/archive/2026-12-10-v24-sound-engine/` (B2 had archived the four files RUN.md names and the screenshot; without these three the version did not run). `docs/archive/2026-12-10-v25-bloom-side/`: `phone.jpg`, the bloom side playing on a 412 × 915 phone 40 s after Play, and the look shots below with the script that took them. `bloom-side` merged into `main`; one push to `main`.
+- **Decided.** The v24 archive is completed by adding files, not by changing the ones there. The bloom side's archive holds screenshots only; its code is what `main` now has.
+- **Checked.** `npm test`. `tools/smoke.py dist`: 12 pitches and no error in the four wake-lock cases, the touch pad as before. One look, playing, on a phone (412 × 915) and a tablet on its side (1280 × 800), radar and bloom side: no error, the layouts as expected.
+- **Not checked.** How it sounds. The phone itself. The APK build and the Pages deploy were started, not waited for.
+
 ## 2026-12-10 · B5 · saw
 
 Model: Claude Opus 5.5 (agent). On branch `bloom-side`.

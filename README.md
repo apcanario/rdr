@@ -1,6 +1,6 @@
 # rdr
 
-Rings that play themselves. rdr is a small self-playing instrument for the phone: you set up a few rings, a chord progression and some texture, press Play, and it makes slow, blooming, melodic music that you can keep shaping while it runs.
+Rings that play themselves, and chords that bloom. rdr is a small self-playing instrument for the phone with two sides. On the radar side you set up a few rings, a chord progression and some texture, press Play, and it makes slow, blooming, melodic music. On the bloom side you write the chords, a note for each of eight voices, and the voices glide from one to the next. You keep shaping both while they run.
 
 - **Play it:** https://apcanario.github.io/rdr/
 - **Android APK:** release `latest`, see [docs/INSTALL.md](docs/INSTALL.md)
@@ -77,11 +77,11 @@ A push to `main` deploys the site and builds the APK.
 
 ## Status
 
-First version, built in one sitting on 8 December 2026. It plays, and the engines are tested. The sounds are plain test tones (triangle and sine waves) kept deliberately small. Nothing has been tuned by ear beyond Pedro's listening during that session.
+First version built in one sitting on 8 December 2026; the bloom side added on 10 December 2026 and shipped in one APK. It plays, and the engines are tested. The sounds are plain test tones (triangle and sine waves, and an optional saw layer) kept deliberately small. Nothing has been tuned by ear beyond Pedro's listening.
 
 ## Where it is going
 
-See [docs/BACKLOG.md](docs/BACKLOG.md). In short: listening notes from the phone, splitting the player into clock, sound and screen modules, ducking the pad under the thump, and a sounds pass.
+See [docs/BACKLOG.md](docs/BACKLOG.md).
 
 ## Where the idea came from
 
