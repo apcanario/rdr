@@ -2,6 +2,15 @@
 
 Newest first. One entry per session or version: what was done, decided, rejected and why, and the model that ran.
 
+## 2026-12-10 · the portfolio case study, bloom side
+
+Model: Claude Opus 5.5. No change to the app.
+
+- **Asked by Pedro:** update the portfolio documentation for the bloom side, then the case study on the portfolio site.
+- **Done.** `portfolio/` refreshed: `case.md` (three views on one screen, a Bloom side card, Orchestration with the six-agent run, the sound and the open saw click), `case.toml` (summary, role, state, engine lines 357 in four files, timeline, orchestration, a measurement check, outcome, three new decisions; "the player as one script" now records the R1 split), `diagrams/ia.json` with the Pad and Bloom views and the editor, `diagrams/loop.json` caption, new `diagrams/bloom-run.json`, shots `bloom.jpg` and `m-bloom-edit.jpg` cut from the B6 archive and the mockups, two lines in `portfolio/notes.md`.
+- **Decided.** The portfolio's case prompt asks for a run-rule line in this repo's process file; not added, since rdr takes no process from outside the repo. `why` stays pending: it is Pedro's passage.
+- **Checked.** The portfolio's `tools/check.py` on the folder: no error, one warning (why pending).
+
 ## 2026-12-10 · B6 · close and ship
 
 Model: Claude Opus 5.5 (agent). On branch `bloom-side`, then merged into `main`.
