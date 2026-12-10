@@ -2,6 +2,14 @@
 
 Newest first. One entry per session or version: what was done, decided, rejected and why, and the model that ran.
 
+## 2026-12-10 · B3 · bloom side: make
+
+Model: Claude Opus 5.5 (agent). On branch `bloom-side`.
+
+- **Done.** The editor, as in mockup 3. A tap on the bloom canvas selects the stage under the finger (a 4% orange tint wherever that stage comes round); a tap within 14 px of a line also selects that voice (its line drawn thicker, a square outline round its mark on the playhead). The Bloom tab has a heading (Stage 3 of 6 · Voice 6) and one row of buttons under the progression: − ½, + ½, Copy, Add, Del. Every edit is a hand change, so while it plays the voices glide to it. Edited progressions are "Mine": kept in `localStorage` (`rdr.mine`) inside try/catch, listed under a Mine group in the progression select; if storage fails they live until the app closes. The six built-in ones are never changed: the first edit of one makes a copy, and the copy plays. At most 12 stages. `bloomHit` and the shared geometry in `screen.js`; `bProgOf` and `C.mine`, `C.sel` in `clock.js`. README updated.
+- **Decided.** With no voice selected, − ½ and + ½ move the whole stage. Copy puts a duplicate right after the selected stage and selects it; Add puts a copy of stage 1 at the end and selects it; Del removes the selected stage, never the last one. Pitches stay within MIDI 21 to 108. A copy keeps the built-in name, numbered if that name is already in Mine. Mine entries cannot be removed or renamed; the row did not ask. Before turn 0 a tap selects the last stage, since the stages loop and the start is not a stage. Reset and a new progression clear the selection; Reset keeps Mine.
+- **Not checked.** How any of it sounds. The phone itself. Checked: `npm test`; the built page in headless Chrome plays on the radar side and on the bloom side, a tap, steps, copy, add, delete and a reload with Mine, and with `localStorage` throwing, without an error.
+
 ## 2026-12-10 · B2 · bloom side: play
 
 Model: Claude Opus 5.5 (agent). On branch `bloom-side`.

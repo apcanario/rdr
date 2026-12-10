@@ -25,18 +25,27 @@ function lattice(){const st=W/16;g.strokeStyle='rgba(236,236,241,.035)';g.beginP
   for(let x=(CW/2)%st;x<CW;x+=st){g.moveTo(Math.round(x)+.5,0);g.lineTo(Math.round(x)+.5,CH);}
   for(let y=(CH/2)%st;y<CH;y+=st){g.moveTo(0,Math.round(y)+.5);g.lineTo(CW,Math.round(y)+.5);}g.stroke();}
 // The pitches the bloom side can reach: every stage and the start, and where a flip began, with a little room.
-function bloomRange(b){const L=B.PROGRESSIONS[b.progression%B.PROGRESSIONS.length].stages.length,all=[...B.stage(b,-1)];
+const stagesOf=b=>(typeof b.progression==='object'?b.progression:B.PROGRESSIONS[b.progression%B.PROGRESSIONS.length]).stages.length;
+function bloomRange(b){const L=stagesOf(b),all=[...B.stage(b,-1)];
   for(let n=0;n<L;n++)all.push(...B.stage(b,n));if(C.manual)all.push(...C.manual.from.slice(0,8));
   return [Math.min(...all)-2,Math.max(...all)+2];}
+// The bloom side's geometry: x to turns and back, pitch to y. Six stages fit across; the playhead is in the middle.
+function bloomGeo(b,Tn){const L=b.stageLaps,span=6*L,x0=CW/2,[lo,hi]=bloomRange(b),m=CH*0.08;
+  return {L,span,x0,lo,hi,X:t=>x0+(t-Tn)/span*CW,T:x=>Tn+(x-x0)/CW*span,Y:p=>m+(CH-2*m)*(hi-p)/(hi-lo)};}
+// A tap on the bloom side: the stage under the finger, and the voice whose line is within 14 px of it (or -1).
+export function bloomHit(px,py){const b=bp(),G=bloomGeo(b,turnNow()),t=G.T(px),n=Math.floor(t/G.L),len=stagesOf(b),vs=padNow(t);
+  let v=-1,d=14;for(let k=0;k<8;k++){const e=Math.abs(G.Y(vs[k])-py);if(e<d){d=e;v=k;}}
+  return {s:((n%len)+len)%len,v};}
 // The bloom side: time left to right, pitch bottom to top, one line per voice. The past is bright, the future dim.
 // Six stages fit across; the playhead is in the middle. The lines are the pad's own pitches (padNow), so a flip is drawn as it sounds.
 function drawBloom(now,Tn){
   const b=bp(),L=b.stageLaps,n=Math.floor(Tn/L),lag=b.order==='together'?0:b.stagger,gl=B.glideLaps(b)*(1+lag),
-    x=gl>0?Math.min(1,Math.max(0,(Tn-n*L)/gl)):1,ge=x*x*(3-2*x),[lo,hi]=bloomRange(b),
-    span=6*L,x0=CW/2,X=t=>x0+(t-Tn)/span*CW,m=CH*0.08,Y=p=>m+(CH-2*m)*(hi-p)/(hi-lo);
+    x=gl>0?Math.min(1,Math.max(0,(Tn-n*L)/gl)):1,ge=x*x*(3-2*x),{span,x0,X,Y}=bloomGeo(b,Tn),sel=C.sel,len=stagesOf(b);
   C.thumps=C.thumps.filter(t=>now-t<0.45);
   nebula([[B.pcs(b,n-1),1-ge,n-1],[B.pcs(b,n),ge,n]],now*0.7);
   lattice();
+  // the selected stage: a 4% tint wherever it comes round
+  if(sel){g.fillStyle=rgba(1,0.04);for(let k=Math.floor((Tn-span/2)/L);k*L<=Tn+span/2;k++)if(((k%len)+len)%len===sel.s)g.fillRect(X(k*L),0,X((k+1)*L)-X(k*L),CH);}
   // stage rules: a dotted line where each stage begins, and a short mark at the foot
   g.setLineDash([2,5]);g.strokeStyle='rgba(236,236,241,.09)';g.beginPath();
   for(let k=Math.floor((Tn-span/2)/L);k*L<=Tn+span/2;k++){const sx=Math.round(X(k*L))+.5;g.moveTo(sx,0);g.lineTo(sx,CH);}g.stroke();g.setLineDash([]);
@@ -45,7 +54,7 @@ function drawBloom(now,Tn){
   const N=Math.max(2,Math.ceil(CW/3)),vs=padNow(Tn),past=[],next=[[x0,vs]];
   for(let i=0;i<=N;i++){const t=Tn-span/2+span*i/N;(t<Tn?past:next).push([X(t),padNow(t)]);}past.push([x0,vs]);
   g.lineJoin='round';
-  for(let k=0;k<8;k++)for(const [pts,a,w] of [[past,0.9,1.6],[next,0.28,1.2]]){g.strokeStyle=COL[k%6];g.globalAlpha=a;g.lineWidth=w;g.beginPath();
+  for(let k=0;k<8;k++)for(const [pts,a,w0] of [[past,0.9,1.6],[next,0.28,1.2]]){const w=sel&&sel.v===k?w0+1.4:w0;g.strokeStyle=COL[k%6];g.globalAlpha=a;g.lineWidth=w;g.beginPath();
     pts.forEach(([px,p],i)=>{const py=Y(p[k]);i?g.lineTo(px,py):g.moveTo(px,py);});g.stroke();}
   g.globalAlpha=1;g.lineWidth=1;
   // the playhead, and a glowing square where each voice is now
@@ -53,6 +62,8 @@ function drawBloom(now,Tn){
   for(let k=0;k<8;k++){const y=Y(vs[k]),c=k%6,gr=g.createRadialGradient(x0,y,0,x0,y,18);
     gr.addColorStop(0,rgba(c,0.32));gr.addColorStop(1,rgba(c,0));g.fillStyle=gr;g.fillRect(x0-18,y-18,36,36);
     g.fillStyle=COL[c];g.fillRect(Math.round(x0)-3,Math.round(y)-3,7,7);}
+  // the selected voice: a square outline round its mark on the playhead
+  if(sel&&sel.v>=0){g.strokeStyle='#ececf1';g.strokeRect(Math.round(x0)-8.5,Math.round(Y(vs[sel.v]))-8.5,17,17);}
 }
 function drawPad(now){
   const P=C.P,[lo,hi]=padRange(),Y=n=>CH*(hi-n)/(hi-lo),sc=scalePcs(),h0=hp(),ch=H.chordPcs(h0,H.progress(h0,turnNow()).n);

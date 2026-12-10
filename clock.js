@@ -8,11 +8,13 @@ import * as S from './sound.js';
 export const PROG={'i · VI · III · VII':[0,5,2,6],'i · iv':[0,3],'i · VII · VI · VII':[0,6,5,6],'i only':[0]};
 export const fresh=()=>({...DEFAULTS,bars:[...DEFAULTS.bars],seed:2,centre:66,span:2,gap:0,loop:8,len:2.5,space:0.5,pad:0.5,tone:1,drive:0,chorus:0,phaser:0,sweep:0,wobble:0,echo:0,noise:0,ncol:0.2,waves:0,wlen:10,drum:0,dHits:4,dRand:0,dSync:1,dBpm:100,dPunch:0.4,dLen:0.3,dOwn:0,dDrive:0,dTone:0.6,dRev:0.1,chordLaps:4,glide:2,hCentre:57,hSpan:3,hGap:0,bass:0.6,duck:0,bProg:0,stageLaps:4,bGlide:2,stagger:0.6,bOrder:'largest leap last',unison:1});
 // C is the one shared state. T counts turns, tS is the audio time everything is scheduled up to, D is the free drum's own count.
-export const C={P:fresh(),scaleKey:'minor',progKey:'i · VI · III · VII',T:0,tS:0,D:0,manual:null,playing:false,view:'radar',flashes:[],thumps:[],touches:new Map()};
+export const C={P:fresh(),scaleKey:'minor',progKey:'i · VI · III · VII',T:0,tS:0,D:0,manual:null,playing:false,view:'radar',mine:[],sel:null,flashes:[],thumps:[],touches:new Map()};
 // Harmony settings are derived from the controls; the two engines never touch each other.
 export const hp=()=>{const P=C.P;return {...H.DEFAULTS,root:P.root,scale:SCALES[C.scaleKey],degrees:PROG[C.progKey],chordLaps:P.chordLaps,glide:P.glide,centre:P.hCentre,span:P.hSpan,gap:P.hGap};};
 // The bloom side's settings: the same pad voices and bass, given written stages in place of chords.
-export const bp=()=>{const P=C.P;return {...B.DEFAULTS,progression:P.bProg,stageLaps:P.stageLaps,glide:P.bGlide,stagger:P.stagger,order:P.bOrder,unison:!!P.unison,seed:P.seed};};
+// bProg 0..5 is a built-in progression; from 6 on it is one of Pedro's own, kept in C.mine.
+export const bProgOf=v=>{const L=B.PROGRESSIONS.length;return v<L?v:(C.mine[v-L]||0);};
+export const bp=()=>{const P=C.P;return {...B.DEFAULTS,progression:bProgOf(P.bProg),stageLaps:P.stageLaps,glide:P.bGlide,stagger:P.stagger,order:P.bOrder,unison:!!P.unison,seed:P.seed};};
 export const bloomSide=()=>C.view==='bloom';
 const ease=x=>x*x*(3-2*x);
 // Where the pad and bass would be at turn t on the side showing now: chords from harmony.js, or stages from bloom.js.
