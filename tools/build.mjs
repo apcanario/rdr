@@ -3,5 +3,5 @@
 import { cpSync, mkdirSync, rmSync } from 'node:fs';
 rmSync('dist', { recursive: true, force: true });
 mkdirSync('dist');
-for (const f of ['index.html', 'engine.js', 'harmony.js', 'pulse.js', 'bloom.js', 'clock.js', 'sound.js', 'screen.js', 'fonts', 'icons', 'manifest.webmanifest']) cpSync(f, `dist/${f}`, { recursive: true });
+for (const f of ['index.html', 'engine.js', 'harmony.js', 'pulse.js', 'bloom.js', 'clock.js', 'sound.js', 'saw.js', 'screen.js', 'fonts', 'icons', 'manifest.webmanifest']) cpSync(f, `dist/${f}`, { recursive: true });
 console.log('dist/ ready');

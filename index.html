@@ -114,6 +114,7 @@ import { SCALES } from './engine.js';
 import * as H from './harmony.js';
 import * as B from './bloom.js';
 import * as S from './sound.js';
+import * as W from './saw.js';
 import { C, PROG, bloomSide, bProgOf, change, derive, reset, start, stop, padNow, padRange, scalePcs, padPitch, hp, turnNow } from './clock.js';
 import { NAMES, cv, draw, size, bloomHit } from './screen.js';
 const where=(lo,hi)=>v=>['low','low-mid','mid','mid-high','high'][Math.min(4,Math.floor(5*(v-lo)/(hi-lo+1)))];
@@ -154,10 +155,10 @@ for(const [k,label,min,max,step,fmt,tab,glides,head,show] of DEF){
     if(C.playing)S.level(k,C.P);S.apply(C.P,C.playing);draw();});
   r.append(l,i,o);grp[tab].append(r);ui[k]=[i,o,fmt,r,show,hd];
 }
-// The rest of the Bloom tab: the order the voices leave in, the unison start, and the melody rings over the stages.
+// The rest of the Bloom tab: the order the voices leave in, the unison start, the melody rings over the stages, and the saw layer on the pad.
 {const row=document.createElement('div');row.className='row';const o=document.createElement('select');o.id='border';o.setAttribute('aria-label','Order');row.append(o);grp.bloom.append(row);
  const g2=document.createElement('div');g2.className='grp';const hd=document.createElement('div');hd.className='sub';hd.textContent='Start';
- const r2=document.createElement('div');r2.className='row';const u=document.createElement('button');u.id='unison';u.textContent='Unison start';const ro=document.createElement('button');ro.id='rover';ro.textContent='Rings over it';r2.append(u,ro);g2.append(hd,r2);$('t_bloom').append(g2);}
+ const r2=document.createElement('div');r2.className='row';const u=document.createElement('button');u.id='unison';u.textContent='Unison start';const ro=document.createElement('button');ro.id='rover';ro.textContent='Rings over it';const sw=document.createElement('button');sw.id='saw';sw.textContent='Saw';r2.append(u,ro,sw);g2.append(hd,r2);$('t_bloom').append(g2);}
 // The editor: the stage and voice picked on the canvas, a half step down or up, copy, add and delete a stage.
 // With a voice picked the steps move that voice; with none they move the whole stage. Fine sets the picked voice's cents in that stage.
 {const g3=document.createElement('div');g3.className='grp';const hd=document.createElement('div');hd.className='sub';hd.id='bsel';
@@ -220,7 +221,7 @@ fillB();opts($('border'),B.ORDERS.map(o=>'Order · '+o),B.ORDERS);
 function sync(){const P=C.P;for(const k in ui){const u=ui[k];u[0].value=P[k];u[1].textContent=u[2](P[k]);if(u[4]){u[3].hidden=!u[4]();if(u[5])u[5].hidden=!u[4]();}}
   $('dSync').textContent=P.dSync?'Tempo: synced':'Tempo: free';$('dOwn').textContent=P.dOwn?'Effects: own':'Effects: song';$('dSync').className=P.dSync?'':'on';$('dOwn').className=P.dOwn?'on':'';
   $('root').value=P.root;$('scale').value=C.scaleKey;$('prog').value=C.progKey;derive();
-  if(P.bProg>=NB+C.mine.length)P.bProg=0;$('bprog').value=P.bProg;$('border').value=P.bOrder;$('unison').className=P.unison?'on':'';$('rover').className=P.rOver?'on':'';editUI();
+  if(P.bProg>=NB+C.mine.length)P.bProg=0;$('bprog').value=P.bProg;$('border').value=P.bOrder;$('unison').className=P.unison?'on':'';$('rover').className=P.rOver?'on':'';$('saw').className=P.saw?'on':'';W.set(P.saw);editUI();
   S.apply(P,C.playing);draw();}
 const hand=apply=>{change(apply);sync();};   // a Harmony change made by hand glides (see clock.js)
 $('root').onchange=e=>hand(()=>{C.P.root=+e.target.value});
@@ -236,6 +237,7 @@ $('s_fine').addEventListener('input',e=>{if(!C.sel||C.sel.v<0)return;const c=+e.
 $('border').onchange=e=>hand(()=>{C.P.bOrder=e.target.value});
 $('unison').onclick=()=>{buzz(12);hand(()=>{C.P.unison=C.P.unison?0:1});};
 $('rover').onclick=()=>{buzz(12);C.P.rOver=C.P.rOver?0:1;sync();};
+$('saw').onclick=()=>{buzz(12);C.P.saw=C.P.saw?0:1;sync();};   // the saw layer (saw.js) follows whichever side is playing
 $('dSync').onclick=()=>{C.P.dSync=C.P.dSync?0:1;C.D=0;sync();};
 $('dOwn').onclick=()=>{C.P.dOwn=C.P.dOwn?0:1;sync();};
 let wake=null,looping=false;

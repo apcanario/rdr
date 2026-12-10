@@ -2,6 +2,15 @@
 
 Newest first. One entry per session or version: what was done, decided, rejected and why, and the model that ran.
 
+## 2026-12-10 · B5 · saw
+
+Model: Claude Opus 5.5 (agent). On branch `bloom-side`.
+
+- **Done.** `saw.js`, a separate module, and a Saw switch in the Bloom tab's Start row (as in mockup 2), off by default and after Reset. On: eight sawtooth oscillators, one per pad voice, detuned ±7 cents in pairs, with the tape wobble, through one shared low-pass (1400 Hz, Q 0.7), into the pad's level gain, so Pad level, Play and Stop apply to them. The triangles fade out as the saws fade in (time constant 0.12 s, about half a second), and back. Off: the saws fade out, then after 0.65 s are stopped, disconnected and unplugged; flipped back on inside that wait, they fade back in. Off from the start, no saw node exists. The hook in `sound.js`: `plug(h)`, one `if(saw)` line in `move` and in `hold`, one in `init` for a switch turned on before the first Play, and the triangles' gains kept in a list. The saws follow whichever side is playing. `tools/build.mjs` copies `saw.js`. README updated.
+- **Decided.** The hook hands `saw.js` the audio context, the pad's level gain (the node to connect to), the triangles' gains (to fade them) and the wobble (spec: it bends every pitched voice). Level 0.07 per voice; nothing was lowered.
+- **Measured** (`docs/archive/2026-12-10-b5-saw-measurements/`). Audio thread at the defaults, median: radar 12.1 off, 12.9 on (+0.8); bloom 12.2 off, 13.5 on (+1.3). Output peak: highest 0.74, no sample over 0.9. Clicks while the switch was flipped ten times: 0 in 7 of 9 runs, 1 in 2 (largest jump 0.37, 0.5 s after the last off flip, cause not settled: the switch or a sandbox dropout).
+- **Not checked.** How it sounds. The phone. Checked: `npm test`; the built page plays on the radar side and the bloom side in headless Chrome, Saw off, on, on before Play, without an error.
+
 ## 2026-12-10 · B4 · bloom side: colour
 
 Model: Claude Opus 5.5 (agent). On branch `bloom-side`.

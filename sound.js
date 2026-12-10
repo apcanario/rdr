@@ -1,7 +1,7 @@
 // Sound. Everything that makes or shapes audio, and nothing else: no engine, no screen, no clock of its own.
 // It takes two kinds of message. Play this at this time: note, thump, and the touch pad's voice. Move this voice to
 // this pitch by this time: move, hold, bend. The rest is levels and effects, each one number from the settings.
-let ac=null,out=null,mus=null,mel=null,bassOsc=[],bassGain=null,wet=null,fx=null,wob=null,padGain=null,pads=[],voices=0;
+let ac=null,out=null,mus=null,mel=null,bassOsc=[],bassGain=null,wet=null,fx=null,wob=null,padGain=null,pads=[],tris=[],voices=0,saw=null;
 const KD=41;   // the hardest drive: the one fixed curve is tanh(KD*x)
 export const hz=p=>440*Math.pow(2,(p-69)/12);
 export const ready=()=>!!ac,now=()=>ac?ac.currentTime:0;
@@ -51,7 +51,8 @@ export function init(P,pitches){
   mel=ac.createBiquadFilter();mel.type='lowpass';mel.frequency.value=2200;mel.connect(mus);
   // pad: eight held voices whose pitch is moved, never restarted
   const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;padGain=ac.createGain();padGain.gain.value=0;lp.connect(padGain);padGain.connect(mus);
-  pitches.slice(0,8).forEach((p,k)=>{const o=ac.createOscillator(),g1=ac.createGain();o.type='triangle';o.detune.value=k%2?5:-5;o.frequency.value=hz(p);g1.gain.value=0.125;o.detune.automationRate='k-rate';wob.connect(o.detune);o.connect(g1);g1.connect(lp);o.start();pads.push(o);});
+  pitches.slice(0,8).forEach((p,k)=>{const o=ac.createOscillator(),g1=ac.createGain();o.type='triangle';o.detune.value=k%2?5:-5;o.frequency.value=hz(p);g1.gain.value=0.125;o.detune.automationRate='k-rate';wob.connect(o.detune);o.connect(g1);g1.connect(lp);o.start();pads.push(o);tris.push(g1);});
+  if(saw)saw.build(parts());
 }
 // Every effect is one slider from off to full, so it can be slid in and out while playing.
 export function apply(P,playing){
@@ -99,10 +100,14 @@ export function note(ev,when,P){
 }
 // The held voices (eight pad, then the bass): glide each to its pitch by this time.
 const held=(pitches,f)=>pitches.forEach((p,k)=>(k<8?[pads[k]]:bassOsc).forEach(o=>f(o,hz(p))));
-export function move(pitches,when){held(pitches,(o,f)=>o.frequency.linearRampToValueAtTime(f,when));}
+export function move(pitches,when){held(pitches,(o,f)=>o.frequency.linearRampToValueAtTime(f,when));if(saw)saw.move(pitches,when);}
 // Play is pressed: put the held voices on their pitches and fade them in. Returns the moment the music starts.
-export function hold(pitches,P){const t=ac.currentTime+0.05;held(pitches,(o,f)=>{o.frequency.cancelScheduledValues(t);o.frequency.setValueAtTime(f,t);});
+export function hold(pitches,P){const t=ac.currentTime+0.05;held(pitches,(o,f)=>{o.frequency.cancelScheduledValues(t);o.frequency.setValueAtTime(f,t);});if(saw)saw.hold(pitches,t);
   padGain.gain.setTargetAtTime(P.pad*0.3,t,0.5);bassGain.gain.setTargetAtTime(P.bass*0.25,t,0.5);return t;}
+// The saw layer (saw.js) plugs in here while its switch is on: it gets the same move and hold messages as the pad, the place
+// the pad goes, the triangles' own gains to fade, and the wobble. Unplugged (null), none of this runs.
+const parts=()=>({ac,dest:padGain,tris,wob,from:pads.map(o=>o.frequency.value)});
+export function plug(h){saw=h;if(h&&ac)h.build(parts());}
 export function level(k,P){if(k==='pad')padGain.gain.setTargetAtTime(P.pad*0.3,ac.currentTime,0.1);if(k==='bass')bassGain.gain.setTargetAtTime(P.bass*0.25,ac.currentTime,0.1);}
 export function rest(){padGain.gain.setTargetAtTime(0,ac.currentTime,0.15);bassGain.gain.setTargetAtTime(0,ac.currentTime,0.15);mus.gain.cancelScheduledValues(ac.currentTime);mus.gain.setTargetAtTime(1,ac.currentTime,0.05);}
 // The touch pad's voice: a triangle and a quiet saw, a filter for brightness, a vibrato that grows while it is held.

@@ -10,7 +10,6 @@ Nothing.
 
 | Row | What |
 |---|---|
-| B5 | Saw: a separate module with an on/off switch. |
 | B6 | Bloom side: close and ship. One push to main, one APK. |
 
 
