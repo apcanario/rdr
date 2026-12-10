@@ -2,6 +2,14 @@
 
 Newest first. One entry per session or version: what was done, decided, rejected and why, and the model that ran.
 
+## 2026-12-10 · bloom side: approved, mockups, build prompt
+
+Model: Claude Fable 5.2. No change to the app. On branch `bloom-side`, so no APK is built for it.
+
+- **Decided by Pedro.** The bloom side is approved. One APK at the end, not one per step. He wants to try the Bloom sound: last, as a module he can switch on and off, that does not interfere with the current sound engine.
+- **Asked by Pedro:** a prompt for an Opus chat that runs Opus agents in sequence through every step in one session, and screenshots of both sides before he commits the tokens.
+- **Done.** `docs/archive/2026-12-10-bloom-side-mockups/`: the radar today (a real screenshot of v24), the bloom side playing and the bloom side in edit (drawn on the real page; mockups, not a build). `docs/archive/2026-12-10-bloom-side-build-prompt.md`: six rows, one agent each, all work on `bloom-side`, one push to `main` at the end. Rows B1 to B6 added to the backlog at his request.
+
 ## 2026-12-10 · proposal: a bloom side
 
 Model: Claude Fable 5.2. No change to the app.
