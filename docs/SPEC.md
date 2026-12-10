@@ -51,9 +51,9 @@ Holds everything the engines must not: the clock, the audio, the screen, and "wh
 - **Bass.** A sine plus a quieter triangle, low-passed, held on the harmony engine's bass note.
 - **Thump.** A sine that drops quickly in pitch, with a quiet octave above, short and low-passed. Punch raises where the drop starts, speeds it up, opens the filter and adds a short click. Duck dips melody, pad and bass under each hit so the thump is heard.
 - **Output.** A gentle compressor, a 30 Hz high-pass, and a soft ceiling that bends to a stop just under full scale, so nothing can hard-clip.
-- **Effects, in order.** Drive, chorus, phaser, tone, then echo and reverb as sends. Noise joins after the tone filter. Every effect is one slider from off to full. Tone sweep dips the tone filter up to four octaves below its setting and back, once every two laps. Tape wobble bends every pitched voice by a slow wow and a quick flutter. Echo is timed to a sixteenth of the loop.
+- **Effects, in order.** Drive, chorus, phaser, tone, then echo and reverb as sends. Drive is one fixed tanh curve; the slider moves only the gains into and out of it (signal becomes tanh(kx)/tanh(k), k = 1 + 40 x drive, then drops by 1/(1 + 5 x drive)), and at zero a dry path plays. Noise joins after the tone filter. Every effect is one slider from off to full. Tone sweep dips the tone filter up to four octaves below its setting and back, once every two laps. Tape wobble bends every pitched voice by a slow wow and a quick flutter. Echo is timed to a sixteenth of the loop.
 - **Waves.** The noise bed can swell: each wave rises quickly and falls slowly, louder and brighter at the crest, with a slightly different height and length each time.
-- **Drum routing.** One bus with two exits. "Song" sends the thump through the whole effects chain. "Own" takes it out of the chain and gives it a private drive, tone and reverb.
+- **Drum routing.** One bus with two exits. "Song" sends the thump through the whole effects chain. "Own" takes it out of the chain and gives it a private drive, tone and reverb. There is one reverb in the app: the song and the drum each have their own send into it, so the drum's reverb level is still its own.
 
 ### The touch pad
 

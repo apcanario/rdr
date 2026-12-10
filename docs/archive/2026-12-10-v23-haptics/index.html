@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>rdr</title>
+<meta name="theme-color" content="#0a0a0c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<meta name="description" content="rdr: rings that play themselves. A self-playing instrument of melody rings, blooming chords, effects and a soft thump.">
+<style>
+/* Space Mono is bundled (fonts/, SIL Open Font License) so the app needs no network, in the browser or the APK. */
+@font-face{font-family:"Space Mono";font-weight:400;font-display:swap;src:url(fonts/space-mono-400.woff2) format("woff2")}
+@font-face{font-family:"Space Mono";font-weight:700;font-display:swap;src:url(fonts/space-mono-700.woff2) format("woff2")}
+/* plan: one dark world. Space Mono throughout, square corners, 1px rules, pastel layer colours.
+   Three layouts from one page, chosen by arrange() in the script and set as a class on <main>:
+   phone  the radar fixed on top, one panel of controls scrolling beneath it
+   port   tablet upright: the phone layout, wider, with the sliders in two columns so nothing scrolls
+   land   tablet on its side: three equal columns, a panel of controls under each thumb, the radar between them */
+:root{color-scheme:dark;--bg:#0a0a0c;--rule:#26262d;--tx:#ececf1;--mut:#8d8d99;
+  --red:#ff6b6b;--orange:#f4a261;--yellow:#e9c46a;--green:#14b383;--blue:#5d95b8;--purple:#aa75e9;--c:var(--red);
+  --mono:"Space Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;border-radius:0!important;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--tx);overflow:hidden}
+body{font:400 12px/1.4 var(--mono);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+main{height:100%;max-width:560px;margin:0 auto;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(12px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:8px}
+.stage{flex:0 0 auto;display:flex;flex-direction:column;gap:8px;order:1;position:relative}
+#view{position:absolute;top:8px;right:8px;z-index:1;flex:none;min-height:36px!important;padding:0 10px;font-size:10px;background:var(--bg)}#view.on{--c:var(--tx)}
+#colL{display:contents}#colR{display:none}#trL{order:2}#tabsL{order:3}#panel{order:4}
+canvas{display:block;width:100%;border:1px solid var(--rule);touch-action:none}
+#cv{aspect-ratio:1;max-height:46vh}#strip{height:28px}
+.row{display:flex;gap:8px}
+button,select{font:400 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);background:transparent;border:1px solid var(--rule);min-height:44px;padding:0 8px;min-width:0;flex:1;cursor:pointer}
+select{color:var(--tx);text-transform:none;letter-spacing:0;appearance:none;-webkit-appearance:none;padding:0 10px;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='6'%3E%3Cpath d='M0 0h9L4.5 6z' fill='%238d8d99'/%3E%3C/svg%3E") no-repeat right 10px center}
+button.on,.tabs button[aria-selected=true],#play{color:var(--c);border-color:var(--c);background:color-mix(in srgb,var(--c) 5%,var(--bg))}
+button:active{background:color-mix(in srgb,var(--c) 10%,var(--bg))}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:1px solid var(--tx);outline-offset:2px}
+#play{flex:2;font-weight:700}
+.tabs button{padding:0 2px;font-size:11px;letter-spacing:.06em}
+.tabs button::after{content:attr(data-full)}
+.panel{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;padding:2px 0 28px}
+.panel::-webkit-scrollbar{display:none}
+.card,.grp{display:flex;flex-direction:column;gap:2px}
+.card .row{margin:8px 0 4px}
+.sub{display:flex;align-items:center;gap:10px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--c);padding:12px 0 2px}
+.sub::after{content:"";flex:1;height:1px;background:var(--rule)}
+.sl{display:grid;grid-template-columns:104px 1fr 76px;align-items:center;gap:12px;min-height:38px}
+.sl label{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.sl output{font-size:11px;color:var(--tx);text-align:right;white-space:nowrap}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;margin:0;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:1px;background:var(--mut)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:11px;margin-top:-5px;background:var(--c);border:0}
+input[type=range]::-moz-range-track{height:1px;background:var(--mut)}
+input[type=range]::-moz-range-thumb{width:11px;height:11px;background:var(--c);border:0}
+/* tablet upright */
+main.port{max-width:none}
+main.port .card{display:block;columns:2;column-gap:28px}main.port .card>.row{column-span:all}main.port .grp{break-inside:avoid}
+main.port .sl,main.land .sl{grid-template-columns:112px 1fr 76px;min-height:44px}
+main.port .sl label,main.land .sl label{font-size:11.5px}main.port .sl output,main.land .sl output{font-size:12px}
+main.port button,main.land button{min-height:52px}main.port .tabs button{font-size:12px}
+/* tablet on its side */
+main.land{max-width:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+main.land #colL,main.land #colR{display:flex;flex-direction:column;gap:8px;min-height:0;min-width:0}
+main.land .stage,main.land #trL,main.land #tabsL,main.land #panel{order:0}main.land .stage{min-height:0}main.land #cv{aspect-ratio:auto;max-height:none;flex:1;min-height:0}
+main.land .panel{padding-bottom:0}main.land #trL button,main.land #trR button{min-height:60px}
+main.land .tabs button::after{content:attr(data-short)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<div class="col" id="colL">
+  <div class="panel" id="panel">
+    <div class="card" id="t_melody"></div>
+    <div class="card" id="t_harmony" hidden>
+      <div class="row"><select id="root" aria-label="Root"></select><select id="scale" aria-label="Scale"></select></div>
+      <div class="row"><select id="prog" aria-label="Chord progression"></select></div>
+    </div>
+    <div class="card" id="t_sound" hidden></div>
+    <div class="card" id="t_fx" hidden></div>
+    <div class="card" id="t_drum" hidden>
+      <div class="row"><button id="dSync"></button><button id="dOwn"></button></div>
+    </div>
+  </div>
+  <div class="row" id="trL"><button id="play">Play</button><button id="dice" style="--c:var(--purple)">Dice</button><button id="reset">Reset</button></div>
+  <div class="row tabs" id="tabsL" role="tablist">
+    <button role="tab" data-tab="melody" data-full="Melody" data-short="Mel" aria-label="Melody" style="--c:var(--red)"></button>
+    <button role="tab" data-tab="harmony" data-full="Harmony" data-short="Har" aria-label="Harmony" style="--c:var(--orange)"></button>
+    <button role="tab" data-tab="sound" data-full="Sound" data-short="Snd" aria-label="Sound" style="--c:var(--yellow)"></button>
+    <button role="tab" data-tab="fx" data-full="FX" data-short="FX" aria-label="FX" style="--c:var(--green)"></button>
+    <button role="tab" data-tab="drum" data-full="Drum" data-short="Drm" aria-label="Drum" style="--c:var(--blue)"></button>
+  </div>
+</div>
+<div class="stage">
+  <button id="view" aria-label="Switch between the radar and the touch pad">Pad</button>
+  <canvas id="cv" aria-label="Radar: concentric rings with one to three dots each, and eight trigger points on the rim"></canvas>
+  <canvas id="strip" aria-label="The eight pad voices and the bass note; left is low, right is high"></canvas>
+</div>
+<div class="col" id="colR">
+  <div class="panel" id="panelR"></div>
+  <div class="row" id="trR"></div>
+  <div class="row tabs" id="tabsR" role="tablist"></div>
+</div>
+</main>
+<script type="module">
+// The player's hands: the controls, the three layouts, the touches. The clock keeps time (clock.js), the sound
+// plays (sound.js), the screen draws (screen.js); this file only wires them to the page.
+import { SCALES } from './engine.js';
+import * as H from './harmony.js';
+import * as S from './sound.js';
+import { C, PROG, change, derive, reset, start, stop, padNow, padRange, scalePcs, padPitch, hp, turnNow } from './clock.js';
+import { NAMES, cv, draw, size } from './screen.js';
+const where=(lo,hi)=>v=>['low','low-mid','mid','mid-high','high'][Math.min(4,Math.floor(5*(v-lo)/(hi-lo+1)))];
+const oct=v=>v+' oct',gapf=v=>v?Math.round(v*100)+'%':'even',pct=v=>Math.round(v*100)+'%',off=v=>v?Math.round(v*100)+'%':'off';
+// [key, label, min, max, step, format, tab, glides?, heading]
+const DEF=[
+ ['rings','Rings',2,12,1,v=>v,'melody',0,'Pattern'],['maxDots','Max dots',1,4,1,v=>v,'melody'],
+ ['spread','Spread',0,1,0.01,v=>v.toFixed(2),'melody'],['grid','Grid',0,16,4,v=>v||'off','melody'],
+ ['drift','Drift',-1,1,0.05,v=>(v>0?'+':'')+v.toFixed(2),'melody'],['probability','Probability',0.1,1,0.05,pct,'melody'],
+ ['centre','Centre',42,90,1,where(42,90),'melody',0,'Range'],['span','Octaves',1,5,1,oct,'melody'],['gap','Gap',0,1,0.05,gapf,'melody'],
+ ['chordLaps','Chord length',1,8,1,v=>v+' laps','harmony',0,'Movement'],['glide','Glide',0,8,0.25,v=>v+' laps','harmony'],
+ ['bass','Bass note',0,1,0.01,off,'harmony',0,'Foundation'],
+ ['hCentre','Centre',36,78,1,where(36,78),'harmony',1,'Range'],['hSpan','Octaves',1,5,1,oct,'harmony',1],['hGap','Gap',0,1,0.05,gapf,'harmony',1],
+ ['loop','Loop',2,40,1,v=>v+'s','sound'],['len','Note length',0.2,6,0.1,v=>v.toFixed(1)+'s','sound'],
+ ['pad','Pad level',0,1,0.01,pct,'sound'],
+ ['tone','Tone',0,1,0.01,v=>v>=0.98?'open':v<0.35?'dark':v<0.7?'warm':'bright','fx',0,'Colour'],['sweep','Tone sweep',0,1,0.01,off,'fx'],['drive','Drive',0,1,0.01,v=>!v?'off':v<0.5?'warm':'fuzz','fx'],
+ ['chorus','Chorus',0,1,0.01,off,'fx',0,'Movement'],['phaser','Phaser',0,1,0.01,off,'fx'],['wobble','Tape wobble',0,1,0.01,off,'fx'],
+ ['echo','Echo',0,1,0.01,off,'fx',0,'Space'],['space','Reverb',0,1,0.01,off,'fx'],
+ ['noise','Noise',0,1,0.01,off,'fx',0,'Texture'],['ncol','Noise colour',0,1,0.01,v=>v<0.35?'brown':v<0.7?'soft':'white','fx'],
+ ['waves','Waves',0,1,0.01,v=>v?Math.round(v*100)+'%':'static','fx'],['wlen','Wave length',3,24,1,v=>v+'s','fx'],
+ ['drum','Level',0,1,0.01,off,'drum',0,'Thump'],['dPunch','Punch',0,1,0.01,v=>v<0.35?'soft':v<0.7?'round':'punchy','drum'],['dLen','Length',0.08,0.8,0.01,v=>v.toFixed(2)+'s','drum'],['duck','Duck',0,1,0.01,off,'drum'],
+ ['dHits','Hits',1,32,1,v=>C.P.dSync?v+' · '+Math.round(v/C.P.loop*60)+'bpm':v+' / bar','drum',0,'Pattern'],['dRand','Random',0,1,0.01,v=>v?Math.round(v*100)+'%':'even','drum'],
+ ['dBpm','Tempo',40,160,1,v=>v+' bpm','drum',0,'',()=>!C.P.dSync],
+ ['dDrive','Drive',0,1,0.01,v=>!v?'off':v<0.5?'warm':'fuzz','drum',0,'Own effects',()=>C.P.dOwn],['dTone','Tone',0,1,0.01,v=>v<0.35?'dark':v<0.7?'warm':'bright','drum',0,'',()=>C.P.dOwn],['dRev','Reverb',0,1,0.01,off,'drum',0,'',()=>C.P.dOwn]];
+const $=id=>document.getElementById(id);
+const ui={},grp={};
+for(const [k,label,min,max,step,fmt,tab,glides,head,show] of DEF){
+  const box=$('t_'+tab);
+  if(head||!grp[tab]){grp[tab]=document.createElement('div');grp[tab].className='grp';box.append(grp[tab]);}
+  let hd=null;if(head){hd=document.createElement('div');hd.className='sub';hd.textContent=head;grp[tab].append(hd);}
+  const r=document.createElement('div');r.className='sl';
+  const l=document.createElement('label');l.textContent=label;l.htmlFor='s_'+k;
+  const i=document.createElement('input');Object.assign(i,{type:'range',id:'s_'+k,min,max,step});
+  const o=document.createElement('output');
+  i.addEventListener('input',()=>{const v=parseFloat(i.value);
+    if(glides)hand(()=>{C.P[k]=v});else{C.P[k]=v;for(const q in ui)ui[q][1].textContent=ui[q][2](C.P[q]);}
+    if(C.playing)S.level(k,C.P);S.apply(C.P,C.playing);draw();});
+  r.append(l,i,o);grp[tab].append(r);ui[k]=[i,o,fmt,r,show,hd];
+}
+// Layout. On a tablet on its side there are two panels, each with its own tabs, so two layers are open at once.
+// A card lives in one place: picking a tab that is open on the other side swaps the two.
+const main=document.querySelector('main'),TABS=['melody','harmony','sound','fx','drum'];
+let mode='',tabL='melody',tabR='fx';
+[...$('tabsL').children].forEach(b=>$('tabsR').append(b.cloneNode(true)));
+const tint=t=>$('tabsL').querySelector('[data-tab='+t+']').style.getPropertyValue('--c');
+function render(){
+  const land=mode==='land';if(land&&tabR===tabL)tabR=tabL==='fx'?'melody':'fx';
+  for(const t of TABS){const card=$('t_'+t),inR=land&&t===tabR,home=$(inR?'panelR':'panel');if(card.parentNode!==home)home.append(card);card.hidden=!(t===tabL||inR);}
+  for(const [id,on] of [['tabsL',tabL],['tabsR',tabR]])[...$(id).children].forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===on));
+  $('panel').style.setProperty('--c',tint(tabL));$('panelR').style.setProperty('--c',tint(tabR));
+  $(land?'trR':'trL').append($('dice'),$('reset'));
+}
+function pick(side,t){
+  if(mode==='land'&&side==='R'){if(t===tabL)tabL=tabR;tabR=t;}else{if(mode==='land'&&t===tabR)tabR=tabL;tabL=t;}
+  render();$(side==='R'?'panelR':'panel').scrollTop=0;
+}
+for(const side of ['L','R'])[...$('tabs'+side).children].forEach(b=>b.onclick=()=>{buzz(10);pick(side,b.dataset.tab);});
+function arrange(){
+  const w=innerWidth,hh=innerHeight,m=(w>hh&&w>=900&&hh>=560)?'land':(w>=600&&hh>=w)?'port':'phone';
+  if(m!==mode){mode=m;main.className=m;render();}
+}
+const opts=(sel,list,vals)=>list.forEach((t,n)=>{const o=document.createElement('option');o.textContent=t;o.value=vals?vals[n]:t;sel.append(o)});
+opts($('root'),NAMES,NAMES.map((_,n)=>n));opts($('scale'),Object.keys(SCALES).filter(k=>k!=='chromatic'));opts($('prog'),Object.keys(PROG));
+function sync(){const P=C.P;for(const k in ui){const u=ui[k];u[0].value=P[k];u[1].textContent=u[2](P[k]);if(u[4]){u[3].hidden=!u[4]();if(u[5])u[5].hidden=!u[4]();}}
+  $('dSync').textContent=P.dSync?'Tempo: synced':'Tempo: free';$('dOwn').textContent=P.dOwn?'Effects: own':'Effects: song';$('dSync').className=P.dSync?'':'on';$('dOwn').className=P.dOwn?'on':'';
+  $('root').value=P.root;$('scale').value=C.scaleKey;$('prog').value=C.progKey;derive();
+  S.apply(P,C.playing);draw();}
+const hand=apply=>{change(apply);sync();};   // a Harmony change made by hand glides (see clock.js)
+$('root').onchange=e=>hand(()=>{C.P.root=+e.target.value});
+$('scale').onchange=e=>hand(()=>{C.scaleKey=e.target.value});
+$('prog').onchange=e=>hand(()=>{C.progKey=e.target.value});
+$('dSync').onclick=()=>{C.P.dSync=C.P.dSync?0:1;C.D=0;sync();};
+$('dOwn').onclick=()=>{C.P.dOwn=C.P.dOwn?0:1;sync();};
+let wake=null,looping=false;
+function play(){start();
+  try{const q=navigator.wakeLock&&navigator.wakeLock.request('screen');if(q&&q.then)q.then(l=>{wake=l}).catch(()=>{});}catch(e){}   // keep the screen on while it plays, where the browser allows
+  $('play').textContent='Stop';kick();}
+function halt(){stop();if(wake){try{wake.release().catch(()=>{});}catch(e){}wake=null;}$('play').textContent='Play';draw();}
+$('play').onclick=()=>{buzz(C.playing?15:25);try{C.playing?halt():play()}catch(e){$('play').textContent='Audio blocked'}};
+$('reset').onclick=()=>{buzz(40);reset();sync();};
+$('dice').onclick=()=>{buzz(25);C.P.seed=1+Math.floor(Math.random()*9999);draw();};
+cv.addEventListener('pointerdown',e=>{if(C.view!=='radar')return;const P=C.P,r=cv.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;
+  if(Math.hypot(x,y)<Math.min(r.width,r.height)*0.3)return;let t=(Math.atan2(y,x)+Math.PI/2)/(2*Math.PI);t=((t%1)+1)%1;const k=Math.round(t*8)%8;P.bars[k]=P.bars[k]?0:1;buzz(P.bars[k]?12:8);draw();});
+// ---------- The touch pad: the radar's tile turned into something to play.
+// Up and down is pitch across the Melody range; left to right is brightness. A finger always aims at the nearest note
+// of the scale, so it cannot rest out of key. But while it moves it is loose: the pitch leans towards where the finger
+// really is, by up to a third of the way, and settles onto the note when the finger stops. That lean, a slow vibrato
+// that grows while a note is held, and the glide between notes are the theremin in it. Up to four fingers.
+// While the pad is showing, the rings do not play: the chords, the bass and the drum carry on, and the melody is yours.
+const touches=C.touches;
+// Haptics: navigator.vibrate in the Android WebView, a tap is a length in ms. Interface events only, never the audio path.
+// One tap at a time, at least 30 ms apart, so four fingers on the pad cannot buzz.
+let buzzAt=0;const buzz=ms=>{const n=performance.now();if(n-buzzAt<30)return;buzzAt=n;try{navigator.vibrate&&navigator.vibrate(ms);}catch(e){}};
+function aim(t,e){
+  const r=cv.getBoundingClientRect(),[lo,hi]=padRange(),now=S.now();t.x=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));t.y=Math.min(1,Math.max(0,(e.clientY-r.top)/r.height));
+  t.p=hi-t.y*(hi-lo);const was=t.target;t.target=H.nearest(t.p,scalePcs());
+  if(t.on&&t.target!==was){const h=hp();buzz(H.chordPcs(h,H.progress(h,turnNow()).n).includes(((t.target%12)+12)%12)?18:10);}t.moved=now;t.trail.push([t.x,t.y,now]);if(t.trail.length>60)t.trail.shift();
+  S.bright(t.v,t.x);
+}
+function bendTouches(){if(!S.ready())return;const now=S.now();for(const t of touches.values())S.bend(t.v,padPitch(t,now));}
+cv.addEventListener('pointerdown',e=>{
+  if(C.view!=='pad'||touches.size>=4)return;e.preventDefault();
+  if(!S.ready())S.init(C.P,padNow(C.T));S.wake();if(!C.playing)S.apply(C.P,false);
+  try{cv.setPointerCapture(e.pointerId);}catch(x){}
+  const v=S.touch(),used=[...touches.values()].map(t=>t.col),col=[0,3,4,5].find(c=>!used.includes(c));
+  const t={v,moved:v.born,trail:[],col:col===undefined?0:col,x:0,y:0,p:0,target:0};aim(t,e);t.on=1;buzz(15);
+  S.begin(v,t.target);touches.set(e.pointerId,t);kick();
+});
+cv.addEventListener('pointermove',e=>{const t=touches.get(e.pointerId);if(t)aim(t,e);});
+function lift(e){const t=touches.get(e.pointerId);if(!t)return;touches.delete(e.pointerId);S.lift(t.v);draw();}
+cv.addEventListener('pointerup',lift);cv.addEventListener('pointercancel',lift);
+$('view').onclick=()=>{buzz(15);C.view=C.view==='radar'?'pad':'radar';$('view').textContent=C.view==='radar'?'Pad':'Radar';$('view').className=C.view==='pad'?'on':'';
+  for(const id of [...touches.keys()])lift({pointerId:id});draw();};
+function frame(){bendTouches();draw();if(C.playing||touches.size)requestAnimationFrame(frame);else looping=false;}
+function kick(){if(!looping){looping=true;requestAnimationFrame(frame);}}
+addEventListener('resize',()=>{arrange();size();});arrange();sync();size();
+</script>
+</body>
+</html>

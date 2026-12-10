@@ -2,6 +2,20 @@
 
 Newest first. One entry per session or version: what was done, decided, rejected and why, and the model that ran.
 
+## 2026-12-10 · sound engine: drive click, one reverb, one note filter (v24)
+
+Model: Claude Fable 5.2.
+
+- **Asked by Pedro:** "I want to fix the sound engine, to avoid crackles and pops." Row added and closed in this commit at his request; a chat did not propose it. He also asked to keep the Bloom and Chord Glide study, as a secondary thread.
+- **Measured first.** `docs/archive/2026-12-10-sound-engine-measurements/`. Two findings. One: moving Drive off zero made a jump of 1.03 in the output, a full-scale pop, because `apply()` swapped the shaper's curve (and its 2x path) while it played; 58 clicks in 3 s of small moves. Two: the two reverbs were most of the audio thread's work: the main one about 10 points of 17.5 at the defaults, the drum's own another 9 as soon as the drum sounded, even with "own effects" off.
+- **Also found.** The jam test's 82 "clicks outside control moves" are the thump's own Punch click and its echoes, not faults. No other control clicks on the desktop.
+- **Done, `sound.js` only.** (1) Drive is one fixed tanh curve that is never swapped; the slider moves the gain into it, the gain out of it, and a dry path that plays at zero. Same formula as before at every setting: tanh(kx)/tanh(k), k = 1 + 40 x drive, then 1/(1 + 5 x drive). Same for the drum's drive. (2) One reverb, not two. The level now sits before the reverb, and the drum's own reverb is a second send into it. A reverb is linear, so the sound is the same; only a level change made while a tail rings now leaves that tail alone. (3) Melody notes pass one shared 2200 Hz filter in place of one filter each.
+- **Measured after.** Drive moves: 0 clicks (was 58 and 36). Audio thread: defaults 17.4 to 15.3, drum 0.6 25.0 to 15.6, everything at once 35.9 to 25.6, heavy notes 26.6 to 25.0. `npm test` passes; smoke and a 45 s jam: no errors.
+- **Not changed.** The reverb's sound. Its 4 s tail is still more than half of the cost at the defaults (a 2 s tail measured 11.5 against 17.5). Shortening it changes the sound, so it is Pedro's call.
+- **Not checked.** Whether the crackle on the phone is gone. This is the fourth fix made without hearing the phone. The first finding is a proven pop; the second lowers a cost that is only the lead suspect.
+- **Study filed.** `docs/archive/2026-12-10-bloom-chord-glide-study.md`: how bpmcalc Bloom works, what little could be read of Chord Glide (its page refused the fetch), and five differences from `harmony.js`. Research only.
+- **Archived.** v23, with a screenshot.
+
 ## 2026-12-08 · haptics (v23)
 
 Model: Claude Sonnet 5.5.
