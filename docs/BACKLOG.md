@@ -10,7 +10,6 @@ Nothing.
 
 | Row | What |
 |---|---|
-| B1 | Bloom side: engine. `bloom.js`, tests, six progressions. See `docs/archive/2026-12-10-bloom-side-build-prompt.md`. |
 | B2 | Bloom side: play. The flip, the canvas, the Bloom tab. |
 | B3 | Bloom side: make. The stage editor. |
 | B4 | Bloom side: colour. Rings over the stages, cents per voice. |

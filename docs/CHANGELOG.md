@@ -2,6 +2,14 @@
 
 Newest first. One entry per session or version: what was done, decided, rejected and why, and the model that ran.
 
+## 2026-12-10 · B1 · bloom side: engine
+
+Model: Claude Opus 5.5 (agent). On branch `bloom-side`; the page does not use it yet.
+
+- **Done.** `bloom.js`, a pure module: stages of 8 pitches (fractions allowed), stage length and glide in laps for the whole progression, the smoothstep curve per voice with `off_k = stagger * glide * rank_k / 7`, six orders (together, low to high, high to low, largest leap first, largest leap last, seeded random), a unison or cluster start, the bass on the stage's lowest pitch class near `bass`, the rings' pool switching when the change is halfway. Six progressions as data: line cliché, modal bloom, top-note pedal, planing, ii-V-I, cluster. Tests in `tests/engines.test.mjs`.
+- **Decided.** The glide is shortened to `stageLaps / (1 + stagger)` when needed, so every change ends inside its stage. The bass follows voice 0's offset. "Fewest voices" is tested as: voice 0 reaches the new lowest pitch class, any other voice stays if its pitch class is in the new stage, and the movers must bring every missing pitch class; every change, the loop back to stage 1 included, meets it exactly. Planing is the exception: every voice moves by the same interval, so the test checks that instead. The line cliché runs its line in the bass (A G# G F# F E). The cluster is the start (8 pitches within a quarter tone around D4), not a stage, so with unison off it starts on D major. A progression may be passed as an object in place of an index, for the editor.
+- **Not checked.** How any of it sounds.
+
 ## 2026-12-10 · bloom side: approved, mockups, build prompt
 
 Model: Claude Fable 5.2. No change to the app. On branch `bloom-side`, so no APK is built for it.

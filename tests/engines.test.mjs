@@ -36,3 +36,35 @@ ok(K.layout({ hits: 6, random: 1, seed: 9 })[0] === 0, 'downbeat fixed');
 ok(JSON.stringify(K.events({ hits: 7, random: 1, seed: 5 }, 0, 3)) === JSON.stringify(K.events({ hits: 7, random: 1, seed: 5 }, 0, 3)), 'pulse repeatable');
 { let n = 0; for (let t = 0; t < 6 - 1e-9; t += 0.013) n += K.events({ hits: 5, random: 0.6, seed: 2 }, t, Math.min(6, t + 0.013)).length; ok(n === K.events({ hits: 5, random: 0.6, seed: 2 }, 0, 6).length, 'pulse windows'); }
 console.log(process.exitCode ? 'pulse FAILED' : 'pulse ok');
+// bloom: voicings written well, curve continuous, staggers end inside the stage, bass and pool follow the stage
+import * as B from '../bloom.js';
+{ const pc = (p) => ((Math.round(p) % 12) + 12) % 12;
+  // fewest voices a change can move: voice 0 must reach the new lowest pitch class, every other voice
+  // may stay only on a pitch class of the new stage, and the movers must bring every missing pitch class
+  const fewest = (from, to) => { const tgt = new Set(to.map(pc)), kept = new Set([pc(to[0])]); let movers = 0, upper = 0;
+    from.forEach((p, k) => { if (k === 0 ? pc(p) === pc(to[0]) : tgt.has(pc(p))) kept.add(pc(p)); else { movers++; if (k) upper++; } });
+    return movers + Math.max(0, [...tgt].filter((q) => !kept.has(q)).length - upper); };
+  B.PROGRESSIONS.forEach((pr, i) => { const b = { ...B.DEFAULTS, progression: i }, L = pr.stages.length;
+    ok(pr.stages.every((s) => s.length === 8 && s.every((p, k) => k === 0 || p >= s[k - 1])), pr.name + ': 8 voices, low to high');
+    for (let n = 1; n <= L; n++) { const f = B.stage(b, n - 1), t = B.stage(b, n), moved = t.filter((p, k) => p !== f[k]).length;
+      if (pr.parallel) ok(t.every((p, k) => p - f[k] === t[0] - f[0]), pr.name + ' ' + n + ': parallel');
+      else ok(moved === fewest(f, t), pr.name + ' ' + n + ': moves ' + moved + ', fewest ' + fewest(f, t));
+      ok(t.every((p, k) => Math.abs(p - f[k]) <= 7), pr.name + ' ' + n + ': no leap over a fifth'); }
+    console.log('bloom ', pr.name.padEnd(15), pr.stages.map((s) => s.map(nm).join(' ')).join(' | '));
+    for (const order of B.ORDERS) { const q = { ...b, order, stagger: 1, glide: 8 }; let pv = B.voicesAt(q, -0.001), pb = B.bassAt(q, -0.001), mx = 0;
+      for (let T = 0; T < 2 * L * q.stageLaps; T += 0.002) { const v = B.voicesAt(q, T), bb = B.bassAt(q, T); v.forEach((x, k) => mx = Math.max(mx, Math.abs(x - pv[k]))); mx = Math.max(mx, Math.abs(bb - pb)); pv = v; pb = bb; }
+      ok(mx < 0.2, pr.name + ' ' + order + ': continuous');
+      for (let n = 0; n < L; n++) ok(B.voicesAt(q, (n + 1) * q.stageLaps - 1e-9).every((x, k) => Math.abs(x - B.stage(q, n)[k]) < 1e-6), pr.name + ' ' + order + ': change ends inside the stage'); }
+    for (let n = 0; n < L; n++) { const s = B.stage(b, n), bb = B.bassAt(b, n * 4 + 3.99);
+      ok(pc(bb) === pc(Math.min(...s)) && Math.abs(bb - b.bass) <= 6, pr.name + ': bass is the lowest pitch class, near the bass pitch');
+      const half = n * 4 + B.glideLaps(b) * 1.6 / 2;
+      ok(B.poolAt(b, half - 0.01).join() === B.pcs(b, n - 1).join() && B.poolAt(b, half + 0.01).join() === B.pcs(b, n).join(), pr.name + ': pool switches halfway'); }
+    const u = B.voicesAt(b, -0.5); ok(Math.max(...u) - Math.min(...u) <= 0.5, pr.name + ': unison start');
+    ok(B.voicesAt({ ...b, unison: false }, -0.5).join() === pr.stages[0].join(), pr.name + ': unison off starts on stage 1'); });
+  const b = { ...B.DEFAULTS, progression: 1 }, offs = (order, n) => B.change({ ...b, order }, n).offs;
+  ok(offs('low to high', 2).every((x, k, a) => k === 0 || x > a[k - 1]) && offs('high to low', 2).every((x, k, a) => k === 0 || x < a[k - 1]), 'bloom order by pitch');
+  ok(offs('together', 2).every((x) => x === 0), 'bloom together');
+  { const c = B.change({ ...b, order: 'largest leap first' }, 4), d = (k) => Math.abs(c.to[k] - c.from[k]), r = [...c.offs.keys()].sort((i, j) => c.offs[i] - c.offs[j]);
+    ok(r.every((k, i) => i === 0 || d(k) <= d(r[i - 1])), 'bloom largest leap first'); }
+  ok(offs('random', 3).join() === offs('random', 3).join() && offs('random', 3).join() !== offs('random', 4).join(), 'bloom random from the seed');
+  console.log(process.exitCode ? 'bloom FAILED' : 'bloom ok'); }
