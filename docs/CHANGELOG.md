@@ -2,6 +2,16 @@
 
 Newest first. One entry per session or version: what was done, decided, rejected and why, and the model that ran.
 
+## 2026-12-11 · the portfolio case study, new shape
+
+Model: Claude Fable 5.2. No change to the app.
+
+- **Asked by Pedro:** rewrite the portfolio folder of every project to the portfolio's new shape and tone ("Let's do the rest of the projects"); for rdr, the rewrite only.
+- **Done.** `portfolio/` rewritten: `why` and `[outcome].use` are Pedro's words of that day, cleaned of voice-to-text noise and approved by him (as received in `portfolio/notes.md`); four calls, three changes of course, result, learned; `case.md` 115 words, six shots (no new capture); the loop's names and caption without "row".
+- **Decided.** No `next` field: the backlog is empty. `[shows]` and `[method]` kept as they were.
+- **Rejected.** Keeping the twelve decisions with verdicts, "Where it went wrong", the timeline and the five other diagrams: the new shape has no place for them; they are in `docs/archive/2026-12-11-portfolio-before-t3g/`. Report: `docs/archive/2026-12-11-t3g-portfolio-rewrite.md`.
+- **Checked.** The portfolio's `tools/check.py` on the folder: no error, no warning. `npm test` passed.
+
 ## 2026-12-10 · the portfolio case study, bloom side
 
 Model: Claude Opus 5.5. No change to the app.
