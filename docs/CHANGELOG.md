@@ -2,6 +2,14 @@
 
 Newest first. One entry per session or version: what was done, decided, rejected and why, and the model that ran.
 
+## 2026-12-20 · who rdr is for
+
+Model: Claude Fable 5.2, a chat in the Learning Project, no agents. No change to the app. No row: Pedro's direct instruction.
+
+- **Asked by Pedro.** "No, every app is 'made by one user, for everybody to use'", "Everything I'm making is supposed to be released for free", then "Correct all of them", after a chat on esc described that app as made for him first.
+- **Done.** `CLAUDE.md`, first paragraph: "for Pedro's phone ... One user, one phone, headphones." now says the app is for the phone, made by one user for everybody to use, released free, best on headphones.
+- **Not changed.** `portfolio/` and `docs/HISTORY.md` say "on my phone" and "his phone": those lines report where he listened and tested, not who the app is for. The rule "Only Pedro's ears" judge the sound stays.
+
 ## 2026-12-11 · the portfolio case study, new shape
 
 Model: Claude Fable 5.2. No change to the app.

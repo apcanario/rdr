@@ -1,6 +1,6 @@
 # rdr
 
-A self-playing instrument for Pedro's phone: melody rings, blooming chords, a few effects and a soft thump. A web page wrapped in an APK. One user, one phone, headphones.
+A self-playing instrument for the phone: melody rings, blooming chords, a few effects and a soft thump. A web page wrapped in an APK. Made by one user, for everybody to use, and released free (Pedro's rule for every app of his, 20 Dec 2026). Best on headphones.
 
 ## Read first
 - `docs/SPEC.md` is what the app is and the formulas behind it. Decisions there are settled; do not reopen them.
