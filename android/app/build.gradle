@@ -27,7 +27,18 @@ android {
     // One fixed debug key, committed (android/app/debug.keystore), so every CI build carries the same signature and
     // installs over the last one. It is a debug key with the standard public passwords, not a secret, and must never
     // sign a Play Store release: that needs its own private key kept out of the repo.
+    // The Play upload key comes from the environment: CI decodes the repo secrets RDR_KEYSTORE_B64,
+    // RDR_KEYSTORE_PASSWORD, RDR_KEY_ALIAS, RDR_KEY_PASSWORD. No upload key or password is ever in the repo.
+    def uploadKeystore = System.getenv("RDR_KEYSTORE_PATH")
     signingConfigs {
+        if (uploadKeystore) {
+            release {
+                storeFile file(uploadKeystore)
+                storePassword System.getenv("RDR_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("RDR_KEY_ALIAS")
+                keyPassword System.getenv("RDR_KEY_PASSWORD")
+            }
+        }
         debug {
             storeFile file("debug.keystore")
             storeType "pkcs12"
@@ -41,6 +52,9 @@ android {
             signingConfig signingConfigs.debug
         }
         release {
+            if (uploadKeystore) {
+                signingConfig signingConfigs.release
+            }
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }

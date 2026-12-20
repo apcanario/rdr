@@ -1,4 +1,4 @@
-name: Build debug APK
+name: Build debug APK and Play bundle
 
 # On every push to main, build the debug APK and put it on the release named `latest` (docs/INSTALL.md).
 # Separate from pages.yml: its own concurrency group, nothing shared. Same recipe as apcanario/groovebox.
@@ -18,6 +18,8 @@ concurrency:
 jobs:
   apk:
     runs-on: ubuntu-latest
+    env:
+      HAS_UPLOAD_KEY: ${{ secrets.RDR_KEYSTORE_B64 != '' && secrets.RDR_KEYSTORE_PASSWORD != '' && secrets.RDR_KEY_ALIAS != '' && secrets.RDR_KEY_PASSWORD != '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -57,3 +59,33 @@ jobs:
             --prerelease \
             --target "$GITHUB_SHA" \
             --notes "Debug APK built from ${GITHUB_SHA}. Install: https://github.com/apcanario/rdr/blob/main/docs/INSTALL.md"
+      # The signed bundle for Google Play, only when the four upload-key secrets exist (docs/PLAY.md).
+      # Same versionCode as the APK above (the run number), so each upload to Play is higher than the last.
+      - name: Build the signed Play bundle
+        if: env.HAS_UPLOAD_KEY == 'true'
+        working-directory: android
+        env:
+          RDR_KEYSTORE_B64: ${{ secrets.RDR_KEYSTORE_B64 }}
+          RDR_KEYSTORE_PASSWORD: ${{ secrets.RDR_KEYSTORE_PASSWORD }}
+          RDR_KEY_ALIAS: ${{ secrets.RDR_KEY_ALIAS }}
+          RDR_KEY_PASSWORD: ${{ secrets.RDR_KEY_PASSWORD }}
+        run: |
+          export RDR_KEYSTORE_PATH="$RUNNER_TEMP/upload.jks"
+          printf '%s' "$RDR_KEYSTORE_B64" | base64 -d > "$RDR_KEYSTORE_PATH"
+          trap 'rm -f "$RDR_KEYSTORE_PATH"' EXIT
+          ./gradlew bundleRelease --no-daemon
+          jarsigner -verify -strict -keystore "$RDR_KEYSTORE_PATH" -storepass:env RDR_KEYSTORE_PASSWORD \
+            app/build/outputs/bundle/release/app-release.aab "$RDR_KEY_ALIAS" > /tmp/jarsigner.txt 2>&1 || { cat /tmp/jarsigner.txt; exit 1; }
+          grep -q "jar verified" /tmp/jarsigner.txt || { cat /tmp/jarsigner.txt; echo "app-release.aab is not signed by the upload key"; exit 1; }
+          cp app/build/outputs/bundle/release/app-release.aab "$GITHUB_WORKSPACE/rdr-release.aab"
+          echo "Signed Play bundle built (versionCode $GITHUB_RUN_NUMBER)." >> "$GITHUB_STEP_SUMMARY"
+      - name: Keep the Play bundle
+        if: env.HAS_UPLOAD_KEY == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: rdr-release-aab
+          path: rdr-release.aab
+          if-no-files-found: error
+      - name: No upload key
+        if: env.HAS_UPLOAD_KEY != 'true'
+        run: echo "No upload-key secrets, so only the debug APK was built." >> "$GITHUB_STEP_SUMMARY"

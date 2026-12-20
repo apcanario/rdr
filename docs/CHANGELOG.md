@@ -2,6 +2,14 @@
 
 Newest first. One entry per session or version: what was done, decided, rejected and why, and the model that ran.
 
+## 2026-12-20 · signed Play bundle in CI
+
+Model: Claude Opus 5.5, a chat in the Learning Project, no agents. No change to the app. No row: Pedro's direct instruction (set up Google Play and upload the apps).
+
+- **Done.** `android/app/build.gradle`: a `release` signing config from the environment (RDR_KEYSTORE_PATH, RDR_KEYSTORE_PASSWORD, RDR_KEY_ALIAS, RDR_KEY_PASSWORD), used only when the path is set. `.github/workflows/apk.yml`: with the four secrets RDR_KEYSTORE_B64, RDR_KEYSTORE_PASSWORD, RDR_KEY_ALIAS, RDR_KEY_PASSWORD it also builds `bundleRelease`, checks the signature with jarsigner and keeps the artifact `rdr-release-aab`. Recipe from `apcanario/4rk4d3`.
+- **Decided.** One upload key (`pedro-upload`) for rlx, esc and rdr, made by Pedro on his computer; the secrets were set by his script. versionCode stays the run number.
+- **Not verified.** The first CI run of the new step.
+
 ## 2026-12-20 · who rdr is for
 
 Model: Claude Fable 5.2, a chat in the Learning Project, no agents. No change to the app. No row: Pedro's direct instruction.
