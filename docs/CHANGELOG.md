@@ -2,6 +2,13 @@
 
 Newest first. One entry per session or version: what was done, decided, rejected and why, and the model that ran.
 
+## 2026-12-20 · privacy page for Google Play
+
+Model: Claude Opus 5.5, a chat in the Learning Project, no agents. No change to the app. No row: Pedro's direct instruction.
+
+- **Done.** `privacy.html`, served by Pages at https://apcanario.github.io/rdr/privacy.html; `pages.yml` copies it into `dist/` after the build, so it never reaches the APK. It states what the app keeps: the saved progressions (`rdr.mine`), on the phone only.
+- **Decided.** Contact: pedro.canario.92@gmail.com (Pedro's secondary address, his choice).
+
 ## 2026-12-20 · signed Play bundle in CI
 
 Model: Claude Opus 5.5, a chat in the Learning Project, no agents. No change to the app. No row: Pedro's direct instruction (set up Google Play and upload the apps).

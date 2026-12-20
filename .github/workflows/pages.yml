@@ -25,6 +25,8 @@ jobs:
       # No npm install: the tests and the build use Node alone. Capacitor is only needed for the APK.
       - run: npm test
       - run: npm run build
+      # The Play Store privacy policy is served by Pages only; it is not copied into the APK.
+      - run: cp privacy.html dist/privacy.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
