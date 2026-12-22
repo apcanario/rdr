@@ -2,6 +2,25 @@
 
 Newest first. One entry per session or version: what was done, decided, rejected and why, and the model that ran.
 
+## 2026-12-22 · the shared process (restructure D2)
+
+Model: Claude Sonnet 5.6, the same worker session, no agents. No change to the app. No row: the restructure run's direct instruction.
+
+- **Asked.** Pedro, when asked whether the vault's process replaces rdr's "No outside process" and "No proposals": "Yes, replace and add D2".
+- **Done.** `AGENTS.md`: the router, word for word from the vault at 9b9aec7, then the rules from `CLAUDE.md`. `CLAUDE.md` is `@AGENTS.md`. New: `.agent/` (profile, skills lock, lock check), a `SessionStart` hook that prints `docs/NEXT.md`, and `docs/NEXT.md`. `docs/RUN.md` points to the shared process.
+- **Replaced, kept as a record.** The two rules, at the end of `AGENTS.md`, and the same two points in `docs/RUN.md`. No other rule changed.
+- **Not added.** A CI job for the lock check: a change under `.github/` deploys. Skills: none.
+- **Ruling:** `docs/RUN.md` keeps all seven steps — a session on this repo alone cannot read the stage files — cost if wrong: a few lines said twice.
+- **Ruling:** `full_minutes = 0` in the profile — the field needs a number and there is no full run — cost if wrong: one number.
+
+## 2026-12-22 · deploy filter (restructure B6)
+
+Model: Claude Sonnet 5.6, a worker session of the restructure run, no agents. No change to the app. No row: the restructure run's direct instruction.
+
+- **Done.** `pages.yml` and `apk.yml`: `paths-ignore` for `docs/**`, `portfolio/**`, `.agent/**`, `.agents/**`, `.claude/**` and `**/*.md`, from `apcanario/toolkit` `workflows/paths-ignore.md` at cbe3240. `workflow_dispatch` kept. No ignored path is an input of the build or the site.
+- **Not done.** Step D2, the standard set: its list and rulings are in `apcanario/personal-assistant-vault`, and this session was refused access to it.
+- **Not verified.** That a docs-only push starts no run; only a push to `main` after the merge can show it.
+
 ## 2026-12-20 · privacy page for Google Play
 
 Model: Claude Opus 5.5, a chat in the Learning Project, no agents. No change to the app. No row: Pedro's direct instruction.

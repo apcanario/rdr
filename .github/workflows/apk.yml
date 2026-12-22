@@ -5,6 +5,14 @@ name: Build debug APK and Play bundle
 on:
   push:
     branches: [main]
+    # Docs and agent metadata are no input of the build or the site, so a push of only these starts no run.
+    paths-ignore:
+      - 'docs/**'
+      - 'portfolio/**'
+      - '.agent/**'
+      - '.agents/**'
+      - '.claude/**'
+      - '**/*.md'
   workflow_dispatch:
 
 permissions:
