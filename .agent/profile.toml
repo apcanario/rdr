@@ -1,0 +1,19 @@
+# Repo profile for rdr. Format: apcanario/personal-assistant-vault system/pipeline/profile.md. Restructure step D2, 2026-12-22.
+type = "code"
+skills = []                      # docs/RUN.md names no skill
+modules = []                     # no doc of this repo lists one
+
+[commands]
+check = "npm test"               # package.json; AGENTS.md: must pass before any commit
+gate = ""                        # no gate tool in this repo yet
+full = ""                        # no full run exists
+
+[paths]
+spec = "docs/SPEC.md"
+backlog = "docs/BACKLOG.md"
+changelog = "docs/CHANGELOG.md"
+next = "docs/NEXT.md"
+
+[budget]
+full_minutes = 0                 # empty: no source; there is no full run
+code_lines = 0                   # empty: no source; 0 = no budget
