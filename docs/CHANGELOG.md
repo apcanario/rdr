@@ -9,6 +9,9 @@ Model: Claude Opus 5.6, a worker session of the restructure run, no agents. The 
 - **Template.** `copier copy` with `adopt=true` from `apcanario/toolkit` v0.23.0: `.copier-answers.yml`, `design/README.md`, `docs/decisions/README.md`, `marketing/product.md`. No app file. The answers say web and Android, so that a later `copier update` can bring the Android release path.
 - **Guard.** `guard/install.py` of the same toolkit: `scripts/guard/`, `gate.yml`, `guard.yml`, `dependabot.yml`, `.agent/gate.py`, `.agent/guard.lock`, session hooks and deny rules in `.claude/settings.json`. It replaces `.claude/hooks/print-next.sh`. These files are changed in the toolkit, not here.
 - **Gate.** `.agent/gate.toml` and `npm run gate`: a change of the app, the tests, the tools or a build input runs `npm test` (1.5 s); a docs-only change runs nothing. Each file of the repo is in one of its lists. No nightly run: rdr has no check that is too slow for the gate (`.agent/profile.toml` says so).
+- **Board.** `docs/BACKLOG.md` is now made from `backlog/`, one file per row. Before: 1 row (L4), 4 lines under "Carried", nothing for Pedro. After: 5 files, the same words: L4 and three carried lines in the inbox, the fourth (the music stops with the screen off, settled as fine on 8 Dec) as dropped. `AGENTS.md`, `docs/RUN.md` and `README.md` say how to use it.
+- **Ruling:** L4 is `inbox`, not `ready` — it waits for the toolkit's media kit, and `ready` would hand it to the next chat — cost if wrong: one word.
+- **Ruling:** "Work on `main`" and "pushed to `main`" become a branch and a pull request — the required checks run only there, and the ruleset will refuse a direct push — cost if wrong: two lines.
 
 ## 2026-12-22 · CSS built from the token file (restructure step G4)
 

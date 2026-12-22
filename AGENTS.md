@@ -17,7 +17,7 @@ A self-playing instrument for the phone: melody rings, blooming chords, a few ef
 ## Read first
 - `docs/SPEC.md` is what the app is and the formulas behind it. Decisions there are settled; do not reopen them.
 - `docs/RUN.md` is how a chat works a row. Follow it.
-- `docs/BACKLOG.md` is the queue. `docs/CHANGELOG.md` is the record. `docs/HISTORY.md` is the story for the case study.
+- `backlog/` is the queue, one file per row; `docs/BACKLOG.md` is made from it (`python3 .agent/board.py view`), never edited. `docs/CHANGELOG.md` is the record. `docs/HISTORY.md` is the story for the case study.
 
 ## Stack
 Plain JavaScript modules and the Web Audio API. No framework, no runtime dependency, no build step. Capacitor is a dev dependency used only to wrap `dist/` into the APK. Adding any dependency needs a changelog line saying why.
@@ -43,9 +43,9 @@ Plain JavaScript modules and the Web Audio API. No framework, no runtime depende
 - The interface stays still: nothing on screen may change height while it plays.
 - Look: square corners, 1px outlines, Space Mono, the pastel layer colours, a 2 to 5% tint for selected things. No rounded corners, no thick-edge highlights.
 - The app's name is written lowercase: rdr.
-- Work on `main`. A push to `main` deploys to GitHub Pages and builds the APK.
+- Work on a branch and open a pull request: the checks `gate` and `guard` run there. A merge to `main` deploys to GitHub Pages and builds the APK.
 - Record everything in the repo. Every session and every change gets a `docs/CHANGELOG.md` entry in the same commit: what was done, decided, rejected and why, and the model that ran. Every artifact a chat produces (specs, mockups, plans, reviews, prompts, earlier versions) is saved dated under `docs/archive/` as `YYYY-MM-DD-what`, never edited or deleted afterwards. Nothing lives only in a chat.
-- Backlog: nothing is worked that is not a row, and no done row stays in the queue. Pedro adds the rows.
+- Backlog: nothing is worked that is not a row, and no done row stays open: `board.py done <id>`, then `view`. Pedro adds the rows.
 - Lean process too. `npm test` and one look that the page loads and plays is the whole check. No extra checks, no rewrites nobody asked for, no fixing what is not reported broken.
 - `README.md` says what the app is and does. A row that changes what the app does updates it in the same commit.
 - Tone: direct. No flattery, no filler.

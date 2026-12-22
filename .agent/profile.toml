@@ -10,7 +10,7 @@ full = ""                        # on purpose, no full run and no full-nightly.y
 
 [paths]
 spec = "docs/SPEC.md"
-backlog = "docs/BACKLOG.md"
+backlog = "backlog/"
 changelog = "docs/CHANGELOG.md"
 next = "docs/NEXT.md"
 

@@ -61,7 +61,7 @@ npm run tokens    # rebuilds tokens.css after a change of design/tokens.json (ne
 npm run build     # copies the app into dist/ (what Pages serves and the APK wraps)
 ```
 
-A push to `main` deploys the site and builds the APK.
+A merge to `main` deploys the site and builds the APK.
 
 ## The repo
 
@@ -70,8 +70,9 @@ A push to `main` deploys the site and builds the APK.
 | `docs/SPEC.md` | What the app is and the formulas behind it |
 | `docs/HISTORY.md` | How it came to be, step by step, for the case study |
 | `docs/CHANGELOG.md` | The record, newest first |
-| `docs/BACKLOG.md` | The queue and what is proposed |
+| `backlog/` | The queue, one file per row; `docs/BACKLOG.md` is the same on one page, made by a script |
 | `docs/RUN.md` | How a chat works a row |
+| `.agent/`, `scripts/guard/` | The checks that run on each pull request, copied from `apcanario/toolkit` |
 | `docs/archive/` | Every earlier version, runnable, with a screenshot |
 | `store/` | Play Store kit: icon, feature graphic, screenshots, listing text |
 | `android/` | The Capacitor wrapper that becomes the APK |
