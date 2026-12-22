@@ -4,3 +4,4 @@ dist
 __pycache__
 .watchdog
 .media
+.gate/

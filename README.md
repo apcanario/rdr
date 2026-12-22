@@ -46,7 +46,7 @@ Four engines that are pure maths, and one page that plays them.
 | `clock.js` | 63 | Where are we now, and what gets scheduled next? The only caller of the engines. |
 | `sound.js` | 125 | The audio: voices, effects chain, output. |
 | `saw.js` | 29 | The saw layer on the pad: there only while its switch is on. |
-| `screen.js` | 134 | The drawing: radar, touch pad, bloom side, voice strip. |
+| `screen.js` | 141 | The drawing: radar, touch pad, bloom side, voice strip. |
 | `tokens.css` | | Colours and the font stack, built from `design/tokens.json`. Do not edit it by hand. |
 | `index.html` | | The page: controls, the three layouts, touches, and the wiring between the three above |
 
@@ -57,11 +57,11 @@ The engines hold no state, make no sound, draw nothing and do not know each othe
 ```
 npm test          # the engines' checks and tokens.css against the token file, Node only
 npm run serve     # http://localhost:8080
-npm run tokens    # rebuilds tokens.css after a change of design/tokens.json (needs $TOOLKIT)
+npm run tokens    # rebuilds tokens.css after a change of design/tokens.json
 npm run build     # copies the app into dist/ (what Pages serves and the APK wraps)
 ```
 
-A push to `main` deploys the site and builds the APK.
+A merge to `main` deploys the site and builds the APK.
 
 ## The repo
 
@@ -70,8 +70,9 @@ A push to `main` deploys the site and builds the APK.
 | `docs/SPEC.md` | What the app is and the formulas behind it |
 | `docs/HISTORY.md` | How it came to be, step by step, for the case study |
 | `docs/CHANGELOG.md` | The record, newest first |
-| `docs/BACKLOG.md` | The queue and what is proposed |
+| `backlog/` | The queue, one file per row; `docs/BACKLOG.md` is the same on one page, made by a script |
 | `docs/RUN.md` | How a chat works a row |
+| `.agent/`, `scripts/guard/` | The checks that run on each pull request, copied from `apcanario/toolkit` |
 | `docs/archive/` | Every earlier version, runnable, with a screenshot |
 | `store/` | Play Store kit: icon, feature graphic, screenshots, listing text |
 | `android/` | The Capacitor wrapper that becomes the APK |

@@ -1,0 +1,30 @@
+# Gate config for rdr. Format: toolkit gate/README.md. Paths are relative to the repo root.
+# rdr is small: `npm test` takes under 2 s, so there is no "related" tier. A change of the app,
+# the tests, the tools or a build input runs all of it; a docs-only change runs nothing.
+[gate]
+# design/ is not listed as a whole folder: `npm test` compares design/tokens.json with tokens.css.
+docs = ["**/*.md", "docs/**", "portfolio/**", "store/**", "fastlane/**", "backlog/**", "marketing/**", ".agent/**", ".agents/**", ".claude/**", "scripts/guard/**", ".copier-answers.yml", ".gitignore", "media.toml", "media.lock", "fonts/OFL.txt"]
+force = ["*.js", "*.html", "*.css", "manifest.webmanifest", "fonts/**", "icons/**", "design/tokens.json", "tests/**", "tools/**", "scripts/release/**", "package.json", "package-lock.json", "capacitor.config.json", "android/**", ".github/**"]
+source = []
+shared = []
+
+[unit]
+full = "npm test"
+slow = []                        # no test loops over seeds long enough to need GATE_TIER
+
+# tools/smoke.py is no part: it needs a browser and a minute, and is for a reported fault (AGENTS.md).
+[smoke]
+command = "python3 scripts/release/release.py part"
+parts_env = "GATE_PART"
+parts = ["release"]
+
+# A change of the store listing starts the Play length checks (toolkit release/README.md).
+[smoke.map]
+"fastlane/**" = ["release"]
+
+[seed]
+small = {}
+
+[quarantine]
+parts = []
+tests = []

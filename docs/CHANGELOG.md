@@ -1,6 +1,39 @@
 # Changelog
 
-Newest first. One entry per session or version: what was done, decided, rejected and why, and the model that ran.
+Newest first. One entry per session or version: what was done, decided, rejected and why, and the model that ran. `[Unreleased]` holds what a user will notice; a release takes its notes from there.
+
+## [Unreleased]
+
+### Fixed
+- When the colours of the page load late, the picture now starts as soon as they are there. Before, it stayed empty.
+
+### Changed
+- Project template updated to v0.23.0-24-g0aaecf9.
+
+## 2026-12-22 · the shared pipeline (restructure step P12)
+
+Model: Claude Opus 5.6, a worker session of the restructure run, no agents. The pilot: the other repos take the same steps. The app looks and sounds the same. No row: the restructure run's direct instruction. No new dependency.
+
+- **Template.** `copier copy` with `adopt=true` from `apcanario/toolkit` v0.23.0: `.copier-answers.yml`, `design/README.md`, `docs/decisions/README.md`, `marketing/product.md`. No app file. The answers say web and Android, so that a later `copier update` can bring the Android release path.
+- **Guard.** `guard/install.py` of the same toolkit: `scripts/guard/`, `gate.yml`, `guard.yml`, `dependabot.yml`, `.agent/gate.py`, `.agent/guard.lock`, session hooks and deny rules in `.claude/settings.json`. It replaces `.claude/hooks/print-next.sh`. These files are changed in the toolkit, not here.
+- **Gate.** `.agent/gate.toml` and `npm run gate`: a change of the app, the tests, the tools or a build input runs `npm test` (1.5 s); a docs-only change runs nothing. Each file of the repo is in one of its lists. No nightly run: rdr has no check that is too slow for the gate (`.agent/profile.toml` says so).
+- **Board.** `docs/BACKLOG.md` is now made from `backlog/`, one file per row. Before: 1 row (L4), 4 lines under "Carried", nothing for Pedro. After: 5 files, the same words: L4 and three carried lines in the inbox, the fourth (the music stops with the screen off, settled as fine on 8 Dec) as dropped. `AGENTS.md`, `docs/RUN.md` and `README.md` say how to use it.
+- **Ruling:** L4 is `inbox`, not `ready` — it waits for the toolkit's media kit, and `ready` would hand it to the next chat — cost if wrong: one word.
+- **Ruling:** "Work on `main`" and "pushed to `main`" become a branch and a pull request — the required checks run only there, and the ruleset will refuse a direct push — cost if wrong: two lines.
+- **Tokens.** `tools/tokens.mjs` is the toolkit's `tokens/check.mjs` at commit 832440b. It replaces `tests/tokens.test.mjs`, and `npm run tokens` builds with it: Node alone, no `$TOOLKIT`. `tokens.css` is the same, byte for byte. New `tests/page.test.mjs`: the page links `tokens.css`.
+- **The one change of the app.** `screen.js`: when a colour is empty (the stylesheet is late or missing) it keeps the last good value, and until it has all of them it draws nothing and reads again at the next frame. With `tokens.css` missing: before, an error on Play and the drawing stopped for good; now no error, and the drawing starts when the colours come. `dist/` before and after: only `screen.js` differs. Eight states at 375 and 1280 px (32 files of computed styles, canvas pixels and screenshots): equal; with one colour one step off: different. States: `docs/archive/2026-12-22-P12-capture-states.mjs`.
+- **Archived** first: `docs/archive/2026-12-22-v25-before-colour-guard/`.
+- **Drift.** The toolkit's `drift/drift.py` on this branch: 0 differences. Nothing is marked as intended.
+- **Ruling:** `npm test` stays the gate's command, not the three `node` commands — the toolkit's own template does the same, and `gate.py` cannot run `a && b` — cost if wrong: one line of `.agent/gate.toml`.
+- **Ruling:** `tools/smoke.py`, `peak.py` and `clicks.py` do not become a nightly run — the rule here keeps them for a fault that Pedro reports — cost if wrong: one workflow file and one part in `gate.toml`.
+- **Ruling:** `design/tokens.json` starts the gate, though the toolkit's example lists all of `design/` as docs — else a change of the token file alone is not checked — cost if wrong: one glob.
+- **Not done.** The release path (step P10). The ruleset on `main`: a script that Pedro runs on his laptop.
+- **Deploy.** The merge starts Pages and the APK build.
+- **Second part, the same day:** the branch goes to toolkit v0.26.0 (`copier update`), asked by the conductor of the run.
+- **Release path.** `scripts/release/` and `release.yml` from the toolkit, `[release]` in the profile, the gate part `release`, `[Unreleased]` at the top of this file. `index.html` says `release: page ready` in the console after the first drawing: the emulator check of a release waits for it. No release was opened; the dry run gives 0.2.0, versionCode 3000.
+- **Deploy filter.** An update of the guard, the template or the board starts no deploy. `verify.sh` reads a workflow that changes, so `pages.yml` and `apk.yml` now pin each action by commit (the newest of the same major version), keep no token after the checkout, and `pages.yml` gives its write rights to the job `deploy` only.
+- **Not updated: the guard.** `guard.py`, `gate.py`, `board.py` and one deny rule are behind v0.26.0. The deny rules are active in this session, and the toolkit asks for Pedro's yes; another session cannot give it. L4 gets `waits_for` after that (the old `board.py` does not know the field).
+- **Ruling:** `code_base = 1000` — the highest run number of `apk.yml` is 40 and it rises by one with each merge — cost if wrong: one number, before the first upload to Play.
 
 ## 2026-12-22 · CSS built from the token file (restructure step G4)
 
