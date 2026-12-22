@@ -2,6 +2,17 @@
 
 Newest first. One entry per session or version: what was done, decided, rejected and why, and the model that ran.
 
+## 2026-12-22 · dead branches in jam.py (rows L1 to L3, restructure step H3)
+
+Model: Claude Sonnet 5.6, a worker session of the restructure run, no agents. No change to the app.
+
+- **Done.** Three `if False else` branches gone from `tools/tests/jam.py`; rows L1 to L3 out of the backlog. The file has 89 lines before and after.
+  - Line 49, before: `pg.add_init_script(TAP if tap else TAP.replace(…).replace(…) if False else TAP_NOREC)`. After: `pg.add_init_script(TAP if tap else TAP_NOREC)`.
+  - Line 53, before: `…; t0=pg.evaluate('__ctx.currentTime'); pg.evaluate(f"({JAM})([{SECS},{SEED}])") if False else None`. After: `…; t0=pg.evaluate('__ctx.currentTime')`.
+  - Line 57, before: `pg.wait_for_timeout(10000-int(…) if False else 10000)`. After: `pg.wait_for_timeout(10000)`.
+- **Proved.** `npm test` output identical before and after; `diff -r` of the two builds empty. Compiled bytecode differs only by the discarded `None` of line 53. `jam.py dist` before and after: exit 0, no page errors, 0 late notes, the same control moves (118 clean, 116 frozen), peak 0.89. Notes 1108 / 1110 clean, 1092 / 1092 frozen; clicks 218 / 238 clean, 229 / 230 frozen: these move with timing.
+- **Deploy.** `tools/` is not in `paths-ignore`, so the merge starts Pages and the APK build. The app's bytes are equal.
+
 ## 2026-12-22 · lean report (restructure step H2)
 
 Model: Claude Sonnet 5.6, the same worker session, no agents. No code changed.
