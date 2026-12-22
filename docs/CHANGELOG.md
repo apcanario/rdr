@@ -2,6 +2,33 @@
 
 Newest first. One entry per session or version: what was done, decided, rejected and why, and the model that ran.
 
+## 2026-12-22 · lean report (restructure step H2)
+
+Model: Claude Sonnet 5.6, the same worker session, no agents. No code changed.
+
+- **Done.** `docs/lean-report.md` (toolkit `lean/report.py`): 18 findings, 39 of 1298 lines flagged, 5 duplicate blocks, 0 unused dependencies. `code_lines = 1363` in `.agent/profile.toml`. Backlog rows L1 to L4.
+- **False positives.** The unused exports `SCALES`, `nearest` and `progress`: the reason is in the report.
+- **Ruling:** rows L1 to L4 are added by this chat — the restructure run asked, and the rule "a chat never adds rows" was replaced on 22 Dec — cost if wrong: delete four lines.
+
+## 2026-12-22 · the token file (restructure step G)
+
+Model: Claude Sonnet 5.6, the same worker session, no agents. No change to the app. No row: the restructure run's direct instruction.
+
+- **Done.** `design/tokens.json` and `design/tokens-report.md`, from the `<style>` block of `index.html` with the toolkit's `tokens/extract.py`. `--check` passes. Seven text pairs on the ground; all over 4.5:1 (lowest `mut` 6.03). `design/**` added to `paths-ignore` in `pages.yml` and `apk.yml`.
+- **Not changed.** No CSS, JS or HTML. Nothing reads the file yet.
+- **Ruling:** `bg`, `tx`, `mut`, `rule`, `c` are semantic with their CSS names unchanged — the CSS already says their role — cost if wrong: a few lines of JSON.
+- **Ruling:** `design/**` is not an input of the build or the site, so it starts no deploy — cost if wrong: one line per workflow.
+
+## 2026-12-22 · screenshots from the shared media kit (restructure step F6)
+
+Model: Claude Sonnet 5.6, a worker session of the restructure run, no agents. No change to the app. No row: the restructure run's direct instruction.
+
+- **Done.** `media.toml`, `media.lock` (34 files), `tools/media/` (build, harness, names); `npm run media:build` and `npm run media:shots`. `tools/make_store.py` is gone.
+- **Proved.** Kit shots and `make_store.py` on the same app: 4 files, 0 with other pixels. Two kit runs: 0 with other pixels. The harness's virtual clock makes this possible; the old script's shots moved from run to run.
+- **Not changed.** The committed images. The four store shots show an older version (no Pad button); retaking them changes what ships, so they stay. Side by side: `docs/archive/2026-12-22-F6-store-shots-compare.png`.
+- **Kept.** `tools/make_icon.py`: it draws the icons and the feature graphic from code, and the kit cannot (`icons.py` only runs a script and then `@capacitor/assets`, which gives other pixels). Run again on a copy: 24 images, 0 with other pixels.
+- **Ruling:** the shots keep the names `<screen>.png`, renamed after the kit — README and the store listing use them — cost if wrong: one small script.
+
 ## 2026-12-22 · the shared process (restructure D2)
 
 Model: Claude Sonnet 5.6, the same worker session, no agents. No change to the app. No row: the restructure run's direct instruction.

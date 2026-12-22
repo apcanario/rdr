@@ -1,0 +1,52 @@
+# The shared media kit (apcanario/toolkit media/, pinned at commit 577c78dff2d84cd4b6098051275fb0fe9d8b7424) takes the
+# Play phone screenshots (store/phone/). With a clone of it at $TOOLKIT and `pip install playwright==1.66.1`:
+#   npm run media:shots
+#   python3 $TOOLKIT/media/hashes.py write --config media.toml     (or `check`)
+# tools/media/harness.js gives the app a virtual clock: a click on Play runs 3.6 s and stops, so runs repeat.
+# No [icons] and no [cards]: tools/make_icon.py draws the icons and the feature graphic from code, which the kit
+# cannot do. The lock only records those files.
+
+[app]
+dir = ".media/app"
+
+[out]
+store = "store/phone"
+cards = "store/phone"   # no cards are configured; this keeps the lock from looking elsewhere
+lock = "media.lock"
+
+[sizes.phone]           # 1080x1920, 9:16
+width = 360
+height = 640
+scale = 3
+to = ["store"]
+
+[lock]
+include = [
+  "android/app/src/main/res/mipmap-*/*.png",
+  "icons/*.png",
+  "store/*.png",
+]
+
+[[screens]]
+name = "01-melody"
+clicks = ["button[data-tab=melody]", "#play"]
+wait = "body[data-ready]"
+sizes = ["phone"]
+
+[[screens]]
+name = "02-harmony"
+clicks = ["button[data-tab=harmony]", "#play"]
+wait = "body[data-ready]"
+sizes = ["phone"]
+
+[[screens]]
+name = "03-fx"
+clicks = ["button[data-tab=fx]", "#play"]
+wait = "body[data-ready]"
+sizes = ["phone"]
+
+[[screens]]
+name = "04-drum"
+clicks = ["button[data-tab=drum]", "#dSync", "#dOwn", "#play"]
+wait = "body[data-ready]"
+sizes = ["phone"]

@@ -6,6 +6,7 @@ on:
     # Docs and agent metadata are no input of the build or the site, so a push of only these starts no run.
     paths-ignore:
       - 'docs/**'
+      - 'design/**'
       - 'portfolio/**'
       - '.agent/**'
       - '.agents/**'
