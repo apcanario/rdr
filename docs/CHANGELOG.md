@@ -2,6 +2,12 @@
 
 Newest first. One entry per session or version: what was done, decided, rejected and why, and the model that ran.
 
+## 2026-12-22 · the shared pipeline (restructure step P12)
+
+Model: Claude Opus 5.6, a worker session of the restructure run, no agents. The pilot: the other repos take the same steps. The app looks and sounds the same. No row: the restructure run's direct instruction. No new dependency.
+
+- **Template.** `copier copy` with `adopt=true` from `apcanario/toolkit` v0.23.0: `.copier-answers.yml`, `design/README.md`, `docs/decisions/README.md`, `marketing/product.md`. No app file. The answers say web and Android, so that a later `copier update` can bring the Android release path.
+
 ## 2026-12-22 · CSS built from the token file (restructure step G4)
 
 Model: Claude Sonnet 5.6, a worker session of the restructure run, no agents. The app looks and behaves the same. No row: the restructure run's direct instruction. No new dependency.
