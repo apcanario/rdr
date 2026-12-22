@@ -60,3 +60,5 @@ awk '/<\/style>/{on=0} on{print;next} {print ""} /^<style>/{on=1}' index.html > 
 **Pairs declared.** `tx`, `mut` and the five tab colours on `bg`. `purple` is not text anywhere. A selected button has a 5% tint of its colour as ground, which the file cannot say; its pair is measured on `bg`. Disabled controls (opacity .35) are not measured.
 
 **Outside the style block, not in `tokens.json`.** The canvas draws with its own values in `screen.js`: the layer colours again at `screen.js:11` (`COL`, the same six as `--red` to `--purple`), white and `#ececf1` alphas for lines, and the pad's note names in `rgba(141,141,153,.9)` (`mut` at 0.9). `privacy.html` has its own small style block and is not the app.
+
+**Since restructure G4 (2026-12-22).** The custom properties are no longer in the style block: `tokens.json` is the source and `tokens.css` is built from it. This report records the first extraction; its line numbers and the `awk` command are those of that day. `screen.js` now reads its layer colours and `tx` from the stylesheet.

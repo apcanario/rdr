@@ -23,6 +23,7 @@ Every earlier version of rdr, runnable, with a screenshot taken while it plays (
 | `2026-12-08-v15-tablet-fullscreen` | 03:00 | Three layouts and full screen |
 | `2026-12-08-radar-look-bench` | 10:05 | Silent test page for the radar look: comet tail, ripples (cut), glide warp, chord nebula, scope grid, thump, memory (both left out) |
 | `2026-12-08-v17-pad-rings-stop` | 03:25 | On the pad the rings stop; the last version with the echo-ring radar |
+| `2026-12-22-v25-before-tokens` | 22 Dec | The v25 code as it was before the colours moved to `tokens.css` |
 | `2026-12-08-v16-touch-pad` | 03:15 | The touch pad, with the rings still playing underneath |
 | `2026-12-08-v15-layout-shots` | 03:00 | Screenshots of v15 in its three layouts (phone, tablet upright, tablet on its side) and after a tab swap; plus the v16 touch pad being played (`pad-phone.jpg`, `pad-landscape.jpg`) |
 | `2026-12-08-rebuild` | | How this archive was rebuilt: `replay.py`, the edit scripts in `patches/`, the original files in `base/`, and `shots.py` |

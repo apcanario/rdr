@@ -6,7 +6,9 @@ import * as B from './bloom.js';
 import * as S from './sound.js';
 import { C, hp, bp, padNow, turnNow, padRange, scalePcs, padPitch } from './clock.js';
 export const NAMES=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
-export const COL=['#ff6b6b','#f4a261','#e9c46a','#14b383','#5d95b8','#aa75e9'];
+// The colours are the page's own, from tokens.css: the canvas reads them once, after the stylesheets load.
+const css=getComputedStyle(document.documentElement),token=n=>css.getPropertyValue('--'+n).trim(),TX=token('tx');
+export const COL=['red','orange','yellow','green','blue','purple'].map(token);
 const RGB=COL.map(h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16))),rgba=(i,a)=>'rgba('+RGB[i].join(',')+','+a+')';
 const $=id=>document.getElementById(id);
 export const cv=$('cv');
@@ -63,7 +65,7 @@ function drawBloom(now,Tn){
     gr.addColorStop(0,rgba(c,0.32));gr.addColorStop(1,rgba(c,0));g.fillStyle=gr;g.fillRect(x0-18,y-18,36,36);
     g.fillStyle=COL[c];g.fillRect(Math.round(x0)-3,Math.round(y)-3,7,7);}
   // the selected voice: a square outline round its mark on the playhead
-  if(sel&&sel.v>=0){g.strokeStyle='#ececf1';g.strokeRect(Math.round(x0)-8.5,Math.round(Y(vs[sel.v]))-8.5,17,17);}
+  if(sel&&sel.v>=0){g.strokeStyle=TX;g.strokeRect(Math.round(x0)-8.5,Math.round(Y(vs[sel.v]))-8.5,17,17);}
 }
 function drawPad(now){
   const P=C.P,[lo,hi]=padRange(),Y=n=>CH*(hi-n)/(hi-lo),sc=scalePcs(),h0=hp(),ch=H.chordPcs(h0,H.progress(h0,turnNow()).n);
@@ -122,7 +124,7 @@ export function draw(){
   for(let i=0;i<P.rings;i++){const rr=R*(i+1)/P.rings;
     lay[i].forEach((a,j)=>{const an=A(angle(P,i,Tn,a)),d=dotGlow[i+':'+j]||0;g.beginPath();g.arc(c+Math.cos(an)*rr,c+Math.sin(an)*rr,3.5+d*2.5,0,7);g.fillStyle=COL[i%6];g.fill();});}
   // the thump: a hairline ripple from the centre
-  C.thumps=C.thumps.filter(t=>now-t<0.45);for(const t of C.thumps){if(now<t)continue;const v=1-(now-t)/0.45;g.strokeStyle='#ececf1';g.globalAlpha=v*0.7;g.beginPath();g.arc(c,c,2+(1-v)*R/P.rings*0.8,0,7);g.stroke();g.globalAlpha=1;}
+  C.thumps=C.thumps.filter(t=>now-t<0.45);for(const t of C.thumps){if(now<t)continue;const v=1-(now-t)/0.45;g.strokeStyle=TX;g.globalAlpha=v*0.7;g.beginPath();g.arc(c,c,2+(1-v)*R/P.rings*0.8,0,7);g.stroke();g.globalAlpha=1;}
   g.restore();}
   // pad strip: a pitch ruler, chord notes marked taller, one square per voice
   // on the bloom side the marks are the stage's notes and the ruler spans the progression
@@ -130,5 +132,5 @@ export function draw(){
     pcs=bl?B.poolAt(b,Tn):H.chordPcs(h0,H.progress(h0,Tn).n);
   sg.clearRect(0,0,sw,28);
   for(let n=Math.ceil(lo);n<=hi;n++){const on=pcs.includes(((n%12)+12)%12);sg.fillStyle=on?'rgba(255,255,255,.30)':'rgba(255,255,255,.09)';sg.fillRect(Math.round(X(n)),on?6:11,1,on?16:6);}
-  vs.forEach((p,k)=>{sg.fillStyle=k<8?COL[k%6]:'#ececf1';k<8?sg.fillRect(Math.round(X(p))-3,10,7,7):sg.fillRect(Math.round(X(p))-4,5,9,18);});   // the tall white mark is the bass note
+  vs.forEach((p,k)=>{sg.fillStyle=k<8?COL[k%6]:TX;k<8?sg.fillRect(Math.round(X(p))-3,10,7,7):sg.fillRect(Math.round(X(p))-4,5,9,18);});   // the tall white mark is the bass note
 }

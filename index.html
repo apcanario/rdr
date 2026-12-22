@@ -8,6 +8,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <meta name="description" content="rdr: rings that play themselves. A self-playing instrument of melody rings, blooming chords, effects and a soft thump.">
+<!-- Colours and the font stack: tokens.css, built from design/tokens.json (npm run tokens). -->
+<link rel="stylesheet" href="tokens.css">
 <style>
 /* Space Mono is bundled (fonts/, SIL Open Font License) so the app needs no network, in the browser or the APK. */
 @font-face{font-family:"Space Mono";font-weight:400;font-display:swap;src:url(fonts/space-mono-400.woff2) format("woff2")}
@@ -17,15 +19,13 @@
    phone  the radar fixed on top, one panel of controls scrolling beneath it
    port   tablet upright: the phone layout, wider, with the sliders in two columns so nothing scrolls
    land   tablet on its side: three equal columns, a panel of controls under each thumb, the radar between them */
-:root{color-scheme:dark;--bg:#0a0a0c;--rule:#26262d;--tx:#ececf1;--mut:#8d8d99;
-  --red:#ff6b6b;--orange:#f4a261;--yellow:#e9c46a;--green:#14b383;--blue:#5d95b8;--purple:#aa75e9;--c:var(--red);
-  --mono:"Space Mono",ui-monospace,Menlo,monospace}
+:root{color-scheme:dark}
 *{box-sizing:border-box;border-radius:0!important;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;background:var(--bg);color:var(--tx);overflow:hidden}
 body{font:400 12px/1.4 var(--mono);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
 main{height:100%;max-width:560px;margin:0 auto;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(12px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:8px}
 .stage{flex:0 0 auto;display:flex;flex-direction:column;gap:8px;order:1;position:relative}
-#view{position:absolute;top:8px;right:8px;z-index:1;flex:none;min-height:36px!important;padding:0 10px;font-size:10px;background:var(--bg)}#view.on{--c:var(--tx)}
+#view{position:absolute;top:8px;right:8px;z-index:1;flex:none;min-height:36px!important;padding:0 10px;font-size:10px;background:var(--bg)}
 #colL{display:contents}#colR{display:none}#trL{order:2}#tabsL{order:3}#panel{order:4}
 canvas{display:block;width:100%;border:1px solid var(--rule);touch-action:none}
 #cv{aspect-ratio:1;max-height:46vh}#strip{height:28px}
