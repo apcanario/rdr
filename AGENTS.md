@@ -26,6 +26,7 @@ Plain JavaScript modules and the Web Audio API. No framework, no runtime depende
 - `npm test` runs the engines' checks, looks that the page links `tokens.css`, and compares `tokens.css` with `design/tokens.json`, with Node alone. It must pass before any commit.
 - `npm run tokens` rebuilds `tokens.css`: change colours and the font stack in `design/tokens.json`, never in the CSS. Node alone: `tools/tokens.mjs` is the toolkit's `tokens/check.mjs`, copied; change it there.
 - `npm run gate` runs `npm test` only when a changed file can break it (`.agent/gate.toml`). `sh scripts/guard/verify.sh` is what the check `gate` runs on a pull request: changelog, guard files, board, secrets, workflows, gate.
+- `python3 scripts/release/release.py open --bump minor --dry-run` shows the next release; without `--dry-run` it opens its pull request, and Pedro's merge of that releases it. Settings: `[release]` in `.agent/profile.toml`.
 - `npm run serve` serves the repo root on port 8080.
 - `npm run build` copies the app into `dist/`.
 - `npm run build:android` builds, then syncs `dist/` into `android/`. Needs `npm ci` first.
@@ -44,7 +45,7 @@ Plain JavaScript modules and the Web Audio API. No framework, no runtime depende
 - Look: square corners, 1px outlines, Space Mono, the pastel layer colours, a 2 to 5% tint for selected things. No rounded corners, no thick-edge highlights.
 - The app's name is written lowercase: rdr.
 - Work on a branch and open a pull request: the checks `gate` and `guard` run there. A merge to `main` deploys to GitHub Pages and builds the APK.
-- Record everything in the repo. Every session and every change gets a `docs/CHANGELOG.md` entry in the same commit: what was done, decided, rejected and why, and the model that ran. Every artifact a chat produces (specs, mockups, plans, reviews, prompts, earlier versions) is saved dated under `docs/archive/` as `YYYY-MM-DD-what`, never edited or deleted afterwards. Nothing lives only in a chat.
+- Record everything in the repo. Every session and every change gets a `docs/CHANGELOG.md` entry in the same commit: what was done, decided, rejected and why, and the model that ran. Every artifact a chat produces (specs, mockups, plans, reviews, prompts, earlier versions) is saved dated under `docs/archive/` as `YYYY-MM-DD-what`, never edited or deleted afterwards. Nothing lives only in a chat. What a user notices also gets one plain line under `[Unreleased]`, at the top of the changelog: the release notes are made from it.
 - Backlog: nothing is worked that is not a row, and no done row stays open: `board.py done <id>`, then `view`. Pedro adds the rows.
 - Lean process too. `npm test` and one look that the page loads and plays is the whole check. No extra checks, no rewrites nobody asked for, no fixing what is not reported broken.
 - `README.md` says what the app is and does. A row that changes what the app does updates it in the same commit.

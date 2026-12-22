@@ -290,6 +290,7 @@ $('view').onclick=()=>{buzz(15);const to=NEXT[C.view];
 function frame(){bendTouches();draw();if(C.playing||touches.size)requestAnimationFrame(frame);else looping=false;}
 function kick(){if(!looping){looping=true;requestAnimationFrame(frame);}}
 addEventListener('resize',()=>{arrange();size();});arrange();sync();size();
+console.log('release: page ready');
 </script>
 </body>
 </html>

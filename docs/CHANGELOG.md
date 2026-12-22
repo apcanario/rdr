@@ -1,8 +1,14 @@
 # Changelog
 
-Newest first. One entry per session or version: what was done, decided, rejected and why, and the model that ran.
+Newest first. One entry per session or version: what was done, decided, rejected and why, and the model that ran. `[Unreleased]` holds what a user will notice; a release takes its notes from there.
 
 ## [Unreleased]
+
+### Fixed
+- When the colours of the page load late, the picture now starts as soon as they are there. Before, it stayed empty.
+
+### Changed
+- Project template updated to v0.23.0-24-g0aaecf9.
 
 ## 2026-12-22 · the shared pipeline (restructure step P12)
 
@@ -23,6 +29,11 @@ Model: Claude Opus 5.6, a worker session of the restructure run, no agents. The 
 - **Ruling:** `design/tokens.json` starts the gate, though the toolkit's example lists all of `design/` as docs — else a change of the token file alone is not checked — cost if wrong: one glob.
 - **Not done.** The release path (step P10). The ruleset on `main`: a script that Pedro runs on his laptop.
 - **Deploy.** The merge starts Pages and the APK build.
+- **Second part, the same day:** the branch goes to toolkit v0.26.0 (`copier update`), asked by the conductor of the run.
+- **Release path.** `scripts/release/` and `release.yml` from the toolkit, `[release]` in the profile, the gate part `release`, `[Unreleased]` at the top of this file. `index.html` says `release: page ready` in the console after the first drawing: the emulator check of a release waits for it. No release was opened; the dry run gives 0.2.0, versionCode 3000.
+- **Deploy filter.** An update of the guard, the template or the board starts no deploy. `verify.sh` reads a workflow that changes, so `pages.yml` and `apk.yml` now pin each action by commit (the newest of the same major version), keep no token after the checkout, and `pages.yml` gives its write rights to the job `deploy` only.
+- **Not updated: the guard.** `guard.py`, `gate.py`, `board.py` and one deny rule are behind v0.26.0. The deny rules are active in this session, and the toolkit asks for Pedro's yes; another session cannot give it. L4 gets `waits_for` after that (the old `board.py` does not know the field).
+- **Ruling:** `code_base = 1000` — the highest run number of `apk.yml` is 40 and it rises by one with each merge — cost if wrong: one number, before the first upload to Play.
 
 ## 2026-12-22 · CSS built from the token file (restructure step G4)
 

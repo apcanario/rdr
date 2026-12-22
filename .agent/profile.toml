@@ -6,7 +6,7 @@ modules = []                     # no doc of this repo lists one
 [commands]
 check = "npm test"               # package.json; AGENTS.md: must pass before any commit
 gate = "python3 .agent/gate.py run --base origin/main"   # .agent/gate.toml; the tool is the toolkit's copy
-full = ""                        # on purpose, no full run and no full-nightly.yml: `npm test` (2 s) is every check, and the gate runs all of it
+full = ""                        # no full run: [on_purpose]
 
 [paths]
 spec = "docs/SPEC.md"
@@ -17,3 +17,17 @@ next = "docs/NEXT.md"
 [budget]
 full_minutes = 0                 # there is no full run (commands.full)
 code_lines = 1363                # docs/lean-report.md, 2026-12-22: 1298 lines plus 5 %
+
+# What drift/ of the toolkit may not call a difference.
+[on_purpose]
+nightly = "npm test takes 2 s and is every check: the gate runs all of it"
+
+# The release path (toolkit release/README.md).
+[release]
+enabled = true
+versions = ["package.json"]      # android/app/build.gradle reads the version from it
+android = "android"
+build = "npm run build:android"
+code_base = 1000                 # above the highest run number of apk.yml (40 on 2026-12-22), which is its versionCode
+upload = false
+track = "internal"
