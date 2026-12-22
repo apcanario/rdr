@@ -1,6 +1,6 @@
 # rdr on Google Play
 
-Everything the Play Console asks for in the store listing, ready to paste or upload. The icon and feature graphic are written by `python3 tools/make_icon.py`; the screenshots by `python3 tools/make_store.py` after `npm run build`. Rerun them when the look changes.
+Everything the Play Console asks for in the store listing, ready to paste or upload. The icon and feature graphic are written by `python3 tools/make_icon.py`; the screenshots by `npm run media:shots` (the toolkit's media kit, `media.toml`). Rerun them when the look changes.
 
 ## Graphics
 

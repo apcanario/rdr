@@ -8,6 +8,8 @@
     "build": "node tools/build.mjs",
     "build:android": "npm run build && cap sync android",
     "icon": "python3 tools/make_icon.py",
+    "media:build": "node tools/media/build.mjs",
+    "media:shots": "npm run media:build && python3 \"$TOOLKIT/media/shots.py\" --config media.toml && node tools/media/names.mjs",
     "serve": "python3 -m http.server 8080"
   },
   "devDependencies": {
