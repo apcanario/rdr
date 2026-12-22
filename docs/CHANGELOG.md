@@ -2,6 +2,14 @@
 
 Newest first. One entry per session or version: what was done, decided, rejected and why, and the model that ran.
 
+## 2026-12-22 · deploy filter (restructure B6)
+
+Model: Claude Sonnet 5.6, a worker session of the restructure run, no agents. No change to the app. No row: the restructure run's direct instruction.
+
+- **Done.** `pages.yml` and `apk.yml`: `paths-ignore` for `docs/**`, `portfolio/**`, `.agent/**`, `.agents/**`, `.claude/**` and `**/*.md`, from `apcanario/toolkit` `workflows/paths-ignore.md` at cbe3240. `workflow_dispatch` kept. No ignored path is an input of the build or the site.
+- **Not done.** Step D2, the standard set: its list and rulings are in `apcanario/personal-assistant-vault`, and this session was refused access to it.
+- **Not verified.** That a docs-only push starts no run; only a push to `main` after the merge can show it.
+
 ## 2026-12-20 · privacy page for Google Play
 
 Model: Claude Opus 5.5, a chat in the Learning Project, no agents. No change to the app. No row: Pedro's direct instruction.
