@@ -16,6 +16,8 @@ Model: Claude Opus 5.6, no agents. No change to the app. Pedro said yes to the u
 
 - **Done.** `guard/install.py` of `apcanario/toolkit` 0aaecf9: `guard.py`, `gate.py`, `board.py`, the lock and one deny rule. `tools/tokens.mjs` is now locked too; its content is the same.
 - **Board.** L4 is `waiting` with `waits_for: toolkit`, a field that the new `board.py` knows. It was in the inbox.
+- **False alarm.** gitleaks took the hash of `tools/tokens.mjs` in `.agent/guard.lock` for a key. Checked: the value is the sha256 of that file. `.gitleaksignore` names that one finding, in that one commit.
+- **Ruling:** one line in `.gitleaksignore`, not a rule for the whole lock file — the guard's README names this way — cost if wrong: one line. The repair belongs in the toolkit: each repo with `design/tokens.json` gets the same alarm.
 
 ## 2026-12-22 · the shared pipeline (restructure step P12)
 

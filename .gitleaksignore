@@ -1,0 +1,2 @@
+# False alarm: the sha256 of tools/tokens.mjs in the guard's lock. The rule reads "tokens" and a long value as a key.
+2b2b78fd817ae974d1718179496a29a188cfbf25:.agent/guard.lock:generic-api-key:14
