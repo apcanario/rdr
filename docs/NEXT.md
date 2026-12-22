@@ -1,12 +1,12 @@
-D2: DONE_WITH_CONCERNS
+LANE 2 (restructure F6, G, H2): DONE_WITH_CONCERNS
 Ran in: C-cloud, Sonnet
-Did: the deploy filter and the shared process, in pull request 1. No app change.
+Did: screenshots from the shared media kit, the token file, the lean report. No app change. One pull request from restructure/lane2.
 Evidence: docs/CHANGELOG.md, 2026-12-22.
-Not verified: that a docs-only push starts no run.
+Not verified: a retake on another machine; the deploy filter for design/**.
 Rulings: in docs/CHANGELOG.md.
-For Pedro: if pull request 1 is open, merge it in the GitHub app. It deploys Pages and the APK.
-NEXT: nothing is queued. Add a row to docs/BACKLOG.md.
+For Pedro: nothing. The conductor checks and merges the pull request.
+NEXT: rows L1 to L3 in docs/BACKLOG.md.
 Where: C-cloud | Model: Sonnet | Other place: G-cloud, Neon
 Paste:
-  Read AGENTS.md. Work the row in docs/BACKLOG.md.
+  Read AGENTS.md. Work rows L1 to L3 in docs/BACKLOG.md.
 Notes:

@@ -2,6 +2,14 @@
 
 Newest first. One entry per session or version: what was done, decided, rejected and why, and the model that ran.
 
+## 2026-12-22 · lean report (restructure step H2)
+
+Model: Claude Sonnet 5.6, the same worker session, no agents. No code changed.
+
+- **Done.** `docs/lean-report.md` (toolkit `lean/report.py`): 18 findings, 39 of 1298 lines flagged, 5 duplicate blocks, 0 unused dependencies. `code_lines = 1363` in `.agent/profile.toml`. Backlog rows L1 to L4.
+- **False positives.** The unused exports `SCALES`, `nearest` and `progress`: the reason is in the report.
+- **Ruling:** rows L1 to L4 are added by this chat — the restructure run asked, and the rule "a chat never adds rows" was replaced on 22 Dec — cost if wrong: delete four lines.
+
 ## 2026-12-22 · the token file (restructure step G)
 
 Model: Claude Sonnet 5.6, the same worker session, no agents. No change to the app. No row: the restructure run's direct instruction.

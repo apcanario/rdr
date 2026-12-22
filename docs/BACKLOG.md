@@ -1,6 +1,6 @@
 # Backlog
 
-Nothing is worked that is not a row here, and no done row stays in the queue. Pedro adds the rows; a chat never proposes any.
+Nothing is worked that is not a row here, and no done row stays in the queue. Pedro adds the rows; a chat never proposes any. L1 to L4 come from the restructure run (22 Dec 2026).
 
 ## For Pedro
 
@@ -8,7 +8,12 @@ Nothing.
 
 ## Queue
 
-Nothing.
+| Row | What | Why |
+|---|---|---|
+| L1 | Delete the dead branch at `tools/tests/jam.py:49` (`if False else`). | Lean report, priority 20: it never runs. |
+| L2 | Delete the dead branch at `tools/tests/jam.py:53` (`if False else`). | Lean report, priority 20: it never runs. |
+| L3 | Delete the dead branch at `tools/tests/jam.py:57` (`if False else`). | Lean report, priority 20: it never runs. |
+| L4 | Duplicates of the toolkit: `tools/make_icon.py` (icons and feature graphic) and `tools/media/names.mjs`. Remove each when the kit can do its work. | Left by step F6: the kit cannot draw from code with the same pixels, and it cannot name a file without the size. |
 
 ## Carried
 
