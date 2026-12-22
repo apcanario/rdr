@@ -10,6 +10,18 @@ Newest first. One entry per session or version: what was done, decided, rejected
 ### Changed
 - Project template updated to v0.23.0-24-g0aaecf9.
 
+## 2026-12-22 · the case study checked against the record (restructure step PF2)
+
+Model: Claude Sonnet 5.6 (claude-sonnet-5-6), a worker session of the restructure run; two fresh agents on the same model, one verifier and one stranger. No text on a portfolio page changed, and no app file. No row: the restructure run's direct instruction; Pedro, 22 Dec 2026: "All of this using the new text process". No new dependency.
+
+- **Done.** First run of the skill `case-refresh`, from an empty mark. New: `portfolio/ledger.jsonl` (from this changelog, the backlog, `portfolio/notes.md`, `docs/decisions/`, the commit log, `README.md`, `docs/HISTORY.md`, `docs/RUN.md`, `docs/SPEC.md` and `docs/archive/README.md`; rows that are private or set up an account left out), `portfolio/proposed/2026-12-22.md` (11 numbered proposals and five questions for Pedro), `portfolio/proposed/facts-allow.txt`. `portfolio/case.toml` got `last_read`, which no page shows.
+- **Found.** Contradicted by the record: "before any code", "every later feature landed beside the engines", "a third model", "one button from the rings", "set the look in one brief", "before it could repeat". The four numbers on the page are right.
+- **Checked.** The fact gate: PASS on the new texts alone, and on the whole draft with the proposed lines. The portfolio's `tools/check.py` on the draft: 0 errors, 2 warnings (model versions that proposal 2 drops). The portfolio site built with the folder before and after: see the pull request.
+- **Ruling:** the pull request stays open — with the ledger on `main`, the site would refuse the folder until Pedro accepts the lines of `facts-allow.txt` — cost if wrong: one merge.
+- **Ruling:** no `next` is proposed — no item of the board is Pedro's decision — cost if wrong: one more proposal.
+- **Ruling:** the texts are not put through the voice script or `voice.md` — both are in a private repo that this session may not attach — cost if wrong: one more pass over 11 texts.
+- **Ruling:** ledger rows with other people's names, swearing or agent permissions are left out too — the ledger is published — cost if wrong: a few rows to add again.
+
 ## 2026-12-22 · the guard of toolkit v0.26.0
 
 Model: Claude Opus 5.6, no agents. No change to the app. Pedro said yes to the update in the session.

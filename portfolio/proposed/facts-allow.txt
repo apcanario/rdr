@@ -1,0 +1,10 @@
+# Proposed lines for portfolio/facts-allow.txt, which is Pedro's file. Nothing here is in force. First run of case-refresh, 2026-12-22.
+# Each item stands in case.toml today, in text that no proposal changes, and no row of the ledger holds it.
+# [role].stack, which no page shows: AGENTS.md, Stack, and README.md have these words.
+Plain JavaScript
+Web Audio API
+GitHub Pages
+# The third change of course, "two days later": 8 December to 10 December. A difference of two dates, not a row.
+two days
+# [method].first_working: 00:19 to 00:46 in docs/HISTORY.md. A difference of two times, not a row.
+27 minutes
