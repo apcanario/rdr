@@ -7,6 +7,7 @@ Newest first. One entry per session or version: what was done, decided, rejected
 Model: Claude Opus 5.6, a worker session of the restructure run, no agents. The pilot: the other repos take the same steps. The app looks and sounds the same. No row: the restructure run's direct instruction. No new dependency.
 
 - **Template.** `copier copy` with `adopt=true` from `apcanario/toolkit` v0.23.0: `.copier-answers.yml`, `design/README.md`, `docs/decisions/README.md`, `marketing/product.md`. No app file. The answers say web and Android, so that a later `copier update` can bring the Android release path.
+- **Guard.** `guard/install.py` of the same toolkit: `scripts/guard/`, `gate.yml`, `guard.yml`, `dependabot.yml`, `.agent/gate.py`, `.agent/guard.lock`, session hooks and deny rules in `.claude/settings.json`. It replaces `.claude/hooks/print-next.sh`. These files are changed in the toolkit, not here.
 
 ## 2026-12-22 · CSS built from the token file (restructure step G4)
 
