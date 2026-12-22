@@ -15,6 +15,12 @@ Model: Claude Opus 5.6, a worker session of the restructure run, no agents. The 
 - **Tokens.** `tools/tokens.mjs` is the toolkit's `tokens/check.mjs` at commit 832440b. It replaces `tests/tokens.test.mjs`, and `npm run tokens` builds with it: Node alone, no `$TOOLKIT`. `tokens.css` is the same, byte for byte. New `tests/page.test.mjs`: the page links `tokens.css`.
 - **The one change of the app.** `screen.js`: when a colour is empty (the stylesheet is late or missing) it keeps the last good value, and until it has all of them it draws nothing and reads again at the next frame. With `tokens.css` missing: before, an error on Play and the drawing stopped for good; now no error, and the drawing starts when the colours come. `dist/` before and after: only `screen.js` differs. Eight states at 375 and 1280 px (32 files of computed styles, canvas pixels and screenshots): equal; with one colour one step off: different. States: `docs/archive/2026-12-22-P12-capture-states.mjs`.
 - **Archived** first: `docs/archive/2026-12-22-v25-before-colour-guard/`.
+- **Drift.** The toolkit's `drift/drift.py` on this branch: 0 differences. Nothing is marked as intended.
+- **Ruling:** `npm test` stays the gate's command, not the three `node` commands — the toolkit's own template does the same, and `gate.py` cannot run `a && b` — cost if wrong: one line of `.agent/gate.toml`.
+- **Ruling:** `tools/smoke.py`, `peak.py` and `clicks.py` do not become a nightly run — the rule here keeps them for a fault that Pedro reports — cost if wrong: one workflow file and one part in `gate.toml`.
+- **Ruling:** `design/tokens.json` starts the gate, though the toolkit's example lists all of `design/` as docs — else a change of the token file alone is not checked — cost if wrong: one glob.
+- **Not done.** The release path (step P10). The ruleset on `main`: a script that Pedro runs on his laptop.
+- **Deploy.** The merge starts Pages and the APK build.
 
 ## 2026-12-22 · CSS built from the token file (restructure step G4)
 
