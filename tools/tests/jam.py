@@ -46,15 +46,15 @@ def thread():
 def ticks(t):
     f=open(t+'/stat').read(); f=f[f.rindex(')')+2:].split(); return int(f[11])+int(f[12])
 def run(url,b,stall,tap=True):
-    pg=b.new_page(viewport={'width':412,'height':915}); pg.add_init_script(TAP if tap else TAP.replace("if(dst instanceof AudioDestinationNode","if(0&&dst instanceof AudioDestinationNode").replace("window.__ctx=c;","window.__ctx=c;") if False else TAP_NOREC)
+    pg=b.new_page(viewport={'width':412,'height':915}); pg.add_init_script(TAP if tap else TAP_NOREC)
     if stall: pg.add_init_script(STALL)
     errs=[]; pg.on('pageerror',lambda e:errs.append(str(e)))
     pg.goto(url); pg.wait_for_timeout(500); pg.click('#play'); pg.wait_for_timeout(1500)
-    th=thread(); t0=pg.evaluate('__ctx.currentTime'); pg.evaluate(f"({JAM})([{SECS},{SEED}])") if False else None
+    th=thread(); t0=pg.evaluate('__ctx.currentTime')
     pg.evaluate(f"(a)=>{{window.__p=({JAM})(a)}}",[SECS,SEED]); w0=time.time(); tk=ticks(th) if th else 0
     rows=[]
     for i in range(SECS//10):
-        pg.wait_for_timeout(10000-int(((time.time()-w0)-10*i)*1000) if False else 10000)
+        pg.wait_for_timeout(10000)
         w=time.time(); tk2=ticks(th) if th else 0
         cost=100*(tk2-tk)/HZ/(w-w0) if th else None; tk=tk2; w0=w
         heap=pg.evaluate('performance.memory.usedJSHeapSize/1048576'); live=pg.evaluate('__live'); rows.append([cost,heap,live])
