@@ -10,6 +10,13 @@ Newest first. One entry per session or version: what was done, decided, rejected
 ### Changed
 - Project template updated to v0.23.0-24-g0aaecf9.
 
+## 2026-12-22 · the guard of toolkit v0.26.0
+
+Model: Claude Opus 5.6, no agents. No change to the app. Pedro said yes to the update in the session.
+
+- **Done.** `guard/install.py` of `apcanario/toolkit` 0aaecf9: `guard.py`, `gate.py`, `board.py`, the lock and one deny rule. `tools/tokens.mjs` is now locked too; its content is the same.
+- **Board.** L4 is `waiting` with `waits_for: toolkit`, a field that the new `board.py` knows. It was in the inbox.
+
 ## 2026-12-22 · the shared pipeline (restructure step P12)
 
 Model: Claude Opus 5.6, a worker session of the restructure run, no agents. The pilot: the other repos take the same steps. The app looks and sounds the same. No row: the restructure run's direct instruction. No new dependency.

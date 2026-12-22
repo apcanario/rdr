@@ -5,15 +5,17 @@ Nothing is worked that is not a row here. One file per row in `backlog/`; `docs/
 
 L4 comes from the restructure run (22 Dec 2026). What was the list "Carried" is items 02 to 05, word for word.
 
-## Inbox
+## Waiting
 
-### 01-l4-duplicates-of-the-toolkit · L4. Duplicates of the toolkit (S)
+### 01-l4-duplicates-of-the-toolkit · L4. Duplicates of the toolkit (S · waits for toolkit: a media kit that draws from code and names a file without its size)
 
 Duplicates of the toolkit: `tools/make_icon.py` (icons and feature graphic) and `tools/media/names.mjs`. Remove each when the kit can do its work.
 
 Why: Left by step F6: the kit cannot draw from code with the same pixels, and it cannot name a file without the size.
 
-In the inbox, not ready: it waits for the media kit of `apcanario/toolkit`.
+It waits for the media kit of `apcanario/toolkit`.
+
+## Inbox
 
 ### 02-dots-on-one-grid-step · Dots on one grid step
 
