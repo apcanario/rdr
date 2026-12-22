@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "test": "node tests/engines.test.mjs && node tests/tokens.test.mjs",
+    "gate": "python3 .agent/gate.py run --base origin/main",
     "tokens": "node \"$TOOLKIT/tokens/build.mjs\" design/tokens.json tokens.css",
     "build": "node tools/build.mjs",
     "build:android": "npm run build && cap sync android",

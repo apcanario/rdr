@@ -5,8 +5,8 @@ modules = []                     # no doc of this repo lists one
 
 [commands]
 check = "npm test"               # package.json; AGENTS.md: must pass before any commit
-gate = ""                        # no gate tool in this repo yet
-full = ""                        # no full run exists
+gate = "python3 .agent/gate.py run --base origin/main"   # .agent/gate.toml; the tool is the toolkit's copy
+full = ""                        # on purpose, no full run and no full-nightly.yml: `npm test` (2 s) is every check, and the gate runs all of it
 
 [paths]
 spec = "docs/SPEC.md"
@@ -15,5 +15,5 @@ changelog = "docs/CHANGELOG.md"
 next = "docs/NEXT.md"
 
 [budget]
-full_minutes = 0                 # empty: no source; there is no full run
+full_minutes = 0                 # there is no full run (commands.full)
 code_lines = 1363                # docs/lean-report.md, 2026-12-22: 1298 lines plus 5 %

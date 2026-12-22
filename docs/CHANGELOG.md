@@ -8,6 +8,7 @@ Model: Claude Opus 5.6, a worker session of the restructure run, no agents. The 
 
 - **Template.** `copier copy` with `adopt=true` from `apcanario/toolkit` v0.23.0: `.copier-answers.yml`, `design/README.md`, `docs/decisions/README.md`, `marketing/product.md`. No app file. The answers say web and Android, so that a later `copier update` can bring the Android release path.
 - **Guard.** `guard/install.py` of the same toolkit: `scripts/guard/`, `gate.yml`, `guard.yml`, `dependabot.yml`, `.agent/gate.py`, `.agent/guard.lock`, session hooks and deny rules in `.claude/settings.json`. It replaces `.claude/hooks/print-next.sh`. These files are changed in the toolkit, not here.
+- **Gate.** `.agent/gate.toml` and `npm run gate`: a change of the app, the tests, the tools or a build input runs `npm test` (1.5 s); a docs-only change runs nothing. Each file of the repo is in one of its lists. No nightly run: rdr has no check that is too slow for the gate (`.agent/profile.toml` says so).
 
 ## 2026-12-22 · CSS built from the token file (restructure step G4)
 

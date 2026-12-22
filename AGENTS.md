@@ -25,6 +25,7 @@ Plain JavaScript modules and the Web Audio API. No framework, no runtime depende
 ## Commands
 - `npm test` runs the engines' checks and compares `tokens.css` with `design/tokens.json`, with Node alone. It must pass before any commit.
 - `npm run tokens` rebuilds `tokens.css`: change colours and the font stack in `design/tokens.json`, never in the CSS. Needs `$TOOLKIT` (a clone of `apcanario/toolkit` with `npm ci` run in it).
+- `npm run gate` runs `npm test` only when a changed file can break it (`.agent/gate.toml`). `sh scripts/guard/verify.sh` is what the check `gate` runs on a pull request: changelog, guard files, board, secrets, workflows, gate.
 - `npm run serve` serves the repo root on port 8080.
 - `npm run build` copies the app into `dist/`.
 - `npm run build:android` builds, then syncs `dist/` into `android/`. Needs `npm ci` first.
