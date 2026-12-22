@@ -1,6 +1,6 @@
 The case study checked against the record (PF2): DONE, waits for Pedro
 Ran in: C-cloud, Sonnet
-Did: the evidence ledger and 11 text proposals in `portfolio/proposed/2026-12-22.md`. No page and no app file changed. One pull request from restructure/PF2.
+Did: the evidence ledger and 12 text proposals in `portfolio/proposed/2026-12-22.md`. No page and no app file changed. One pull request from restructure/PF2.
 Evidence: docs/CHANGELOG.md, 2026-12-22.
 Not verified: the texts against `voice.md` (private repo, not attached).
 Rulings: in the changelog entry.
