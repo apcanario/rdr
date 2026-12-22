@@ -12,6 +12,9 @@ Model: Claude Opus 5.6, a worker session of the restructure run, no agents. The 
 - **Board.** `docs/BACKLOG.md` is now made from `backlog/`, one file per row. Before: 1 row (L4), 4 lines under "Carried", nothing for Pedro. After: 5 files, the same words: L4 and three carried lines in the inbox, the fourth (the music stops with the screen off, settled as fine on 8 Dec) as dropped. `AGENTS.md`, `docs/RUN.md` and `README.md` say how to use it.
 - **Ruling:** L4 is `inbox`, not `ready` — it waits for the toolkit's media kit, and `ready` would hand it to the next chat — cost if wrong: one word.
 - **Ruling:** "Work on `main`" and "pushed to `main`" become a branch and a pull request — the required checks run only there, and the ruleset will refuse a direct push — cost if wrong: two lines.
+- **Tokens.** `tools/tokens.mjs` is the toolkit's `tokens/check.mjs` at commit 832440b. It replaces `tests/tokens.test.mjs`, and `npm run tokens` builds with it: Node alone, no `$TOOLKIT`. `tokens.css` is the same, byte for byte. New `tests/page.test.mjs`: the page links `tokens.css`.
+- **The one change of the app.** `screen.js`: when a colour is empty (the stylesheet is late or missing) it keeps the last good value, and until it has all of them it draws nothing and reads again at the next frame. With `tokens.css` missing: before, an error on Play and the drawing stopped for good; now no error, and the drawing starts when the colours come. `dist/` before and after: only `screen.js` differs. Eight states at 375 and 1280 px (32 files of computed styles, canvas pixels and screenshots): equal; with one colour one step off: different. States: `docs/archive/2026-12-22-P12-capture-states.mjs`.
+- **Archived** first: `docs/archive/2026-12-22-v25-before-colour-guard/`.
 
 ## 2026-12-22 · CSS built from the token file (restructure step G4)
 

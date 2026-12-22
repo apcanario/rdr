@@ -23,8 +23,8 @@ A self-playing instrument for the phone: melody rings, blooming chords, a few ef
 Plain JavaScript modules and the Web Audio API. No framework, no runtime dependency, no build step. Capacitor is a dev dependency used only to wrap `dist/` into the APK. Adding any dependency needs a changelog line saying why.
 
 ## Commands
-- `npm test` runs the engines' checks and compares `tokens.css` with `design/tokens.json`, with Node alone. It must pass before any commit.
-- `npm run tokens` rebuilds `tokens.css`: change colours and the font stack in `design/tokens.json`, never in the CSS. Needs `$TOOLKIT` (a clone of `apcanario/toolkit` with `npm ci` run in it).
+- `npm test` runs the engines' checks, looks that the page links `tokens.css`, and compares `tokens.css` with `design/tokens.json`, with Node alone. It must pass before any commit.
+- `npm run tokens` rebuilds `tokens.css`: change colours and the font stack in `design/tokens.json`, never in the CSS. Node alone: `tools/tokens.mjs` is the toolkit's `tokens/check.mjs`, copied; change it there.
 - `npm run gate` runs `npm test` only when a changed file can break it (`.agent/gate.toml`). `sh scripts/guard/verify.sh` is what the check `gate` runs on a pull request: changelog, guard files, board, secrets, workflows, gate.
 - `npm run serve` serves the repo root on port 8080.
 - `npm run build` copies the app into `dist/`.

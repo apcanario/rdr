@@ -46,7 +46,7 @@ Four engines that are pure maths, and one page that plays them.
 | `clock.js` | 63 | Where are we now, and what gets scheduled next? The only caller of the engines. |
 | `sound.js` | 125 | The audio: voices, effects chain, output. |
 | `saw.js` | 29 | The saw layer on the pad: there only while its switch is on. |
-| `screen.js` | 134 | The drawing: radar, touch pad, bloom side, voice strip. |
+| `screen.js` | 141 | The drawing: radar, touch pad, bloom side, voice strip. |
 | `tokens.css` | | Colours and the font stack, built from `design/tokens.json`. Do not edit it by hand. |
 | `index.html` | | The page: controls, the three layouts, touches, and the wiring between the three above |
 
@@ -57,7 +57,7 @@ The engines hold no state, make no sound, draw nothing and do not know each othe
 ```
 npm test          # the engines' checks and tokens.css against the token file, Node only
 npm run serve     # http://localhost:8080
-npm run tokens    # rebuilds tokens.css after a change of design/tokens.json (needs $TOOLKIT)
+npm run tokens    # rebuilds tokens.css after a change of design/tokens.json
 npm run build     # copies the app into dist/ (what Pages serves and the APK wraps)
 ```
 

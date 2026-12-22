@@ -4,9 +4,9 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "test": "node tests/engines.test.mjs && node tests/tokens.test.mjs",
+    "test": "node tests/engines.test.mjs && node tests/page.test.mjs && node tools/tokens.mjs",
     "gate": "python3 .agent/gate.py run --base origin/main",
-    "tokens": "node \"$TOOLKIT/tokens/build.mjs\" design/tokens.json tokens.css",
+    "tokens": "node tools/tokens.mjs --write",
     "build": "node tools/build.mjs",
     "build:android": "npm run build && cap sync android",
     "icon": "python3 tools/make_icon.py",

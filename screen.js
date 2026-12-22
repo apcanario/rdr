@@ -6,10 +6,15 @@ import * as B from './bloom.js';
 import * as S from './sound.js';
 import { C, hp, bp, padNow, turnNow, padRange, scalePcs, padPitch } from './clock.js';
 export const NAMES=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
-// The colours are the page's own, from tokens.css: the canvas reads them once, after the stylesheets load.
-const css=getComputedStyle(document.documentElement),token=n=>css.getPropertyValue('--'+n).trim(),TX=token('tx');
-export const COL=['red','orange','yellow','green','blue','purple'].map(token);
-const RGB=COL.map(h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16))),rgba=(i,a)=>'rgba('+RGB[i].join(',')+','+a+')';
+// The colours are the page's own, from tokens.css. An empty answer (the stylesheet is late or missing) keeps the last good
+// value; until each colour has one, nothing is drawn and the next frame reads again. After that they are not read any more.
+const css=getComputedStyle(document.documentElement),token=n=>css.getPropertyValue('--'+n).trim(),RGB=[];
+export const COL=Array(6).fill('');
+let TX='',coloured=false;
+function colours(){
+  ['red','orange','yellow','green','blue','purple'].map(token).forEach((h,i)=>{if(h){COL[i]=h;RGB[i]=[1,3,5].map(k=>parseInt(h.slice(k,k+2),16));}});
+  TX=token('tx')||TX;return coloured=TX!==''&&COL.every(Boolean);}
+const rgba=(i,a)=>'rgba('+RGB[i].join(',')+','+a+')';
 const $=id=>document.getElementById(id);
 export const cv=$('cv');
 const g=cv.getContext('2d'),sc=$('strip'),sg=sc.getContext('2d');
@@ -84,7 +89,7 @@ function drawPad(now){
 export function size(){const d=window.devicePixelRatio||1,w=cv.clientWidth;if(!w)return;CW=w;CH=cv.clientHeight;W=Math.min(CW,CH);cv.width=Math.round(CW*d);cv.height=Math.round(CH*d);g.setTransform(d,0,0,d,0,0);
   sc.width=Math.round(sc.clientWidth*d);sc.height=Math.round(28*d);sg.setTransform(d,0,0,d,0,0);draw();}
 export function draw(){
-  if(!W)return;const c=W/2,R=W*0.4,P=C.P,now=S.now(),Tn=turnNow(),lay=layout(P),TAU=2*Math.PI,A=t=>t*TAU-Math.PI/2;
+  if(!W||!(coloured||colours()))return;const c=W/2,R=W*0.4,P=C.P,now=S.now(),Tn=turnNow(),lay=layout(P),TAU=2*Math.PI,A=t=>t*TAU-Math.PI/2;
   g.clearRect(0,0,CW,CH);g.lineWidth=1;
   if(C.view==='pad')drawPad(now);else if(C.view==='bloom')drawBloom(now,Tn);else{
   // the chord as weather: where we are in the progression, how far through the glide, which way it bends
