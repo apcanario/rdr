@@ -2,6 +2,8 @@
 
 Newest first. One entry per session or version: what was done, decided, rejected and why, and the model that ran.
 
+## [Unreleased]
+
 ## 2026-12-22 · the shared pipeline (restructure step P12)
 
 Model: Claude Opus 5.6, a worker session of the restructure run, no agents. The pilot: the other repos take the same steps. The app looks and sounds the same. No row: the restructure run's direct instruction. No new dependency.
