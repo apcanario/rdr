@@ -2,6 +2,21 @@
 
 Newest first. One entry per session or version: what was done, decided, rejected and why, and the model that ran.
 
+## 2026-12-22 · CSS built from the token file (restructure step G4)
+
+Model: Claude Sonnet 5.6, a worker session of the restructure run, no agents. The app looks and behaves the same. No row: the restructure run's direct instruction. No new dependency.
+
+- **Done.** `tokens.css` is generated from `design/tokens.json` with the toolkit's `tokens/build.mjs` (`apcanario/toolkit` b3b8bba, v0.22.0) and committed. `index.html` links it and no longer defines a custom property; it keeps `color-scheme: dark`. `screen.js` reads the six layer colours and `tx` from the stylesheet. `tools/build.mjs` copies `tokens.css`, so Pages and the APK take it. `npm run tokens` rebuilds it (needs `$TOOLKIT`, a clone with `npm ci` run in it). `tests/tokens.test.mjs`, part of `npm test`, fails when the two files differ; it needs Node alone.
+- **Proved.** 18 states at 375, 1280 and 768 px (54 captures), `main` against the branch: every non-custom computed property of `html`, `body` and every element in it (pseudo-elements too), the canvas pixels and full-page PNGs. `diff -r` empty. `main` against itself: empty. A copy with `--mut` one step off: 54 of 54 dumps and PNGs differ. The check fails on a planted change in either file. After `cap sync`, `android/` holds an equal `tokens.css`. Script: `docs/archive/2026-12-22-G4-computed-style-proof.js` (`node <it> <dist> <out>`).
+- **Still hard-coded** (equals no token, or is not CSS). Type sizes, spacing, sizes, weights and `radius: 0` in `index.html`: the token file has no such tokens. `%238d8d99` in the select's arrow (a data URL cannot read `var()`). `#0a0a0c` in `theme-color`, `manifest.webmanifest`, `capacitor.config.json`, `android/` colour XML and `tools/make_icon.py`. In `screen.js`: the white and `tx` / `mut` alphas and the pad font `9px "Space Mono",monospace`. `privacy.html` has its own style block and is not the app.
+- **Archived** first: `docs/archive/2026-12-22-v25-before-tokens/` (the v25 code, which its 10 Dec folder does not hold).
+- **Not done.** `tokens.json` is unchanged. `extract.py --check` passes with one warning: the set named `light` holds the dark theme.
+- **Ruling:** semantic names stay (`bg`, `tx`, `mut`, `rule`, `c`); `--mono` stays primitive — no name needs to change — cost if wrong: a few lines of JSON.
+- **Ruling:** set `light` is not renamed to `dark` — the portfolio reads this file and its reader's version is not known — cost if wrong: one rename and a rebuild.
+- **Ruling:** the generated file is `tokens.css` at the root, not under `design/` — the deploy workflows ignore `design/**` — cost if wrong: move one file.
+- **Ruling:** the builder is not a dependency; it runs from `$TOOLKIT` as the media kit does — the workflows run without it — cost if wrong: one `devDependencies` line.
+- **Deploy.** The merge starts Pages and the APK build.
+
 ## 2026-12-22 · dead branches in jam.py (rows L1 to L3, restructure step H3)
 
 Model: Claude Sonnet 5.6, a worker session of the restructure run, no agents. No change to the app.

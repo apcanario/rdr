@@ -23,7 +23,8 @@ A self-playing instrument for the phone: melody rings, blooming chords, a few ef
 Plain JavaScript modules and the Web Audio API. No framework, no runtime dependency, no build step. Capacitor is a dev dependency used only to wrap `dist/` into the APK. Adding any dependency needs a changelog line saying why.
 
 ## Commands
-- `npm test` runs the engines' checks with Node alone. It must pass before any commit.
+- `npm test` runs the engines' checks and compares `tokens.css` with `design/tokens.json`, with Node alone. It must pass before any commit.
+- `npm run tokens` rebuilds `tokens.css`: change colours and the font stack in `design/tokens.json`, never in the CSS. Needs `$TOOLKIT` (a clone of `apcanario/toolkit` with `npm ci` run in it).
 - `npm run serve` serves the repo root on port 8080.
 - `npm run build` copies the app into `dist/`.
 - `npm run build:android` builds, then syncs `dist/` into `android/`. Needs `npm ci` first.
