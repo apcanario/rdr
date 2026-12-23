@@ -8,8 +8,22 @@ Newest first. One entry per session or version: what was done, decided, rejected
 - When the colours of the page load late, the picture now starts as soon as they are there. Before, it stayed empty.
 
 ### Changed
+- With a keyboard, the arrow keys, Home and End now choose a tab, and Tab stops one time at each row of tabs. A screen reader says which tab a panel belongs to.
 - Project template updated to v0.23.0-24-g0aaecf9.
 - Project template updated to v0.27.0-22-g98390dc.
+
+## 2026-12-23 · the tabs on the behaviour library (restructure step G11, session 2)
+
+Model: Claude Opus, a worker session of the restructure run. No row: the restructure run's direct instruction. For a finger nothing changes. The map: `docs/plans/2026-12-23-library.md`.
+
+- **The tabs.** `lib/core.js` and `lib/tabs.js` of `apcanario/toolkit` at `242fa0e`, taken with its `ui/take.py`. An arrow key does what a tap does: it vibrates, takes the panel to its top and swaps the two sides. Each row of tabs is one Tab stop. Each panel has the name of its tab.
+- **The library since the map** (`2584ea4`): `tabs.js` is the same. `core.js` looks only at the part round a change, not at each part in it, and it hears an `output` outside its part. rdr is touched by neither.
+- **Only new words are written** (`word()` in `index.html`): the library watches the page, and an equal word then costs a layout. Also for the words that `sync()` writes at each step of a Harmony range, which the map did not name.
+- **Proof.** 249 looks and 249 pictures: equal. Behaviour: 9 cases differ, in keys, Tab order and names only. Each is edited by hand in the record. Two marks `TODAY: FAULT` are gone. Four new planted faults. The planted fault "a new file that the build does not copy" uses another file now, because `lib/core.js` ships.
+- **Ruling:** `ui/take.py`, no own `tools/lib.mjs` — it does all of that and has a check — cost if wrong: 15 lines.
+- **Ruling:** `lib.css` is in `lib/` because `take.py` always takes it, but it does not ship: `tools/build.mjs` names the two scripts, not the folder — cost if wrong: one name.
+- **Ruling:** `.agent/gate.toml` stays as it is — a change in `lib/` alone runs all of the gate already, because no list names it — cost if wrong: one glob, and Pedro's yes.
+- **Ruling:** `.gitattributes` with one line, `lib/* -text` — else git on Windows changes the bytes and the lock test fails — cost if wrong: one file.
 
 ## 2026-12-23 · proof of the front end, and the map to the behaviour library (restructure step G11, session 1)
 

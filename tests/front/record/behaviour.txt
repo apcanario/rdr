@@ -2232,22 +2232,69 @@ at the start: says release: page ready
 - right button on #tabsL [data-tab=sound]
 
 ## tabs: arrows, Home, End (desk)
-TODAY: FAULT: the tabs say that they are tabs, but no arrow key goes to the next one
 at time 0: layout land, melody, play says Play, the page is 1, drawn ee075e74 in 1404 calls
 at the start: says release: page ready
 - focus #tabsL [data-tab=melody]
     focus: nothing -> #tabsL/0 (ring)
 - key ArrowRight
+    vibrates 10
+    left tab: Melody -> Harmony
+    left panel: melody -> harmony
+    focus: #tabsL/0 (ring) -> #tabsL/1 (ring)
 - key ArrowRight
+    vibrates 10
+    left tab: Harmony -> Sound
+    left panel: harmony -> sound
+    focus: #tabsL/1 (ring) -> #tabsL/2 (ring)
 - key ArrowLeft
+    vibrates 10
+    left tab: Sound -> Harmony
+    left panel: sound -> harmony
+    focus: #tabsL/2 (ring) -> #tabsL/1 (ring)
 - key End
+    vibrates 10
+    left tab: Harmony -> Drum
+    left panel: harmony -> drum
+    s_dBpm: 100 "100 bpm" -> 100 "100 bpm" not there
+    s_dDrive: 0 "off" -> 0 "off" not there
+    s_dTone: 0.6 "warm" -> 0.6 "warm" not there
+    s_dRev: 0.1 "10%" -> 0.1 "10%" not there
+    focus: #tabsL/1 (ring) -> #tabsL/4 (ring)
 - key ArrowRight
+    vibrates 10
+    left tab: Drum -> Melody
+    left panel: drum -> melody
+    s_dBpm: 100 "100 bpm" not there -> 100 "100 bpm"
+    s_dDrive: 0 "off" not there -> 0 "off"
+    s_dTone: 0.6 "warm" not there -> 0.6 "warm"
+    s_dRev: 0.1 "10%" not there -> 0.1 "10%"
+    focus: #tabsL/4 (ring) -> #tabsL/0 (ring)
 - key Home
 - focus #tabsR [data-tab=fx]
     focus: #tabsL/0 (ring) -> #tabsR/3 (ring)
 - key ArrowRight
+    vibrates 10
+    right tab: FX -> Drum
+    right panel: fx -> drum
+    s_dBpm: 100 "100 bpm" -> 100 "100 bpm" not there
+    s_dDrive: 0 "off" -> 0 "off" not there
+    s_dTone: 0.6 "warm" -> 0.6 "warm" not there
+    s_dRev: 0.1 "10%" -> 0.1 "10%" not there
+    focus: #tabsR/3 (ring) -> #tabsR/4 (ring)
 - key Home
+    vibrates 10
+    left tab: Melody -> Drum
+    right tab: Drum -> Melody
+    left panel: melody -> drum
+    right panel: drum -> melody
+    focus: #tabsR/4 (ring) -> #tabsR/0 (ring)
 - key ArrowLeft
+    vibrates 10
+    left tab: Drum -> Melody
+    right tab: Melody -> Drum
+    left panel: drum -> melody
+    right panel: melody -> drum
+    focus: #tabsR/0 (ring) -> #tabsR/4 (ring)
 
 ## tabs: Enter and Space (desk)
 at time 0: layout land, melody, play says Play, the page is 1, drawn ee075e74 in 1404 calls
@@ -4635,23 +4682,22 @@ at the start: says release: page ready
 - key Tab
     focus: #reset (ring) -> #tabsL/0 (ring)
 - key Tab
-    focus: #tabsL/0 (ring) -> #tabsL/1 (ring)
-- key Tab
-    focus: #tabsL/1 (ring) -> #tabsL/2 (ring)
-- key Tab
-    focus: #tabsL/2 (ring) -> #tabsL/3 (ring)
-- key Tab
-    focus: #tabsL/3 (ring) -> #tabsL/4 (ring)
-- key Tab
-    focus: #tabsL/4 (ring) -> #view (ring)
+    focus: #tabsL/0 (ring) -> #view (ring)
 - key Tab
     focus: #view (ring) -> nothing
 - key Tab
     left panel is at: 130 -> 0
     focus: nothing -> #s_rings (ring)
+- key Tab
+    focus: #s_rings (ring) -> #s_maxDots (ring)
+- key Tab
+    focus: #s_maxDots (ring) -> #s_spread (ring)
+- key Tab
+    focus: #s_spread (ring) -> #s_grid (ring)
+- key Tab
+    focus: #s_grid (ring) -> #s_drift (ring)
 
 ## page: Tab over it, two sides (desk)
-TODAY: FAULT: each tab is a stop: five for each bar
 at time 0: layout land, melody, play says Play, the page is 1, drawn ee075e74 in 1404 calls
 at the start: says release: page ready
 - key Tab
@@ -4677,15 +4723,7 @@ at the start: says release: page ready
 - key Tab
     focus: #play (ring) -> #tabsL/0 (ring)
 - key Tab
-    focus: #tabsL/0 (ring) -> #tabsL/1 (ring)
-- key Tab
-    focus: #tabsL/1 (ring) -> #tabsL/2 (ring)
-- key Tab
-    focus: #tabsL/2 (ring) -> #tabsL/3 (ring)
-- key Tab
-    focus: #tabsL/3 (ring) -> #tabsL/4 (ring)
-- key Tab
-    focus: #tabsL/4 (ring) -> #view (ring)
+    focus: #tabsL/0 (ring) -> #view (ring)
 - key Tab
     focus: #view (ring) -> #s_tone (ring)
 - key Tab
@@ -4716,21 +4754,29 @@ at the start: says release: page ready
 - key Tab
     focus: #dice (ring) -> #reset (ring)
 - key Tab
-    focus: #reset (ring) -> #tabsR/0 (ring)
+    focus: #reset (ring) -> #tabsR/3 (ring)
 - key Tab
-    focus: #tabsR/0 (ring) -> #tabsR/1 (ring)
-- key Tab
-    focus: #tabsR/1 (ring) -> #tabsR/2 (ring)
-- key Tab
-    focus: #tabsR/2 (ring) -> #tabsR/3 (ring)
-- key Tab
-    focus: #tabsR/3 (ring) -> #tabsR/4 (ring)
-- key Tab
-    focus: #tabsR/4 (ring) -> nothing
+    focus: #tabsR/3 (ring) -> nothing
 - key Tab
     focus: nothing -> #s_rings (ring)
 - key Tab
     focus: #s_rings (ring) -> #s_maxDots (ring)
+- key Tab
+    focus: #s_maxDots (ring) -> #s_spread (ring)
+- key Tab
+    focus: #s_spread (ring) -> #s_grid (ring)
+- key Tab
+    focus: #s_grid (ring) -> #s_drift (ring)
+- key Tab
+    focus: #s_drift (ring) -> #s_probability (ring)
+- key Tab
+    focus: #s_probability (ring) -> #s_centre (ring)
+- key Tab
+    focus: #s_centre (ring) -> #s_span (ring)
+- key Tab
+    focus: #s_span (ring) -> #s_gap (ring)
+- key Tab
+    focus: #s_gap (ring) -> #play (ring)
 
 ## page: Shift+Tab from the end, the bloom side (desk)
 at time 0: layout land, melody, play says Play, the page is 1, drawn ee075e74 in 1404 calls
@@ -4751,9 +4797,7 @@ at the start: says release: page ready
     left panel: melody -> bloom
     focus: #view -> #tabsL/1
 - key Shift+Tab
-    focus: #tabsL/1 -> #tabsL/0 (ring)
-- key Shift+Tab
-    focus: #tabsL/0 (ring) -> #play (ring)
+    focus: #tabsL/1 -> #play (ring)
 - key Shift+Tab
     focus: #play (ring) -> #saw (ring)
 - key Shift+Tab
@@ -4773,17 +4817,9 @@ at the start: says release: page ready
 - key Shift+Tab
     focus: #bprog (ring) -> nothing
 - key Shift+Tab
-    focus: nothing -> #tabsR/4 (ring)
+    focus: nothing -> #tabsR/3 (ring)
 - key Shift+Tab
-    focus: #tabsR/4 (ring) -> #tabsR/3 (ring)
-- key Shift+Tab
-    focus: #tabsR/3 (ring) -> #tabsR/2 (ring)
-- key Shift+Tab
-    focus: #tabsR/2 (ring) -> #tabsR/1 (ring)
-- key Shift+Tab
-    focus: #tabsR/1 (ring) -> #tabsR/0 (ring)
-- key Shift+Tab
-    focus: #tabsR/0 (ring) -> #reset (ring)
+    focus: #tabsR/3 (ring) -> #reset (ring)
 - key Shift+Tab
     focus: #reset (ring) -> #dice (ring)
 - key Shift+Tab
@@ -4814,23 +4850,33 @@ at the start: says release: page ready
 - key Shift+Tab
     focus: #s_tone (ring) -> #view (ring)
 - key Shift+Tab
-    focus: #view (ring) -> #tabsL/4 (ring)
+    focus: #view (ring) -> #tabsL/1 (ring)
 - key Shift+Tab
-    focus: #tabsL/4 (ring) -> #tabsL/3 (ring)
-- key Shift+Tab
-    focus: #tabsL/3 (ring) -> #tabsL/2 (ring)
-- key Shift+Tab
-    focus: #tabsL/2 (ring) -> #tabsL/1 (ring)
-- key Shift+Tab
-    focus: #tabsL/1 (ring) -> #tabsL/0 (ring)
-- key Shift+Tab
-    focus: #tabsL/0 (ring) -> #play (ring)
+    focus: #tabsL/1 (ring) -> #play (ring)
 - key Shift+Tab
     focus: #play (ring) -> #saw (ring)
 - key Shift+Tab
     focus: #saw (ring) -> #rover (ring)
 - key Shift+Tab
     focus: #rover (ring) -> #unison (ring)
+- key Shift+Tab
+    focus: #unison (ring) -> #border (ring)
+- key Shift+Tab
+    focus: #border (ring) -> #s_stagger (ring)
+- key Shift+Tab
+    focus: #s_stagger (ring) -> #s_bGlide (ring)
+- key Shift+Tab
+    focus: #s_bGlide (ring) -> #s_stageLaps (ring)
+- key Shift+Tab
+    focus: #s_stageLaps (ring) -> #bprog (ring)
+- key Shift+Tab
+    focus: #bprog (ring) -> nothing
+- key Shift+Tab
+    focus: nothing -> #tabsR/3 (ring)
+- key Shift+Tab
+    focus: #tabsR/3 (ring) -> #reset (ring)
+- key Shift+Tab
+    focus: #reset (ring) -> #dice (ring)
 
 ## click: with no finger and no key, as a screen reader does it
 at the start: says release: page ready
@@ -5139,15 +5185,16 @@ at the start: says release: page ready
 - tap #tabsL [data-tab=sound]
     vibrates 10
     - main:
-      - text: Loop
-      - slider "Loop": "8"
-      - status: 8s
-      - text: Note length
-      - slider "Note length": "2.5"
-      - status: 2.5s
-      - text: Pad level
-      - slider "Pad level": "0.5"
-      - status: 50%
+      - tabpanel "Sound":
+        - text: Loop
+        - slider "Loop": "8"
+        - status: 8s
+        - text: Note length
+        - slider "Note length": "2.5"
+        - status: 2.5s
+        - text: Pad level
+        - slider "Pad level": "0.5"
+        - status: 50%
       - button "Play"
       - button "Dice"
       - button "Reset"
@@ -5165,33 +5212,34 @@ begins: layout: phone, view: radar, its button says Pad, play: Play, sounds: fal
 at time 0: layout phone, melody, play says Play, the page is 1, drawn c147c724 in 1378 calls
 at the start: says release: page ready
     - main:
-      - text: Pattern Rings
-      - slider "Rings": "5"
-      - status: "5"
-      - text: Max dots
-      - slider "Max dots": "2"
-      - status: "2"
-      - text: Spread
-      - slider "Spread": "0.4"
-      - status: "0.40"
-      - text: Grid
-      - slider "Grid": "16"
-      - status: "16"
-      - text: Drift
-      - slider "Drift": "0"
-      - status: "0.00"
-      - text: Probability
-      - slider "Probability": "1"
-      - status: 100%
-      - text: Range Centre
-      - slider "Centre": "66"
-      - status: mid
-      - text: Octaves
-      - slider "Octaves": "2"
-      - status: 2 oct
-      - text: Gap
-      - slider "Gap": "0"
-      - status: even
+      - tabpanel "Melody":
+        - text: Pattern Rings
+        - slider "Rings": "5"
+        - status: "5"
+        - text: Max dots
+        - slider "Max dots": "2"
+        - status: "2"
+        - text: Spread
+        - slider "Spread": "0.4"
+        - status: "0.40"
+        - text: Grid
+        - slider "Grid": "16"
+        - status: "16"
+        - text: Drift
+        - slider "Drift": "0"
+        - status: "0.00"
+        - text: Probability
+        - slider "Probability": "1"
+        - status: 100%
+        - text: Range Centre
+        - slider "Centre": "66"
+        - status: mid
+        - text: Octaves
+        - slider "Octaves": "2"
+        - status: 2 oct
+        - text: Gap
+        - slider "Gap": "0"
+        - status: even
       - button "Play"
       - button "Dice"
       - button "Reset"
@@ -5210,288 +5258,71 @@ at the start: says release: page ready
     left tab: Melody -> Harmony
     left panel: melody -> harmony
     focus: nothing -> #tabsL/1
-    - combobox "Root":
-      - option "C"
-      - option "C#"
-      - option "D"
-      - option "D#"
-      - option "E"
-      - option "F"
-      - option "F#"
-      - option "G"
-      - option "G#"
-      - option "A" [selected]
-      - option "A#"
-      - option "B"
-    - combobox "Scale":
-      - option "minorPent"
-      - option "majorPent"
-      - option "dorian"
-      - option "lydian"
-      - option "minor" [selected]
-      - option "major"
-    - combobox "Chord progression":
-      - option "i · VI · III · VII" [selected]
-      - option "i · iv"
-      - option "i · VII · VI · VII"
-      - option "i only"
-    - text: Movement Chord length
-    - slider "Chord length": "4"
-    - status: 4 laps
-    - text: Glide
-    - slider "Glide": "2"
-    - status: 2 laps
-    - text: Foundation Bass note
-    - slider "Bass note": "0.6"
-    - status: 60%
-    - text: Range Centre
-    - slider "Centre": "57"
-    - status: mid
-    - text: Octaves
-    - slider "Octaves": "3"
-    - status: 3 oct
-    - text: Gap
-    - slider "Gap": "0"
-    - status: even
+    - tabpanel "Harmony":
+      - combobox "Root":
+        - option "C"
+        - option "C#"
+        - option "D"
+        - option "D#"
+        - option "E"
+        - option "F"
+        - option "F#"
+        - option "G"
+        - option "G#"
+        - option "A" [selected]
+        - option "A#"
+        - option "B"
+      - combobox "Scale":
+        - option "minorPent"
+        - option "majorPent"
+        - option "dorian"
+        - option "lydian"
+        - option "minor" [selected]
+        - option "major"
+      - combobox "Chord progression":
+        - option "i · VI · III · VII" [selected]
+        - option "i · iv"
+        - option "i · VII · VI · VII"
+        - option "i only"
+      - text: Movement Chord length
+      - slider "Chord length": "4"
+      - status: 4 laps
+      - text: Glide
+      - slider "Glide": "2"
+      - status: 2 laps
+      - text: Foundation Bass note
+      - slider "Bass note": "0.6"
+      - status: 60%
+      - text: Range Centre
+      - slider "Centre": "57"
+      - status: mid
+      - text: Octaves
+      - slider "Octaves": "3"
+      - status: 3 oct
+      - text: Gap
+      - slider "Gap": "0"
+      - status: even
 - tap #tabsL [data-tab=sound]
     vibrates 10
     left tab: Harmony -> Sound
     left panel: harmony -> sound
     focus: #tabsL/1 -> #tabsL/2
-    - text: Loop
-    - slider "Loop": "8"
-    - status: 8s
-    - text: Note length
-    - slider "Note length": "2.5"
-    - status: 2.5s
-    - text: Pad level
-    - slider "Pad level": "0.5"
-    - status: 50%
+    - tabpanel "Sound":
+      - text: Loop
+      - slider "Loop": "8"
+      - status: 8s
+      - text: Note length
+      - slider "Note length": "2.5"
+      - status: 2.5s
+      - text: Pad level
+      - slider "Pad level": "0.5"
+      - status: 50%
 - tap #tabsL [data-tab=fx]
     vibrates 10
     left tab: Sound -> FX
     left panel: sound -> fx
     focus: #tabsL/2 -> #tabsL/3
-    - text: Colour Tone
-    - slider "Tone": "1"
-    - status: open
-    - text: Tone sweep
-    - slider "Tone sweep": "0"
-    - status: "off"
-    - text: Drive
-    - slider "Drive": "0"
-    - status: "off"
-    - text: Movement Chorus
-    - slider "Chorus": "0"
-    - status: "off"
-    - text: Phaser
-    - slider "Phaser": "0"
-    - status: "off"
-    - text: Tape wobble
-    - slider "Tape wobble": "0"
-    - status: "off"
-    - text: Space Echo
-    - slider "Echo": "0"
-    - status: "off"
-    - text: Reverb
-    - slider "Reverb": "0.5"
-    - status: 50%
-    - text: Texture Noise
-    - slider "Noise": "0"
-    - status: "off"
-    - text: Noise colour
-    - slider "Noise colour": "0.2"
-    - status: brown
-    - text: Waves
-    - slider "Waves": "0"
-    - status: static
-    - text: Wave length
-    - slider "Wave length": "10"
-    - status: 10s
-- tap #tabsL [data-tab=drum]
-    vibrates 10
-    left tab: FX -> Drum
-    left panel: fx -> drum
-    s_dBpm: 100 "100 bpm" -> 100 "100 bpm" not there
-    s_dDrive: 0 "off" -> 0 "off" not there
-    s_dTone: 0.6 "warm" -> 0.6 "warm" not there
-    s_dRev: 0.1 "10%" -> 0.1 "10%" not there
-    focus: #tabsL/3 -> #tabsL/4
-    - 'button "Tempo: synced"'
-    - 'button "Effects: song"'
-    - text: Thump Level
-    - slider "Level": "0"
-    - status: "off"
-    - text: Punch
-    - slider "Punch": "0.4"
-    - status: round
-    - text: Length
-    - slider "Length": "0.3"
-    - status: 0.30s
-    - text: Duck
-    - slider "Duck": "0"
-    - status: "off"
-    - text: Pattern Hits
-    - slider "Hits": "4"
-    - status: 4 · 30bpm
-    - text: Random
-    - slider "Random": "0"
-    - status: even
-
-## names: the bloom side
-TODAY: FAULT: Unison start, Rings over it and Saw do not say if they are on; the button of the view says the same in each view
-at the start: says release: page ready
-- tap #view
-    vibrates 15
-    view: radar, its button says Pad -> pad, its button says Bloom and is lit
-    focus: nothing -> #view
-    draws 1 pictures, 217 calls, dd6b685d
-- tap #view
-    vibrates 15
-    view: pad, its button says Bloom and is lit -> bloom, its button says Radar and is lit
-    tab words: Melody Harmony Sound FX Drum -> Melody Bloom Sound FX Drum
-    draws 1 pictures, 1352 calls, 87ead094
-- tap #tabsL [data-tab=harmony]
-    vibrates 10
-    left tab: Melody -> Bloom
-    left panel: melody -> bloom
-    focus: #view -> #tabsL/1
-    - main:
-      - combobox "Bloom progression":
-        - option "Line cliché · A minor" [selected]
-        - option "Modal bloom · C"
-        - option "Top-note pedal · Eb"
-        - option "Planing · lydian"
-        - option "ii-V-I · C major"
-        - option "Cluster · D major"
-      - text: Stage · tap the canvas
-      - button "Down a half step" [disabled]: − ½
-      - button "Up a half step" [disabled]: + ½
-      - button "Copy stage" [disabled]: Copy
-      - button "Add stage" [disabled]: Add
-      - button "Delete stage" [disabled]: Del
-      - text: Fine
-      - slider "Fine" [disabled]: "0"
-      - status: —
-      - text: Movement Stage length
-      - slider "Stage length": "4"
-      - status: 4 laps
-      - text: Glide
-      - slider "Glide": "2"
-      - status: 2 laps
-      - text: Stagger
-      - slider "Stagger": "0.6"
-      - status: 60%
-      - combobox "Order":
-        - option "Order · together"
-        - option "Order · low to high"
-        - option "Order · high to low"
-        - option "Order · largest leap first"
-        - option "Order · largest leap last" [selected]
-        - option "Order · random"
-      - text: Start
-      - button "Unison start"
-      - button "Rings over it"
-      - button "Saw"
-      - button "Play"
-      - button "Dice"
-      - button "Reset"
-      - tablist:
-        - tab "Melody"
-        - tab "Bloom" [selected]
-        - tab "Sound"
-        - tab "FX"
-        - tab "Drum"
-      - button "Switch between the radar, the touch pad and the bloom side": Radar
-- tap #unison
-    vibrates 12
-    left panel is at: 0 -> 192
-    lit: unison -> -
-    setting unison: 1 -> 0
-    focus: #tabsL/1 -> #unison
-    draws 1 pictures, 1358 calls, 28cb93eb
-- tap #saw
-    vibrates 12
-    lit: - -> saw
-    setting saw: 0 -> 1
-    focus: #unison -> #saw
-    draws 1 pictures, 1358 calls, 28cb93eb
-    - combobox "Bloom progression":
-      - option "Line cliché · A minor" [selected]
-      - option "Modal bloom · C"
-      - option "Top-note pedal · Eb"
-      - option "Planing · lydian"
-      - option "ii-V-I · C major"
-      - option "Cluster · D major"
-    - text: Stage · tap the canvas
-    - button "Down a half step" [disabled]: − ½
-    - button "Up a half step" [disabled]: + ½
-    - button "Copy stage" [disabled]: Copy
-    - button "Add stage" [disabled]: Add
-    - button "Delete stage" [disabled]: Del
-    - text: Fine
-    - slider "Fine" [disabled]: "0"
-    - status: —
-    - text: Movement Stage length
-    - slider "Stage length": "4"
-    - status: 4 laps
-    - text: Glide
-    - slider "Glide": "2"
-    - status: 2 laps
-    - text: Stagger
-    - slider "Stagger": "0.6"
-    - status: 60%
-    - combobox "Order":
-      - option "Order · together"
-      - option "Order · low to high"
-      - option "Order · high to low"
-      - option "Order · largest leap first"
-      - option "Order · largest leap last" [selected]
-      - option "Order · random"
-    - text: Start
-    - button "Unison start"
-    - button "Rings over it"
-    - button "Saw"
-
-## names: two sides (land)
-at time 0: layout land, melody, play says Play, the page is 1, drawn a5060e28 in 1412 calls
-at the start: says release: page ready
-    - main:
-      - text: Pattern Rings
-      - slider "Rings": "5"
-      - status: "5"
-      - text: Max dots
-      - slider "Max dots": "2"
-      - status: "2"
-      - text: Spread
-      - slider "Spread": "0.4"
-      - status: "0.40"
-      - text: Grid
-      - slider "Grid": "16"
-      - status: "16"
-      - text: Drift
-      - slider "Drift": "0"
-      - status: "0.00"
-      - text: Probability
-      - slider "Probability": "1"
-      - status: 100%
-      - text: Range Centre
-      - slider "Centre": "66"
-      - status: mid
-      - text: Octaves
-      - slider "Octaves": "2"
-      - status: 2 oct
-      - text: Gap
-      - slider "Gap": "0"
-      - status: even
-      - button "Play"
-      - tablist:
-        - tab "Melody" [selected]: Mel
-        - tab "Harmony": Har
-        - tab "Sound": Snd
-        - tab "FX"
-        - tab "Drum": Drm
-      - button "Switch between the radar, the touch pad and the bloom side": Pad
+    - tabpanel "FX":
       - text: Colour Tone
       - slider "Tone": "1"
       - status: open
@@ -5528,6 +5359,231 @@ at the start: says release: page ready
       - text: Wave length
       - slider "Wave length": "10"
       - status: 10s
+- tap #tabsL [data-tab=drum]
+    vibrates 10
+    left tab: FX -> Drum
+    left panel: fx -> drum
+    s_dBpm: 100 "100 bpm" -> 100 "100 bpm" not there
+    s_dDrive: 0 "off" -> 0 "off" not there
+    s_dTone: 0.6 "warm" -> 0.6 "warm" not there
+    s_dRev: 0.1 "10%" -> 0.1 "10%" not there
+    focus: #tabsL/3 -> #tabsL/4
+    - tabpanel "Drum":
+      - 'button "Tempo: synced"'
+      - 'button "Effects: song"'
+      - text: Thump Level
+      - slider "Level": "0"
+      - status: "off"
+      - text: Punch
+      - slider "Punch": "0.4"
+      - status: round
+      - text: Length
+      - slider "Length": "0.3"
+      - status: 0.30s
+      - text: Duck
+      - slider "Duck": "0"
+      - status: "off"
+      - text: Pattern Hits
+      - slider "Hits": "4"
+      - status: 4 · 30bpm
+      - text: Random
+      - slider "Random": "0"
+      - status: even
+
+## names: the bloom side
+TODAY: FAULT: Unison start, Rings over it and Saw do not say if they are on; the button of the view says the same in each view
+at the start: says release: page ready
+- tap #view
+    vibrates 15
+    view: radar, its button says Pad -> pad, its button says Bloom and is lit
+    focus: nothing -> #view
+    draws 1 pictures, 217 calls, dd6b685d
+- tap #view
+    vibrates 15
+    view: pad, its button says Bloom and is lit -> bloom, its button says Radar and is lit
+    tab words: Melody Harmony Sound FX Drum -> Melody Bloom Sound FX Drum
+    draws 1 pictures, 1352 calls, 87ead094
+- tap #tabsL [data-tab=harmony]
+    vibrates 10
+    left tab: Melody -> Bloom
+    left panel: melody -> bloom
+    focus: #view -> #tabsL/1
+    - main:
+      - tabpanel "Bloom":
+        - combobox "Bloom progression":
+          - option "Line cliché · A minor" [selected]
+          - option "Modal bloom · C"
+          - option "Top-note pedal · Eb"
+          - option "Planing · lydian"
+          - option "ii-V-I · C major"
+          - option "Cluster · D major"
+        - text: Stage · tap the canvas
+        - button "Down a half step" [disabled]: − ½
+        - button "Up a half step" [disabled]: + ½
+        - button "Copy stage" [disabled]: Copy
+        - button "Add stage" [disabled]: Add
+        - button "Delete stage" [disabled]: Del
+        - text: Fine
+        - slider "Fine" [disabled]: "0"
+        - status: —
+        - text: Movement Stage length
+        - slider "Stage length": "4"
+        - status: 4 laps
+        - text: Glide
+        - slider "Glide": "2"
+        - status: 2 laps
+        - text: Stagger
+        - slider "Stagger": "0.6"
+        - status: 60%
+        - combobox "Order":
+          - option "Order · together"
+          - option "Order · low to high"
+          - option "Order · high to low"
+          - option "Order · largest leap first"
+          - option "Order · largest leap last" [selected]
+          - option "Order · random"
+        - text: Start
+        - button "Unison start"
+        - button "Rings over it"
+        - button "Saw"
+      - button "Play"
+      - button "Dice"
+      - button "Reset"
+      - tablist:
+        - tab "Melody"
+        - tab "Bloom" [selected]
+        - tab "Sound"
+        - tab "FX"
+        - tab "Drum"
+      - button "Switch between the radar, the touch pad and the bloom side": Radar
+- tap #unison
+    vibrates 12
+    left panel is at: 0 -> 192
+    lit: unison -> -
+    setting unison: 1 -> 0
+    focus: #tabsL/1 -> #unison
+    draws 1 pictures, 1358 calls, 28cb93eb
+- tap #saw
+    vibrates 12
+    lit: - -> saw
+    setting saw: 0 -> 1
+    focus: #unison -> #saw
+    draws 1 pictures, 1358 calls, 28cb93eb
+    - tabpanel "Bloom":
+      - combobox "Bloom progression":
+        - option "Line cliché · A minor" [selected]
+        - option "Modal bloom · C"
+        - option "Top-note pedal · Eb"
+        - option "Planing · lydian"
+        - option "ii-V-I · C major"
+        - option "Cluster · D major"
+      - text: Stage · tap the canvas
+      - button "Down a half step" [disabled]: − ½
+      - button "Up a half step" [disabled]: + ½
+      - button "Copy stage" [disabled]: Copy
+      - button "Add stage" [disabled]: Add
+      - button "Delete stage" [disabled]: Del
+      - text: Fine
+      - slider "Fine" [disabled]: "0"
+      - status: —
+      - text: Movement Stage length
+      - slider "Stage length": "4"
+      - status: 4 laps
+      - text: Glide
+      - slider "Glide": "2"
+      - status: 2 laps
+      - text: Stagger
+      - slider "Stagger": "0.6"
+      - status: 60%
+      - combobox "Order":
+        - option "Order · together"
+        - option "Order · low to high"
+        - option "Order · high to low"
+        - option "Order · largest leap first"
+        - option "Order · largest leap last" [selected]
+        - option "Order · random"
+      - text: Start
+      - button "Unison start"
+      - button "Rings over it"
+      - button "Saw"
+
+## names: two sides (land)
+at time 0: layout land, melody, play says Play, the page is 1, drawn a5060e28 in 1412 calls
+at the start: says release: page ready
+    - main:
+      - tabpanel "Melody":
+        - text: Pattern Rings
+        - slider "Rings": "5"
+        - status: "5"
+        - text: Max dots
+        - slider "Max dots": "2"
+        - status: "2"
+        - text: Spread
+        - slider "Spread": "0.4"
+        - status: "0.40"
+        - text: Grid
+        - slider "Grid": "16"
+        - status: "16"
+        - text: Drift
+        - slider "Drift": "0"
+        - status: "0.00"
+        - text: Probability
+        - slider "Probability": "1"
+        - status: 100%
+        - text: Range Centre
+        - slider "Centre": "66"
+        - status: mid
+        - text: Octaves
+        - slider "Octaves": "2"
+        - status: 2 oct
+        - text: Gap
+        - slider "Gap": "0"
+        - status: even
+      - button "Play"
+      - tablist:
+        - tab "Melody" [selected]: Mel
+        - tab "Harmony": Har
+        - tab "Sound": Snd
+        - tab "FX"
+        - tab "Drum": Drm
+      - button "Switch between the radar, the touch pad and the bloom side": Pad
+      - tabpanel "FX":
+        - text: Colour Tone
+        - slider "Tone": "1"
+        - status: open
+        - text: Tone sweep
+        - slider "Tone sweep": "0"
+        - status: "off"
+        - text: Drive
+        - slider "Drive": "0"
+        - status: "off"
+        - text: Movement Chorus
+        - slider "Chorus": "0"
+        - status: "off"
+        - text: Phaser
+        - slider "Phaser": "0"
+        - status: "off"
+        - text: Tape wobble
+        - slider "Tape wobble": "0"
+        - status: "off"
+        - text: Space Echo
+        - slider "Echo": "0"
+        - status: "off"
+        - text: Reverb
+        - slider "Reverb": "0.5"
+        - status: 50%
+        - text: Texture Noise
+        - slider "Noise": "0"
+        - status: "off"
+        - text: Noise colour
+        - slider "Noise colour": "0.2"
+        - status: brown
+        - text: Waves
+        - slider "Waves": "0"
+        - status: static
+        - text: Wave length
+        - slider "Wave length": "10"
+        - status: 10s
       - button "Dice"
       - button "Reset"
       - tablist:
@@ -5543,33 +5599,34 @@ at the start: says release: page ready
     left panel: melody -> fx
     right panel: fx -> melody
     focus: nothing -> #tabsR/0
-    - text: Pattern Rings
-    - slider "Rings": "5"
-    - status: "5"
-    - text: Max dots
-    - slider "Max dots": "2"
-    - status: "2"
-    - text: Spread
-    - slider "Spread": "0.4"
-    - status: "0.40"
-    - text: Grid
-    - slider "Grid": "16"
-    - status: "16"
-    - text: Drift
-    - slider "Drift": "0"
-    - status: "0.00"
-    - text: Probability
-    - slider "Probability": "1"
-    - status: 100%
-    - text: Range Centre
-    - slider "Centre": "66"
-    - status: mid
-    - text: Octaves
-    - slider "Octaves": "2"
-    - status: 2 oct
-    - text: Gap
-    - slider "Gap": "0"
-    - status: even
+    - tabpanel "Melody":
+      - text: Pattern Rings
+      - slider "Rings": "5"
+      - status: "5"
+      - text: Max dots
+      - slider "Max dots": "2"
+      - status: "2"
+      - text: Spread
+      - slider "Spread": "0.4"
+      - status: "0.40"
+      - text: Grid
+      - slider "Grid": "16"
+      - status: "16"
+      - text: Drift
+      - slider "Drift": "0"
+      - status: "0.00"
+      - text: Probability
+      - slider "Probability": "1"
+      - status: 100%
+      - text: Range Centre
+      - slider "Centre": "66"
+      - status: mid
+      - text: Octaves
+      - slider "Octaves": "2"
+      - status: 2 oct
+      - text: Gap
+      - slider "Gap": "0"
+      - status: even
     - button "Dice"
     - button "Reset"
     - tablist:

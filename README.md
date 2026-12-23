@@ -29,6 +29,8 @@ Rings that play themselves, and chords that bloom. rdr is a small self-playing i
 
 **Three layouts.** On a phone the radar sits on top and the controls scroll beneath it. On a tablet held upright the sliders sit in two columns and nothing scrolls. On a tablet on its side the radar is in the middle with a panel of controls under each thumb; each side has its own tabs, so two layers are open at once. The APK runs full screen, with no status bar.
 
+**With a keyboard.** Tab goes to each row of tabs one time, and the arrow keys, Home and End choose in it. A screen reader hears which tab a panel belongs to.
+
 **Haptics.** On Android the interface taps back: Play and Stop, Dice, Reset, the tabs, the radar's trigger bars, the switch between radar and pad, and the pad (a finger landing, and each new note it crosses, firmer on a chord note). Nothing on the sliders, nothing from the notes themselves.
 
 **Dice** deals a new pattern of dots (melody and drum). **Reset** goes back to the start and replays the bloom.
@@ -48,6 +50,7 @@ Four engines that are pure maths, and one page that plays them.
 | `saw.js` | 29 | The saw layer on the pad: there only while its switch is on. |
 | `screen.js` | 141 | The drawing: radar, touch pad, bloom side, voice strip. |
 | `tokens.css` | | Colours and the font stack, built from `design/tokens.json`. Do not edit it by hand. |
+| `lib/` | | Keys and names for the tabs: a copy of the behaviour library of `apcanario/toolkit`. Do not edit it by hand. |
 | `index.html` | | The page: controls, the three layouts, touches, and the wiring between the three above |
 
 The engines hold no state, make no sound, draw nothing and do not know each other. The same settings and the same time always give the same answer. Time is measured in turns (one turn is one lap of the loop), so one tempo control stretches everything together. No framework, no runtime dependency, no build step: `npm run build` only copies the files into `dist/`. The formulas are in [docs/SPEC.md](docs/SPEC.md).
@@ -55,7 +58,7 @@ The engines hold no state, make no sound, draw nothing and do not know each othe
 ## Run it
 
 ```
-npm test          # the engines' checks and tokens.css against the token file, Node only
+npm test          # the engines' checks, tokens.css against the token file and lib/ against its lock, Node only
 npm run serve     # http://localhost:8080
 npm run tokens    # rebuilds tokens.css after a change of design/tokens.json
 npm run build     # copies the app into dist/ (what Pages serves and the APK wraps)

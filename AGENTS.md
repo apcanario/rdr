@@ -20,10 +20,10 @@ A self-playing instrument for the phone: melody rings, blooming chords, a few ef
 - `backlog/` is the queue, one file per row; `docs/BACKLOG.md` is made from it (`python3 .agent/board.py view`), never edited. `docs/CHANGELOG.md` is the record. `docs/HISTORY.md` is the story for the case study.
 
 ## Stack
-Plain JavaScript modules and the Web Audio API. No framework, no runtime dependency, no build step. Capacitor is a dev dependency used only to wrap `dist/` into the APK. Adding any dependency needs a changelog line saying why.
+Plain JavaScript modules and the Web Audio API. No framework, no runtime dependency, no build step. `lib/` is a copy of the toolkit's behaviour library (`core.js`, `tabs.js`): never edit it here. Take it again with `python3 <clone of the toolkit>/ui/take.py --into lib`; `lib/lock.json` says from which commit. `tools/build.mjs` names the files that ship. Capacitor is a dev dependency used only to wrap `dist/` into the APK. Adding any dependency needs a changelog line saying why.
 
 ## Commands
-- `npm test` runs the engines' checks, looks that the page links `tokens.css`, and compares `tokens.css` with `design/tokens.json`, with Node alone. It must pass before any commit.
+- `npm test` runs the engines' checks, looks that the page links `tokens.css`, compares `tokens.css` with `design/tokens.json` and `lib/` with its lock, with Node alone. It must pass before any commit.
 - `npm run tokens` rebuilds `tokens.css`: change colours and the font stack in `design/tokens.json`, never in the CSS. Node alone: `tools/tokens.mjs` is the toolkit's `tokens/check.mjs`, copied; change it there.
 - `npm run front` compares the page with its record in Chromium: looks, canvas calls, vibration, audio calls, keys, names (`tests/front/`, `docs/plans/2026-12-23-library.md`). Part of the gate. A meant difference goes in `tests/front/known.json` or, by hand, in `record/behaviour.txt`; never run `write` to make it green.
 - `npm run gate` runs `npm test` and `npm run front` only when a changed file can break it (`.agent/gate.toml`). `sh scripts/guard/verify.sh` is what the check `gate` runs on a pull request: changelog, guard files, board, secrets, workflows, gate.

@@ -41,7 +41,7 @@ export const PLANTS = [
   { name: 'the screen may sleep while it plays', files: page("navigator.wakeLock.request('screen')", 'null'), feel: ['play: on, off'] },
   // ---- what the controls do ----
   { name: 'a range gives its number as text', files: page('const v=parseFloat(i.value)', 'const v=i.value'), feel: ['ranges: melody, a tap and'] },
-  { name: 'the word of another range is not written again', files: page("for(const q in ui)ui[q][1].textContent=ui[q][2](C.P[q]);", 'ui[k][1].textContent=fmt(v);'), feel: ['ranges: sound, a tap'] },
+  { name: 'the word of another range is not written again', files: page("for(const q in ui)word(ui[q][1],ui[q][2](C.P[q]));", 'word(o,fmt(v));'), feel: ['ranges: sound, a tap'] },
   { name: 'the panel stays where it is after a tab', files: page("$(side==='R'?'panelR':'panel').scrollTop=0;", ''), feel: ['tabs: the panel goes'] },
   { name: 'the same layer can be on both sides', files: page('if(t===tabL)tabL=tabR;tabR=t;', 'tabR=t;'), feel: ['tabs: two sides, each'] },
   { name: 'an edited progression is not stored', files: page("  keep();}", '  }'), feel: ['editor: a stage'] },
@@ -49,7 +49,7 @@ export const PLANTS = [
   { name: 'a range takes a finger that wants to scroll', files: css('input[type=range]{touch-action:none}'), feel: ['ranges: a finger that moves up'] },
   { name: 'the tablet begins at 901 px', files: page('w>=900', 'w>=901'), feel: ['page: every size'] },
   // ---- found by a fresh reader who tried to break the proof, and not seen before the repair ----
-  { name: 'Reset leaves Effects: own on its button', files: page("$('dOwn').textContent=P.dOwn?'Effects: own':'Effects: song';", "if(P.dOwn||!$('dOwn').textContent)$('dOwn').textContent=P.dOwn?'Effects: own':'Effects: song';"), feel: ['reset: after each'] },
+  { name: 'Reset leaves Effects: own on its button', files: page("word($('dOwn'),P.dOwn?'Effects: own':'Effects: song');", "if(P.dOwn||!$('dOwn').textContent)word($('dOwn'),P.dOwn?'Effects: own':'Effects: song');"), feel: ['reset: after each'] },
   { name: 'Reset leaves Rings over it lit', files: page("$('rover').className=P.rOver?'on':'';", "if(P.rOver)$('rover').className='on';"), feel: ['reset: after each'] },
   { name: 'Reset leaves the old word in a list', files: page("$('prog').value=C.progKey;", ''), feel: ['reset: after each'] },
   { name: 'Reset leaves the old progression in the list', files: page("$('bprog').value=P.bProg;", ''), feel: ['reset: after each'] },
@@ -57,7 +57,7 @@ export const PLANTS = [
   { name: 'Dice and Reset are dead on two sides', files: page("$('reset').onclick=()=>{", "$('reset').onclick=()=>{if(mode==='land')return;"), feel: ['dice and reset'] },
   { name: 'a tap on the left takes the right panel to its top too', files: page("$(side==='R'?'panelR':'panel').scrollTop=0;", "$('panelR').scrollTop=0;if(side==='L')$('panel').scrollTop=0;"), feel: ['tabs: two sides, the place'] },
   { name: 'the panel jumps to its top when the bar of the browser comes', files: page('main.className=m;render();}', "main.className=m;render();}else pick('L',tabL);"), feel: ['page: a little lower'] },
-  { name: 'the page starts 0.3 s late and fades in', files: page('arrange();sync();size();\n', "setTimeout(()=>{arrange();sync();size();main.animate([{opacity:0},{opacity:1}],300)},300);\n"), feel: ['names: the page'] },
+  { name: 'the page starts 0.3 s late and fades in', files: page('arrange();sync();size();mount(document);\n', "setTimeout(()=>{arrange();sync();size();mount(document);main.animate([{opacity:0},{opacity:1}],300)},300);\n"), feel: ['names: the page'] },
   { name: 'a switch drops a second tap in 0.3 s', files: page("$('rover').onclick=()=>{", "$('rover').onclick=()=>{if(Date.now()-(window.q??0)<300)return;window.q=Date.now();"), feel: ['switches: two taps'] },
   { name: 'a blocked storage stops the page', files: page('try{const m=JSON', "localStorage.getItem('rdr.mine');try{const m=JSON"), feel: ['storage: blocked'], breaks: true },
   { name: 'a full storage stops the thumb of Fine', files: page("const keep=()=>{try{localStorage.setItem('rdr.mine',JSON.stringify(C.mine));}catch(e){}}", "const keep=()=>{localStorage.setItem('rdr.mine',JSON.stringify(C.mine));}"), feel: ['storage: full'] },
@@ -69,8 +69,13 @@ export const PLANTS = [
   { name: 'a held note stops when the tablet turns', files: page('main.className=m;render();}', 'main.className=m;render();for(const id of [...touches.keys()])lift({pointerId:id});}'), feel: ['pad: a note that is held'] },
   { name: 'Space does not press Dice', files: page("$('dice').onclick=", "$('dice').onkeydown=e=>{if(e.key===' ')e.preventDefault()};$('dice').onclick="), feel: ['keys: Enter and Space on each'] },
   { name: 'the site cannot be installed', files: page('<link rel="manifest" href="manifest.webmanifest">', ''), see: ['p390 home'] },
+  // ---- the tabs and the library ----
+  { name: 'an arrow key chooses a tab but does not vibrate', files: page('e.detail.item.click()', "pick(side,e.detail.item.dataset.tab)"), feel: ['tabs: arrows'] },
+  { name: 'an arrow key on the right swaps nothing', files: page('e.detail.item.click()', "side==='L'&&e.detail.item.click()"), feel: ['tabs: arrows'] },
+  { name: 'the library is not started', files: page('size();mount(document);', 'size();'), feel: ['page: Tab over it, a phone'] },
+  { name: 'the right tabs name the left panel', files: page("c.setAttribute('aria-controls','panelR');", ''), feel: ['names: two sides'] },
   // ---- the start, and what a screen reader is told ----
   { name: 'a tab says its short word to a screen reader', files: page('aria-label="Sound" ', ''), feel: ['names: two sides'] },
   { name: 'an error at the start', files: page("console.log('release: page ready');", "console.log('release: page ready');console.error('x');"), feel: ['vibration:'] },
-  { name: 'a new file that the build does not copy', files: page("import * as W from './saw.js';", "import * as W from './saw.js';import './lib/core.js';"), feel: ['vibration:'], breaks: true },
+  { name: 'a new file that the build does not copy', files: page("import * as W from './saw.js';", "import * as W from './saw.js';import './tests/front/still.js';"), feel: ['vibration:'], breaks: true },
 ];
