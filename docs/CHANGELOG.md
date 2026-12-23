@@ -9,6 +9,7 @@ Newest first. One entry per session or version: what was done, decided, rejected
 
 ### Changed
 - Project template updated to v0.23.0-24-g0aaecf9.
+- Project template updated to v0.27.0-22-g98390dc.
 
 ## 2026-12-23 · proof of the front end, and the map to the behaviour library (restructure step G11, session 1)
 
