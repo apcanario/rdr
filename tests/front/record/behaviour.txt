@@ -1639,7 +1639,7 @@ at the start: says release: page ready
     setting bProg: 0 -> 6
     mine: [] -> ["Line cliché: 45 52 57 60 63.5 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"]
     draws 101 pictures, 136956 calls, 51bae782
-    a screen reader is told the number
+    a screen reader is told the same words
 
 ## editor: the stage on another progression, then on none
 at the start: says release: page ready
@@ -4001,43 +4001,43 @@ at the start: says release: page ready
     s_rings: 5 "5" -> 12 "12"
     setting rings: 5 -> 12
     draws 11 pictures, 20567 calls, 4cc8133b
-    a screen reader is told the number
+    a screen reader is told the same words
 - #s_maxDots, 4 values: 1 1, 2 2, 3 3, 4 4
     s_maxDots: 2 "2" -> 4 "4"
     setting maxDots: 2 -> 4
     draws 4 pictures, 11083 calls, f5efc10b
-    a screen reader is told the number
+    a screen reader is told the same words
 - #s_spread, 101 values: 0 0.00, 0.01 0.01, 0.02 0.02 ... 0.98 0.98, 0.99 0.99, 1 1.00, 42dad54205
     s_spread: 0.4 "0.40" -> 1 "1.00"
     setting spread: 0.4 -> 1
     draws 101 pictures, 335522 calls, 6cec629b
-    a screen reader is told the number
+    a screen reader is told the same words
 - #s_grid, 5 values: 0 off, 4 4, 8 8, 12 12, 16 16
     draws 5 pictures, 16190 calls, 2a7cccd9
-    a screen reader is told the number
+    a screen reader is told the same words
 - #s_drift, 41 values: -1 -1.00, -0.95 -0.95, -0.9 -0.90, -0.85 -0.85, -0.8 -0.80, -0.75 -0.75, -0.7 -0.70, -0.65 -0.65, -0.6 -0.60, -0.55 -0.55, -0.5 -0.50, -0.45 -0.45, -0.4 -0.40, -0.35 -0.35, -0.3 -0.30, -0.25 -0.25, -0.2 -0.20, -0.15 -0.15, -0.1 -0.10, -0.05 -0.05, 0 0.00, 0.05 +0.05, 0.1 +0.10, 0.15 +0.15, 0.2 +0.20, 0.25 +0.25, 0.3 +0.30, 0.35 +0.35, 0.4 +0.40, 0.45 +0.45, 0.5 +0.50, 0.55 +0.55, 0.6 +0.60, 0.65 +0.65, 0.7 +0.70, 0.75 +0.75, 0.8 +0.80, 0.85 +0.85, 0.9 +0.90, 0.95 +0.95, 1 +1.00
     s_drift: 0 "0.00" -> 1 "+1.00"
     setting drift: 0 -> 1
     draws 41 pictures, 136202 calls, 3f1762b3
-    a screen reader is told the number
+    a screen reader is told the same words
 - #s_probability, 19 values: 0.1 10%, 0.15 15%, 0.2 20%, 0.25 25%, 0.3 30%, 0.35 35%, 0.4 40%, 0.45 45%, 0.5 50%, 0.55 55%, 0.6 60%, 0.65 65%, 0.7 70%, 0.75 75%, 0.8 80%, 0.85 85%, 0.9 90%, 0.95 95%, 1 100%
     draws 19 pictures, 63118 calls, bfd3e36f
-    a screen reader is told the number
+    a screen reader is told the same words
 - #s_centre, 49 values: 42 low, 52 low-mid, 62 mid, 72 mid-high, 82 high
     s_centre: 66 "mid" -> 90 "high"
     setting centre: 66 -> 90
     draws 49 pictures, 162778 calls, 6120a443
-    a screen reader is told the number
+    a screen reader is told the same words
 - #s_span, 5 values: 1 1 oct, 2 2 oct, 3 3 oct, 4 4 oct, 5 5 oct
     s_span: 2 "2 oct" -> 5 "5 oct"
     setting span: 2 -> 5
     draws 5 pictures, 16610 calls, a8199a2b
-    a screen reader is told the number
+    a screen reader is told the same words
 - #s_gap, 21 values: 0 even, 0.05 5%, 0.1 10%, 0.15 15%, 0.2 20%, 0.25 25%, 0.3 30%, 0.35 35%, 0.4 40%, 0.45 45%, 0.5 50%, 0.55 55%, 0.6 60%, 0.65 65%, 0.7 70%, 0.75 75%, 0.8 80%, 0.85 85%, 0.9 90%, 0.95 95%, 1 100%
     s_gap: 0 "even" -> 1 "100%"
     setting gap: 0 -> 1
     draws 21 pictures, 69762 calls, 10fa670b
-    a screen reader is told the number
+    a screen reader is told the same words
 
 ## ranges: harmony, each value and its word
 at the start: says release: page ready
@@ -4050,32 +4050,32 @@ at the start: says release: page ready
     s_chordLaps: 4 "4 laps" -> 8 "8 laps"
     setting chordLaps: 4 -> 8
     draws 8 pictures, 11960 calls, c3c04fd5
-    a screen reader is told the number
+    a screen reader is told the same words
 - #s_glide, 33 values: 0 0 laps, 0.25 0.25 laps, 0.5 0.5 laps, 0.75 0.75 laps, 1 1 laps, 1.25 1.25 laps, 1.5 1.5 laps, 1.75 1.75 laps, 2 2 laps, 2.25 2.25 laps, 2.5 2.5 laps, 2.75 2.75 laps, 3 3 laps, 3.25 3.25 laps, 3.5 3.5 laps, 3.75 3.75 laps, 4 4 laps, 4.25 4.25 laps, 4.5 4.5 laps, 4.75 4.75 laps, 5 5 laps, 5.25 5.25 laps, 5.5 5.5 laps, 5.75 5.75 laps, 6 6 laps, 6.25 6.25 laps, 6.5 6.5 laps, 6.75 6.75 laps, 7 7 laps, 7.25 7.25 laps, 7.5 7.5 laps, 7.75 7.75 laps, 8 8 laps
     s_glide: 2 "2 laps" -> 8 "8 laps"
     setting glide: 2 -> 8
     draws 33 pictures, 49343 calls, ae39767d
-    a screen reader is told the number
+    a screen reader is told the same words
 - #s_bass, 101 values: 0 off, 0.01 1%, 0.02 2% ... 0.98 98%, 0.99 99%, 1 100%, c65b58faea
     s_bass: 0.6 "60%" -> 1 "100%"
     setting bass: 0.6 -> 1
     draws 101 pictures, 150995 calls, 0c62018b
-    a screen reader is told the number
+    a screen reader is told the same words
 - #s_hCentre, 43 values: 36 low, 45 low-mid, 54 mid, 62 mid-high, 71 high
     s_hCentre: 57 "mid" -> 78 "high"
     setting hCentre: 57 -> 78
     draws 86 pictures, 129074 calls, 39f6ba35
-    a screen reader is told the number
+    a screen reader is told the same words
 - #s_hSpan, 5 values: 1 1 oct, 2 2 oct, 3 3 oct, 4 4 oct, 5 5 oct
     s_hSpan: 3 "3 oct" -> 5 "5 oct"
     setting hSpan: 3 -> 5
     draws 10 pictures, 15370 calls, b721a365
-    a screen reader is told the number
+    a screen reader is told the same words
 - #s_hGap, 21 values: 0 even, 0.05 5%, 0.1 10%, 0.15 15%, 0.2 20%, 0.25 25%, 0.3 30%, 0.35 35%, 0.4 40%, 0.45 45%, 0.5 50%, 0.55 55%, 0.6 60%, 0.65 65%, 0.7 70%, 0.75 75%, 0.8 80%, 0.85 85%, 0.9 90%, 0.95 95%, 1 100%
     s_hGap: 0 "even" -> 1 "100%"
     setting hGap: 0 -> 1
     draws 42 pictures, 65562 calls, 5eada1ad
-    a screen reader is told the number
+    a screen reader is told the same words
 
 ## ranges: bloom, each value and its word
 at the start: says release: page ready
@@ -4098,17 +4098,17 @@ at the start: says release: page ready
     s_stageLaps: 4 "4 laps" -> 8 "8 laps"
     setting stageLaps: 4 -> 8
     draws 16 pictures, 21632 calls, c7a4ae09
-    a screen reader is told the number
+    a screen reader is told the same words
 - #s_bGlide, 33 values: 0 0 laps, 0.25 0.25 laps, 0.5 0.5 laps, 0.75 0.75 laps, 1 1 laps, 1.25 1.25 laps, 1.5 1.5 laps, 1.75 1.75 laps, 2 2 laps, 2.25 2.25 laps, 2.5 2.5 laps, 2.75 2.75 laps, 3 3 laps, 3.25 3.25 laps, 3.5 3.5 laps, 3.75 3.75 laps, 4 4 laps, 4.25 4.25 laps, 4.5 4.5 laps, 4.75 4.75 laps, 5 5 laps, 5.25 5.25 laps, 5.5 5.5 laps, 5.75 5.75 laps, 6 6 laps, 6.25 6.25 laps, 6.5 6.5 laps, 6.75 6.75 laps, 7 7 laps, 7.25 7.25 laps, 7.5 7.5 laps, 7.75 7.75 laps, 8 8 laps
     s_bGlide: 2 "2 laps" -> 8 "8 laps"
     setting bGlide: 2 -> 8
     draws 33 pictures, 44622 calls, 7c6a287b
-    a screen reader is told the number
+    a screen reader is told the same words
 - #s_stagger, 101 values: 0 0%, 0.01 1%, 0.02 2% ... 0.98 98%, 0.99 99%, 1 100%, 84b0a014f3
     s_stagger: 0.6 "60%" -> 1 "100%"
     setting stagger: 0.6 -> 1
     draws 101 pictures, 136552 calls, c957329f
-    a screen reader is told the number
+    a screen reader is told the same words
 
 ## ranges: sound, each value and its word
 at the start: says release: page ready
@@ -4122,17 +4122,17 @@ at the start: says release: page ready
     s_dHits: 4 "4 · 30bpm" -> 4 "4 · 6bpm"
     setting loop: 8 -> 40
     draws 39 pictures, 58305 calls, 120f5517
-    a screen reader is told the number
+    a screen reader is told the same words
 - #s_len, 59 values: 0.2 0.2s, 0.3 0.3s, 0.4 0.4s ... 5.8 5.8s, 5.9 5.9s, 6 6.0s, f5fbeaf865
     s_len: 2.5 "2.5s" -> 6 "6.0s"
     setting len: 2.5 -> 6
     draws 59 pictures, 88205 calls, 2f8d524f
-    a screen reader is told the number
+    a screen reader is told the same words
 - #s_pad, 101 values: 0 0%, 0.01 1%, 0.02 2% ... 0.98 98%, 0.99 99%, 1 100%, 84b0a014f3
     s_pad: 0.5 "50%" -> 1 "100%"
     setting pad: 0.5 -> 1
     draws 101 pictures, 150995 calls, 0c62018b
-    a screen reader is told the number
+    a screen reader is told the same words
 
 ## ranges: fx, each value and its word
 at the start: says release: page ready
@@ -4143,62 +4143,62 @@ at the start: says release: page ready
     focus: nothing -> #tabsL/3
 - #s_tone, 101 values: 0 dark, 0.35 warm, 0.7 bright, 0.98 open
     draws 101 pictures, 150995 calls, 0c62018b
-    a screen reader is told the number
+    a screen reader is told the same words
 - #s_sweep, 101 values: 0 off, 0.01 1%, 0.02 2% ... 0.98 98%, 0.99 99%, 1 100%, c65b58faea
     s_sweep: 0 "off" -> 1 "100%"
     setting sweep: 0 -> 1
     draws 101 pictures, 150995 calls, 0c62018b
-    a screen reader is told the number
+    a screen reader is told the same words
 - #s_drive, 101 values: 0 off, 0.01 warm, 0.5 fuzz
     s_drive: 0 "off" -> 1 "fuzz"
     setting drive: 0 -> 1
     draws 101 pictures, 150995 calls, 0c62018b
-    a screen reader is told the number
+    a screen reader is told the same words
 - #s_chorus, 101 values: 0 off, 0.01 1%, 0.02 2% ... 0.98 98%, 0.99 99%, 1 100%, c65b58faea
     s_chorus: 0 "off" -> 1 "100%"
     setting chorus: 0 -> 1
     draws 101 pictures, 150995 calls, 0c62018b
-    a screen reader is told the number
+    a screen reader is told the same words
 - #s_phaser, 101 values: 0 off, 0.01 1%, 0.02 2% ... 0.98 98%, 0.99 99%, 1 100%, c65b58faea
     s_phaser: 0 "off" -> 1 "100%"
     setting phaser: 0 -> 1
     draws 101 pictures, 150995 calls, 0c62018b
-    a screen reader is told the number
+    a screen reader is told the same words
 - #s_wobble, 101 values: 0 off, 0.01 1%, 0.02 2% ... 0.98 98%, 0.99 99%, 1 100%, c65b58faea
     s_wobble: 0 "off" -> 1 "100%"
     setting wobble: 0 -> 1
     draws 101 pictures, 150995 calls, 0c62018b
-    a screen reader is told the number
+    a screen reader is told the same words
 - #s_echo, 101 values: 0 off, 0.01 1%, 0.02 2% ... 0.98 98%, 0.99 99%, 1 100%, c65b58faea
     s_echo: 0 "off" -> 1 "100%"
     setting echo: 0 -> 1
     draws 101 pictures, 150995 calls, 0c62018b
-    a screen reader is told the number
+    a screen reader is told the same words
 - #s_space, 101 values: 0 off, 0.01 1%, 0.02 2% ... 0.98 98%, 0.99 99%, 1 100%, c65b58faea
     s_space: 0.5 "50%" -> 1 "100%"
     setting space: 0.5 -> 1
     draws 101 pictures, 150995 calls, 0c62018b
-    a screen reader is told the number
+    a screen reader is told the same words
 - #s_noise, 101 values: 0 off, 0.01 1%, 0.02 2% ... 0.98 98%, 0.99 99%, 1 100%, c65b58faea
     s_noise: 0 "off" -> 1 "100%"
     setting noise: 0 -> 1
     draws 101 pictures, 150995 calls, 0c62018b
-    a screen reader is told the number
+    a screen reader is told the same words
 - #s_ncol, 101 values: 0 brown, 0.35 soft, 0.7 white
     s_ncol: 0.2 "brown" -> 1 "white"
     setting ncol: 0.2 -> 1
     draws 101 pictures, 150995 calls, 0c62018b
-    a screen reader is told the number
+    a screen reader is told the same words
 - #s_waves, 101 values: 0 static, 0.01 1%, 0.02 2% ... 0.98 98%, 0.99 99%, 1 100%, e1c7d35127
     s_waves: 0 "static" -> 1 "100%"
     setting waves: 0 -> 1
     draws 101 pictures, 150995 calls, 0c62018b
-    a screen reader is told the number
+    a screen reader is told the same words
 - #s_wlen, 22 values: 3 3s, 4 4s, 5 5s, 6 6s, 7 7s, 8 8s, 9 9s, 10 10s, 11 11s, 12 12s, 13 13s, 14 14s, 15 15s, 16 16s, 17 17s, 18 18s, 19 19s, 20 20s, 21 21s, 22 22s, 23 23s, 24 24s
     s_wlen: 10 "10s" -> 24 "24s"
     setting wlen: 10 -> 24
     draws 22 pictures, 32890 calls, b688ca79
-    a screen reader is told the number
+    a screen reader is told the same words
 
 ## ranges: drum, each value and its word
 at the start: says release: page ready
@@ -4232,52 +4232,52 @@ at the start: says release: page ready
     s_drum: 0 "off" -> 1 "100%"
     setting drum: 0 -> 1
     draws 101 pictures, 150995 calls, 0c62018b
-    a screen reader is told the number
+    a screen reader is told the same words
 - #s_dPunch, 101 values: 0 soft, 0.35 round, 0.7 punchy
     s_dPunch: 0.4 "round" -> 1 "punchy"
     setting dPunch: 0.4 -> 1
     draws 101 pictures, 150995 calls, 0c62018b
-    a screen reader is told the number
+    a screen reader is told the same words
 - #s_dLen, 73 values: 0.08 0.08s, 0.09 0.09s, 0.1 0.10s ... 0.78 0.78s, 0.79 0.79s, 0.8 0.80s, 70e43f2b22
     s_dLen: 0.3 "0.30s" -> 0.8 "0.80s"
     setting dLen: 0.3 -> 0.8
     draws 73 pictures, 109135 calls, b02c8e03
-    a screen reader is told the number
+    a screen reader is told the same words
 - #s_duck, 101 values: 0 off, 0.01 1%, 0.02 2% ... 0.98 98%, 0.99 99%, 1 100%, c65b58faea
     s_duck: 0 "off" -> 1 "100%"
     setting duck: 0 -> 1
     draws 101 pictures, 150995 calls, 0c62018b
-    a screen reader is told the number
+    a screen reader is told the same words
 - #s_dHits, 32 values: 1 1 / bar, 2 2 / bar, 3 3 / bar, 4 4 / bar, 5 5 / bar, 6 6 / bar, 7 7 / bar, 8 8 / bar, 9 9 / bar, 10 10 / bar, 11 11 / bar, 12 12 / bar, 13 13 / bar, 14 14 / bar, 15 15 / bar, 16 16 / bar, 17 17 / bar, 18 18 / bar, 19 19 / bar, 20 20 / bar, 21 21 / bar, 22 22 / bar, 23 23 / bar, 24 24 / bar, 25 25 / bar, 26 26 / bar, 27 27 / bar, 28 28 / bar, 29 29 / bar, 30 30 / bar, 31 31 / bar, 32 32 / bar
     s_dHits: 4 "4 / bar" -> 32 "32 / bar"
     setting dHits: 4 -> 32
     draws 32 pictures, 47840 calls, f845bd05
-    a screen reader is told the number
+    a screen reader is told the same words
 - #s_dRand, 101 values: 0 even, 0.01 1%, 0.02 2% ... 0.98 98%, 0.99 99%, 1 100%, 0524279f1f
     s_dRand: 0 "even" -> 1 "100%"
     setting dRand: 0 -> 1
     draws 101 pictures, 150995 calls, 0c62018b
-    a screen reader is told the number
+    a screen reader is told the same words
 - #s_dBpm, 121 values: 40 40 bpm, 41 41 bpm, 42 42 bpm ... 158 158 bpm, 159 159 bpm, 160 160 bpm, 06f3b75e04
     s_dBpm: 100 "100 bpm" -> 160 "160 bpm"
     setting dBpm: 100 -> 160
     draws 121 pictures, 180895 calls, d62ae363
-    a screen reader is told the number
+    a screen reader is told the same words
 - #s_dDrive, 101 values: 0 off, 0.01 warm, 0.5 fuzz
     s_dDrive: 0 "off" -> 1 "fuzz"
     setting dDrive: 0 -> 1
     draws 101 pictures, 150995 calls, 0c62018b
-    a screen reader is told the number
+    a screen reader is told the same words
 - #s_dTone, 101 values: 0 dark, 0.35 warm, 0.7 bright
     s_dTone: 0.6 "warm" -> 1 "bright"
     setting dTone: 0.6 -> 1
     draws 101 pictures, 150995 calls, 0c62018b
-    a screen reader is told the number
+    a screen reader is told the same words
 - #s_dRev, 101 values: 0 off, 0.01 1%, 0.02 2% ... 0.98 98%, 0.99 99%, 1 100%, c65b58faea
     s_dRev: 0.1 "10%" -> 1 "100%"
     setting dRev: 0.1 -> 1
     draws 101 pictures, 150995 calls, 0c62018b
-    a screen reader is told the number
+    a screen reader is told the same words
 
 ## ranges: the keys (desk)
 at time 0: layout land, melody, play says Play, the page is 1, drawn ee075e74 in 1404 calls
@@ -5205,9 +5205,11 @@ at the start: says release: page ready
         - tab "FX"
         - tab "Drum"
       - button "Switch between the radar, the touch pad and the bloom side": Pad
+    s_loop is told as "8s"
+    s_len is told as "2.5s"
+    s_pad is told as "50%"
 
 ## names: the page
-TODAY: FAULT: a range says its number and not its word: "66" for "mid"
 begins: layout: phone, view: radar, its button says Pad, play: Play, sounds: false, left tab: Melody, right tab: -, left panel: melody, left panel is at: 0, right panel: -, right panel is at: 0, tab words: Melody Harmony Sound FX Drum, lit: unison, off: #bdn + #bup + #bcopy + #badd + #bdel + #s_fine, drum words: Tempo: synced, Effects: song, stage: Stage · tap the canvas, root: A (12), scale: minor (6), prog: i · VI · III · VII (4), bprog: Line cliché · A minor (6), border: Order · largest leap last (6), s_rings: 5 "5", s_maxDots: 2 "2", s_spread: 0.4 "0.40", s_grid: 16 "16", s_drift: 0 "0.00", s_probability: 1 "100%", s_centre: 66 "mid", s_span: 2 "2 oct", s_gap: 0 "even", s_chordLaps: 4 "4 laps", s_glide: 2 "2 laps", s_bass: 0.6 "60%", s_hCentre: 57 "mid", s_hSpan: 3 "3 oct", s_hGap: 0 "even", s_fine: 0 "—", s_stageLaps: 4 "4 laps", s_bGlide: 2 "2 laps", s_stagger: 0.6 "60%", s_loop: 8 "8s", s_len: 2.5 "2.5s", s_pad: 0.5 "50%", s_tone: 1 "open", s_sweep: 0 "off", s_drive: 0 "off", s_chorus: 0 "off", s_phaser: 0 "off", s_wobble: 0 "off", s_echo: 0 "off", s_space: 0.5 "50%", s_noise: 0 "off", s_ncol: 0.2 "brown", s_waves: 0 "static", s_wlen: 10 "10s", s_drum: 0 "off", s_dPunch: 0.4 "round", s_dLen: 0.3 "0.30s", s_duck: 0 "off", s_dHits: 4 "4 · 30bpm", s_dRand: 0 "even", s_dBpm: 100 "100 bpm", s_dDrive: 0 "off", s_dTone: 0.6 "warm", s_dRev: 0.1 "10%", setting rings: 5, setting maxDots: 2, setting spread: 0.4, setting grid: 16, setting drift: 0, setting bars: [1,0,0,0,0,0,0,0], setting barTranspose: [0,0,0,0,0,0,0,0], setting probability: 1, setting centre: 66, setting span: 2, setting gap: 0, setting root: 9, setting seed: 2, setting loop: 8, setting len: 2.5, setting space: 0.5, setting pad: 0.5, setting tone: 1, setting drive: 0, setting chorus: 0, setting phaser: 0, setting sweep: 0, setting wobble: 0, setting echo: 0, setting noise: 0, setting ncol: 0.2, setting waves: 0, setting wlen: 10, setting drum: 0, setting dHits: 4, setting dRand: 0, setting dSync: 1, setting dBpm: 100, setting dPunch: 0.4, setting dLen: 0.3, setting dOwn: 0, setting dDrive: 0, setting dTone: 0.6, setting dRev: 0.1, setting chordLaps: 4, setting glide: 2, setting hCentre: 57, setting hSpan: 3, setting hGap: 0, setting bass: 0.6, setting duck: 0, setting bProg: 0, setting stageLaps: 4, setting bGlide: 2, setting stagger: 0.6, setting bOrder: "largest leap last", setting unison: 1, setting rOver: 0, setting saw: 0, setting scale: minor 0,2,3,5,7,8,10, setting chords: i · VI · III · VII, chosen: null, mine: [], fingers: 0, down: -, address: 2 , focus: nothing
 at time 0: layout phone, melody, play says Play, the page is 1, drawn c147c724 in 1378 calls
 at the start: says release: page ready
@@ -5250,6 +5252,15 @@ at the start: says release: page ready
         - tab "FX"
         - tab "Drum"
       - button "Switch between the radar, the touch pad and the bloom side": Pad
+    s_rings is told as "5"
+    s_maxDots is told as "2"
+    s_spread is told as "0.40"
+    s_grid is told as "16"
+    s_drift is told as "0.00"
+    s_probability is told as "100%"
+    s_centre is told as "mid"
+    s_span is told as "2 oct"
+    s_gap is told as "even"
 
 ## names: each layer
 at the start: says release: page ready
@@ -5302,6 +5313,12 @@ at the start: says release: page ready
       - text: Gap
       - slider "Gap": "0"
       - status: even
+    s_chordLaps is told as "4 laps"
+    s_glide is told as "2 laps"
+    s_bass is told as "60%"
+    s_hCentre is told as "mid"
+    s_hSpan is told as "3 oct"
+    s_hGap is told as "even"
 - tap #tabsL [data-tab=sound]
     vibrates 10
     left tab: Harmony -> Sound
@@ -5317,6 +5334,9 @@ at the start: says release: page ready
       - text: Pad level
       - slider "Pad level": "0.5"
       - status: 50%
+    s_loop is told as "8s"
+    s_len is told as "2.5s"
+    s_pad is told as "50%"
 - tap #tabsL [data-tab=fx]
     vibrates 10
     left tab: Sound -> FX
@@ -5359,6 +5379,18 @@ at the start: says release: page ready
       - text: Wave length
       - slider "Wave length": "10"
       - status: 10s
+    s_tone is told as "open"
+    s_sweep is told as "off"
+    s_drive is told as "off"
+    s_chorus is told as "off"
+    s_phaser is told as "off"
+    s_wobble is told as "off"
+    s_echo is told as "off"
+    s_space is told as "50%"
+    s_noise is told as "off"
+    s_ncol is told as "brown"
+    s_waves is told as "static"
+    s_wlen is told as "10s"
 - tap #tabsL [data-tab=drum]
     vibrates 10
     left tab: FX -> Drum
@@ -5389,9 +5421,15 @@ at the start: says release: page ready
       - text: Random
       - slider "Random": "0"
       - status: even
+    s_drum is told as "off"
+    s_dPunch is told as "round"
+    s_dLen is told as "0.30s"
+    s_duck is told as "off"
+    s_dHits is told as "4 · 30bpm"
+    s_dRand is told as "even"
 
 ## names: the bloom side
-TODAY: FAULT: Unison start, Rings over it and Saw do not say if they are on; the button of the view says the same in each view
+TODAY: FAULT: the button of the view says the same in each view
 at the start: says release: page ready
 - tap #view
     vibrates 15
@@ -5443,7 +5481,7 @@ at the start: says release: page ready
           - option "Order · largest leap last" [selected]
           - option "Order · random"
         - text: Start
-        - button "Unison start"
+        - button "Unison start" [pressed]
         - button "Rings over it"
         - button "Saw"
       - button "Play"
@@ -5456,6 +5494,10 @@ at the start: says release: page ready
         - tab "FX"
         - tab "Drum"
       - button "Switch between the radar, the touch pad and the bloom side": Radar
+    s_fine is told as "—"
+    s_stageLaps is told as "4 laps"
+    s_bGlide is told as "2 laps"
+    s_stagger is told as "60%"
 - tap #unison
     vibrates 12
     left panel is at: 0 -> 192
@@ -5505,7 +5547,11 @@ at the start: says release: page ready
       - text: Start
       - button "Unison start"
       - button "Rings over it"
-      - button "Saw"
+      - button "Saw" [pressed]
+    s_fine is told as "—"
+    s_stageLaps is told as "4 laps"
+    s_bGlide is told as "2 laps"
+    s_stagger is told as "60%"
 
 ## names: two sides (land)
 at time 0: layout land, melody, play says Play, the page is 1, drawn a5060e28 in 1412 calls
@@ -5592,6 +5638,27 @@ at the start: says release: page ready
         - tab "Sound": Snd
         - tab "FX" [selected]
         - tab "Drum": Drm
+    s_rings is told as "5"
+    s_maxDots is told as "2"
+    s_spread is told as "0.40"
+    s_grid is told as "16"
+    s_drift is told as "0.00"
+    s_probability is told as "100%"
+    s_centre is told as "mid"
+    s_span is told as "2 oct"
+    s_gap is told as "even"
+    s_tone is told as "open"
+    s_sweep is told as "off"
+    s_drive is told as "off"
+    s_chorus is told as "off"
+    s_phaser is told as "off"
+    s_wobble is told as "off"
+    s_echo is told as "off"
+    s_space is told as "50%"
+    s_noise is told as "off"
+    s_ncol is told as "brown"
+    s_waves is told as "static"
+    s_wlen is told as "10s"
 - tap #tabsR [data-tab=melody]
     vibrates 10
     left tab: Melody -> FX
@@ -5635,3 +5702,12 @@ at the start: says release: page ready
       - tab "Sound": Snd
       - tab "FX"
       - tab "Drum": Drm
+    s_rings is told as "5"
+    s_maxDots is told as "2"
+    s_spread is told as "0.40"
+    s_grid is told as "16"
+    s_drift is told as "0.00"
+    s_probability is told as "100%"
+    s_centre is told as "mid"
+    s_span is told as "2 oct"
+    s_gap is told as "even"

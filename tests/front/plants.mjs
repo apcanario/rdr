@@ -41,7 +41,7 @@ export const PLANTS = [
   { name: 'the screen may sleep while it plays', files: page("navigator.wakeLock.request('screen')", 'null'), feel: ['play: on, off'] },
   // ---- what the controls do ----
   { name: 'a range gives its number as text', files: page('const v=parseFloat(i.value)', 'const v=i.value'), feel: ['ranges: melody, a tap and'] },
-  { name: 'the word of another range is not written again', files: page("for(const q in ui)word(ui[q][1],ui[q][2](C.P[q]));", 'word(o,fmt(v));'), feel: ['ranges: sound, a tap'] },
+  { name: 'the word of another range is not written again', files: page("for(const q in ui)word(ui[q][1],ui[q][2](C.P[q]),ui[q][0]);", 'word(o,fmt(v),i);'), feel: ['ranges: sound, a tap'] },
   { name: 'the panel stays where it is after a tab', files: page("$(side==='R'?'panelR':'panel').scrollTop=0;", ''), feel: ['tabs: the panel goes'] },
   { name: 'the same layer can be on both sides', files: page('if(t===tabL)tabL=tabR;tabR=t;', 'tabR=t;'), feel: ['tabs: two sides, each'] },
   { name: 'an edited progression is not stored', files: page("  keep();}", '  }'), feel: ['editor: a stage'] },
@@ -74,6 +74,10 @@ export const PLANTS = [
   { name: 'an arrow key on the right swaps nothing', files: page('e.detail.item.click()', "side==='L'&&e.detail.item.click()"), feel: ['tabs: arrows'] },
   { name: 'the library is not started', files: page('size();mount(document);', 'size();'), feel: ['page: Tab over it, a phone'] },
   { name: 'the right tabs name the left panel', files: page("c.setAttribute('aria-controls','panelR');", ''), feel: ['names: two sides'] },
+  { name: 'a range says its number again', files: page("range?.setAttribute('aria-valuetext',t);", ''), feel: ['ranges: melody, each value', 'names: the page'] },
+  { name: 'a word is told two times', files: page("o.setAttribute('aria-live','off')", '0'), feel: ['names: the page'] },
+  { name: 'Rings over it says that it is on, and it is not', files: page("['rover',P.rOver]", "['rover',1]"), feel: ['names: the bloom side'] },
+  { name: 'Saw does not say that it went on', files: page("set($(id),'aria-pressed',!!on)", "$(id).ariaPressed??set($(id),'aria-pressed',!!on)"), feel: ['names: the bloom side'] },
   // ---- the start, and what a screen reader is told ----
   { name: 'a tab says its short word to a screen reader', files: page('aria-label="Sound" ', ''), feel: ['names: two sides'] },
   { name: 'an error at the start', files: page("console.log('release: page ready');", "console.log('release: page ready');console.error('x');"), feel: ['vibration:'] },

@@ -29,7 +29,7 @@ Rings that play themselves, and chords that bloom. rdr is a small self-playing i
 
 **Three layouts.** On a phone the radar sits on top and the controls scroll beneath it. On a tablet held upright the sliders sit in two columns and nothing scrolls. On a tablet on its side the radar is in the middle with a panel of controls under each thumb; each side has its own tabs, so two layers are open at once. The APK runs full screen, with no status bar.
 
-**With a keyboard.** Tab goes to each row of tabs one time, and the arrow keys, Home and End choose in it. A screen reader hears which tab a panel belongs to.
+**With a keyboard or a screen reader.** Tab goes to each row of tabs one time, and the arrow keys, Home and End choose in it. A screen reader hears which tab a panel belongs to, the word of each slider ("mid", not "66"), and if Unison start, Rings over it and Saw are on.
 
 **Haptics.** On Android the interface taps back: Play and Stop, Dice, Reset, the tabs, the radar's trigger bars, the switch between radar and pad, and the pad (a finger landing, and each new note it crosses, firmer on a chord note). Nothing on the sliders, nothing from the notes themselves.
 

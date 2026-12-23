@@ -118,7 +118,7 @@ import * as W from './saw.js';
 import { C, PROG, bloomSide, bProgOf, change, derive, reset, start, stop, padNow, padRange, scalePcs, padPitch, hp, turnNow } from './clock.js';
 import { NAMES, cv, draw, size, bloomHit } from './screen.js';
 import './lib/tabs.js';   // the toolkit's behaviour library: arrow keys, one Tab stop, named panels (lib/lock.json)
-import { mount } from './lib/core.js';
+import { mount, set } from './lib/core.js';
 const where=(lo,hi)=>v=>['low','low-mid','mid','mid-high','high'][Math.min(4,Math.floor(5*(v-lo)/(hi-lo+1)))];
 const oct=v=>v+' oct',gapf=v=>v?Math.round(v*100)+'%':'even',pct=v=>Math.round(v*100)+'%',off=v=>v?Math.round(v*100)+'%':'off';
 // [key, label, min, max, step, format, tab, glides?, heading]
@@ -144,7 +144,7 @@ const DEF=[
  ['dDrive','Drive',0,1,0.01,v=>!v?'off':v<0.5?'warm':'fuzz','drum',0,'Own effects',()=>C.P.dOwn],['dTone','Tone',0,1,0.01,v=>v<0.35?'dark':v<0.7?'warm':'bright','drum',0,'',()=>C.P.dOwn],['dRev','Reverb',0,1,0.01,off,'drum',0,'',()=>C.P.dOwn]];
 const $=id=>document.getElementById(id);
 // Only a new word is written: the library watches the page, and then an equal word costs a layout too.
-const word=(el,t)=>{t=String(t);if(el.textContent!==t)el.textContent=t;};
+const word=(el,t,range)=>{t=String(t);if(el.textContent===t)return;el.textContent=t;range?.setAttribute('aria-valuetext',t);};   // a range says its word, "mid", and not its number
 const ui={},grp={};
 for(const [k,label,min,max,step,fmt,tab,glides,head,show] of DEF){
   const box=$('t_'+tab);
@@ -155,7 +155,7 @@ for(const [k,label,min,max,step,fmt,tab,glides,head,show] of DEF){
   const i=document.createElement('input');Object.assign(i,{type:'range',id:'s_'+k,min,max,step});
   const o=document.createElement('output');
   i.addEventListener('input',()=>{const v=parseFloat(i.value);
-    if(glides)hand(()=>{C.P[k]=v});else{C.P[k]=v;for(const q in ui)word(ui[q][1],ui[q][2](C.P[q]));}
+    if(glides)hand(()=>{C.P[k]=v});else{C.P[k]=v;for(const q in ui)word(ui[q][1],ui[q][2](C.P[q]),ui[q][0]);}
     if(C.playing)S.level(k,C.P);S.apply(C.P,C.playing);draw();});
   r.append(l,i,o);grp[tab].append(r);ui[k]=[i,o,fmt,r,show,hd];
 }
@@ -171,6 +171,7 @@ for(const [k,label,min,max,step,fmt,tab,glides,head,show] of DEF){
  const fr=document.createElement('div');fr.className='sl';const fl=document.createElement('label');fl.textContent='Fine';fl.htmlFor='s_fine';
  const fi=document.createElement('input');Object.assign(fi,{type:'range',id:'s_fine',min:-50,max:50,step:1});const fo=document.createElement('output');fo.id='o_fine';fr.append(fl,fi,fo);
  g3.append(hd,r3,fr);$('t_bloom').insertBefore(g3,$('t_bloom').children[1]);}
+for(const o of document.querySelectorAll('output'))o.setAttribute('aria-live','off');   // the range says the word: not a second time
 // "Mine": edited progressions, kept on the phone. If storage fails they live until the app closes.
 // The six built-in ones are never changed: editing one makes a copy, and the copy is what plays.
 const MAXST=12,NB=B.PROGRESSIONS.length;
@@ -193,7 +194,7 @@ function editUI(){const b=bProgOf(C.P.bProg),len=(typeof b==='object'?b:B.PROGRE
   $('bdn').disabled=$('bup').disabled=!on;$('bcopy').disabled=$('badd').disabled=!on||len>=MAXST;$('bdel').disabled=!on||len<=1;
   $('bdn').className=$('bup').className=on?'on':'';
   const fv=on&&C.sel.v>=0,fi=$('s_fine');fi.disabled=!fv;const c=fv?cents((typeof b==='object'?b:B.PROGRESSIONS[b]).stages[C.sel.s][C.sel.v]):0;
-  if(!fining)fi.value=c;word($('o_fine'),fv?(c>0?'+':'')+c+' ct':'—');}
+  if(!fining)fi.value=c;word($('o_fine'),fv?(c>0?'+':'')+c+' ct':'—',fi);}
 // Layout. On a tablet on its side there are two panels, each with its own tabs, so two layers are open at once.
 // A card lives in one place: picking a tab that is open on the other side swaps the two.
 const main=document.querySelector('main'),TABS=['melody','harmony','sound','fx','drum'];
@@ -223,10 +224,10 @@ function arrange(){
 const opts=(sel,list,vals)=>list.forEach((t,n)=>{const o=document.createElement('option');o.textContent=t;o.value=vals?vals[n]:t;sel.append(o)});
 opts($('root'),NAMES,NAMES.map((_,n)=>n));opts($('scale'),Object.keys(SCALES).filter(k=>k!=='chromatic'));opts($('prog'),Object.keys(PROG));
 fillB();opts($('border'),B.ORDERS.map(o=>'Order · '+o),B.ORDERS);
-function sync(){const P=C.P;for(const k in ui){const u=ui[k];u[0].value=P[k];word(u[1],u[2](P[k]));if(u[4]){u[3].hidden=!u[4]();if(u[5])u[5].hidden=!u[4]();}}
+function sync(){const P=C.P;for(const k in ui){const u=ui[k];u[0].value=P[k];word(u[1],u[2](P[k]),u[0]);if(u[4]){u[3].hidden=!u[4]();if(u[5])u[5].hidden=!u[4]();}}
   word($('dSync'),P.dSync?'Tempo: synced':'Tempo: free');word($('dOwn'),P.dOwn?'Effects: own':'Effects: song');$('dSync').className=P.dSync?'':'on';$('dOwn').className=P.dOwn?'on':'';
   $('root').value=P.root;$('scale').value=C.scaleKey;$('prog').value=C.progKey;derive();
-  if(P.bProg>=NB+C.mine.length)P.bProg=0;$('bprog').value=P.bProg;$('border').value=P.bOrder;$('unison').className=P.unison?'on':'';$('rover').className=P.rOver?'on':'';$('saw').className=P.saw?'on':'';W.set(P.saw);editUI();
+  if(P.bProg>=NB+C.mine.length)P.bProg=0;$('bprog').value=P.bProg;$('border').value=P.bOrder;$('unison').className=P.unison?'on':'';$('rover').className=P.rOver?'on':'';$('saw').className=P.saw?'on':'';for(const [id,on] of [['unison',P.unison],['rover',P.rOver],['saw',P.saw]])set($(id),'aria-pressed',!!on);W.set(P.saw);editUI();
   S.apply(P,C.playing);draw();}
 const hand=apply=>{change(apply);sync();};   // a Harmony change made by hand glides (see clock.js)
 $('root').onchange=e=>hand(()=>{C.P.root=+e.target.value});
