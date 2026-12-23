@@ -2,7 +2,7 @@
 
 ## Download
 
-Every push to `main` builds a fresh APK. Get it from the release `latest`:
+A push to `main` that changes more than docs, records or the checks' own files builds a fresh APK. Get it from the release `latest`:
 
 https://github.com/apcanario/rdr/releases/tag/latest
 
@@ -32,4 +32,4 @@ The site (https://apcanario.github.io/rdr/) runs in the browser with the browser
 - Phones are upright only. Tablets (600 dp or more on the short side) turn freely and get their own layouts.
 - The screen stays on while the app is in front.
 - No background audio: the music stops when you leave the app or lock the phone.
-- Nothing is saved yet. Settings go back to the defaults each time the app opens.
+- Only the progressions you edit on the bloom side are saved. Settings go back to the defaults each time the app opens.

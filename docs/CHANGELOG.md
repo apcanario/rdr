@@ -13,6 +13,27 @@ Newest first. One entry per session or version: what was done, decided, rejected
 - Project template updated to v0.23.0-24-g0aaecf9.
 - Project template updated to v0.27.0-22-g98390dc.
 
+## 2026-12-23 · the record brought up to date (restructure run, row CL-rdr)
+
+Model: Claude Sonnet 5.6, a worker session of the restructure run, no agents. No change to the app. No row: the restructure run's direct instruction; Pedro, 23 Dec 2026: "make sure that updating all changelogs, portfolio steps in all projects [...] is done as well, because we changed so much everywhere". Nothing for `[Unreleased]`.
+
+- **Done.** The two entries below that were missing; dated notes in `portfolio/notes.md`; `docs/NEXT.md` written again; in `README.md`, `AGENTS.md` and `docs/INSTALL.md`, the sentences that said each merge or push deploys and builds; in `docs/INSTALL.md` also "Nothing is saved yet", false since the bloom side keeps edited progressions.
+- **Not done.** The case in `portfolio/`: the open pull request PF2 holds it.
+- **Deploy.** Only ignored paths change, so the merge starts no deploy and no build.
+
+## 2026-12-23 · a change of the release files alone starts no deploy
+
+Model: not recorded. Pull request #13. No change to the app. Written on 23 Dec 2026 from the pull request and the run list.
+
+- **Done.** `pages.yml` and `apk.yml`: `scripts/release/**` and `.github/workflows/release.yml` added to `paths-ignore`, written by the toolkit's `drift.py --fix`. The merge of the template update (#11) had started a deploy and a build.
+- **Deploy.** The merge itself changed the two workflows, so it started both (run 47).
+
+## 2026-12-23 · guard v0.27.0, v0.28.0, v0.28.1 and the project template
+
+Model: not recorded. Pull requests #8, #11, #14, #15. No change of the app. Written on 23 Dec 2026 from the pull requests.
+
+- **Done.** Made by the toolkit's scripts. The guard is at v0.28.1: v0.28.0 lets the check `gate` run on several machines, v0.28.1 stops a slow download and tries another server. The project template is at v0.27.0-22-g98390dc. The ruleset `guard-main` is active on `main` since 23 Dec (#9 was a probe of it, closed without a merge).
+
 ## 2026-12-23 · the tabs on the behaviour library, and the words by hand (restructure step G11, session 2)
 
 Model: Claude Opus, a worker session of the restructure run. No row: the restructure run's direct instruction. For a finger nothing changes. The map: `docs/plans/2026-12-23-library.md`.
