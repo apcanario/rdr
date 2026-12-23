@@ -1,1 +1,4 @@
-{ "names": {}, "looks": [] }
+{ "names": {
+  "#tabsL/0": "#tabsL button:nth-child(1)", "#tabsL/1": "#tabsL button:nth-child(2)", "#tabsL/2": "#tabsL button:nth-child(3)", "#tabsL/3": "#tabsL button:nth-child(4)", "#tabsL/4": "#tabsL button:nth-child(5)",
+  "#tabsR/0": "#tabsR button:nth-child(1)", "#tabsR/1": "#tabsR button:nth-child(2)", "#tabsR/2": "#tabsR button:nth-child(3)", "#tabsR/3": "#tabsR button:nth-child(4)", "#tabsR/4": "#tabsR button:nth-child(5)"
+}, "looks": [] }

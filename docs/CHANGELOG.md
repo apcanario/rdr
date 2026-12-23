@@ -8,8 +8,39 @@ Newest first. One entry per session or version: what was done, decided, rejected
 - When the colours of the page load late, the picture now starts as soon as they are there. Before, it stayed empty.
 
 ### Changed
+- With a keyboard, the arrow keys, Home and End now choose a tab, and Tab stops one time at each row of tabs. A screen reader says which tab a panel belongs to.
+- A screen reader now says the word of a slider, for example "mid" and not "66", and if Unison start, Rings over it and Saw are on.
 - Project template updated to v0.23.0-24-g0aaecf9.
 - Project template updated to v0.27.0-22-g98390dc.
+
+## 2026-12-23 · the tabs on the behaviour library, and the words by hand (restructure step G11, session 2)
+
+Model: Claude Opus, a worker session of the restructure run. No row: the restructure run's direct instruction. For a finger nothing changes. The map: `docs/plans/2026-12-23-library.md`.
+
+- **The tabs.** `lib/core.js` and `lib/tabs.js` of `apcanario/toolkit` at `242fa0e`, taken with its `ui/take.py`. An arrow key does what a tap does: it vibrates, takes the panel to its top and swaps the two sides. Each row of tabs is one Tab stop. Each panel has the name of its tab.
+- **The library since the map** (`2584ea4`): `tabs.js` is the same. `core.js` looks only at the part round a change, not at each part in it, and it hears an `output` outside its part. rdr is touched by neither.
+- **Only new words are written** (`word()` in `index.html`): the library watches the page, and an equal word then costs a layout. Also for the words that `sync()` writes at each step of a Harmony range, which the map did not name.
+- **The words, by hand.** Each range has `aria-valuetext`, the word beside it; each `output` is `aria-live="off"`, or the word is told two times. Unison start, Rings over it and Saw have `aria-pressed`. Tempo and Effects do not: their words are the state.
+- **Proof, the tabs.** 249 looks and 249 pictures: equal. Behaviour: 9 cases differ, in keys, Tab order and names only. Each is edited by hand in the record. Two marks `TODAY: FAULT` are gone. Four new planted faults. The planted fault "a new file that the build does not copy" uses another file now, because `lib/core.js` ships.
+- **Proof, the words.** Looks and pictures equal again. Only the trees of names and the 44 lines "a screen reader is told" change. The proof now also names a word that is told two times. Four more planted faults.
+- **Real time**, CPU six times slower, music on, the code of `main` beside the new code, in turns, 25 rounds each, medians of the two series:
+
+  | | before | after |
+  |---|---|---|
+  | Slow drag, 120 moves in 2 s: script / style and layout | 282 / 71 ms | 297 to 302 / 70 to 72 ms |
+  | The same on a Harmony range | 352 to 378 / 44 to 51 ms | 378 to 389 / 48 to 50 ms |
+  | Fast drag, 20 moves in 0.3 s: longest gap between pictures (95 %) | 100 to 117 ms | 117 ms |
+  | 20 taps on tabs, 60 ms apart: worked / vibrated | 20 / 15 to 16 | 20 / 16 |
+  | 20 taps, 150 ms apart: worked / vibrated | 20 / 20 | 20 / 20 |
+  | Sounds started late | 0 | 0, but 2 in one round |
+
+  Late sounds are not new: in an earlier series of 7 rounds the code of `main` had 2 in one round too. Without the repair "only new words" the layout work of a slow drag is 103 ms and not 77.
+- **The fresh reader.** One agent that did not write it read the change and played both apps side by side: 2,899 random steps in four layouts, silent and with music, two fingers, all keys. 0 differences, 0 errors, nothing to repair. It named one old fault, now in backlog 06.
+- **Ruling:** the page now needs Chromium 85 (`??=` in the library), and it did not before — the colours need 111 already, and Android renews its WebView — cost if wrong: on a phone whose WebView is that old the page is dead and not only plain.
+- **Ruling:** `ui/take.py`, no own `tools/lib.mjs` — it does all of that and has a check — cost if wrong: 15 lines.
+- **Ruling:** `lib.css` is in `lib/` because `take.py` always takes it, but it does not ship: `tools/build.mjs` names the two scripts, not the folder — cost if wrong: one name.
+- **Ruling:** `.agent/gate.toml` stays as it is — a change in `lib/` alone runs all of the gate already, because no list names it — cost if wrong: one glob, and Pedro's yes.
+- **Ruling:** `.gitattributes` with one line, `lib/* -text` — else git on Windows changes the bytes and the lock test fails — cost if wrong: one file.
 
 ## 2026-12-23 · proof of the front end, and the map to the behaviour library (restructure step G11, session 1)
 

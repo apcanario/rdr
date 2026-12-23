@@ -67,7 +67,7 @@ export const CASES = [
   { name: 'tabs: two taps in 0.05 s', go: async r => { await tab2(r, 'harmony', 20); await tab2(r, 'sound', 29); await tab2(r, 'fx', 50); await tab2(r, 'drum', 400); } },
   { name: 'tabs: a press that leaves the tab', go: async r => { await r.down('#tabsL [data-tab=sound]', 200); await r.drag('#tabsL [data-tab=sound]', [[0.5, 0.5], [0.5, -3]], true); await r.up(); } },
   { name: 'tabs: the other buttons of a mouse', screen: 'desk', go: async r => { for (const k of ['middle', 'right']) await r.button('#tabsL [data-tab=sound]', k); } },
-  { name: 'tabs: arrows, Home, End', screen: 'desk', fault: 'the tabs say that they are tabs, but no arrow key goes to the next one', go: async r => { await r.focus('#tabsL [data-tab=melody]'); await keys(['ArrowRight', 'ArrowRight', 'ArrowLeft', 'End', 'ArrowRight', 'Home'])(r); await r.focus('#tabsR [data-tab=fx]'); await keys(['ArrowRight', 'Home', 'ArrowLeft'])(r); } },
+  { name: 'tabs: arrows, Home, End', screen: 'desk', go: async r => { await r.focus('#tabsL [data-tab=melody]'); await keys(['ArrowRight', 'ArrowRight', 'ArrowLeft', 'End', 'ArrowRight', 'Home'])(r); await r.focus('#tabsR [data-tab=fx]'); await keys(['ArrowRight', 'Home', 'ArrowLeft'])(r); } },
   { name: 'tabs: Enter and Space', screen: 'desk', go: async r => { await r.focus('#tabsL [data-tab=sound]'); await r.key('Enter'); await r.focus('#tabsL [data-tab=fx]'); await r.key('Space'); await r.focus('#tabsR [data-tab=drum]'); await r.key('Enter'); } },
   // ---- the switches ----
   { name: 'switches: bloom, each on and off, silent', go: async r => { await bloom(r); for (const s of ['#unison', '#rover', '#saw']) { await r.tap(s); await r.tap(s); } } },
@@ -99,14 +99,14 @@ export const CASES = [
   { name: 'page: hidden and seen again while it plays', go: async r => { await r.tap('#play'); await r.hide(true); await r.wait(1000); await r.hide(false); } },
   { name: 'page: a tablet that turns, the same layer on both sides', screen: 'port', go: async r => { await tab(r, 'fx'); await r.turn(1180, 820); await tab(r, 'sound', 'R'); await tab(r, 'sound'); await r.turn(820, 1180); await tab(r, 'fx'); await r.turn(1180, 820); } },
   { name: 'page: Tab over it, a phone', screen: 'phonekeys', go: async r => { for (let i = 0; i < 20; i++) await r.key('Tab', 0); } },
-  { name: 'page: Tab over it, two sides', screen: 'desk', fault: 'each tab is a stop: five for each bar', go: async r => { for (let i = 0; i < 38; i++) await r.key('Tab', 0); } },
+  { name: 'page: Tab over it, two sides', screen: 'desk', go: async r => { for (let i = 0; i < 38; i++) await r.key('Tab', 0); } },
   { name: 'page: Shift+Tab from the end, the bloom side', screen: 'desk', go: async r => { await bloom(r); for (let i = 0; i < 40; i++) await r.key('Shift+Tab', 0); } },
   { name: 'click: with no finger and no key, as a screen reader does it', go: async r => { for (const s of ['#play', '#tabsL [data-tab=drum]', '#dSync', '#view', '#view', '#tabsL [data-tab=harmony]', '#unison', '#saw', '#dice', '#reset', '#play']) await r.click(s); } },
   { name: 'first: each kind of control, twice in one visit', go: async r => { for (let i = 0; i < 2; i++) { await tab(r, 'drum'); await r.tap('#dOwn'); await r.tap('#s_dPunch', [0.2 + i / 2, 0.5]); await tab(r, 'harmony'); await r.choose('#root', 2 + i); await r.tap('#play'); await r.tap('#cv', rim(6)); await view(r, 2); await tab(r, 'harmony'); await r.tap('#cv', [0.55, 0.97]); await r.tap('#bup'); await r.tap('#rover'); await view(r, 1); await tab(r, 'sound'); await tab(r, 'sound'); } await r.tree(); } },
   // ---- what a screen reader is told ----
-  { name: 'names: the page', fault: 'a range says its number and not its word: "66" for "mid"', go: r => r.tree() },
+  { name: 'names: the page', go: r => r.tree() },
   { name: 'names: each layer', go: async r => { for (const t of TABS.slice(1)) { await tab(r, t); await r.tree('#panel'); } } },
-  { name: 'names: the bloom side', fault: 'Unison start, Rings over it and Saw do not say if they are on; the button of the view says the same in each view', go: async r => { await bloom(r); await r.tree(); await r.tap('#unison'); await r.tap('#saw'); await r.tree('#panel'); } },
+  { name: 'names: the bloom side', fault: 'the button of the view says the same in each view', go: async r => { await bloom(r); await r.tree(); await r.tap('#unison'); await r.tap('#saw'); await r.tree('#panel'); } },
   { name: 'names: two sides', screen: 'land', go: async r => { await r.tree(); await tab(r, 'melody', 'R'); await r.tree('#colR'); } },
 ];
 const tab2 = (r, t, ms) => r.tap(`#tabsL [data-tab=${t}]`, undefined, ms);
@@ -162,7 +162,8 @@ async function play(b, url, { name, fault, go, ...how }, names) {
     reload: async () => { await a.reload(); await a.drawn(); await after('reload', 0); },
     hide: async on => { await a.page.evaluate(h => { Object.defineProperty(document, 'hidden', { value: h, configurable: true }); Object.defineProperty(document, 'visibilityState', { value: h ? 'hidden' : 'visible', configurable: true }); document.dispatchEvent(new Event('visibilitychange', { bubbles: true })); }, on); await after(on ? 'the page is hidden' : 'the page is seen again', 400); },
     tree: async (s = 'body') => { out.push(...(await a.page.locator(s).ariaSnapshot()).split('\n').map(l => `    ${l}`)); // the tree prints the number of a slider and not its words
-      out.push(...await a.page.evaluate(q => [...document.querySelector(q).querySelectorAll('[aria-valuetext]')].filter(x => x.checkVisibility()).map(x => `    ${x.id} is told as "${x.getAttribute('aria-valuetext')}"`), s)); } };
+      out.push(...await a.page.evaluate(q => [...document.querySelector(q).querySelectorAll('[aria-valuetext]')].filter(x => x.checkVisibility()).map(x => `    ${x.id} is told as "${x.getAttribute('aria-valuetext')}"`), s));
+      out.push(...await a.page.evaluate(q => [...document.querySelector(q).querySelectorAll('output:not([aria-live=off])')].filter(x => x.checkVisibility()).map(x => `    the word "${x.textContent}" is told two times`), s)); } };
   try { await go(r); return out.join('\n'); } catch (e) { throw new Error(`case "${name}": ${e.message}`); } finally { await a.close(); }
 }
 /** The behaviour of the app as text. only: the cases whose name begins with one of these. */

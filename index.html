@@ -88,12 +88,12 @@ main.land .tabs button::after{content:attr(data-short)}
     </div>
   </div>
   <div class="row" id="trL"><button id="play">Play</button><button id="dice" style="--c:var(--purple)">Dice</button><button id="reset">Reset</button></div>
-  <div class="row tabs" id="tabsL" role="tablist">
-    <button role="tab" data-tab="melody" data-full="Melody" data-short="Mel" aria-label="Melody" style="--c:var(--red)"></button>
-    <button role="tab" data-tab="harmony" data-full="Harmony" data-short="Har" aria-label="Harmony" style="--c:var(--orange)"></button>
-    <button role="tab" data-tab="sound" data-full="Sound" data-short="Snd" aria-label="Sound" style="--c:var(--yellow)"></button>
-    <button role="tab" data-tab="fx" data-full="FX" data-short="FX" aria-label="FX" style="--c:var(--green)"></button>
-    <button role="tab" data-tab="drum" data-full="Drum" data-short="Drm" aria-label="Drum" style="--c:var(--blue)"></button>
+  <div class="row tabs" id="tabsL" role="tablist" data-part="tabs">
+    <button role="tab" data-el="tab" aria-controls="panel" data-tab="melody" data-full="Melody" data-short="Mel" aria-label="Melody" style="--c:var(--red)"></button>
+    <button role="tab" data-el="tab" aria-controls="panel" data-tab="harmony" data-full="Harmony" data-short="Har" aria-label="Harmony" style="--c:var(--orange)"></button>
+    <button role="tab" data-el="tab" aria-controls="panel" data-tab="sound" data-full="Sound" data-short="Snd" aria-label="Sound" style="--c:var(--yellow)"></button>
+    <button role="tab" data-el="tab" aria-controls="panel" data-tab="fx" data-full="FX" data-short="FX" aria-label="FX" style="--c:var(--green)"></button>
+    <button role="tab" data-el="tab" aria-controls="panel" data-tab="drum" data-full="Drum" data-short="Drm" aria-label="Drum" style="--c:var(--blue)"></button>
   </div>
 </div>
 <div class="stage">
@@ -104,7 +104,7 @@ main.land .tabs button::after{content:attr(data-short)}
 <div class="col" id="colR">
   <div class="panel" id="panelR"></div>
   <div class="row" id="trR"></div>
-  <div class="row tabs" id="tabsR" role="tablist"></div>
+  <div class="row tabs" id="tabsR" role="tablist" data-part="tabs"></div>
 </div>
 </main>
 <script type="module">
@@ -117,6 +117,8 @@ import * as S from './sound.js';
 import * as W from './saw.js';
 import { C, PROG, bloomSide, bProgOf, change, derive, reset, start, stop, padNow, padRange, scalePcs, padPitch, hp, turnNow } from './clock.js';
 import { NAMES, cv, draw, size, bloomHit } from './screen.js';
+import './lib/tabs.js';   // the toolkit's behaviour library: arrow keys, one Tab stop, named panels (lib/lock.json)
+import { mount, set } from './lib/core.js';
 const where=(lo,hi)=>v=>['low','low-mid','mid','mid-high','high'][Math.min(4,Math.floor(5*(v-lo)/(hi-lo+1)))];
 const oct=v=>v+' oct',gapf=v=>v?Math.round(v*100)+'%':'even',pct=v=>Math.round(v*100)+'%',off=v=>v?Math.round(v*100)+'%':'off';
 // [key, label, min, max, step, format, tab, glides?, heading]
@@ -141,6 +143,8 @@ const DEF=[
  ['dBpm','Tempo',40,160,1,v=>v+' bpm','drum',0,'',()=>!C.P.dSync],
  ['dDrive','Drive',0,1,0.01,v=>!v?'off':v<0.5?'warm':'fuzz','drum',0,'Own effects',()=>C.P.dOwn],['dTone','Tone',0,1,0.01,v=>v<0.35?'dark':v<0.7?'warm':'bright','drum',0,'',()=>C.P.dOwn],['dRev','Reverb',0,1,0.01,off,'drum',0,'',()=>C.P.dOwn]];
 const $=id=>document.getElementById(id);
+// Only a new word is written: the library watches the page, and then an equal word costs a layout too.
+const word=(el,t,range)=>{t=String(t);if(el.textContent===t)return;el.textContent=t;range?.setAttribute('aria-valuetext',t);};   // a range says its word, "mid", and not its number
 const ui={},grp={};
 for(const [k,label,min,max,step,fmt,tab,glides,head,show] of DEF){
   const box=$('t_'+tab);
@@ -151,7 +155,7 @@ for(const [k,label,min,max,step,fmt,tab,glides,head,show] of DEF){
   const i=document.createElement('input');Object.assign(i,{type:'range',id:'s_'+k,min,max,step});
   const o=document.createElement('output');
   i.addEventListener('input',()=>{const v=parseFloat(i.value);
-    if(glides)hand(()=>{C.P[k]=v});else{C.P[k]=v;for(const q in ui)ui[q][1].textContent=ui[q][2](C.P[q]);}
+    if(glides)hand(()=>{C.P[k]=v});else{C.P[k]=v;for(const q in ui)word(ui[q][1],ui[q][2](C.P[q]),ui[q][0]);}
     if(C.playing)S.level(k,C.P);S.apply(C.P,C.playing);draw();});
   r.append(l,i,o);grp[tab].append(r);ui[k]=[i,o,fmt,r,show,hd];
 }
@@ -167,6 +171,7 @@ for(const [k,label,min,max,step,fmt,tab,glides,head,show] of DEF){
  const fr=document.createElement('div');fr.className='sl';const fl=document.createElement('label');fl.textContent='Fine';fl.htmlFor='s_fine';
  const fi=document.createElement('input');Object.assign(fi,{type:'range',id:'s_fine',min:-50,max:50,step:1});const fo=document.createElement('output');fo.id='o_fine';fr.append(fl,fi,fo);
  g3.append(hd,r3,fr);$('t_bloom').insertBefore(g3,$('t_bloom').children[1]);}
+for(const o of document.querySelectorAll('output'))o.setAttribute('aria-live','off');   // the range says the word: not a second time
 // "Mine": edited progressions, kept on the phone. If storage fails they live until the app closes.
 // The six built-in ones are never changed: editing one makes a copy, and the copy is what plays.
 const MAXST=12,NB=B.PROGRESSIONS.length;
@@ -185,16 +190,16 @@ const base=p=>Math.ceil(Math.round(p*100)/100-0.5),cents=p=>Math.round((p-base(p
 const step=d=>edit(p=>{const st=p.stages[C.sel.s],m=q=>Math.min(108,Math.max(21,q+d));if(C.sel.v>=0)st[C.sel.v]=m(st[C.sel.v]);else st.forEach((q,k)=>st[k]=m(q));});
 function editUI(){const b=bProgOf(C.P.bProg),len=(typeof b==='object'?b:B.PROGRESSIONS[b]).stages.length,s=C.sel;
   if(s&&s.s>=len)C.sel=null;const on=!!C.sel;
-  $('bsel').textContent=on?'Stage '+(C.sel.s+1)+' of '+len+(C.sel.v>=0?' · Voice '+(C.sel.v+1):''):'Stage · tap the canvas';
+  word($('bsel'),on?'Stage '+(C.sel.s+1)+' of '+len+(C.sel.v>=0?' · Voice '+(C.sel.v+1):''):'Stage · tap the canvas');
   $('bdn').disabled=$('bup').disabled=!on;$('bcopy').disabled=$('badd').disabled=!on||len>=MAXST;$('bdel').disabled=!on||len<=1;
   $('bdn').className=$('bup').className=on?'on':'';
   const fv=on&&C.sel.v>=0,fi=$('s_fine');fi.disabled=!fv;const c=fv?cents((typeof b==='object'?b:B.PROGRESSIONS[b]).stages[C.sel.s][C.sel.v]):0;
-  if(!fining)fi.value=c;$('o_fine').textContent=fv?(c>0?'+':'')+c+' ct':'—';}
+  if(!fining)fi.value=c;word($('o_fine'),fv?(c>0?'+':'')+c+' ct':'—',fi);}
 // Layout. On a tablet on its side there are two panels, each with its own tabs, so two layers are open at once.
 // A card lives in one place: picking a tab that is open on the other side swaps the two.
 const main=document.querySelector('main'),TABS=['melody','harmony','sound','fx','drum'];
 let mode='',tabL='melody',tabR='fx';
-[...$('tabsL').children].forEach(b=>$('tabsR').append(b.cloneNode(true)));
+[...$('tabsL').children].forEach(b=>{const c=b.cloneNode(true);c.setAttribute('aria-controls','panelR');$('tabsR').append(c);});
 const tint=t=>$('tabsL').querySelector('[data-tab='+t+']').style.getPropertyValue('--c');
 function render(){
   const land=mode==='land';if(land&&tabR===tabL)tabR=tabL==='fx'?'melody':'fx';
@@ -211,6 +216,7 @@ function pick(side,t){
   render();$(side==='R'?'panelR':'panel').scrollTop=0;
 }
 for(const side of ['L','R'])[...$('tabs'+side).children].forEach(b=>b.onclick=()=>{buzz(10);pick(side,b.dataset.tab);});
+for(const side of ['L','R'])$('tabs'+side).addEventListener('partchange',e=>e.detail.item.click());   // sent for an arrow key only: it does what a tap does
 function arrange(){
   const w=innerWidth,hh=innerHeight,m=(w>hh&&w>=900&&hh>=560)?'land':(w>=600&&hh>=w)?'port':'phone';
   if(m!==mode){mode=m;main.className=m;render();}
@@ -218,10 +224,10 @@ function arrange(){
 const opts=(sel,list,vals)=>list.forEach((t,n)=>{const o=document.createElement('option');o.textContent=t;o.value=vals?vals[n]:t;sel.append(o)});
 opts($('root'),NAMES,NAMES.map((_,n)=>n));opts($('scale'),Object.keys(SCALES).filter(k=>k!=='chromatic'));opts($('prog'),Object.keys(PROG));
 fillB();opts($('border'),B.ORDERS.map(o=>'Order · '+o),B.ORDERS);
-function sync(){const P=C.P;for(const k in ui){const u=ui[k];u[0].value=P[k];u[1].textContent=u[2](P[k]);if(u[4]){u[3].hidden=!u[4]();if(u[5])u[5].hidden=!u[4]();}}
-  $('dSync').textContent=P.dSync?'Tempo: synced':'Tempo: free';$('dOwn').textContent=P.dOwn?'Effects: own':'Effects: song';$('dSync').className=P.dSync?'':'on';$('dOwn').className=P.dOwn?'on':'';
+function sync(){const P=C.P;for(const k in ui){const u=ui[k];u[0].value=P[k];word(u[1],u[2](P[k]),u[0]);if(u[4]){u[3].hidden=!u[4]();if(u[5])u[5].hidden=!u[4]();}}
+  word($('dSync'),P.dSync?'Tempo: synced':'Tempo: free');word($('dOwn'),P.dOwn?'Effects: own':'Effects: song');$('dSync').className=P.dSync?'':'on';$('dOwn').className=P.dOwn?'on':'';
   $('root').value=P.root;$('scale').value=C.scaleKey;$('prog').value=C.progKey;derive();
-  if(P.bProg>=NB+C.mine.length)P.bProg=0;$('bprog').value=P.bProg;$('border').value=P.bOrder;$('unison').className=P.unison?'on':'';$('rover').className=P.rOver?'on':'';$('saw').className=P.saw?'on':'';W.set(P.saw);editUI();
+  if(P.bProg>=NB+C.mine.length)P.bProg=0;$('bprog').value=P.bProg;$('border').value=P.bOrder;$('unison').className=P.unison?'on':'';$('rover').className=P.rOver?'on':'';$('saw').className=P.saw?'on':'';for(const [id,on] of [['unison',P.unison],['rover',P.rOver],['saw',P.saw]])set($(id),'aria-pressed',!!on);W.set(P.saw);editUI();
   S.apply(P,C.playing);draw();}
 const hand=apply=>{change(apply);sync();};   // a Harmony change made by hand glides (see clock.js)
 $('root').onchange=e=>hand(()=>{C.P.root=+e.target.value});
@@ -289,7 +295,7 @@ $('view').onclick=()=>{buzz(15);const to=NEXT[C.view];
   $('view').textContent=LABEL[NEXT[C.view]];$('view').className=C.view==='radar'?'':'on';render();sync();};
 function frame(){bendTouches();draw();if(C.playing||touches.size)requestAnimationFrame(frame);else looping=false;}
 function kick(){if(!looping){looping=true;requestAnimationFrame(frame);}}
-addEventListener('resize',()=>{arrange();size();});arrange();sync();size();
+addEventListener('resize',()=>{arrange();size();});arrange();sync();size();mount(document);
 console.log('release: page ready');
 </script>
 </body>
