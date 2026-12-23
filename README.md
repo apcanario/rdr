@@ -64,7 +64,7 @@ npm run tokens    # rebuilds tokens.css after a change of design/tokens.json
 npm run build     # copies the app into dist/ (what Pages serves and the APK wraps)
 ```
 
-A merge to `main` deploys the site and builds the APK.
+A merge to `main` deploys the site and builds the APK, unless it changes only docs, records or the checks' own files.
 
 ## The repo
 
