@@ -29,6 +29,10 @@ With Glide at 0, a hand change still takes a quarter of a lap.
 
 The first chord blooms from one note only after Reset or a fresh start.
 
+### 06-faults-that-the-front-proof-names · Faults that the front proof names
+
+Three faults of today, found by `tests/front/` on 23 Dec 2026. No key reaches the canvas, so without a finger or a mouse nobody can set a trigger point, play the pad or choose a stage of the bloom side (its editor stays off). The view button says the same name in each view, and not the word that it shows. Fine at its left end (-50) says "+50 ct", and at the next change its thumb jumps to the right end.
+
 ## Dropped
 
 ### 05-music-stops-with-the-screen-off · Music stops with the screen off (closed 2026-12-08)

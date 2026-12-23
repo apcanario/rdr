@@ -1,6 +1,7 @@
 # Gate config for rdr. Format: toolkit gate/README.md. Paths are relative to the repo root.
 # rdr is small: `npm test` takes under 2 s, so there is no "related" tier. A change of the app,
-# the tests, the tools or a build input runs all of it; a docs-only change runs nothing.
+# the tests, the tools or a build input runs all of it, and the front end proof (`npm run front`: about 1 min 40 s on
+# 4 cores); a docs-only change runs nothing.
 [gate]
 # design/ is not listed as a whole folder: `npm test` compares design/tokens.json with tokens.css.
 docs = ["**/*.md", "docs/**", "portfolio/**", "store/**", "fastlane/**", "backlog/**", "marketing/**", ".agent/**", ".agents/**", ".claude/**", "scripts/guard/**", ".copier-answers.yml", ".gitignore", ".gitleaksignore", "media.toml", "media.lock", "fonts/OFL.txt"]
@@ -16,7 +17,7 @@ slow = []                        # no test loops over seeds long enough to need 
 [smoke]
 command = "python3 scripts/release/release.py part"
 parts_env = "GATE_PART"
-parts = ["release"]
+parts = ["release", "front"]     # release.py runs `npm run <part>` for each part that is not its own
 
 # A change of the store listing starts the Play length checks (toolkit release/README.md).
 [smoke.map]
