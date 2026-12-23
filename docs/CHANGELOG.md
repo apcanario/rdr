@@ -35,6 +35,8 @@ Model: Claude Opus, a worker session of the restructure run. No row: the restruc
   | Sounds started late | 0 | 0, but 2 in one round |
 
   Late sounds are not new: in an earlier series of 7 rounds the code of `main` had 2 in one round too. Without the repair "only new words" the layout work of a slow drag is 103 ms and not 77.
+- **The fresh reader.** One agent that did not write it read the change and played both apps side by side: 2,899 random steps in four layouts, silent and with music, two fingers, all keys. 0 differences, 0 errors, nothing to repair. It named one old fault, now in backlog 06.
+- **Ruling:** the page now needs Chromium 85 (`??=` in the library), and it did not before — the colours need 111 already, and Android renews its WebView — cost if wrong: on a phone whose WebView is that old the page is dead and not only plain.
 - **Ruling:** `ui/take.py`, no own `tools/lib.mjs` — it does all of that and has a check — cost if wrong: 15 lines.
 - **Ruling:** `lib.css` is in `lib/` because `take.py` always takes it, but it does not ship: `tools/build.mjs` names the two scripts, not the folder — cost if wrong: one name.
 - **Ruling:** `.agent/gate.toml` stays as it is — a change in `lib/` alone runs all of the gate already, because no list names it — cost if wrong: one glob, and Pedro's yes.
