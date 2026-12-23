@@ -192,6 +192,7 @@ at the start: says release: page ready
     draws 25 pictures, 55600 calls, f1b99b0e
 
 ## play: the phone has no sound
+at time 0: layout phone, melody, play says Play, the page is 1, drawn c147c724 in 1378 calls
 at the start: says release: page ready
 - tap #play
     vibrates 25 before the sound
@@ -337,6 +338,335 @@ at the start: says release: page ready
 - wait 1.5 s
     audio 818 calls, 6457d5d9c2
     draws 93 pictures, 126366 calls, bb37cfc8
+
+## reset: after each list and switch, layer by layer
+at the start: says release: page ready
+- tap #tabsL [data-tab=drum]
+    vibrates 10
+    left tab: Melody -> Drum
+    left panel: melody -> drum
+    s_dBpm: 100 "100 bpm" -> 100 "100 bpm" not there
+    s_dDrive: 0 "off" -> 0 "off" not there
+    s_dTone: 0.6 "warm" -> 0.6 "warm" not there
+    s_dRev: 0.1 "10%" -> 0.1 "10%" not there
+    focus: nothing -> #tabsL/4
+- tap #dSync
+    lit: unison -> unison + dSync
+    drum words: Tempo: synced, Effects: song -> Tempo: free, Effects: song
+    s_dHits: 4 "4 · 30bpm" -> 4 "4 / bar"
+    s_dBpm: 100 "100 bpm" not there -> 100 "100 bpm"
+    setting dSync: 1 -> 0
+    focus: #tabsL/4 -> #dSync
+    draws 1 pictures, 1495 calls, e786f353
+- tap #dOwn
+    lit: unison + dSync -> unison + dSync + dOwn
+    drum words: Tempo: free, Effects: song -> Tempo: free, Effects: own
+    s_dDrive: 0 "off" not there -> 0 "off"
+    s_dTone: 0.6 "warm" not there -> 0.6 "warm"
+    s_dRev: 0.1 "10%" not there -> 0.1 "10%"
+    setting dOwn: 0 -> 1
+    focus: #dSync -> #dOwn
+    draws 1 pictures, 1495 calls, e786f353
+- tap #reset
+    vibrates 40
+    lit: unison + dSync + dOwn -> unison
+    drum words: Tempo: free, Effects: own -> Tempo: synced, Effects: song
+    s_dHits: 4 "4 / bar" -> 4 "4 · 30bpm"
+    s_dBpm: 100 "100 bpm" -> 100 "100 bpm" not there
+    s_dDrive: 0 "off" -> 0 "off" not there
+    s_dTone: 0.6 "warm" -> 0.6 "warm" not there
+    s_dRev: 0.1 "10%" -> 0.1 "10%" not there
+    setting dSync: 0 -> 1
+    setting dOwn: 1 -> 0
+    focus: #dOwn -> #reset
+    draws 1 pictures, 1495 calls, e786f353
+- tap #tabsL [data-tab=harmony]
+    vibrates 10
+    left tab: Drum -> Harmony
+    left panel: drum -> harmony
+    s_dBpm: 100 "100 bpm" not there -> 100 "100 bpm"
+    s_dDrive: 0 "off" not there -> 0 "off"
+    s_dTone: 0.6 "warm" not there -> 0.6 "warm"
+    s_dRev: 0.1 "10%" not there -> 0.1 "10%"
+    focus: #reset -> #tabsL/1
+- choose 5 in #root
+    root: A (12) -> F (12)
+    setting root: 9 -> 5
+    draws 1 pictures, 1495 calls, 445b248e
+- choose lydian in #scale
+    scale: minor (6) -> lydian (6)
+    setting scale: minor 0,2,3,5,7,8,10 -> lydian 0,2,4,6,7,9,11
+    draws 1 pictures, 1495 calls, 0d7f368e
+- choose i only in #prog
+    prog: i · VI · III · VII (4) -> i only (4)
+    setting chords: i · VI · III · VII -> i only
+    draws 1 pictures, 1495 calls, 0d7f368e
+- tap #reset
+    vibrates 40
+    root: F (12) -> A (12)
+    scale: lydian (6) -> minor (6)
+    prog: i only (4) -> i · VI · III · VII (4)
+    setting root: 5 -> 9
+    setting scale: lydian 0,2,4,6,7,9,11 -> minor 0,2,3,5,7,8,10
+    setting chords: i only -> i · VI · III · VII
+    focus: #tabsL/1 -> #reset
+    draws 1 pictures, 1495 calls, e786f353
+- tap #view
+    vibrates 15
+    view: radar, its button says Pad -> pad, its button says Bloom and is lit
+    focus: #reset -> #view
+    draws 1 pictures, 217 calls, dd6b685d
+- tap #view
+    vibrates 15
+    view: pad, its button says Bloom and is lit -> bloom, its button says Radar and is lit
+    left tab: Harmony -> Bloom
+    left panel: harmony -> bloom
+    tab words: Melody Harmony Sound FX Drum -> Melody Bloom Sound FX Drum
+    draws 1 pictures, 1352 calls, 87ead094
+- choose 3 in #bprog
+    bprog: Line cliché · A minor (6) -> Planing · lydian (6)
+    setting bProg: 0 -> 3
+    draws 1 pictures, 1346 calls, da36e87a
+- choose random in #border
+    border: Order · largest leap last (6) -> Order · random (6)
+    setting bOrder: "largest leap last" -> "random"
+    draws 1 pictures, 1346 calls, 52c085b6
+- tap #unison
+    vibrates 12
+    left panel is at: 0 -> 192
+    lit: unison -> -
+    setting unison: 1 -> 0
+    focus: #view -> #unison
+    draws 1 pictures, 1352 calls, 77217b48
+- tap #rover
+    vibrates 12
+    lit: - -> rover
+    setting rOver: 0 -> 1
+    focus: #unison -> #rover
+    draws 1 pictures, 1352 calls, 77217b48
+- tap #saw
+    vibrates 12
+    lit: rover -> rover + saw
+    setting saw: 0 -> 1
+    focus: #rover -> #saw
+    draws 1 pictures, 1352 calls, 77217b48
+- tap #reset
+    vibrates 40
+    lit: rover + saw -> unison
+    bprog: Planing · lydian (6) -> Line cliché · A minor (6)
+    border: Order · random (6) -> Order · largest leap last (6)
+    setting bProg: 3 -> 0
+    setting bOrder: "random" -> "largest leap last"
+    setting unison: 0 -> 1
+    setting rOver: 1 -> 0
+    setting saw: 1 -> 0
+    focus: #saw -> #reset
+    draws 1 pictures, 1352 calls, 4c374939
+
+## dice and reset: two sides (land)
+at time 0: layout land, melody, play says Play, the page is 1, drawn a5060e28 in 1412 calls
+at the start: says release: page ready
+- tap #dice
+    vibrates 25
+    setting seed: 2 -> 1
+    focus: nothing -> #dice
+    draws 1 pictures, 1214 calls, b5ae06aa
+- the ranges at rings 8
+    s_rings: 5 "5" -> 8 "8"
+    setting rings: 5 -> 8
+    draws 1 pictures, 1757 calls, b5b9bc99
+- tap #reset
+    vibrates 40
+    s_rings: 8 "8" -> 5 "5"
+    setting rings: 8 -> 5
+    setting seed: 1 -> 2
+    focus: #dice -> #reset
+    draws 1 pictures, 1529 calls, 44f16517
+- tap #play
+    vibrates 25 before the sound
+    play: Play -> Stop
+    sounds: false -> true
+    focus: #reset -> #play
+    wake on
+    audio 510 calls, cabffe30e7
+    draws 25 pictures, 54101 calls, b44b3ece
+- tap #dice
+    vibrates 25 before the sound
+    setting seed: 2 -> 9736
+    focus: #play -> #dice
+    audio 212 calls, 13de25fd62
+    draws 26 pictures, 53248 calls, dd822381
+- tap #reset
+    vibrates 40 before the sound
+    setting seed: 9736 -> 2
+    focus: #dice -> #reset
+    audio 213 calls, 886e8a4f73
+    draws 26 pictures, 44506 calls, acab1a17
+
+## keys: Enter and Space on each button (desk)
+at time 0: layout land, melody, play says Play, the page is 1, drawn ee075e74 in 1404 calls
+at the start: says release: page ready
+- focus #play
+    focus: nothing -> #play (ring)
+- key Enter
+    vibrates 25 before the sound
+    play: Play -> Stop
+    sounds: false -> true
+    wake on
+    audio 510 calls, 2c77e61082
+    draws 25 pictures, 53901 calls, 6de36379
+- key Space
+    vibrates 15 before the sound
+    play: Stop -> Play
+    sounds: true -> false
+    wake off
+    audio 26 calls, 9c44f43027
+    draws 2 pictures, 4500 calls, 6e3388b5
+- focus #dice
+    focus: #play (ring) -> #dice (ring)
+- key Enter
+    vibrates 25
+    setting seed: 2 -> 4427
+    draws 1 pictures, 2040 calls, b77a4460
+- key Space
+    vibrates 25
+    setting seed: 4427 -> 9736
+    draws 1 pictures, 2040 calls, 96b0da7a
+- focus #reset
+    focus: #dice (ring) -> #reset (ring)
+- key Enter
+    vibrates 40 before the sound
+    setting seed: 9736 -> 2
+    audio 22 calls, 513fdcdd68
+    draws 1 pictures, 1521 calls, fe3c7ab2
+- key Space
+    vibrates 40 before the sound
+    audio 22 calls, 27f0b91145
+    draws 1 pictures, 1521 calls, 81125c5e
+- focus #view
+    focus: #reset (ring) -> #view (ring)
+- key Enter
+    vibrates 15 before the sound
+    view: radar, its button says Pad -> pad, its button says Bloom and is lit
+    audio 22 calls, 0f31c97c08
+    draws 1 pictures, 217 calls, 4682d17d
+- key Space
+    vibrates 15 before the sound
+    view: pad, its button says Bloom and is lit -> bloom, its button says Radar and is lit
+    tab words: Mel Har Snd FX Drm Mel Har Snd FX Drm -> Mel Blm Snd FX Drm Mel Blm Snd FX Drm
+    audio 22 calls, 75a01dbc72
+    draws 1 pictures, 1498 calls, 7ebdece7
+- tap #tabsL [data-tab=harmony]
+    vibrates 10
+    left tab: Melody -> Bloom
+    left panel: melody -> bloom
+    focus: #view (ring) -> #tabsL/1
+- tap #cv at 0.55,0.97
+    vibrates 12 before the sound
+    lit: unison -> bdn + bup + unison
+    off: #bdn + #bup + #bcopy + #badd + #bdel + #s_fine -> #s_fine
+    stage: Stage · tap the canvas -> Stage 1 of 6
+    chosen: null -> {"s":0,"v":-1}
+    focus: #tabsL/1 -> nothing
+    audio 22 calls, 595fddc7f0
+    draws 1 pictures, 1500 calls, 973bd388
+- focus #rover
+    focus: nothing -> #rover
+- key Enter
+    vibrates 12 before the sound
+    lit: bdn + bup + unison -> bdn + bup + unison + rover
+    setting rOver: 0 -> 1
+    focus: #rover -> #rover (ring)
+    audio 22 calls, 6af4aa1b7f
+    draws 1 pictures, 1500 calls, b6799ae5
+- key Space
+    vibrates 12 before the sound
+    lit: bdn + bup + unison + rover -> bdn + bup + unison
+    setting rOver: 1 -> 0
+    audio 22 calls, 8e97a4c63a
+    draws 1 pictures, 1500 calls, 8cd60b60
+- focus #bup
+    focus: #rover (ring) -> #bup (ring)
+- key Enter
+    vibrates 10 before the sound
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[46,53,58,6... 227 letters, 1c8d8c7cdb
+    bprog: Line cliché · A minor (6) -> Mine · Line cliché · A minor (7)
+    setting bProg: 0 -> 6
+    mine: [] -> ["Line cliché: 46 53 58 61 65 70 73 77 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"]
+    audio 22 calls, f63274e7ab
+    draws 1 pictures, 1502 calls, a12a571c
+- key Space
+    vibrates 10 before the sound
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[47,54,59,6... 227 letters, f403e0f460
+    mine: ["Line cliché: 46 53 58 61 65 70 73 77 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"] -> ["Line cliché: 47 54 59 62 66 71 74 78 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"]
+    audio 22 calls, d1c5dd8df3
+    draws 1 pictures, 1504 calls, e6eb4600
+- focus #bcopy
+    focus: #bup (ring) -> #bcopy (ring)
+- key Enter
+    vibrates 10 before the sound
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[47,54,59,6... 253 letters, e83fe3dbcd
+    stage: Stage 1 of 6 -> Stage 2 of 7
+    chosen: {"s":0,"v":-1} -> {"s":1,"v":-1}
+    mine: ["Line cliché: 47 54 59 62 66 71 74 78 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"] -> ["Line cliché: 47 54 59 62 66 71 74 78 / 47 54 59 62 66 71 74 78 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"]
+    audio 22 calls, 7bb878a59f
+    draws 1 pictures, 1504 calls, 27f62427
+- key Space
+    vibrates 10 before the sound
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[47,54,59,6... 279 letters, 9930587aed
+    stage: Stage 2 of 7 -> Stage 3 of 8
+    chosen: {"s":1,"v":-1} -> {"s":2,"v":-1}
+    mine: ["Line cliché: 47 54 59 62 66 71 74 78 / 47 54 59 62 66 71 74 78 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"] -> ["Line cliché: 47 54 59 62 66 71 74 78 / 47 54 59 62 66 71 74 78 / 47 54 59 62 66 71 74 78 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"]
+    audio 22 calls, ebeba0a97d
+    draws 1 pictures, 1504 calls, 4388d748
+- tap #tabsL [data-tab=drum]
+    vibrates 10
+    left tab: Bloom -> Drum
+    left panel: bloom -> drum
+    s_dBpm: 100 "100 bpm" -> 100 "100 bpm" not there
+    s_dDrive: 0 "off" -> 0 "off" not there
+    s_dTone: 0.6 "warm" -> 0.6 "warm" not there
+    s_dRev: 0.1 "10%" -> 0.1 "10%" not there
+    focus: #bcopy (ring) -> #tabsL/4
+- focus #dSync
+    focus: #tabsL/4 -> #dSync
+- key Space
+    lit: bdn + bup + unison -> bdn + bup + unison + dSync
+    drum words: Tempo: synced, Effects: song -> Tempo: free, Effects: song
+    s_dHits: 4 "4 · 30bpm" -> 4 "4 / bar"
+    s_dBpm: 100 "100 bpm" not there -> 100 "100 bpm"
+    setting dSync: 1 -> 0
+    focus: #dSync -> #dSync (ring)
+    audio 22 calls, e8774cb414
+    draws 1 pictures, 1504 calls, 67f2ebc7
+- key Enter
+    lit: bdn + bup + unison + dSync -> bdn + bup + unison
+    drum words: Tempo: free, Effects: song -> Tempo: synced, Effects: song
+    s_dHits: 4 "4 / bar" -> 4 "4 · 30bpm"
+    s_dBpm: 100 "100 bpm" -> 100 "100 bpm" not there
+    setting dSync: 0 -> 1
+    audio 22 calls, d42c2aa7ac
+    draws 1 pictures, 1504 calls, 7d87fc9f
+- focus #dOwn
+    focus: #dSync (ring) -> #dOwn (ring)
+- key Space
+    lit: bdn + bup + unison -> bdn + bup + unison + dOwn
+    drum words: Tempo: synced, Effects: song -> Tempo: synced, Effects: own
+    s_dDrive: 0 "off" not there -> 0 "off"
+    s_dTone: 0.6 "warm" not there -> 0.6 "warm"
+    s_dRev: 0.1 "10%" not there -> 0.1 "10%"
+    setting dOwn: 0 -> 1
+    audio 22 calls, af43e10fbf
+    draws 1 pictures, 1504 calls, e4afa38a
+- key Enter
+    lit: bdn + bup + unison + dOwn -> bdn + bup + unison
+    drum words: Tempo: synced, Effects: own -> Tempo: synced, Effects: song
+    s_dDrive: 0 "off" -> 0 "off" not there
+    s_dTone: 0.6 "warm" -> 0.6 "warm" not there
+    s_dRev: 0.1 "10%" -> 0.1 "10%" not there
+    setting dOwn: 1 -> 0
+    audio 22 calls, eecf550b03
+    draws 1 pictures, 1504 calls, 5a65486a
 
 ## vibration: two taps 29, 30 and 31 ms apart
 at the start: says release: page ready
@@ -710,6 +1040,7 @@ at the start: says release: page ready
     draws 2 pictures, 434 calls, af4eee95
 
 ## pad: a mouse (desk)
+at time 0: layout land, melody, play says Play, the page is 1, drawn ee075e74 in 1404 calls
 at the start: says release: page ready
 - tap #view
     vibrates 15
@@ -798,6 +1129,31 @@ at the start: says release: page ready
     s_fine: 0 "0 ct" -> 0 "—"
     chosen: {"s":1,"v":3} -> {"s":5,"v":-1}
     draws 1 pictures, 1354 calls, 2210d838
+
+## pad: a note that is held while a tablet turns (port)
+at time 0: layout port, melody, play says Play, the page is 1, drawn 70780695 in 1392 calls
+at the start: says release: page ready
+- tap #view
+    vibrates 15
+    view: radar, its button says Pad -> pad, its button says Bloom and is lit
+    focus: nothing -> #view
+    draws 1 pictures, 217 calls, f16a356d
+- press #cv at 0.4,0.5
+    vibrates 15 after the sound
+    fingers: 0 -> 1
+    audio 383 calls, 66ab31bbe1
+    draws 19 pictures, 4294 calls, f1fe2044
+- the screen is 1180 x 820
+    layout: port -> land
+    right tab: - -> FX
+    right panel: - -> fx
+    tab words: Melody Harmony Sound FX Drum -> Mel Har Snd FX Drm Mel Har Snd FX Drm
+    audio 18 calls, 97852c638f
+    draws 7 pictures, 1584 calls, 5cea68e4
+- let go
+    fingers: 1 -> 0
+    audio 6 calls, 7a597abfdc
+    draws 2 pictures, 434 calls, 1f2fa935
 
 ## editor: a stage up and down, silent
 at the start: says release: page ready
@@ -1088,6 +1444,7 @@ at the start: says release: page ready
 - tap #bdel
 
 ## editor: fine, by the keys (desk)
+at time 0: layout land, melody, play says Play, the page is 1, drawn ee075e74 in 1404 calls
 at the start: says release: page ready
 - tap #view
     vibrates 15
@@ -1368,7 +1725,6 @@ at the start: says release: page ready
     setting bProg: 7 -> 0
     chosen: {"s":0,"v":-1} -> null
     focus: #bup -> nothing
-    draws 1 pictures, 1497 calls, 0aecdcbf
 - tap #view
     vibrates 15
     view: radar, its button says Pad -> pad, its button says Bloom and is lit
@@ -1390,7 +1746,8 @@ at the start: says release: page ready
     draws 1 pictures, 1346 calls, eba39338
 
 ## storage: good, bad and broken progressions
-begins: layout: phone, view: radar, its button says Pad, play: Play, sounds: false, left tab: Melody, right tab: -, left panel: melody, left panel is at: 0, right panel: -, right panel is at: 0, tab words: Melody Harmony Sound FX Drum, lit: unison, off: #bdn + #bup + #bcopy + #badd + #bdel + #s_fine, drum words: Tempo: synced, Effects: song, stage: Stage · tap the canvas, root: A (12), scale: minor (6), prog: i · VI · III · VII (4), bprog: Line cliché · A minor (7), border: Order · largest leap last (6), s_rings: 5 "5", s_maxDots: 2 "2", s_spread: 0.4 "0.40", s_grid: 16 "16", s_drift: 0 "0.00", s_probability: 1 "100%", s_centre: 66 "mid", s_span: 2 "2 oct", s_gap: 0 "even", s_chordLaps: 4 "4 laps", s_glide: 2 "2 laps", s_bass: 0.6 "60%", s_hCentre: 57 "mid", s_hSpan: 3 "3 oct", s_hGap: 0 "even", s_fine: 0 "—", s_stageLaps: 4 "4 laps", s_bGlide: 2 "2 laps", s_stagger: 0.6 "60%", s_loop: 8 "8s", s_len: 2.5 "2.5s", s_pad: 0.5 "50%", s_tone: 1 "open", s_sweep: 0 "off", s_drive: 0 "off", s_chorus: 0 "off", s_phaser: 0 "off", s_wobble: 0 "off", s_echo: 0 "off", s_space: 0.5 "50%", s_noise: 0 "off", s_ncol: 0.2 "brown", s_waves: 0 "static", s_wlen: 10 "10s", s_drum: 0 "off", s_dPunch: 0.4 "round", s_dLen: 0.3 "0.30s", s_duck: 0 "off", s_dHits: 4 "4 · 30bpm", s_dRand: 0 "even", s_dBpm: 100 "100 bpm", s_dDrive: 0 "off", s_dTone: 0.6 "warm", s_dRev: 0.1 "10%", setting rings: 5, setting maxDots: 2, setting spread: 0.4, setting grid: 16, setting drift: 0, setting bars: [1,0,0,0,0,0,0,0], setting barTranspose: [0,0,0,0,0,0,0,0], setting probability: 1, setting centre: 66, setting span: 2, setting gap: 0, setting root: 9, setting seed: 2, setting loop: 8, setting len: 2.5, setting space: 0.5, setting pad: 0.5, setting tone: 1, setting drive: 0, setting chorus: 0, setting phaser: 0, setting sweep: 0, setting wobble: 0, setting echo: 0, setting noise: 0, setting ncol: 0.2, setting waves: 0, setting wlen: 10, setting drum: 0, setting dHits: 4, setting dRand: 0, setting dSync: 1, setting dBpm: 100, setting dPunch: 0.4, setting dLen: 0.3, setting dOwn: 0, setting dDrive: 0, setting dTone: 0.6, setting dRev: 0.1, setting chordLaps: 4, setting glide: 2, setting hCentre: 57, setting hSpan: 3, setting hGap: 0, setting bass: 0.6, setting duck: 0, setting bProg: 0, setting stageLaps: 4, setting bGlide: 2, setting stagger: 0.6, setting bOrder: "largest leap last", setting unison: 1, setting rOver: 0, setting saw: 0, setting scale: minor 0,2,3,5,7,8,10, setting chords: i · VI · III · VII, chosen: null, mine: ["Planing: 39 46 50 55 57 62 67 69.25 / 41 48 52 57 59 64 69 71"], fingers: 0, down: -, focus: nothing
+begins: layout: phone, view: radar, its button says Pad, play: Play, sounds: false, left tab: Melody, right tab: -, left panel: melody, left panel is at: 0, right panel: -, right panel is at: 0, tab words: Melody Harmony Sound FX Drum, lit: unison, off: #bdn + #bup + #bcopy + #badd + #bdel + #s_fine, drum words: Tempo: synced, Effects: song, stage: Stage · tap the canvas, root: A (12), scale: minor (6), prog: i · VI · III · VII (4), bprog: Line cliché · A minor (7), border: Order · largest leap last (6), s_rings: 5 "5", s_maxDots: 2 "2", s_spread: 0.4 "0.40", s_grid: 16 "16", s_drift: 0 "0.00", s_probability: 1 "100%", s_centre: 66 "mid", s_span: 2 "2 oct", s_gap: 0 "even", s_chordLaps: 4 "4 laps", s_glide: 2 "2 laps", s_bass: 0.6 "60%", s_hCentre: 57 "mid", s_hSpan: 3 "3 oct", s_hGap: 0 "even", s_fine: 0 "—", s_stageLaps: 4 "4 laps", s_bGlide: 2 "2 laps", s_stagger: 0.6 "60%", s_loop: 8 "8s", s_len: 2.5 "2.5s", s_pad: 0.5 "50%", s_tone: 1 "open", s_sweep: 0 "off", s_drive: 0 "off", s_chorus: 0 "off", s_phaser: 0 "off", s_wobble: 0 "off", s_echo: 0 "off", s_space: 0.5 "50%", s_noise: 0 "off", s_ncol: 0.2 "brown", s_waves: 0 "static", s_wlen: 10 "10s", s_drum: 0 "off", s_dPunch: 0.4 "round", s_dLen: 0.3 "0.30s", s_duck: 0 "off", s_dHits: 4 "4 · 30bpm", s_dRand: 0 "even", s_dBpm: 100 "100 bpm", s_dDrive: 0 "off", s_dTone: 0.6 "warm", s_dRev: 0.1 "10%", setting rings: 5, setting maxDots: 2, setting spread: 0.4, setting grid: 16, setting drift: 0, setting bars: [1,0,0,0,0,0,0,0], setting barTranspose: [0,0,0,0,0,0,0,0], setting probability: 1, setting centre: 66, setting span: 2, setting gap: 0, setting root: 9, setting seed: 2, setting loop: 8, setting len: 2.5, setting space: 0.5, setting pad: 0.5, setting tone: 1, setting drive: 0, setting chorus: 0, setting phaser: 0, setting sweep: 0, setting wobble: 0, setting echo: 0, setting noise: 0, setting ncol: 0.2, setting waves: 0, setting wlen: 10, setting drum: 0, setting dHits: 4, setting dRand: 0, setting dSync: 1, setting dBpm: 100, setting dPunch: 0.4, setting dLen: 0.3, setting dOwn: 0, setting dDrive: 0, setting dTone: 0.6, setting dRev: 0.1, setting chordLaps: 4, setting glide: 2, setting hCentre: 57, setting hSpan: 3, setting hGap: 0, setting bass: 0.6, setting duck: 0, setting bProg: 0, setting stageLaps: 4, setting bGlide: 2, setting stagger: 0.6, setting bOrder: "largest leap last", setting unison: 1, setting rOver: 0, setting saw: 0, setting scale: minor 0,2,3,5,7,8,10, setting chords: i · VI · III · VII, chosen: null, mine: ["Planing: 39 46 50 55 57 62 67 69.25 / 41 48 52 57 59 64 69 71"], fingers: 0, down: -, address: 2 , focus: nothing
+at time 0: layout phone, melody, play says Play, the page is 1, drawn c147c724 in 1378 calls
 at the start: says release: page ready
 - tap #view
     vibrates 15
@@ -1413,8 +1770,107 @@ at the start: says release: page ready
     draws 1 pictures, 1342 calls, b2aded7a
 - wait 0.2 s
 
+## storage: blocked
+at time 0: layout phone, melody, play says Play, the page is 1, drawn c147c724 in 1378 calls
+at the start: says release: page ready
+- tap #view
+    vibrates 15
+    view: radar, its button says Pad -> pad, its button says Bloom and is lit
+    focus: nothing -> #view
+    draws 1 pictures, 217 calls, dd6b685d
+- tap #view
+    vibrates 15
+    view: pad, its button says Bloom and is lit -> bloom, its button says Radar and is lit
+    tab words: Melody Harmony Sound FX Drum -> Melody Bloom Sound FX Drum
+    draws 1 pictures, 1352 calls, 87ead094
+- tap #tabsL [data-tab=harmony]
+    vibrates 10
+    left tab: Melody -> Bloom
+    left panel: melody -> bloom
+    focus: #view -> #tabsL/1
+- tap #cv at 0.66,0.526
+    vibrates 12
+    lit: unison -> bdn + bup + unison
+    off: #bdn + #bup + #bcopy + #badd + #bdel + #s_fine -> -
+    stage: Stage · tap the canvas -> Stage 1 of 6 · Voice 3
+    s_fine: 0 "—" -> 0 "0 ct"
+    chosen: null -> {"s":0,"v":2}
+    focus: #tabsL/1 -> nothing
+    draws 1 pictures, 1356 calls, c8801757
+- tap #s_fine at 0.8,0.5
+    bprog: Line cliché · A minor (6) -> Mine · Line cliché · A minor (7)
+    s_fine: 0 "0 ct" -> 32 "+32 ct"
+    setting bProg: 0 -> 6
+    mine: [] -> ["Line cliché: 45 52 57.32 60 64 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"]
+    draws 1 pictures, 1356 calls, 51ad9466
+- tap #cv at 0.66,0.273
+    vibrates 12
+    stage: Stage 1 of 6 · Voice 3 -> Stage 1 of 6 · Voice 6
+    s_fine: 32 "+32 ct" -> 0 "0 ct"
+    chosen: {"s":0,"v":2} -> {"s":0,"v":5}
+    draws 1 pictures, 1356 calls, 5c6a86e6
+- tap #bup
+    vibrates 10
+    mine: ["Line cliché: 45 52 57.32 60 64 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"] -> ["Line cliché: 45 52 57.32 60 64 70 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"]
+    focus: nothing -> #bup
+    draws 1 pictures, 1356 calls, 78372efd
+- tap #play
+    vibrates 25 before the sound
+    play: Play -> Stop
+    sounds: false -> true
+    focus: #bup -> #play
+    wake on
+    audio 510 calls, 0453fb24c5
+    draws 25 pictures, 33900 calls, bce1e483
+
+## storage: full
+at time 0: layout phone, melody, play says Play, the page is 1, drawn c147c724 in 1378 calls
+at the start: says release: page ready
+- tap #view
+    vibrates 15
+    view: radar, its button says Pad -> pad, its button says Bloom and is lit
+    focus: nothing -> #view
+    draws 1 pictures, 217 calls, dd6b685d
+- tap #view
+    vibrates 15
+    view: pad, its button says Bloom and is lit -> bloom, its button says Radar and is lit
+    tab words: Melody Harmony Sound FX Drum -> Melody Bloom Sound FX Drum
+    draws 1 pictures, 1352 calls, 87ead094
+- tap #tabsL [data-tab=harmony]
+    vibrates 10
+    left tab: Melody -> Bloom
+    left panel: melody -> bloom
+    focus: #view -> #tabsL/1
+- tap #cv at 0.66,0.526
+    vibrates 12
+    lit: unison -> bdn + bup + unison
+    off: #bdn + #bup + #bcopy + #badd + #bdel + #s_fine -> -
+    stage: Stage · tap the canvas -> Stage 1 of 6 · Voice 3
+    s_fine: 0 "—" -> 0 "0 ct"
+    chosen: null -> {"s":0,"v":2}
+    focus: #tabsL/1 -> nothing
+    draws 1 pictures, 1356 calls, c8801757
+- tap #s_fine at 0.8,0.5
+    bprog: Line cliché · A minor (6) -> Mine · Line cliché · A minor (7)
+    s_fine: 0 "0 ct" -> 32 "+32 ct"
+    setting bProg: 0 -> 6
+    mine: [] -> ["Line cliché: 45 52 57.32 60 64 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"]
+    draws 1 pictures, 1356 calls, 51ad9466
+- tap #cv at 0.66,0.273
+    vibrates 12
+    stage: Stage 1 of 6 · Voice 3 -> Stage 1 of 6 · Voice 6
+    s_fine: 32 "+32 ct" -> 0 "0 ct"
+    chosen: {"s":0,"v":2} -> {"s":0,"v":5}
+    draws 1 pictures, 1356 calls, 5c6a86e6
+- tap #bup
+    vibrates 10
+    mine: ["Line cliché: 45 52 57.32 60 64 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"] -> ["Line cliché: 45 52 57.32 60 64 70 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"]
+    focus: nothing -> #bup
+    draws 1 pictures, 1356 calls, 78372efd
+
 ## storage: no list
-begins: layout: phone, view: radar, its button says Pad, play: Play, sounds: false, left tab: Melody, right tab: -, left panel: melody, left panel is at: 0, right panel: -, right panel is at: 0, tab words: Melody Harmony Sound FX Drum, lit: unison, off: #bdn + #bup + #bcopy + #badd + #bdel + #s_fine, drum words: Tempo: synced, Effects: song, stage: Stage · tap the canvas, root: A (12), scale: minor (6), prog: i · VI · III · VII (4), bprog: Line cliché · A minor (6), border: Order · largest leap last (6), s_rings: 5 "5", s_maxDots: 2 "2", s_spread: 0.4 "0.40", s_grid: 16 "16", s_drift: 0 "0.00", s_probability: 1 "100%", s_centre: 66 "mid", s_span: 2 "2 oct", s_gap: 0 "even", s_chordLaps: 4 "4 laps", s_glide: 2 "2 laps", s_bass: 0.6 "60%", s_hCentre: 57 "mid", s_hSpan: 3 "3 oct", s_hGap: 0 "even", s_fine: 0 "—", s_stageLaps: 4 "4 laps", s_bGlide: 2 "2 laps", s_stagger: 0.6 "60%", s_loop: 8 "8s", s_len: 2.5 "2.5s", s_pad: 0.5 "50%", s_tone: 1 "open", s_sweep: 0 "off", s_drive: 0 "off", s_chorus: 0 "off", s_phaser: 0 "off", s_wobble: 0 "off", s_echo: 0 "off", s_space: 0.5 "50%", s_noise: 0 "off", s_ncol: 0.2 "brown", s_waves: 0 "static", s_wlen: 10 "10s", s_drum: 0 "off", s_dPunch: 0.4 "round", s_dLen: 0.3 "0.30s", s_duck: 0 "off", s_dHits: 4 "4 · 30bpm", s_dRand: 0 "even", s_dBpm: 100 "100 bpm", s_dDrive: 0 "off", s_dTone: 0.6 "warm", s_dRev: 0.1 "10%", setting rings: 5, setting maxDots: 2, setting spread: 0.4, setting grid: 16, setting drift: 0, setting bars: [1,0,0,0,0,0,0,0], setting barTranspose: [0,0,0,0,0,0,0,0], setting probability: 1, setting centre: 66, setting span: 2, setting gap: 0, setting root: 9, setting seed: 2, setting loop: 8, setting len: 2.5, setting space: 0.5, setting pad: 0.5, setting tone: 1, setting drive: 0, setting chorus: 0, setting phaser: 0, setting sweep: 0, setting wobble: 0, setting echo: 0, setting noise: 0, setting ncol: 0.2, setting waves: 0, setting wlen: 10, setting drum: 0, setting dHits: 4, setting dRand: 0, setting dSync: 1, setting dBpm: 100, setting dPunch: 0.4, setting dLen: 0.3, setting dOwn: 0, setting dDrive: 0, setting dTone: 0.6, setting dRev: 0.1, setting chordLaps: 4, setting glide: 2, setting hCentre: 57, setting hSpan: 3, setting hGap: 0, setting bass: 0.6, setting duck: 0, setting bProg: 0, setting stageLaps: 4, setting bGlide: 2, setting stagger: 0.6, setting bOrder: "largest leap last", setting unison: 1, setting rOver: 0, setting saw: 0, setting scale: minor 0,2,3,5,7,8,10, setting chords: i · VI · III · VII, chosen: null, mine: [], fingers: 0, down: -, focus: nothing
+begins: layout: phone, view: radar, its button says Pad, play: Play, sounds: false, left tab: Melody, right tab: -, left panel: melody, left panel is at: 0, right panel: -, right panel is at: 0, tab words: Melody Harmony Sound FX Drum, lit: unison, off: #bdn + #bup + #bcopy + #badd + #bdel + #s_fine, drum words: Tempo: synced, Effects: song, stage: Stage · tap the canvas, root: A (12), scale: minor (6), prog: i · VI · III · VII (4), bprog: Line cliché · A minor (6), border: Order · largest leap last (6), s_rings: 5 "5", s_maxDots: 2 "2", s_spread: 0.4 "0.40", s_grid: 16 "16", s_drift: 0 "0.00", s_probability: 1 "100%", s_centre: 66 "mid", s_span: 2 "2 oct", s_gap: 0 "even", s_chordLaps: 4 "4 laps", s_glide: 2 "2 laps", s_bass: 0.6 "60%", s_hCentre: 57 "mid", s_hSpan: 3 "3 oct", s_hGap: 0 "even", s_fine: 0 "—", s_stageLaps: 4 "4 laps", s_bGlide: 2 "2 laps", s_stagger: 0.6 "60%", s_loop: 8 "8s", s_len: 2.5 "2.5s", s_pad: 0.5 "50%", s_tone: 1 "open", s_sweep: 0 "off", s_drive: 0 "off", s_chorus: 0 "off", s_phaser: 0 "off", s_wobble: 0 "off", s_echo: 0 "off", s_space: 0.5 "50%", s_noise: 0 "off", s_ncol: 0.2 "brown", s_waves: 0 "static", s_wlen: 10 "10s", s_drum: 0 "off", s_dPunch: 0.4 "round", s_dLen: 0.3 "0.30s", s_duck: 0 "off", s_dHits: 4 "4 · 30bpm", s_dRand: 0 "even", s_dBpm: 100 "100 bpm", s_dDrive: 0 "off", s_dTone: 0.6 "warm", s_dRev: 0.1 "10%", setting rings: 5, setting maxDots: 2, setting spread: 0.4, setting grid: 16, setting drift: 0, setting bars: [1,0,0,0,0,0,0,0], setting barTranspose: [0,0,0,0,0,0,0,0], setting probability: 1, setting centre: 66, setting span: 2, setting gap: 0, setting root: 9, setting seed: 2, setting loop: 8, setting len: 2.5, setting space: 0.5, setting pad: 0.5, setting tone: 1, setting drive: 0, setting chorus: 0, setting phaser: 0, setting sweep: 0, setting wobble: 0, setting echo: 0, setting noise: 0, setting ncol: 0.2, setting waves: 0, setting wlen: 10, setting drum: 0, setting dHits: 4, setting dRand: 0, setting dSync: 1, setting dBpm: 100, setting dPunch: 0.4, setting dLen: 0.3, setting dOwn: 0, setting dDrive: 0, setting dTone: 0.6, setting dRev: 0.1, setting chordLaps: 4, setting glide: 2, setting hCentre: 57, setting hSpan: 3, setting hGap: 0, setting bass: 0.6, setting duck: 0, setting bProg: 0, setting stageLaps: 4, setting bGlide: 2, setting stagger: 0.6, setting bOrder: "largest leap last", setting unison: 1, setting rOver: 0, setting saw: 0, setting scale: minor 0,2,3,5,7,8,10, setting chords: i · VI · III · VII, chosen: null, mine: [], fingers: 0, down: -, address: 2 , focus: nothing
+at time 0: layout phone, melody, play says Play, the page is 1, drawn c147c724 in 1378 calls
 at the start: says release: page ready
 - tap #view
     vibrates 15
@@ -1570,6 +2026,7 @@ at the start: says release: page ready
     draws 26 pictures, 57824 calls, 4cfb90fc
 
 ## tabs: two sides, each tab on the left, then on the right (land)
+at time 0: layout land, melody, play says Play, the page is 1, drawn a5060e28 in 1412 calls
 at the start: says release: page ready
 - tap #tabsL [data-tab=melody]
     vibrates 10
@@ -1633,6 +2090,7 @@ at the start: says release: page ready
     vibrates 10
 
 ## tabs: two sides, the place in each panel (side2)
+at time 0: layout land, melody, play says Play, the page is 1, drawn d0c48244 in 1396 calls
 at the start: says release: page ready
 - tap #tabsR [data-tab=drum]
     vibrates 10
@@ -1672,8 +2130,28 @@ at the start: says release: page ready
     left panel is at: 60 -> 56
     right panel: melody -> fx
     focus: #tabsR/0 -> #tabsR/3
+- #panelR at 40
+    right panel is at: 0 -> 40
+- tap #tabsL [data-tab=drum]
+    vibrates 10
+    left tab: Melody -> Drum
+    left panel: melody -> drum
+    left panel is at: 56 -> 0
+    s_dBpm: 100 "100 bpm" -> 100 "100 bpm" not there
+    s_dDrive: 0 "off" -> 0 "off" not there
+    s_dTone: 0.6 "warm" -> 0.6 "warm" not there
+    s_dRev: 0.1 "10%" -> 0.1 "10%" not there
+    focus: #tabsR/3 -> #tabsL/4
+- #panel at 30
+- tap #tabsR [data-tab=harmony]
+    vibrates 10
+    right tab: FX -> Harmony
+    right panel: fx -> harmony
+    right panel is at: 40 -> 0
+    focus: #tabsL/4 -> #tabsR/1
 
 ## tabs: two sides, on the bloom side (land)
+at time 0: layout land, melody, play says Play, the page is 1, drawn a5060e28 in 1412 calls
 at the start: says release: page ready
 - tap #view
     vibrates 15
@@ -1747,6 +2225,7 @@ at the start: says release: page ready
 - let go
 
 ## tabs: the other buttons of a mouse (desk)
+at time 0: layout land, melody, play says Play, the page is 1, drawn ee075e74 in 1404 calls
 at the start: says release: page ready
 - middle button on #tabsL [data-tab=sound]
     focus: nothing -> #tabsL/2
@@ -1754,6 +2233,7 @@ at the start: says release: page ready
 
 ## tabs: arrows, Home, End (desk)
 TODAY: FAULT: the tabs say that they are tabs, but no arrow key goes to the next one
+at time 0: layout land, melody, play says Play, the page is 1, drawn ee075e74 in 1404 calls
 at the start: says release: page ready
 - focus #tabsL [data-tab=melody]
     focus: nothing -> #tabsL/0 (ring)
@@ -1770,6 +2250,7 @@ at the start: says release: page ready
 - key ArrowLeft
 
 ## tabs: Enter and Space (desk)
+at time 0: layout land, melody, play says Play, the page is 1, drawn ee075e74 in 1404 calls
 at the start: says release: page ready
 - focus #tabsL [data-tab=sound]
     focus: nothing -> #tabsL/2 (ring)
@@ -2051,7 +2532,102 @@ at the start: says release: page ready
     audio 565 calls, d1625679e5
     draws 63 pictures, 140394 calls, beda808e
 
+## switches: two taps in 0.1 s on each
+at the start: says release: page ready
+- tap #view
+    vibrates 15
+    view: radar, its button says Pad -> pad, its button says Bloom and is lit
+    focus: nothing -> #view
+    draws 1 pictures, 217 calls, dd6b685d
+- tap #view
+    vibrates 15
+    view: pad, its button says Bloom and is lit -> bloom, its button says Radar and is lit
+    tab words: Melody Harmony Sound FX Drum -> Melody Bloom Sound FX Drum
+    draws 1 pictures, 1352 calls, 87ead094
+- tap #tabsL [data-tab=harmony]
+    vibrates 10
+    left tab: Melody -> Bloom
+    left panel: melody -> bloom
+    focus: #view -> #tabsL/1
+- tap #unison
+    vibrates 12
+    left panel is at: 0 -> 192
+    lit: unison -> -
+    setting unison: 1 -> 0
+    focus: #tabsL/1 -> #unison
+    draws 1 pictures, 1358 calls, 28cb93eb
+- tap #unison
+    vibrates 12
+    lit: - -> unison
+    setting unison: 0 -> 1
+    draws 1 pictures, 1352 calls, 87ead094
+- tap #rover
+    vibrates 12
+    lit: unison -> unison + rover
+    setting rOver: 0 -> 1
+    focus: #unison -> #rover
+    draws 1 pictures, 1352 calls, 87ead094
+- tap #rover
+    vibrates 12
+    lit: unison + rover -> unison
+    setting rOver: 1 -> 0
+    draws 1 pictures, 1352 calls, 87ead094
+- tap #saw
+    vibrates 12
+    lit: unison -> unison + saw
+    setting saw: 0 -> 1
+    focus: #rover -> #saw
+    draws 1 pictures, 1352 calls, 87ead094
+- tap #saw
+    vibrates 12
+    lit: unison + saw -> unison
+    setting saw: 1 -> 0
+    draws 1 pictures, 1352 calls, 87ead094
+- tap #tabsL [data-tab=drum]
+    vibrates 10
+    left tab: Bloom -> Drum
+    left panel: bloom -> drum
+    left panel is at: 192 -> 0
+    s_dBpm: 100 "100 bpm" -> 100 "100 bpm" not there
+    s_dDrive: 0 "off" -> 0 "off" not there
+    s_dTone: 0.6 "warm" -> 0.6 "warm" not there
+    s_dRev: 0.1 "10%" -> 0.1 "10%" not there
+    focus: #saw -> #tabsL/4
+- tap #dSync
+    lit: unison -> unison + dSync
+    drum words: Tempo: synced, Effects: song -> Tempo: free, Effects: song
+    s_dHits: 4 "4 · 30bpm" -> 4 "4 / bar"
+    s_dBpm: 100 "100 bpm" not there -> 100 "100 bpm"
+    setting dSync: 1 -> 0
+    focus: #tabsL/4 -> #dSync
+    draws 1 pictures, 1352 calls, 87ead094
+- tap #dSync
+    lit: unison + dSync -> unison
+    drum words: Tempo: free, Effects: song -> Tempo: synced, Effects: song
+    s_dHits: 4 "4 / bar" -> 4 "4 · 30bpm"
+    s_dBpm: 100 "100 bpm" -> 100 "100 bpm" not there
+    setting dSync: 0 -> 1
+    draws 1 pictures, 1352 calls, 87ead094
+- tap #dOwn
+    lit: unison -> unison + dOwn
+    drum words: Tempo: synced, Effects: song -> Tempo: synced, Effects: own
+    s_dDrive: 0 "off" not there -> 0 "off"
+    s_dTone: 0.6 "warm" not there -> 0.6 "warm"
+    s_dRev: 0.1 "10%" not there -> 0.1 "10%"
+    setting dOwn: 0 -> 1
+    focus: #dSync -> #dOwn
+    draws 1 pictures, 1352 calls, 87ead094
+- tap #dOwn
+    lit: unison + dOwn -> unison
+    drum words: Tempo: synced, Effects: own -> Tempo: synced, Effects: song
+    s_dDrive: 0 "off" -> 0 "off" not there
+    s_dTone: 0.6 "warm" -> 0.6 "warm" not there
+    s_dRev: 0.1 "10%" -> 0.1 "10%" not there
+    setting dOwn: 1 -> 0
+    draws 1 pictures, 1352 calls, 87ead094
+
 ## switches: Enter and Space (desk)
+at time 0: layout land, melody, play says Play, the page is 1, drawn ee075e74 in 1404 calls
 at the start: says release: page ready
 - tap #view
     vibrates 15
@@ -2315,6 +2891,7 @@ at the start: says release: page ready
     draws 26 pictures, 35438 calls, d43fc768
 
 ## lists: the arrow keys (desk)
+at time 0: layout land, melody, play says Play, the page is 1, drawn ee075e74 in 1404 calls
 at the start: says release: page ready
 - tap #tabsL [data-tab=harmony]
     vibrates 10
@@ -3656,6 +4233,7 @@ at the start: says release: page ready
     a screen reader is told the number
 
 ## ranges: the keys (desk)
+at time 0: layout land, melody, play says Play, the page is 1, drawn ee075e74 in 1404 calls
 at the start: says release: page ready
 - focus #s_spread
     focus: nothing -> #s_spread (ring)
@@ -3841,6 +4419,7 @@ at the start: says release: page ready
     focus: #s_rings -> nothing
 
 ## page: the wheel of a mouse over a panel (desk2)
+at time 0: layout land, melody, play says Play, the page is 1, drawn d0c48244 in 1396 calls
 at the start: says release: page ready
 - tap #tabsL [data-tab=fx]
     vibrates 10
@@ -3917,7 +4496,71 @@ at the start: says release: page ready
     audio 48 calls, 5194e3b1c4
     draws 8 pictures, 17794 calls, 878d6b55
 
+## page: a little lower, as when the bar of the browser comes
+at the start: says release: page ready
+- tap #tabsL [data-tab=fx]
+    vibrates 10
+    left tab: Melody -> FX
+    left panel: melody -> fx
+    focus: nothing -> #tabsL/3
+- #panel at 60
+    left panel is at: 0 -> 60
+- the screen is 390 x 800
+    draws 1 pictures, 1497 calls, 0aecdcbf
+- the screen is 390 x 844
+    draws 1 pictures, 1497 calls, 0aecdcbf
+
+## page: a tablet that turns, Melody on both sides (land)
+at time 0: layout land, melody, play says Play, the page is 1, drawn a5060e28 in 1412 calls
+at the start: says release: page ready
+- tap #tabsR [data-tab=melody]
+    vibrates 10
+    left tab: Melody -> FX
+    right tab: FX -> Melody
+    left panel: melody -> fx
+    right panel: fx -> melody
+    focus: nothing -> #tabsR/0
+- the screen is 820 x 1180
+    layout: land -> port
+    right tab: Melody -> -
+    right panel: melody -> -
+    tab words: Mel Har Snd FX Drm Mel Har Snd FX Drm -> Melody Harmony Sound FX Drum
+    focus: #tabsR/0 -> nothing
+    draws 1 pictures, 1511 calls, 55dd01f0
+- tap #tabsL [data-tab=melody]
+    vibrates 10
+    left tab: FX -> Melody
+    left panel: fx -> melody
+    focus: nothing -> #tabsL/0
+- the screen is 1180 x 820
+    layout: port -> land
+    right tab: - -> FX
+    right panel: - -> fx
+    tab words: Melody Harmony Sound FX Drum -> Mel Har Snd FX Drm Mel Har Snd FX Drm
+    draws 1 pictures, 1531 calls, ab9b293b
+
+## page: hidden and seen again while it plays
+at the start: says release: page ready
+- tap #play
+    vibrates 25 before the sound
+    play: Play -> Stop
+    sounds: false -> true
+    focus: nothing -> #play
+    wake on
+    audio 510 calls, 2c77e61082
+    draws 25 pictures, 53251 calls, 3eb7c28b
+- the page is hidden
+    audio 212 calls, 3124459c34
+    draws 25 pictures, 55600 calls, 4c94d78f
+- wait 1 s
+    audio 500 calls, 09f1ad69d0
+    draws 63 pictures, 140112 calls, 0c8b5781
+- the page is seen again
+    audio 192 calls, 637195af22
+    draws 25 pictures, 55600 calls, 562a037d
+
 ## page: a tablet that turns, the same layer on both sides (port)
+at time 0: layout port, melody, play says Play, the page is 1, drawn 70780695 in 1392 calls
 at the start: says release: page ready
 - tap #tabsL [data-tab=fx]
     vibrates 10
@@ -3961,6 +4604,7 @@ at the start: says release: page ready
     draws 1 pictures, 1531 calls, ab9b293b
 
 ## page: Tab over it, a phone (phonekeys)
+at time 0: layout phone, melody, play says Play, the page is 1, drawn c147c724 in 1378 calls
 at the start: says release: page ready
 - key Tab
     focus: nothing -> #s_rings (ring)
@@ -4008,6 +4652,7 @@ at the start: says release: page ready
 
 ## page: Tab over it, two sides (desk)
 TODAY: FAULT: each tab is a stop: five for each bar
+at time 0: layout land, melody, play says Play, the page is 1, drawn ee075e74 in 1404 calls
 at the start: says release: page ready
 - key Tab
     focus: nothing -> #s_rings (ring)
@@ -4088,6 +4733,7 @@ at the start: says release: page ready
     focus: #s_rings (ring) -> #s_maxDots (ring)
 
 ## page: Shift+Tab from the end, the bloom side (desk)
+at time 0: layout land, melody, play says Play, the page is 1, drawn ee075e74 in 1404 calls
 at the start: says release: page ready
 - tap #view
     vibrates 15
@@ -4515,7 +5161,8 @@ at the start: says release: page ready
 
 ## names: the page
 TODAY: FAULT: a range says its number and not its word: "66" for "mid"
-begins: layout: phone, view: radar, its button says Pad, play: Play, sounds: false, left tab: Melody, right tab: -, left panel: melody, left panel is at: 0, right panel: -, right panel is at: 0, tab words: Melody Harmony Sound FX Drum, lit: unison, off: #bdn + #bup + #bcopy + #badd + #bdel + #s_fine, drum words: Tempo: synced, Effects: song, stage: Stage · tap the canvas, root: A (12), scale: minor (6), prog: i · VI · III · VII (4), bprog: Line cliché · A minor (6), border: Order · largest leap last (6), s_rings: 5 "5", s_maxDots: 2 "2", s_spread: 0.4 "0.40", s_grid: 16 "16", s_drift: 0 "0.00", s_probability: 1 "100%", s_centre: 66 "mid", s_span: 2 "2 oct", s_gap: 0 "even", s_chordLaps: 4 "4 laps", s_glide: 2 "2 laps", s_bass: 0.6 "60%", s_hCentre: 57 "mid", s_hSpan: 3 "3 oct", s_hGap: 0 "even", s_fine: 0 "—", s_stageLaps: 4 "4 laps", s_bGlide: 2 "2 laps", s_stagger: 0.6 "60%", s_loop: 8 "8s", s_len: 2.5 "2.5s", s_pad: 0.5 "50%", s_tone: 1 "open", s_sweep: 0 "off", s_drive: 0 "off", s_chorus: 0 "off", s_phaser: 0 "off", s_wobble: 0 "off", s_echo: 0 "off", s_space: 0.5 "50%", s_noise: 0 "off", s_ncol: 0.2 "brown", s_waves: 0 "static", s_wlen: 10 "10s", s_drum: 0 "off", s_dPunch: 0.4 "round", s_dLen: 0.3 "0.30s", s_duck: 0 "off", s_dHits: 4 "4 · 30bpm", s_dRand: 0 "even", s_dBpm: 100 "100 bpm", s_dDrive: 0 "off", s_dTone: 0.6 "warm", s_dRev: 0.1 "10%", setting rings: 5, setting maxDots: 2, setting spread: 0.4, setting grid: 16, setting drift: 0, setting bars: [1,0,0,0,0,0,0,0], setting barTranspose: [0,0,0,0,0,0,0,0], setting probability: 1, setting centre: 66, setting span: 2, setting gap: 0, setting root: 9, setting seed: 2, setting loop: 8, setting len: 2.5, setting space: 0.5, setting pad: 0.5, setting tone: 1, setting drive: 0, setting chorus: 0, setting phaser: 0, setting sweep: 0, setting wobble: 0, setting echo: 0, setting noise: 0, setting ncol: 0.2, setting waves: 0, setting wlen: 10, setting drum: 0, setting dHits: 4, setting dRand: 0, setting dSync: 1, setting dBpm: 100, setting dPunch: 0.4, setting dLen: 0.3, setting dOwn: 0, setting dDrive: 0, setting dTone: 0.6, setting dRev: 0.1, setting chordLaps: 4, setting glide: 2, setting hCentre: 57, setting hSpan: 3, setting hGap: 0, setting bass: 0.6, setting duck: 0, setting bProg: 0, setting stageLaps: 4, setting bGlide: 2, setting stagger: 0.6, setting bOrder: "largest leap last", setting unison: 1, setting rOver: 0, setting saw: 0, setting scale: minor 0,2,3,5,7,8,10, setting chords: i · VI · III · VII, chosen: null, mine: [], fingers: 0, down: -, focus: nothing
+begins: layout: phone, view: radar, its button says Pad, play: Play, sounds: false, left tab: Melody, right tab: -, left panel: melody, left panel is at: 0, right panel: -, right panel is at: 0, tab words: Melody Harmony Sound FX Drum, lit: unison, off: #bdn + #bup + #bcopy + #badd + #bdel + #s_fine, drum words: Tempo: synced, Effects: song, stage: Stage · tap the canvas, root: A (12), scale: minor (6), prog: i · VI · III · VII (4), bprog: Line cliché · A minor (6), border: Order · largest leap last (6), s_rings: 5 "5", s_maxDots: 2 "2", s_spread: 0.4 "0.40", s_grid: 16 "16", s_drift: 0 "0.00", s_probability: 1 "100%", s_centre: 66 "mid", s_span: 2 "2 oct", s_gap: 0 "even", s_chordLaps: 4 "4 laps", s_glide: 2 "2 laps", s_bass: 0.6 "60%", s_hCentre: 57 "mid", s_hSpan: 3 "3 oct", s_hGap: 0 "even", s_fine: 0 "—", s_stageLaps: 4 "4 laps", s_bGlide: 2 "2 laps", s_stagger: 0.6 "60%", s_loop: 8 "8s", s_len: 2.5 "2.5s", s_pad: 0.5 "50%", s_tone: 1 "open", s_sweep: 0 "off", s_drive: 0 "off", s_chorus: 0 "off", s_phaser: 0 "off", s_wobble: 0 "off", s_echo: 0 "off", s_space: 0.5 "50%", s_noise: 0 "off", s_ncol: 0.2 "brown", s_waves: 0 "static", s_wlen: 10 "10s", s_drum: 0 "off", s_dPunch: 0.4 "round", s_dLen: 0.3 "0.30s", s_duck: 0 "off", s_dHits: 4 "4 · 30bpm", s_dRand: 0 "even", s_dBpm: 100 "100 bpm", s_dDrive: 0 "off", s_dTone: 0.6 "warm", s_dRev: 0.1 "10%", setting rings: 5, setting maxDots: 2, setting spread: 0.4, setting grid: 16, setting drift: 0, setting bars: [1,0,0,0,0,0,0,0], setting barTranspose: [0,0,0,0,0,0,0,0], setting probability: 1, setting centre: 66, setting span: 2, setting gap: 0, setting root: 9, setting seed: 2, setting loop: 8, setting len: 2.5, setting space: 0.5, setting pad: 0.5, setting tone: 1, setting drive: 0, setting chorus: 0, setting phaser: 0, setting sweep: 0, setting wobble: 0, setting echo: 0, setting noise: 0, setting ncol: 0.2, setting waves: 0, setting wlen: 10, setting drum: 0, setting dHits: 4, setting dRand: 0, setting dSync: 1, setting dBpm: 100, setting dPunch: 0.4, setting dLen: 0.3, setting dOwn: 0, setting dDrive: 0, setting dTone: 0.6, setting dRev: 0.1, setting chordLaps: 4, setting glide: 2, setting hCentre: 57, setting hSpan: 3, setting hGap: 0, setting bass: 0.6, setting duck: 0, setting bProg: 0, setting stageLaps: 4, setting bGlide: 2, setting stagger: 0.6, setting bOrder: "largest leap last", setting unison: 1, setting rOver: 0, setting saw: 0, setting scale: minor 0,2,3,5,7,8,10, setting chords: i · VI · III · VII, chosen: null, mine: [], fingers: 0, down: -, address: 2 , focus: nothing
+at time 0: layout phone, melody, play says Play, the page is 1, drawn c147c724 in 1378 calls
 at the start: says release: page ready
     - main:
       - text: Pattern Rings
@@ -4807,6 +5454,7 @@ at the start: says release: page ready
     - button "Saw"
 
 ## names: two sides (land)
+at time 0: layout land, melody, play says Play, the page is 1, drawn a5060e28 in 1412 calls
 at the start: says release: page ready
     - main:
       - text: Pattern Rings

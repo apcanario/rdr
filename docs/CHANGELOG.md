@@ -14,11 +14,11 @@ Newest first. One entry per session or version: what was done, decided, rejected
 
 Model: Claude Opus, a worker session of the restructure run; one agent, a fresh reader that tried to break the proof. No change of the app. No row: the restructure run's direct instruction. Nothing for `[Unreleased]`: a user notices nothing.
 
-- **The proof.** `tests/front/`, `npm run front`: 247 states on 7 screens and 86 cases of behaviour against a record of main (`22fce02`). Each computed value, box, word and picture; each canvas call; each vibration, audio call, stored value and setting. Two runs: 0 differences. 43 planted faults: all found. `front.mjs` is byte for byte from `apcanario/esc` at `475ccd8`; the rest is from there with the parts for rdr.
+- **The proof.** `tests/front/`, `npm run front`: 249 states on 8 screens and 96 cases of behaviour against a record of main (`22fce02`). Each computed value, box, word and picture; each canvas call; each vibration, audio call, stored value and setting. Two runs: 0 differences. 63 planted faults: all found. `front.mjs` is byte for byte from `apcanario/esc` at `475ccd8`; the rest is from there with the parts for rdr.
 - **The map.** `docs/plans/2026-12-23-library.md`, from a throwaway copy with the parts in it. `tabs`: yes. `slider` and `button`: no, seven lines by hand do the same. One session is left. The missing part is `menu`, a native `select`; this move does not need it.
 - **Gate.** `.agent/gate.toml` runs the proof for each change of the app, the tests, the tools or a build input. `npm test` is as it was.
 - **New dev dependency:** `playwright-core` 1.63.0, the one of esc: it drives the browser of the proof. The app and the APK do not have it. The package `playwright` is not used: with it the gate also installs system packages, for minutes.
-- **The fresh reader.** Its answer comes in the next commit.
+- **The fresh reader.** One round. It named 19 changes that the proof did not see, and one case that was not steady (a reload counted the drawings of the load). All are repaired; each kind is now a planted fault.
 - **Faults of today, found on the way:** backlog 06. Three more go with the next session: no arrow keys on the tabs, a range that says its number, switches that do not say if they are on.
 - **Ruling:** no `slider` part, though it fits — it doubles the layout work of a drag and gives only the word — cost if wrong: about 9 lines, one hour.
 - **Ruling:** `test/front/` of esc is `tests/front/` here, the folder that rdr has — cost if wrong: one move.

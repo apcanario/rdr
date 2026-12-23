@@ -27,6 +27,10 @@ export const CASES = [
   { name: 'dice: silent, then with music', go: async r => { await r.tap('#dice'); await r.tap('#dice'); await r.tap('#play'); await r.tap('#dice'); await r.wait(2000); } },
   { name: 'reset: after many changes, silent', go: async r => { await r.give({ rings: 9, drift: 0.4, echo: 1 }); await tab(r, 'harmony'); await r.choose('#root', 3); await r.choose('#scale', 'dorian'); await r.tap('#cv', rim(3)); await r.tap('#dice'); await r.tap('#reset'); } },
   { name: 'reset: with music, on the bloom side, a stage chosen', go: async r => { await bloom(r); await r.tap('#cv', [0.55, 0.97]); await r.tap('#saw'); await r.tap('#play'); await r.wait(1000); await r.tap('#reset'); await r.wait(1500); } },
+  { name: 'reset: after each list and switch, layer by layer', go: async r => { await tab(r, 'drum'); await r.tap('#dSync'); await r.tap('#dOwn'); await r.tap('#reset'); await tab(r, 'harmony'); await r.choose('#root', 5); await r.choose('#scale', 'lydian'); await r.choose('#prog', 'i only'); await r.tap('#reset');
+    await view(r, 2); await r.choose('#bprog', 3); await r.choose('#border', 'random'); for (const s of ['#unison', '#rover', '#saw']) await r.tap(s); await r.tap('#reset'); } },
+  { name: 'dice and reset: two sides', screen: 'land', go: async r => { await r.tap('#dice'); await r.give({ rings: 8 }); await r.tap('#reset'); await r.tap('#play'); await r.tap('#dice'); await r.tap('#reset'); } },
+  { name: 'keys: Enter and Space on each button', screen: 'desk', go: async r => { for (const s of ['#play', '#dice', '#reset', '#view']) { await r.focus(s); await r.key('Enter'); await r.key('Space'); } await tab(r, 'harmony'); await r.tap('#cv', [0.55, 0.97]); for (const s of ['#rover', '#bup', '#bcopy']) { await r.focus(s); await r.key('Enter'); await r.key('Space'); } await tab(r, 'drum'); for (const s of ['#dSync', '#dOwn']) { await r.focus(s); await r.key('Space'); await r.key('Enter'); } } },
   { name: 'vibration: two taps 29, 30 and 31 ms apart', go: async r => { for (const ms of [29, 30, 31]) { await r.tap('#dice', undefined, ms); await r.tap('#dice', undefined, 200); } } },
   // ---- the view button and the canvas ----
   { name: 'view: around two times, silent', go: async r => { await tab(r, 'harmony'); await view(r, 6); } },
@@ -41,6 +45,7 @@ export const CASES = [
   { name: 'pad: the system takes the finger', go: async r => { await view(r, 1); await r.down('#cv', 300, [0.5, 0.5]); await r.cancel(); } },
   { name: 'pad: a mouse', screen: 'desk', go: async r => { await view(r, 1); await r.drag('#cv', [[0.3, 0.7], [0.6, 0.4], [2, 0.4]]); await r.up(); await r.hover('#cv', [0.5, 0.5]); } },
   { name: 'bloom: a tap on each stage, on lines, between them', go: async r => { await bloom(r); for (const p of [[0.05, 0.97], [0.55, 0.97], [0.7, 0.97], [0.95, 0.97], [0.55, 0.3], [0.55, 0.5], [0.7, 0.42], [0.4, 0.6]]) await r.tap('#cv', p); } },
+  { name: 'pad: a note that is held while a tablet turns', screen: 'port', go: async r => { await view(r, 1); await r.down('#cv', 300, [0.4, 0.5]); await r.turn(1180, 820); await r.up(); } },
   // ---- the editor ----
   { name: 'editor: a stage up and down, silent', go: async r => { await bloom(r); await r.tap('#bup'); await r.tap('#cv', [0.55, 0.97]); await r.tap('#bup'); await r.tap('#bup'); await r.tap('#bdn'); } },
   { name: 'editor: one voice, its cents, with music', go: async r => { await bloom(r); await r.tap('#play'); await r.line(2); await r.tap('#bup'); await r.tap('#s_fine', [0.8, 0.5]); await r.drag('#s_fine', [[0.8, 0.5], [0.3, 0.5], [0.001, 0.5]]); await r.up(); await r.tap('#bdn'); await r.wait(1000); } },
@@ -49,13 +54,15 @@ export const CASES = [
   { name: 'editor: fine, each value', go: async r => { await bloom(r); await r.line(4); await r.words('#s_fine'); } },
   { name: 'editor: the stage on another progression, then on none', go: async r => { await bloom(r); await r.tap('#cv', [0.95, 0.97]); await r.choose('#bprog', 3); await r.tap('#cv', [0.95, 0.97]); await r.tap('#bup'); await r.choose('#bprog', 3); await r.tap('#cv', [0.55, 0.97]); await r.tap('#bup'); await r.reload(); await bloom(r); await r.choose('#bprog', 7); } },
   { name: 'storage: good, bad and broken progressions', saved: mine(one, { name: 'x' }, { ...one, stages: [[1, 2]] }, 7), go: async r => { await bloom(r); await r.choose('#bprog', 6); await r.wait(200); } },
+  { name: 'storage: blocked', broken: 'storage', go: async r => { await bloom(r); await r.line(2); await r.tap('#s_fine', [0.8, 0.5]); await r.line(5); await r.tap('#bup'); await r.tap('#play'); } },
+  { name: 'storage: full', broken: 'full', go: async r => { await bloom(r); await r.line(2); await r.tap('#s_fine', [0.8, 0.5]); await r.line(5); await r.tap('#bup'); } },
   { name: 'storage: no list', saved: '{"a":', go: async r => { await bloom(r); } },
   // ---- the tabs ----
   { name: 'tabs: a tap on each, and on the chosen one', go: async r => { for (const t of [...TABS, 'drum', 'melody']) await tab(r, t); } },
   { name: 'tabs: the panel goes to its top, also from the chosen one', go: async r => { await tab(r, 'fx'); await r.scroll('#panel', 150); await tab(r, 'fx'); await r.scroll('#panel', 150); await tab(r, 'melody'); await r.scroll('#panel', 90); await tab(r, 'fx'); } },
   { name: 'tabs: with music, on the bloom side and back', go: async r => { await r.tap('#play'); for (const t of ['harmony', 'sound']) await tab(r, t); await view(r, 2); for (const t of ['harmony', 'sound', 'harmony']) await tab(r, t); await view(r, 1); } },
   { name: 'tabs: two sides, each tab on the left, then on the right', screen: 'land', go: async r => { for (const s of ['L', 'R']) for (const t of [...TABS, 'drum']) await tab(r, t, s); } },
-  { name: 'tabs: two sides, the place in each panel', screen: 'side2', go: async r => { await tab(r, 'drum', 'R'); await tab(r, 'fx'); await r.scroll('#panel', 60); await tab(r, 'melody', 'R'); await r.scroll('#panelR', 40); await tab(r, 'melody', 'R'); await tab(r, 'fx', 'R'); } },
+  { name: 'tabs: two sides, the place in each panel', screen: 'side2', go: async r => { await tab(r, 'drum', 'R'); await tab(r, 'fx'); await r.scroll('#panel', 60); await tab(r, 'melody', 'R'); await r.scroll('#panelR', 40); await tab(r, 'melody', 'R'); await tab(r, 'fx', 'R'); await r.scroll('#panelR', 40); await tab(r, 'drum'); await r.scroll('#panel', 30); await tab(r, 'harmony', 'R'); } },
   { name: 'tabs: two sides, on the bloom side', screen: 'land', go: async r => { await view(r, 2); await tab(r, 'harmony', 'R'); await tab(r, 'harmony'); await view(r, 1); await tab(r, 'harmony', 'R'); } },
   { name: 'tabs: two taps in 0.05 s', go: async r => { await tab2(r, 'harmony', 20); await tab2(r, 'sound', 29); await tab2(r, 'fx', 50); await tab2(r, 'drum', 400); } },
   { name: 'tabs: a press that leaves the tab', go: async r => { await r.down('#tabsL [data-tab=sound]', 200); await r.drag('#tabsL [data-tab=sound]', [[0.5, 0.5], [0.5, -3]], true); await r.up(); } },
@@ -67,6 +74,7 @@ export const CASES = [
   { name: 'switches: bloom, each on and off, with music', go: async r => { await bloom(r); await r.tap('#play'); for (const s of ['#unison', '#rover', '#saw']) { await r.tap(s, undefined, 1000); await r.tap(s, undefined, 1000); } } },
   { name: 'switches: the saw off for 649 and 650 ms', go: async r => { await bloom(r); await r.tap('#play'); await r.tap('#saw'); await r.tap('#saw', undefined, 500); await r.tap('#saw'); await r.tap('#saw', undefined, 0); await r.wait(649); await r.wait(1); } },
   { name: 'switches: drum, silent and with music', go: async r => { await tab(r, 'drum'); for (let i = 0; i < 2; i++) { await r.tap('#dSync'); await r.tap('#dOwn'); } await r.give({ drum: 1 }); await r.tap('#play'); await r.tap('#dSync'); await r.tap('#dOwn'); await r.wait(1000); } },
+  { name: 'switches: two taps in 0.1 s on each', go: async r => { await bloom(r); for (const s of ['#unison', '#rover', '#saw']) { await r.tap(s, undefined, 100); await r.tap(s); } await tab(r, 'drum'); for (const s of ['#dSync', '#dOwn']) { await r.tap(s, undefined, 100); await r.tap(s); } } },
   { name: 'switches: Enter and Space', screen: 'desk', go: async r => { await bloom(r); for (const s of ['#unison', '#saw']) { await r.focus(s); await r.key('Enter'); await r.key('Space'); } } },
   // ---- the lists ----
   { name: 'lists: root, each value', go: async r => { await tab(r, 'harmony'); for (let i = 0; i < 12; i++) await r.choose('#root', i); } },
@@ -86,6 +94,9 @@ export const CASES = [
   // ---- the page ----
   { name: 'page: the wheel of a mouse over a panel', screen: 'desk2', go: async r => { await tab(r, 'fx'); await r.wheel('#panel', 120); } },
   { name: 'page: every size where the layout changes, with music', go: async r => { await tab(r, 'sound'); await r.tap('#play'); for (const [w, h] of [[599, 900], [600, 900], [600, 600], [601, 600], [899, 700], [900, 700], [900, 559], [900, 560], [900, 901], [390, 844]]) await r.turn(w, h); } },
+  { name: 'page: a little lower, as when the bar of the browser comes', go: async r => { await tab(r, 'fx'); await r.scroll('#panel', 60); await r.turn(390, 800); await r.turn(390, 844); } },
+  { name: 'page: a tablet that turns, Melody on both sides', screen: 'land', go: async r => { await tab(r, 'melody', 'R'); await r.turn(820, 1180); await tab(r, 'melody'); await r.turn(1180, 820); } },
+  { name: 'page: hidden and seen again while it plays', go: async r => { await r.tap('#play'); await r.hide(true); await r.wait(1000); await r.hide(false); } },
   { name: 'page: a tablet that turns, the same layer on both sides', screen: 'port', go: async r => { await tab(r, 'fx'); await r.turn(1180, 820); await tab(r, 'sound', 'R'); await tab(r, 'sound'); await r.turn(820, 1180); await tab(r, 'fx'); await r.turn(1180, 820); } },
   { name: 'page: Tab over it, a phone', screen: 'phonekeys', go: async r => { for (let i = 0; i < 20; i++) await r.key('Tab', 0); } },
   { name: 'page: Tab over it, two sides', screen: 'desk', fault: 'each tab is a stop: five for each bar', go: async r => { for (let i = 0; i < 38; i++) await r.key('Tab', 0); } },
@@ -105,6 +116,7 @@ async function play(b, url, { name, fault, go, ...how }, names) {
   let was = await a.state();
   if (fault) out.push(`TODAY: FAULT: ${fault}`);
   if (how.saved || name === 'names: the page') out.push(`begins: ${Object.entries(was).map(([k, v]) => `${k}: ${v}`).join(', ')}`);
+  if (how.saved || how.screen || how.broken || name === 'names: the page') out.push(`at time 0: ${a.first}`);
   await a.drawn(); // how often the page is measured while it loads is chance
   for (const l of a.loaded) out.push(`at the start: ${l.join(' ')}`);
   const after = async (text, ms) => {
@@ -147,7 +159,8 @@ async function play(b, url, { name, fault, go, ...how }, names) {
       for (let k = 0; k <= n; k++) { i.value = +i.min + k * i.step; i.dispatchEvent(new Event('input', { bubbles: true })); told &&= i.getAttribute('aria-valuetext') === o.textContent; list.push(`${i.value} ${o.textContent}`); }
       return { list, told }; }, s), { list, told } = seen;
       const short = list.filter((l, i) => !i || l.slice(l.indexOf(' ')) !== list[i - 1].slice(list[i - 1].indexOf(' '))); await after(`${s}, ${list.length} values: ${short.length > 45 ? `${short.slice(0, 3).join(', ')} ... ${short.slice(-3).join(', ')}, ${createHash('sha256').update(short.join()).digest('hex').slice(0, 10)}` : short.join(', ')}`, 0); out.push(`    a screen reader is told ${told ? 'the same words' : 'the number'}`); },
-    reload: async () => { await a.reload(); await after('reload', 0); },
+    reload: async () => { await a.reload(); await a.drawn(); await after('reload', 0); },
+    hide: async on => { await a.page.evaluate(h => { Object.defineProperty(document, 'hidden', { value: h, configurable: true }); Object.defineProperty(document, 'visibilityState', { value: h ? 'hidden' : 'visible', configurable: true }); document.dispatchEvent(new Event('visibilitychange', { bubbles: true })); }, on); await after(on ? 'the page is hidden' : 'the page is seen again', 400); },
     tree: async (s = 'body') => { out.push(...(await a.page.locator(s).ariaSnapshot()).split('\n').map(l => `    ${l}`)); // the tree prints the number of a slider and not its words
       out.push(...await a.page.evaluate(q => [...document.querySelector(q).querySelectorAll('[aria-valuetext]')].filter(x => x.checkVisibility()).map(x => `    ${x.id} is told as "${x.getAttribute('aria-valuetext')}"`), s)); } };
   try { await go(r); return out.join('\n'); } catch (e) { throw new Error(`case "${name}": ${e.message}`); } finally { await a.close(); }

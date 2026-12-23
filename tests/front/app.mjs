@@ -46,14 +46,15 @@ export const browser = () => chromium.launch({ args: ARGS }).catch(e => {
   return chromium.launch({ args: ARGS });
 });
 
-// The app on one screen, ready, at time 1 s. low: reduced motion. saved: the text in the storage, under rdr.mine. broken: 'audio', the phone has no sound. media: other wishes of the person.
-export async function open(b, url, screen, { saved, low, media, broken = '', names = {} } = {}) {
+// The app on one screen, ready, at time 1 s. low: reduced motion. saved: the text in the storage, under rdr.mine. broken: 'audio', the phone has no sound; 'storage', it is blocked; 'full', nothing more goes in. unstarted: the script of the page does not run. media: other wishes of the person.
+export async function open(b, url, screen, { saved, low, media, broken = '', unstarted, names = {} } = {}) {
   const context = await b.newContext({ ...SCREENS[screen], reducedMotion: low ? 'reduce' : 'no-preference', serviceWorkers: 'block', ...media }), page = await context.newPage();
   const cdp = await context.newCDPSession(page), touch = !!SCREENS[screen].hasTouch, at = { x: 0, y: 0 };
   await cdp.send('Animation.enable'); await cdp.send('Animation.setPlaybackRate', { playbackRate: 0 });
   await page.addInitScript(`window.__names = ${JSON.stringify(names)}; window.__broken = '${broken}';`);
   if (saved) await page.addInitScript(`if (!localStorage.getItem('rdr.mine')) localStorage.setItem('rdr.mine', ${JSON.stringify(saved)});`);
   await page.addInitScript(STILL);
+  if (unstarted) await page.route('**/index.html', async r => { const x = await r.fetch(); await r.fulfill({ response: x, body: (await x.text()).replace('<script type="module">', '<script type="text/plain">') }); });
   // The thumb of a range is in the browser's own tree. The page cannot see its transition and still.js cannot move it, so it is moved here.
   const thumbs = new Map(), moving = new Map(), extra = [];
   cdp.on('Animation.animationStarted', ({ animation: { id, name, source: x } }) => { const where = thumbs.get(x.backendNodeId); if (!where) return;
@@ -94,7 +95,10 @@ export async function open(b, url, screen, { saved, low, media, broken = '', nam
     picture: async () => { await page.evaluate(async () => { const e = document.documentElement; for (const z of ['1.01', '']) { e.style.zoom = z; await window.__still.frames(); } }); return page.screenshot(); },
     close: () => context.close() };
   await cdp.send('DOM.enable'); await cdp.send('CSS.enable');
-  const ready = async () => { await page.evaluate(() => Promise.all([...document.fonts].map(f => f.load()))); await page.evaluate(async () => { window.__clock = await import(new URL('clock.js', location)); await window.__still.frames(); }); await run(1000); app.loaded = (await app.log()).filter(l => l[0] !== 'motion');
+  const ready = async () => { await page.evaluate(() => Promise.all([...document.fonts].map(f => f.load()))); await page.evaluate(async () => { window.__clock = await import(new URL('clock.js', location)); await window.__still.frames(); });
+    if (!unstarted) { const s = await app.state(); app.first = `layout ${s.layout}, ${s['left panel']}, play says ${s.play}, the page is ${await page.evaluate(() => getComputedStyle(document.querySelector('main')).opacity)}, drawn ${await page.evaluate(() => window.__still.last())}`; } // at time 0: what a person sees first
+    await run(1000); app.loaded = await app.log(); // rdr has no transition: one while the page loads is a difference
+   
     thumbs.clear(); await inside((n, input, part) => { if (part === 'thumb') thumbs.set(n.backendNodeId, input); }); };
   app.reload = async () => { await page.reload({ waitUntil: 'load' }); await ready(); };
   await page.goto(url, { waitUntil: 'load' });

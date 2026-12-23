@@ -23,7 +23,8 @@
   Object.defineProperty(Navigator.prototype, 'vibrate', { value: p => { say('buzz', JSON.stringify(p)); return true; } });
   Object.defineProperty(Navigator.prototype, 'wakeLock', { value: { request: async () => { say('wake', 'on'); return { release: async () => say('wake', 'off') }; } } });
   const put = Storage.prototype.setItem;
-  Storage.prototype.setItem = function (k, v) { say('stored', `${k} ${v}`); return put.call(this, k, v); };
+  if (window.__broken === 'storage') Object.defineProperty(window, 'localStorage', { get() { throw new Error('the storage is blocked'); } });
+  Storage.prototype.setItem = function (k, v) { if (window.__broken === 'full') throw new Error('the storage is full'); say('stored', `${k} ${v}`); return put.call(this, k, v); };
 
   // ---- the audio: each node and parameter has a number; each call and each written property is a line. The time is the held clock ----
   let nodes = 0;
@@ -108,7 +109,7 @@
     for (const el of [document.documentElement, document.body, ...document.body.querySelectorAll('*:not(script)')]) {
       const s = getComputedStyle(el), r = el.getBoundingClientRect(), key = name(el);
       out[key] = { tag: el.localName, style: all(s), box: [r.x, r.y, r.width, r.height, el.scrollTop, el.scrollHeight].map(v => +v.toFixed(3)).join(' '),
-        text: [...el.childNodes].filter(n => n.nodeType === 3).map(n => n.data.trim()).join('|') };
+        text: [...el.childNodes].filter(n => n.nodeType === 3).map(n => n.data.trim()).join('|') + (el.title ? ` (title: ${el.title})` : '') };
       for (const p of PSEUDO) {
         if (p === '::backdrop' && !el.matches(':modal, :popover-open')) continue;
         if (p === '::details-content' && el.localName !== 'details') continue;
@@ -119,7 +120,7 @@
       }
     }
     for (const c of document.querySelectorAll('canvas')) { const d = last(c); out[`${name(c)}::drawing`] = { tag: 'drawing', style: out[name(c)].style, box: `${c.width} ${c.height}`, text: d }; } // the last picture, call by call
-    const head = [`title ${document.title}`, `lang ${document.documentElement.lang}`, ...[...document.querySelectorAll('meta[name=theme-color], meta[name=viewport]')].map(m => `${m.name} ${m.content}`)].join(' | ');
+    const head = [`title ${document.title}`, `lang ${document.documentElement.lang}`, ...[...document.querySelectorAll('meta[name=theme-color], meta[name=viewport]')].map(m => `${m.name} ${m.content}`), ...[...document.querySelectorAll('link')].map(l => `${l.rel} ${l.getAttribute('href')}`)].join(' | ');
     return { list, values: [...values.keys()], styles: [...styles.keys()], out, head };
   }
 
@@ -142,9 +143,10 @@
     for (const [k, v] of Object.entries(C.P)) if (!['chord', 'scale'].includes(k)) out[`setting ${k}`] = JSON.stringify(v);
     out['setting scale'] = `${C.scaleKey} ${C.P.scale}`; out['setting chords'] = C.progKey; out.chosen = JSON.stringify(C.sel); out.mine = JSON.stringify(C.mine.map(p => `${p.name}: ${p.stages.map(s => s.join(' ')).join(' / ')}`)); out.fingers = String(C.touches.size);
     out.down = few($$('button:active, select:active, input:active').map(name));
+    out.address = `${history.length} ${location.hash}`;
     out.focus = a && a !== document.body ? `${name(a)}${a.matches(':focus-visible') ? ' (ring)' : ''}` : 'nothing';
     return out;
   }
-  window.__still = { skip: SKIP.source, frames: () => new Promise(done => frame(() => frame(done))), run, look, state, drawn, name: el => (bind(), name(el)), log: () => log.splice(0) };
+  window.__still = { skip: SKIP.source, frames: () => new Promise(done => frame(() => frame(done))), run, look, state, drawn, last: () => last(document.querySelector('#cv')), name: el => (bind(), name(el)), log: () => log.splice(0) };
   addEventListener('error', e => say('error', e.message)); addEventListener('unhandledrejection', e => say('error', String(e.reason)));
 })();
