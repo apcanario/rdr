@@ -5,17 +5,18 @@ import { DEFAULTS as PADS } from './harmony.js';
 import * as B from './bloom.js';
 import { C, bp, padNow, turnNow } from './clock.js';
 import * as bloomPart from './lib/instruments/bloom.js';
-import { noThrow } from './lib/core.js';
 const make=html=>{const t=document.createElement('template');t.innerHTML=html;return /** @type {HTMLElement} */(t.content.firstElementChild);};
 const many=(n,f)=>Array.from({length:n},(_,i)=>f(i+1)).join(''),SURFACE='<div data-el="surface"></div>';
 const cv=/** @type {HTMLCanvasElement} */(document.getElementById('cv')),sc=document.getElementById('strip');
-noThrow(sc,'#strip');   // the three parts below say it themselves. The part of the strip has no touches: a finger is on the canvas, and a quick stroke there took the next tap away too
 export const radar=make(`<div data-part="radar" aria-label="Radar: concentric rings with one to three dots each, and eight trigger points on the rim">${SURFACE}${many(8,k=>`<button data-el="mark" type="button" aria-label="Trigger point ${k}"></button>`)}</div>`);
 // The pad takes four fingers, and the keys are one of them. Its two ranges are for the keys and a screen reader alone: no finger reaches them (plate.css).
 // Tab comes to the note first. A step is a hundredth of the pad: at two octaves a quarter of a half step, so the keys can bend; Page and Shift go a tenth, Home and End to the edge.
 export const pad=make(`<div data-part="touch-pad" aria-label="Touch pad: up and down is the note, left to right is the brightness. Enter or Space holds the note, Escape lets it go"><div data-el="surface">${many(4,()=>'<i data-el="finger"></i>')}</div><input data-el="y" type="range" min="0" max="1" step="0.01" tabindex="0" aria-label="Note"><input data-el="x" type="range" min="0" max="1" step="0.01" tabindex="-1" aria-label="Brightness"></div>`);
 export const bloom=make(`<div data-part="bloom" aria-label="Bloom: time from left to right, one line for each voice">${SURFACE}<input data-el="stage" type="range" min="0" value="0" aria-label="Stage" data-text="{value} of {max}" data-none="none"><input data-el="line" type="range" min="0" max="8" value="0" aria-label="Voice" data-text="{value} of {max}" data-none="all"></div>`);
 export const strip=make(`<div data-part="strip" aria-label="The eight pad voices and the bass note"><ul data-el="notes" role="list">${many(PADS.voices,k=>`<li>Voice ${k} <span data-el="note"></span></li>`)}<li>Bass note <span data-el="note"></span></li></ul></div>`);
+// A finger that leaves the glass while it moves is a throw for the browser, and the next tap on a button then only ends the throw. So each move here is used. noThrow() of the library, in the three parts,
+// lets a stroke go that ends near its start, and the strip's part has no touches: there the finger is on the canvas. No click is lost by it: all four act when a finger comes down, or not at all.
+for(const el of [radar,pad,bloom,sc])el.addEventListener('touchmove',e=>{if(e.cancelable)e.preventDefault();},{passive:false});
 // The pitches the bloom side can reach: every stage and the start, and where a flip began, with a little room.
 export const stagesOf=b=>(typeof b.progression==='object'?b.progression:B.PROGRESSIONS[b.progression%B.PROGRESSIONS.length]).stages.length;
 export function bloomRange(b){const L=stagesOf(b),all=[...B.stage(b,-1)];
