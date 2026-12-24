@@ -33,6 +33,14 @@ The first chord blooms from one note only after Reset or a fresh start.
 
 Faults of today, found by `tests/front/` on 23 Dec 2026. The trigger points of the radar, the stages of the bloom side and the touch pad have keys and names since 24 Dec 2026. The view button says the same name in each view, and not the word that it shows. Fine at its left end (-50) says "+50 ct", and at the next change its thumb jumps to the right end. And one from session 2: on a tablet, the focus on a tab of the right side is lost when the tablet turns upright.
 
+A quick drag on a slider can take the next tap away, in Chromium (24 Dec 2026, row RDR-5). The slider is the browser's own, and the toolkit found no way to stop it there. The pad, the radar, the bloom and the strip are repaired.
+
+A tap can also still be lost when one finger strokes a surface and another is on the View button, or scrolls the panel: `docs/plans/rdr-5/README.md`.
+
+When `noThrow()` of the library also ends a stroke that comes back to its start, and fingers that begin in small steps: take the parts again, and in `plate.js` the line with `touchmove` is for the strip alone.
+
+Seven more that a fresh player named on 24 Dec 2026: the end of `docs/plans/rdr-4/README.md`.
+
 ## Dropped
 
 ### 05-music-stops-with-the-screen-off · Music stops with the screen off (closed 2026-12-08)

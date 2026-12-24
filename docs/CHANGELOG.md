@@ -8,6 +8,7 @@ Newest first. One entry per session or version: what was done, decided, rejected
 - In the browser the screen now stays on also after you leave the page and come back while it plays.
 - When the colours of the page load late, the picture now starts as soon as they are there. Before, it stayed empty.
 - With a keyboard on the touch pad, a held note no longer stops when you let go of an older key.
+- After a quick stroke on the pad, the radar, the bloom side or the strip of notes, the next tap on a button now always works. Before, it could do nothing.
 
 ### Changed
 - With a keyboard, the arrow keys, Home and End now choose a tab, and Tab stops one time at each row of tabs. A screen reader says which tab a panel belongs to.
@@ -17,6 +18,23 @@ Newest first. One entry per session or version: what was done, decided, rejected
 - With a mouse only the main button works on the picture; before, the right one did too.
 - Project template updated to v0.23.0-24-g0aaecf9.
 - Project template updated to v0.27.0-22-g98390dc.
+
+## 2026-12-24 · a quick stroke no longer takes the next tap away (restructure run, row RDR-5)
+
+Model: in the commit trailer. A worker session of the restructure run. No row of the backlog: the run's direct instruction.
+
+- **The fault.** Chromium takes a finger that leaves the glass while it moves for a throw, also where nothing scrolls. The next tap then only ends the throw: the button gets `pointerup` and no `click`. The toolkit found it; here it is the same.
+- **First the test:** `tests/front/throw.mjs`, real touches in real time, one to five fingers on each of the four places, then one tap on Dice. Two strokes: a flick, and one that goes out and comes back to its start. On `715998e`: 158 of 160 taps lost. Now: 0 of 160, in each of three runs. It is part of `npm run front`, before the record, and takes 12 seconds.
+- **The repair.** `lib/` is taken again with `ui/take.py`, at `81103dd`. Its radar, bloom and touch pad call `noThrow()` of `core.js`, one line each. The engines stay at their commit.
+- **That is not enough, so `plate.js` has one line of its own.** `noThrow()` measures from the start of a stroke: one that comes back to within 5 px of it was still a throw, 11 of 20 taps with one finger. A sister app of the run found it. And the strip of the library has no touches: the finger is on rdr's canvas under it. Now each move of a finger on the four surfaces is used. The library lets a trembling finger go, to keep its click; here no surface waits for a click. The line also closes a second gap that the fresh player found: fingers that begin together in small steps, 77 of 576 taps with the library alone, 0 with it. The line may go when the library has all of it (backlog 06).
+- **`core.js` has a new address** (`index.html`, one line). A new part beside an old `core.js` from a cache does not start the page: 28 of 64 mixes of old and new files, and a reload does not help for up to ten minutes. With the line, each mix with the new page plays. In 14 mixes with the old page the page does not start until a reload.
+- **Proof that all else is equal:** `npm run front`, with no meant difference and no edit of the record: 249 states with their pictures, 121 cases, 21 long runs with 1,108 notes.
+- **157 planted faults, all found.**
+- **A fresh player** that had not built it: 2,221 random strokes and taps beside 1,659 on the version before. Where all fingers were on the four surfaces, no tap was lost. Nothing is worse than before: `docs/plans/rdr-5/README.md`.
+- **Not held by the standing test:** the second gap, fingers in small steps. Two tries to put it there did not show the fault with the library alone, so it is left out and not claimed.
+- **Left, as before:** a quick drag on a slider, a finger on a button beside a stroke, and a scroll of the panel while the pad is held can still take a tap away. Backlog 06, which now also points to the seven old things of RDR-4. None of them is repaired.
+- The version before the change: `docs/archive/2026-12-24-v25-before-no-throw/`.
+- Ruling: the new address of `core.js`, for ten minutes of one deploy. It may go in any later change. Cost if wrong: one line of the page.
 
 ## 2026-12-24: the test settings name one folder less
 `.agent/gate.toml`, `force`: `parts/**` is out, on Pedro's yes. The folder went out when rdr took radar, bloom and strip from the library. No test and no page changes.

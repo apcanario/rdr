@@ -31,6 +31,7 @@ Every earlier version of rdr, runnable, with a screenshot taken while it plays (
 | `2026-12-08-rebuild` | | How this archive was rebuilt: `replay.py`, the edit scripts in `patches/`, the original files in `base/`, and `shots.py` |
 | `2026-12-24-v25-before-engines` | 24 Dec | v25 as it was before six engines of the toolkit took the place of its own code, with its `lib/` |
 | `2026-12-24-v25-before-parts` | 24 Dec | v25 as it was before the radar, the bloom, the strip and the touch pad ran on parts of the library, with its `lib/` and `engines/` |
+| `2026-12-24-v25-before-no-throw` | 24 Dec | v25 as it was before a quick stroke left the next tap alone: the two files of rdr that changed. Its `lib/` is that of commit `715998e` |
 
 From v12 on, versions are archived from the repo before each change, as `docs/RUN.md` says.
 
