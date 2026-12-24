@@ -12,9 +12,25 @@ Newest first. One entry per session or version: what was done, decided, rejected
 - With a keyboard, the arrow keys, Home and End now choose a tab, and Tab stops one time at each row of tabs. A screen reader says which tab a panel belongs to.
 - A screen reader now says the word of a slider, for example "mid" and not "66", and if Unison start, Rings over it and Saw are on.
 - With a keyboard you can now set the trigger points of the radar and choose a stage and a voice on the bloom side: Tab goes to the picture, the arrow keys move in it. A screen reader says them, and which notes are held.
+- With a keyboard you can now play the touch pad: Tab goes to it, the arrow keys move, Enter or Space holds a note, Escape ends all notes. A screen reader says the note and if it sounds. For a finger and a mouse nothing changes.
 - With a mouse only the main button works on the picture; before, the right one did too.
 - Project template updated to v0.23.0-24-g0aaecf9.
 - Project template updated to v0.27.0-22-g98390dc.
+
+## 2026-12-24 · the keys play the touch pad (restructure run, row RDR-3)
+
+Model: in the commit trailer. A worker session of the restructure run. Pedro said yes on 24 December, for the keyboard alone: a touch stays as it was. It closes the first fault of backlog 06; the others stay there.
+
+- **The keys.** Tab reaches the pad one time and comes to the note first. Up and down move the note, left and right the brightness. A key that is held is a finger that is held: Enter or Space holds a note at the place, and an arrow sounds as long as it is down. With Enter held the arrows bend the note. Escape lets all go, also fingers. All of it is of the library's part `touch-pad`, which is not changed; Escape is in `main.js`.
+- **The steps.** An arrow goes a hundredth of the pad, Page Up, Page Down and Shift with an arrow a tenth, Home and End to the edge. At two octaves a hundredth is a quarter of a half step: fine enough to lean on a note, and 100 steps, or 10 large ones, from edge to edge.
+- **What a screen reader hears, new:** the pad is called "Touch pad: up and down is the note, left to right is the brightness. Enter or Space holds the note, Escape lets it go"; its ranges "Note" and "Brightness"; their values "E4", "E4, sounding", "40%". No new word is seen.
+- **The mark of the focus** (`plate.css`): the line round the picture that the bloom side has, and a square of 17 px at the place. Both are borders of the page and not of the canvas, so they are seen in forced colours too (16.8:1 in the dark, 21:1 there). A touch takes the mark away until the next key.
+- **What lets go of the note of a key:** the key, Escape, another view, Reset, a page or a window that is behind, a menu, a focus that goes, and the Command key of a Mac, which hides the keyup of the others.
+- **Proof that a touch is equal:** 249 states with their pictures, the 21 long runs with 1,108 notes, and 105 of the 106 cases: no letter of the record is changed. In the one other case, "pad: no key and no name yet", the names and the Tab order are the point of this row; its touch gives the same calls, vibration and picture. Its new name is "pad: its names, one stop for Tab, and a touch leaves the focus".
+- **New proof:** nine cases for the keys, and 27 planted faults, each found. The plant "the keys reach the pad before Pedro has said so" went out, because he said so.
+- The version before the change: `docs/archive/2026-12-24-v25-before-pad-keys/`.
+- Ruling: an arrow alone sounds while it is down, because the part of the library does so in each app. Cost if wrong: one condition in the listener of the pad.
+- Ruling: Escape ends the notes of fingers too, because "all" is the word of the row. Cost if wrong: one word.
 
 ## 2026-12-24 · the pictures and the pad on parts of the library (restructure run, row RDR-2)
 

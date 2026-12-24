@@ -14,7 +14,7 @@ One thing they have in common, and the parts before them do not: **they draw onl
 | What | Where | Why |
 |---|---|---|
 | The stage editor: step, copy, add, delete | `main.js`, `edit()` to `editUI()` | Five native buttons that are off by three comparisons; the rest is rdr's data (half steps, cents, "Mine"). The plan of the library has "list to edit", from two other apps, for the part that is to share |
-| The keys and the name of the touch pad, and the focus at a tap | `plate.js`, `pad` | Off until Pedro says yes. The library needs no change, see below |
+| The focus at a tap on the touch pad | `main.js`, `pointerdown` | Off by Pedro's word: a touch stays as it was. Its keys and its name are on since row RDR-3 |
 | Five native lists | `index.html`, `main.js` | The list of the phone has a wheel, keys and a name. The library has no `menu` |
 | The ranges with a word | `main.js`, `DEF`, `word()` | The part `slider` cost more in a drag and repaired nothing (`docs/plans/2026-12-23-library.md`) |
 | The buttons: Play, Dice, Reset, Unison, Rings over it, Saw, Tempo, Effects | `index.html`, `main.js` | Native buttons. The part `button` only turns `aria-pressed`, and rdr writes that from its settings, also after Reset |
@@ -26,5 +26,7 @@ One thing they have in common, and the parts before them do not: **they draw onl
 | The maths | `engine.js`, `harmony.js`, `pulse.js`, `bloom.js`, `clock.js` | It is rdr itself. The timer is the engine `clock` |
 | "Mine" in the storage | `main.js`, `keep()` | Two lines; no engine for a storage |
 
-## The keys of the pad, when Pedro says yes
+## The keys of the pad: done in row RDR-3, on Pedro's yes of 24 December 2026
+What follows is the plan as it was. What was added to it: `docs/CHANGELOG.md`, 2026-12-24, RDR-3.
+
 In `plate.js` take `hidden` away from both ranges and `data-controlled` from the pad, and give the pad and each range a name and words. That is all: the arrows then move a place, and Enter or Space holds a finger there. The focus at a tap is a question of its own: it stays off as long as `main.js` cancels the `pointerdown`.
