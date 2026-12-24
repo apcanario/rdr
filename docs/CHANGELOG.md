@@ -17,6 +17,10 @@ Newest first. One entry per session or version: what was done, decided, rejected
 - Project template updated to v0.23.0-24-g0aaecf9.
 - Project template updated to v0.27.0-22-g98390dc.
 
+## 2026-12-24 · The gate knows the new folders (restructure run)
+
+`.agent/gate.toml`, `force`: `engines/**`, `lib/**`, `parts/**`, `tsconfig.check.json`, on Pedro's yes. A change there alone was named "not in any list" before; it ran the checks also then.
+
 ## 2026-12-24 · the keys play the touch pad (restructure run, row RDR-3)
 
 Model: in the commit trailer. A worker session of the restructure run. Pedro said yes on 24 December, for the keyboard alone: a touch stays as it was. It closes the first fault of backlog 06; the others stay there.
