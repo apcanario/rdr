@@ -92,7 +92,7 @@ export const PLANTS = [
   { name: 'one voice more before a note is left out', files: sound('voices>40', 'voices>41'), hear: ['run: radar: more notes'] },
   { name: 'the next seed of the dice', files: main('C.P.seed=1+Math', 'C.P.seed=2+Math'), hear: ['run: radar: five'] },
   { name: 'the last frame after the end is left out', files: main('draw(){bendTouches();draw();if(!C.playing&&!touches.size)show.stop();}', 'draw(){if(!C.playing&&!touches.size){show.stop();return;}bendTouches();draw();}'), hear: ['run: radar: seed 2'] },
-  { name: 'two loops of frames after a finger with music', files: engine('stage')('asked ||= requestAnimationFrame(frame)', 'asked = requestAnimationFrame(frame)'), hear: ['run: pad: one finger'] },
+  { name: 'two loops of frames after a finger with music', files: engine('stage')('if (asked) return false; asked = ', 'asked = '), hear: ['run: pad: one finger'] },
   { name: 'every second frame is left out', files: main('draw(){bendTouches();draw();', 'fps:31,draw(){bendTouches();draw();'), hear: ['run: low motion'] },
   { name: 'the pen keeps what it was set to when the size is the same', files: screen('cv.width=cv.width;', ''), hear: ['run: a phone that turns'] },
   { name: 'a canvas of one more pixel', files: engine('stage')('Math.round(w * k)', '1 + Math.round(w * k)'), hear: ['run: a phone with 2.625'] },
