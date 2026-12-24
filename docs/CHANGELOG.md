@@ -21,6 +21,7 @@ Model: in the commit trailer. A worker session of the restructure run. No row of
 - `tests/front/front.mjs` is byte for byte the file of `apcanario/esc` at `070c8f4`. The runs are not a copy: there a late timer turns the time back, so nothing is late. Here time only goes on.
 - The version before the change is in `docs/archive/2026-12-24-v25-before-engines/`.
 - **The script of the page is a file now:** `main.js`, moved out of `index.html` byte for byte, so that the type check sees it. The proof is equal. The planted faults that were in the page are in `main.js`. `tests/page.test.mjs` follows each file that the page loads and is red when `tools/build.mjs` (the site and the APK) leaves one out. The first load has one step more: the page, then `main.js`, then its parts.
+- **`lib/` again** with `ui/take.py`, at `960ff7c`: two lines of `core.js` differ, a default value and a type; both do the same as before. **The loose type check** is a part of `npm test` (`tests/types.test.mjs`, `tsconfig.check.json`; new package for development: `typescript` 7.1.2, not shipped, because the check needs it). 11 errors in the modules (2 of them were in `lib/` and one is gone with the engine sound-start) and 31 in `main.js`, which no check could see before. All are repaired with no change of behaviour, none is silenced. No fault of the app was among them. `tests/taken.mjs` of the toolkit takes the place of `tests/lib.test.mjs` and looks at the same things.
 
 ## 2026-12-23 · the record brought up to date (restructure run, row CL-rdr)
 

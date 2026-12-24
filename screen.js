@@ -15,9 +15,11 @@ function colours(){
   ['red','orange','yellow','green','blue','purple'].map(token).forEach((h,i)=>{if(h){COL[i]=h;RGB[i]=[1,3,5].map(k=>parseInt(h.slice(k,k+2),16));}});
   TX=token('tx')||TX;return coloured=TX!==''&&COL.every(Boolean);}
 const rgba=(i,a)=>'rgba('+RGB[i].join(',')+','+a+')';
-const $=id=>document.getElementById(id);
+/** @type {(id: string) => any} */ const $=id=>document.getElementById(id);
+/** @type {HTMLCanvasElement} */
 export const cv=$('cv');
-const g=cv.getContext('2d'),sc=$('strip'),sg=sc.getContext('2d');
+/** @type {HTMLCanvasElement} */ const sc=$('strip');
+const g=cv.getContext('2d'),sg=sc.getContext('2d');
 let W=0,CW=0,CH=0;
 // The chord as weather: each tone a faint colour cloud over the whole tile. `sets` is [[pitch classes, weight, n]].
 function nebula(sets,tt){const ox=(CW-W)/2,oy=(CH-W)/2;
@@ -61,7 +63,8 @@ function drawBloom(now,Tn){
   const N=Math.max(2,Math.ceil(CW/3)),vs=padNow(Tn),past=[],next=[[x0,vs]];
   for(let i=0;i<=N;i++){const t=Tn-span/2+span*i/N;(t<Tn?past:next).push([X(t),padNow(t)]);}past.push([x0,vs]);
   g.lineJoin='round';
-  for(let k=0;k<8;k++)for(const [pts,a,w0] of [[past,0.9,1.6],[next,0.28,1.2]]){const w=sel&&sel.v===k?w0+1.4:w0;g.strokeStyle=COL[k%6];g.globalAlpha=a;g.lineWidth=w;g.beginPath();
+  /** @type {[any[], number, number][]} */ const parts=[[past,0.9,1.6],[next,0.28,1.2]];
+  for(let k=0;k<8;k++)for(const [pts,a,w0] of parts){const w=sel&&sel.v===k?w0+1.4:w0;g.strokeStyle=COL[k%6];g.globalAlpha=a;g.lineWidth=w;g.beginPath();
     pts.forEach(([px,p],i)=>{const py=Y(p[k]);i?g.lineTo(px,py):g.moveTo(px,py);});g.stroke();}
   g.globalAlpha=1;g.lineWidth=1;
   // the playhead, and a glowing square where each voice is now

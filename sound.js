@@ -9,7 +9,7 @@ export function wake(){const p=ac.resume&&ac.resume();if(p&&p.catch)p.catch(()=>
 // Slow modulations (phaser, tone sweep, wobble) are worked out once per audio block, not per sample: the same sound for far less work.
 // Builds the whole graph once. pitches: the eight pad voices and the bass note, where they are right now.
 export function init(P,pitches){
-  ac=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'playback'});   // a bigger output buffer: steadier on a phone, a touch slower under the finger
+  ac=new (window.AudioContext||/** @type {any} */(window).webkitAudioContext)({latencyHint:'playback'});   // a bigger output buffer: steadier on a phone, a touch slower under the finger
   const G=v=>{const n=ac.createGain();n.gain.value=v;return n},lfo=(rate,depth,param)=>{const o=ac.createOscillator(),d=G(depth);o.frequency.value=rate;o.connect(d);d.connect(param);o.start();};
   wob=G(0);lfo(0.43,22,wob);lfo(6.3,5,wob);   // tape wobble: a slow wow and a quick flutter, in cents, fed to every pitched voice
   const comp=ac.createDynamicsCompressor(),sub=ac.createBiquadFilter();comp.threshold.value=-14;comp.knee.value=8;comp.ratio.value=4;comp.attack.value=0.012;comp.release.value=0.22;

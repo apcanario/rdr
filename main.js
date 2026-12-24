@@ -12,6 +12,7 @@ import { mount, set } from './lib/core.js';
 const where=(lo,hi)=>v=>['low','low-mid','mid','mid-high','high'][Math.min(4,Math.floor(5*(v-lo)/(hi-lo+1)))];
 const oct=v=>v+' oct',gapf=v=>v?Math.round(v*100)+'%':'even',pct=v=>Math.round(v*100)+'%',off=v=>v?Math.round(v*100)+'%':'off';
 // [key, label, min, max, step, format, tab, glides?, heading]
+/** @type {[string, string, number, number, number, (v: number) => string|number, string, number?, string?, (() => any)?][]} */
 const DEF=[
  ['rings','Rings',2,12,1,v=>v,'melody',0,'Pattern'],['maxDots','Max dots',1,4,1,v=>v,'melody'],
  ['spread','Spread',0,1,0.01,v=>v.toFixed(2),'melody'],['grid','Grid',0,16,4,v=>v||'off','melody'],
@@ -32,7 +33,10 @@ const DEF=[
  ['dHits','Hits',1,32,1,v=>C.P.dSync?v+' · '+Math.round(v/C.P.loop*60)+'bpm':v+' / bar','drum',0,'Pattern'],['dRand','Random',0,1,0.01,v=>v?Math.round(v*100)+'%':'even','drum'],
  ['dBpm','Tempo',40,160,1,v=>v+' bpm','drum',0,'',()=>!C.P.dSync],
  ['dDrive','Drive',0,1,0.01,v=>!v?'off':v<0.5?'warm':'fuzz','drum',0,'Own effects',()=>C.P.dOwn],['dTone','Tone',0,1,0.01,v=>v<0.35?'dark':v<0.7?'warm':'bright','drum',0,'',()=>C.P.dOwn],['dRev','Reverb',0,1,0.01,off,'drum',0,'',()=>C.P.dOwn]];
-const $=id=>document.getElementById(id);
+// a control of the page; each one has what is read of it here
+/** @type {(id: string) => HTMLInputElement} */ const $=id=>/** @type {any} */(document.getElementById(id));
+/** @type {(id: string) => HTMLElement[]} */ const inside=id=>/** @type {any} */([...$(id).children]);
+/** @type {(e: any) => string} */ const chosen=e=>e.target.value;
 // Only a new word is written: the library watches the page, and then an equal word costs a layout too.
 const word=(el,t,range)=>{t=String(t);if(el.textContent===t)return;el.textContent=t;range?.setAttribute('aria-valuetext',t);};   // a range says its word, "mid", and not its number
 const ui={},grp={};
@@ -69,7 +73,7 @@ const okProg=p=>p&&typeof p.name==='string'&&Array.isArray(p.stages)&&p.stages.l
 try{const m=JSON.parse(localStorage.getItem('rdr.mine')||'[]');if(Array.isArray(m))C.mine=m.filter(okProg);}catch(e){}
 const keep=()=>{try{localStorage.setItem('rdr.mine',JSON.stringify(C.mine));}catch(e){}};
 function fillB(){const s=$('bprog');s.textContent='';opts(s,B.PROGRESSIONS.map(p=>p.name+' · '+p.key),B.PROGRESSIONS.map((_,n)=>n));
-  if(C.mine.length){const og=document.createElement('optgroup');og.label='Mine';C.mine.forEach((p,i)=>{const o=document.createElement('option');o.textContent='Mine · '+p.name+' · '+p.key;o.value=NB+i;og.append(o);});s.append(og);}}
+  if(C.mine.length){const og=document.createElement('optgroup');og.label='Mine';C.mine.forEach((p,i)=>{const o=document.createElement('option');o.textContent='Mine · '+p.name+' · '+p.key;o.value=String(NB+i);og.append(o);});s.append(og);}}
 function edit(fn,quiet){const P=C.P;if(!C.sel)return;if(!quiet)buzz(10);
   hand(()=>{if(P.bProg<NB){const o=B.PROGRESSIONS[P.bProg],n=C.mine.filter(p=>p.name===o.name||p.name.startsWith(o.name+' ')).length;
       C.mine.push({name:n?o.name+' '+(n+1):o.name,key:o.key,start:Array.isArray(o.start)?o.start.slice():o.start,stages:o.stages.map(s=>s.slice())});P.bProg=NB+C.mine.length-1;fillB();}
@@ -84,20 +88,20 @@ function editUI(){const b=bProgOf(C.P.bProg),len=(typeof b==='object'?b:B.PROGRE
   $('bdn').disabled=$('bup').disabled=!on;$('bcopy').disabled=$('badd').disabled=!on||len>=MAXST;$('bdel').disabled=!on||len<=1;
   $('bdn').className=$('bup').className=on?'on':'';
   const fv=on&&C.sel.v>=0,fi=$('s_fine');fi.disabled=!fv;const c=fv?cents((typeof b==='object'?b:B.PROGRESSIONS[b]).stages[C.sel.s][C.sel.v]):0;
-  if(!fining)fi.value=c;word($('o_fine'),fv?(c>0?'+':'')+c+' ct':'—',fi);}
+  if(!fining)fi.value=String(c);word($('o_fine'),fv?(c>0?'+':'')+c+' ct':'—',fi);}
 // Layout. On a tablet on its side there are two panels, each with its own tabs, so two layers are open at once.
 // A card lives in one place: picking a tab that is open on the other side swaps the two.
 const main=document.querySelector('main'),TABS=['melody','harmony','sound','fx','drum'];
 let mode='',tabL='melody',tabR='fx';
-[...$('tabsL').children].forEach(b=>{const c=b.cloneNode(true);c.setAttribute('aria-controls','panelR');$('tabsR').append(c);});
-const tint=t=>$('tabsL').querySelector('[data-tab='+t+']').style.getPropertyValue('--c');
+inside('tabsL').forEach(b=>{const c=/** @type {HTMLElement} */(b.cloneNode(true));c.setAttribute('aria-controls','panelR');$('tabsR').append(c);});
+const tint=t=>/** @type {HTMLElement} */($('tabsL').querySelector('[data-tab='+t+']')).style.getPropertyValue('--c');
 function render(){
   const land=mode==='land';if(land&&tabR===tabL)tabR=tabL==='fx'?'melody':'fx';
   // on the bloom side the Harmony tab is the Bloom tab: its own card, its own name
   const bl=bloomSide();$('t_'+(bl?'harmony':'bloom')).hidden=true;
   for(const t of TABS){const card=$('t_'+(t==='harmony'&&bl?'bloom':t)),inR=land&&t===tabR,home=$(inR?'panelR':'panel');if(card.parentNode!==home)home.append(card);card.hidden=!(t===tabL||inR);}
-  for(const b of document.querySelectorAll('[data-tab=harmony]')){b.dataset.full=bl?'Bloom':'Harmony';b.dataset.short=bl?'Blm':'Har';b.setAttribute('aria-label',bl?'Bloom':'Harmony');}
-  for(const [id,on] of [['tabsL',tabL],['tabsR',tabR]])[...$(id).children].forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===on));
+  for(const b of /** @type {NodeListOf<HTMLElement>} */(document.querySelectorAll('[data-tab=harmony]'))){b.dataset.full=bl?'Bloom':'Harmony';b.dataset.short=bl?'Blm':'Har';b.setAttribute('aria-label',bl?'Bloom':'Harmony');}
+  for(const [id,on] of [['tabsL',tabL],['tabsR',tabR]])inside(id).forEach(b=>b.setAttribute('aria-selected',String(b.dataset.tab===on)));
   $('panel').style.setProperty('--c',tint(tabL));$('panelR').style.setProperty('--c',tint(tabR));
   $(land?'trR':'trL').append($('dice'),$('reset'));
 }
@@ -105,8 +109,8 @@ function pick(side,t){
   if(mode==='land'&&side==='R'){if(t===tabL)tabL=tabR;tabR=t;}else{if(mode==='land'&&t===tabR)tabR=tabL;tabL=t;}
   render();$(side==='R'?'panelR':'panel').scrollTop=0;
 }
-for(const side of ['L','R'])[...$('tabs'+side).children].forEach(b=>b.onclick=()=>{buzz(10);pick(side,b.dataset.tab);});
-for(const side of ['L','R'])$('tabs'+side).addEventListener('partchange',e=>e.detail.item.click());   // sent for an arrow key only: it does what a tap does
+for(const side of ['L','R'])inside('tabs'+side).forEach(b=>b.onclick=()=>{buzz(10);pick(side,b.dataset.tab);});
+for(const side of ['L','R'])$('tabs'+side).addEventListener('partchange',(/** @type {any} */ e)=>e.detail.item.click());   // sent for an arrow key only: it does what a tap does
 function arrange(){
   const w=innerWidth,hh=innerHeight,m=(w>hh&&w>=900&&hh>=560)?'land':(w>=600&&hh>=w)?'port':'phone';
   if(m!==mode){mode=m;main.className=m;render();}
@@ -116,21 +120,21 @@ opts($('root'),NAMES,NAMES.map((_,n)=>n));opts($('scale'),Object.keys(SCALES).fi
 fillB();opts($('border'),B.ORDERS.map(o=>'Order · '+o),B.ORDERS);
 function sync(){const P=C.P;for(const k in ui){const u=ui[k];u[0].value=P[k];word(u[1],u[2](P[k]),u[0]);if(u[4]){u[3].hidden=!u[4]();if(u[5])u[5].hidden=!u[4]();}}
   word($('dSync'),P.dSync?'Tempo: synced':'Tempo: free');word($('dOwn'),P.dOwn?'Effects: own':'Effects: song');$('dSync').className=P.dSync?'':'on';$('dOwn').className=P.dOwn?'on':'';
-  $('root').value=P.root;$('scale').value=C.scaleKey;$('prog').value=C.progKey;derive();
-  if(P.bProg>=NB+C.mine.length)P.bProg=0;$('bprog').value=P.bProg;$('border').value=P.bOrder;$('unison').className=P.unison?'on':'';$('rover').className=P.rOver?'on':'';$('saw').className=P.saw?'on':'';for(const [id,on] of [['unison',P.unison],['rover',P.rOver],['saw',P.saw]])set($(id),'aria-pressed',!!on);W.set(P.saw);editUI();
+  $('root').value=String(P.root);$('scale').value=C.scaleKey;$('prog').value=C.progKey;derive();
+  if(P.bProg>=NB+C.mine.length)P.bProg=0;$('bprog').value=String(P.bProg);$('border').value=P.bOrder;$('unison').className=P.unison?'on':'';$('rover').className=P.rOver?'on':'';$('saw').className=P.saw?'on':'';for(const [id,on] of /** @type {[string, any][]} */([['unison',P.unison],['rover',P.rOver],['saw',P.saw]]))set($(id),'aria-pressed',!!on);W.set(P.saw);editUI();
   S.apply(P,C.playing);draw();}
 const hand=apply=>{change(apply);sync();};   // a Harmony change made by hand glides (see clock.js)
-$('root').onchange=e=>hand(()=>{C.P.root=+e.target.value});
-$('scale').onchange=e=>hand(()=>{C.scaleKey=e.target.value});
-$('prog').onchange=e=>hand(()=>{C.progKey=e.target.value});
-$('bprog').onchange=e=>{C.sel=null;hand(()=>{C.P.bProg=+e.target.value});};
+$('root').onchange=e=>hand(()=>{C.P.root=+chosen(e)});
+$('scale').onchange=e=>hand(()=>{C.scaleKey=chosen(e)});
+$('prog').onchange=e=>hand(()=>{C.progKey=chosen(e)});
+$('bprog').onchange=e=>{C.sel=null;hand(()=>{C.P.bProg=+chosen(e)});};
 $('bdn').onclick=()=>step(-1);$('bup').onclick=()=>step(1);
 $('bcopy').onclick=()=>edit(p=>{if(p.stages.length>=MAXST)return;p.stages.splice(C.sel.s+1,0,p.stages[C.sel.s].slice());C.sel={s:C.sel.s+1,v:C.sel.v};});
 $('badd').onclick=()=>edit(p=>{if(p.stages.length>=MAXST)return;p.stages.push(p.stages[0].slice());C.sel={s:p.stages.length-1,v:C.sel.v};});
 $('bdel').onclick=()=>edit(p=>{if(p.stages.length<=1)return;p.stages.splice(C.sel.s,1);C.sel={s:Math.min(C.sel.s,p.stages.length-1),v:C.sel.v};});
-$('s_fine').addEventListener('input',e=>{if(!C.sel||C.sel.v<0)return;const c=+e.target.value;fining=true;
+$('s_fine').addEventListener('input',e=>{if(!C.sel||C.sel.v<0)return;const c=+chosen(e);fining=true;
   edit(p=>{const st=p.stages[C.sel.s],v=C.sel.v;st[v]=Math.min(108,Math.max(21,base(st[v])+c/100));},true);fining=false;});
-$('border').onchange=e=>hand(()=>{C.P.bOrder=e.target.value});
+$('border').onchange=e=>hand(()=>{C.P.bOrder=chosen(e)});
 $('unison').onclick=()=>{buzz(12);hand(()=>{C.P.unison=C.P.unison?0:1});};
 $('rover').onclick=()=>{buzz(12);C.P.rOver=C.P.rOver?0:1;sync();};
 $('saw').onclick=()=>{buzz(12);C.P.saw=C.P.saw?0:1;sync();};   // the saw layer (saw.js) follows whichever side is playing
