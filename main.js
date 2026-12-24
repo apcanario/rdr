@@ -10,6 +10,7 @@ import { NAMES, cv, draw, size, bloomHit } from './screen.js';
 import './lib/tabs.js';   // the toolkit's behaviour library: arrow keys, one Tab stop, named panels (lib/lock.json)
 import { mount, set } from './lib/core.js';
 import { buzz as vibrate } from './engines/haptics.js';
+import { awake } from './engines/wake-lock.js';
 const where=(lo,hi)=>v=>['low','low-mid','mid','mid-high','high'][Math.min(4,Math.floor(5*(v-lo)/(hi-lo+1)))];
 const oct=v=>v+' oct',gapf=v=>v?Math.round(v*100)+'%':'even',pct=v=>Math.round(v*100)+'%',off=v=>v?Math.round(v*100)+'%':'off';
 // [key, label, min, max, step, format, tab, glides?, heading]
@@ -141,11 +142,11 @@ $('rover').onclick=()=>{buzz(12);C.P.rOver=C.P.rOver?0:1;sync();};
 $('saw').onclick=()=>{buzz(12);C.P.saw=C.P.saw?0:1;sync();};   // the saw layer (saw.js) follows whichever side is playing
 $('dSync').onclick=()=>{C.P.dSync=C.P.dSync?0:1;C.D=0;sync();};
 $('dOwn').onclick=()=>{C.P.dOwn=C.P.dOwn?0:1;sync();};
-let wake=null,looping=false;
+let looping=false;
 function play(){start();
-  try{const q=navigator.wakeLock&&navigator.wakeLock.request('screen');if(q&&q.then)q.then(l=>{wake=l}).catch(()=>{});}catch(e){}   // keep the screen on while it plays, where the browser allows
+  awake(true);   // keep the screen on while it plays, where the browser allows
   $('play').textContent='Stop';kick();}
-function halt(){stop();if(wake){try{wake.release().catch(()=>{});}catch(e){}wake=null;}$('play').textContent='Play';draw();}
+function halt(){stop();awake(false);$('play').textContent='Play';draw();}
 $('play').onclick=()=>{buzz(C.playing?15:25);try{C.playing?halt():play()}catch(e){$('play').textContent='Audio blocked'}};
 $('reset').onclick=()=>{buzz(40);reset();C.sel=null;sync();};
 $('dice').onclick=()=>{buzz(25);C.P.seed=1+Math.floor(Math.random()*9999);draw();};

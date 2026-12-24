@@ -4,6 +4,8 @@
   "commit": "960ff7c4bd43b917b3c26e5521125d004e0fa5a8",
   "files": {
     "haptics.js": "f0d308dad61acef71c73e0e8c0f610dbe96ace8c6523c80c297fa45efbfc2181",
-    "pitch.js": "81aa3d2c3ecb39f1fc419c9de654366453246097162fd9eac4ca9f4b3526a6b6"
+    "pitch.js": "81aa3d2c3ecb39f1fc419c9de654366453246097162fd9eac4ca9f4b3526a6b6",
+    "wake-lock.js": "2e69d591c8a58254f78cafac5f52a55d521d2f8f4500793bfe0f1169fa11f9fa",
+    "wake-lock-native.js": "b5e7979d0632fd5edfe615a78817858bf40779839c0f5ed080839086afd8e2a0"
   }
 }

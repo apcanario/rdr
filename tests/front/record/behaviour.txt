@@ -4603,6 +4603,7 @@ at the start: says release: page ready
     audio 500 calls, 09f1ad69d0
     draws 63 pictures, 140112 calls, 0c8b5781
 - the page is seen again
+    wake on
     audio 192 calls, 637195af22
     draws 25 pictures, 55600 calls, 562a037d
 

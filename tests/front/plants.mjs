@@ -38,7 +38,7 @@ export const PLANTS = [
   { name: 'the saw goes 1 ms later', files: saw('GONE=650', 'GONE=651'), feel: ['switches: the saw'] },
   { name: 'a hand change does not glide', files: main('const hand=apply=>{change(apply);sync();}', 'const hand=apply=>{apply();sync();}'), feel: ['lists: with music'] },
   { name: 'the type of the filter on the melody', files: sound("mel.type='lowpass'", "mel.type='bandpass'"), feel: ['play: on, off'] },
-  { name: 'the screen may sleep while it plays', files: main("navigator.wakeLock.request('screen')", 'null'), feel: ['play: on, off'] },
+  { name: 'the screen may sleep while it plays', files: main('awake(true);', ''), feel: ['play: on, off'] },
   // ---- what the controls do ----
   { name: 'a range gives its number as text', files: main('const v=parseFloat(i.value)', 'const v=i.value'), feel: ['ranges: melody, a tap and'] },
   { name: 'the word of another range is not written again', files: main("for(const q in ui)word(ui[q][1],ui[q][2](C.P[q]),ui[q][0]);", 'word(o,fmt(v),i);'), feel: ['ranges: sound, a tap'] },
@@ -96,7 +96,8 @@ export const PLANTS = [
   { name: 'every second frame is left out', files: main('function frame(){bendTouches();draw();', 'let odd=0;function frame(){if(odd^=1){bendTouches();draw();}'), hear: ['run: low motion'] },
   { name: 'the pen keeps what it was set to when the size is the same', files: screen('cv.width=Math.round(CW*d);cv.height=Math.round(CH*d);', 'if(cv.width!==Math.round(CW*d)||cv.height!==Math.round(CH*d)){cv.width=Math.round(CW*d);cv.height=Math.round(CH*d);}'), hear: ['run: a phone that turns'] },
   { name: 'a canvas of one more pixel', files: screen('cv.width=Math.round(CW*d)', 'cv.width=1+Math.round(CW*d)'), hear: ['run: a phone with 2.625'] },
-  { name: 'the screen lock stays after stop', files: main('if(wake){try{wake.release()', 'if(0){try{wake.release()'), hear: ['run: on and off'] },
+  { name: 'the screen lock stays after stop', files: main('awake(false);', ''), hear: ['run: on and off'] },
+  { name: 'the screen may sleep when the page comes back', files: engine('wake-lock')("'visibilitychange'", "'none'"), hear: ['run: a tab'] },
   // ---- the start, and what a screen reader is told ----
   { name: 'a tab says its short word to a screen reader', files: page('aria-label="Sound" ', ''), feel: ['names: two sides'] },
   { name: 'an error at the start', files: main("console.log('release: page ready');", "console.log('release: page ready');console.error('x');"), feel: ['vibration:'] },
