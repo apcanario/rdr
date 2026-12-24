@@ -18,6 +18,9 @@ Newest first. One entry per session or version: what was done, decided, rejected
 - Project template updated to v0.23.0-24-g0aaecf9.
 - Project template updated to v0.27.0-22-g98390dc.
 
+## 2026-12-24: the test settings name one folder less
+`.agent/gate.toml`, `force`: `parts/**` is out, on Pedro's yes. The folder went out when rdr took radar, bloom and strip from the library. No test and no page changes.
+
 ## 2026-12-24 · the radar, the bloom and the strip come from the library (restructure run, row RDR-4)
 
 Model: in the commit trailer. A worker session of the restructure run. No row of the backlog: the run's direct instruction. For a finger, an eye and an ear the app is as before.
