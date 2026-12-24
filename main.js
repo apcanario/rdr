@@ -192,21 +192,25 @@ function tellPad(at,on){const x=named(pad,'x'),y=named(pad,'y'),[lo,hi]=padRange
 // No mouse events after a finger, so a touch leaves the focus where it is. The mark of the keys goes until the next key.
 pad.addEventListener('pointerdown',e=>{e.preventDefault();pad.removeAttribute('data-focus');});
 // The note of a key goes, as when the focus goes: the part hears that, and the mark stays where it was. No keyup comes from a page that is behind, from a menu, or while the Command key of a Mac is down.
-function keysUp(){if(!fingersOf(pad).some(f=>f.by!=='hand'))return;const mark=pad.dataset.focus;pad.dispatchEvent(new FocusEvent('focusout',{bubbles:true}));if(mark)pad.dataset.focus=mark;}
+const byKey=()=>fingersOf(pad).some(f=>f.by!=='hand');
+function keysUp(){if(!byKey())return;const mark=pad.dataset.focus;pad.dispatchEvent(new FocusEvent('focusout',{bubbles:true}));if(mark)pad.dataset.focus=mark;}
 pad.addEventListener('keydown',e=>{if(e.key==='Escape')letGo();else if(e.key==='Meta')keysUp();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)keysUp();});
 for(const gone of ['blur','contextmenu'])addEventListener(gone,keysUp);
-// The keys that are down, and if they went down on the pad. One that goes up and never went down, or goes down two times, says that a keyup was lost: the note goes. One that began on the pad and repeats presses no button that a mouse gave the focus to.
-const downs=new Map();
-addEventListener('keydown',e=>{const here=pad.contains(/** @type {Node} */(e.target));if(e.repeat){if(!here&&downs.get(e.code))e.preventDefault();return;}if(downs.has(e.code))keysUp();downs.set(e.code,here);},true);
-addEventListener('keyup',e=>{if(!downs.delete(e.code))keysUp();},true);
+// The keys that play and went down on the pad, as the part has them. One that goes up and is not among them says that a keyup was lost: the note goes. One that repeats presses no button that a mouse gave the focus to.
+const PLAYS=/^(Arrow\w+|Page\w+|Home|End|Enter| )$/,held=new Set();
+addEventListener('keydown',e=>{if(!PLAYS.test(e.key))return;const here=pad.contains(/** @type {Node} */(e.target));
+  if(e.repeat){if(!here&&held.has(e.code))e.preventDefault();return;}
+  if(!byKey())held.clear();if(here)held.add(e.code);},true);
+addEventListener('keyup',e=>{if(PLAYS.test(e.key)&&!held.delete(e.code))keysUp();},true);
 // The view changes: each finger goes up, as when the system takes it. So the part forgets it too.
 function letGo(){keysUp();for(const f of [...touches.keys()])pad.firstElementChild.dispatchEvent(new PointerEvent('pointercancel',{pointerId:fingersOf(pad).find(x=>x.slot===f)?.id,bubbles:true}));}
 // The view button cycles Radar, Pad, Bloom. Into or out of the bloom side the pad changes what it follows (chords or stages),
 // so that flip is a hand change: the voices glide from where they are (clock.js). The button names the view that comes next.
 const NEXT={radar:'pad',pad:'bloom',bloom:'radar'},LABEL={radar:'Radar',pad:'Pad',bloom:'Bloom'};
 $('view').onclick=()=>{buzz(15);const to=NEXT[C.view];
-  letGo();if(pad.contains(document.activeElement))/** @type {HTMLElement} */(document.activeElement).blur();   // not each browser takes the focus from what is hidden
+  letGo();
+  if(pad.contains(document.activeElement))/** @type {HTMLElement} */(document.activeElement).blur();   // not each browser takes the focus from what is hidden
   if(to==='bloom'||C.view==='bloom')change(()=>{C.view=to});else C.view=to;
   $('view').textContent=LABEL[NEXT[C.view]];$('view').className=C.view==='radar'?'':'on';render();sync();};
 // Frame after frame while the music plays or a finger is on the pad; the last one is drawn when both have ended.

@@ -1443,19 +1443,84 @@ at the start: says release: page ready
     draws 2 pictures, 434 calls, 737c5955
 - keyup with the code PageUp
     audio 1 calls, bb3e07834f
+- keydown with the code PageUp
+    vibrates 15 after the sound
+    fingers: 0 -> 1
+    audio 127 calls, 28d5f23006
+    draws 25 pictures, 5650 calls, ffb93756
+- keyup with the code ArrowUp
+    fingers: 1 -> 0
+    audio 6 calls, 5c36f03f4f
+    draws 2 pictures, 434 calls, 737c5955
+- keydown with the code ArrowUp
+    vibrates 15 after the sound
+    fingers: 0 -> 1
+    audio 128 calls, 770e3ebb5c
+    draws 25 pictures, 5650 calls, 94642c7e
+- keyup with the code PageUp
+    fingers: 1 -> 0
+    audio 6 calls, ac95321c61
+    draws 2 pictures, 434 calls, 737c5955
+- keyup with the code ArrowUp
+    audio 1 calls, c3138ac077
 - keydown with the code Enter
     vibrates 15 after the sound
     fingers: 0 -> 1
-    audio 127 calls, c011049760
-    draws 25 pictures, 5650 calls, 236c8bf6
+    audio 127 calls, 82b09754fa
+    draws 25 pictures, 5650 calls, 94642c7e
 - keydown with the code Enter
-    vibrates 15 after the sound
-    audio 133 calls, c5aae4b952
-    draws 26 pictures, 5867 calls, 1ad970de
+    audio 75 calls, 4340592a99
+    draws 25 pictures, 5650 calls, cfaa210e
 - keyup with the code Enter
     fingers: 1 -> 0
-    audio 7 calls, 41bcc2b995
+    audio 6 calls, bf4e6e1411
     draws 2 pictures, 434 calls, 737c5955
+
+## pad: what does not let go of the note of a key (desk)
+at time 0: layout land, melody, play says Play, the page is 1, drawn ee075e74 in 1404 calls
+at the start: says release: page ready
+- tap #view
+    vibrates 15
+    view: radar, its button says Pad -> pad, its button says Bloom and is lit
+    focus: nothing -> #view
+    draws 1 pictures, 217 calls, 4682d17d
+- focus #s_tone
+    focus: #view -> #s_tone
+- keydown with the code ArrowUp
+- the window says blur
+- focus #cv ~ [data-part=touch-pad] [data-el=y]
+    focus: #s_tone -> #plate/2/1
+- hold Enter
+    vibrates 15 after the sound
+    fingers: 0 -> 1
+    focus: #plate/2/1 -> #plate/2/1 (ring)
+    audio 401 calls, 1bbe3e10a6
+    draws 25 pictures, 5650 calls, e845d826
+- keydown with the code ArrowUp
+    audio 76 calls, 8876331f27
+    draws 25 pictures, 5775 calls, 9bb76b9b
+- keyup with the code ArrowUp
+    audio 75 calls, 68735807eb
+    draws 25 pictures, 5745 calls, e5c0289a
+- keyup with the code PrintScreen
+    audio 75 calls, b206f6b875
+    draws 25 pictures, 5650 calls, aa78f2be
+- key Alt
+    audio 75 calls, c6d18898e6
+    draws 25 pictures, 5650 calls, d92576ee
+- key Shift
+    audio 75 calls, efb867274d
+    draws 25 pictures, 5650 calls, d92576ee
+- let go of Enter
+    fingers: 1 -> 0
+    audio 6 calls, b19c0c7242
+    draws 2 pictures, 434 calls, 737c5955
+- hold Tab
+    focus: #plate/2/1 (ring) -> #s_tone (ring)
+    audio 1 calls, bb3e07834f
+- hold Tab
+    focus: #s_tone (ring) -> #s_sweep (ring)
+- let go of Tab
 
 ## pad: a key that is held presses no button (desk)
 at time 0: layout land, melody, play says Play, the page is 1, drawn ee075e74 in 1404 calls
