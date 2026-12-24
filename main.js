@@ -8,8 +8,8 @@ import * as W from './saw.js';
 import { C, PROG, bloomSide, bProgOf, change, derive, reset, start, stop, padNow, padRange, scalePcs, padPitch, hp, turnNow } from './clock.js';
 import { NAMES, cv, draw, size } from './screen.js';
 import { radar, pad, bloom, face, lay } from './plate.js';   // the parts that lie on the canvases
-import { marksOf } from './parts/instruments/radar.js';
-import { choose } from './parts/instruments/bloom.js';
+import { marksOf } from './lib/instruments/radar.js';
+import { choose } from './lib/instruments/bloom.js';
 import { fingersOf } from './lib/instruments/touch-pad.js';
 import './lib/tabs.js';   // the toolkit's behaviour library: arrow keys, one Tab stop, named panels (lib/lock.json)
 import { mount, named, set } from './lib/core.js';
@@ -197,12 +197,11 @@ function keysUp(){if(!byKey())return;const mark=pad.dataset.focus;pad.dispatchEv
 pad.addEventListener('keydown',e=>{if(e.key==='Escape')letGo();else if(e.key==='Meta')keysUp();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)keysUp();});
 for(const gone of ['blur','contextmenu'])addEventListener(gone,keysUp);
-// The keys that play and went down on the pad, as the part has them. One that goes up and is not among them says that a keyup was lost: the note goes. One that repeats presses no button that a mouse gave the focus to.
-const PLAYS=/^(Arrow\w+|Page\w+|Home|End|Enter| )$/,held=new Set();
+// The keys that play and are down, and if each went down on the pad. One that goes up and is not among them says that a keyup was lost: the note goes, and the list starts again. One of an older note is among them: it leaves the note of the next one. A key of the pad that repeats presses no button that a mouse gave the focus to.
+const PLAYS=/^(Arrow\w+|Page\w+|Home|End|Enter| )$/,held=new Map();
 addEventListener('keydown',e=>{if(!PLAYS.test(e.key))return;const here=pad.contains(/** @type {Node} */(e.target));
-  if(e.repeat){if(!here&&held.has(e.code))e.preventDefault();return;}
-  if(!byKey())held.clear();if(here)held.add(e.code);},true);
-addEventListener('keyup',e=>{if(PLAYS.test(e.key)&&!held.delete(e.code))keysUp();},true);
+  if(!e.repeat)held.set(e.code,here);else if(!here&&held.get(e.code))e.preventDefault();},true);
+addEventListener('keyup',e=>{if(PLAYS.test(e.key)&&!held.delete(e.code)){held.clear();keysUp();}},true);
 // The view changes: each finger goes up, as when the system takes it. So the part forgets it too.
 function letGo(){keysUp();for(const f of [...touches.keys()])pad.firstElementChild.dispatchEvent(new PointerEvent('pointercancel',{pointerId:fingersOf(pad).find(x=>x.slot===f)?.id,bubbles:true}));}
 // The view button cycles Radar, Pad, Bloom. Into or out of the bloom side the pad changes what it follows (chords or stages),

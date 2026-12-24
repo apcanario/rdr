@@ -128,7 +128,7 @@
       }
     }
     for (const c of document.querySelectorAll('canvas')) { const d = last(c); out[`${name(c)}::drawing`] = { tag: 'drawing', style: out[name(c)].style, box: `${c.width} ${c.height}`, text: d }; } // the last picture, call by call
-    const head = [`title ${document.title}`, `lang ${document.documentElement.lang}`, ...[...document.querySelectorAll('meta[name=theme-color], meta[name=viewport]')].map(m => `${m.name} ${m.content}`), ...[...document.querySelectorAll('link:not([href^="parts/"], [href="plate.css"])')].map(l => `${l.rel} ${l.getAttribute('href')}`)].join(' | ');
+    const head = [`title ${document.title}`, `lang ${document.documentElement.lang}`, ...[...document.querySelectorAll('meta[name=theme-color], meta[name=viewport]')].map(m => `${m.name} ${m.content}`), ...[...document.querySelectorAll('link:not([href^="lib/"], [href="plate.css"])')].map(l => `${l.rel} ${l.getAttribute('href')}`)].join(' | ');
     return { list, values: [...values.keys()], styles: [...styles.keys()], out, head };
   }
 

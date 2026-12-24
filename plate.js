@@ -1,10 +1,10 @@
 // Plate. The parts that lie on the two canvases: the radar's marks, the touch pad, the bloom side's stages, the names of the held notes.
-// A part has the touches, the keys and the words for a screen reader (parts/, lib/instruments/); screen.js draws it, main.js hears it.
+// A part has the touches, the keys and the words for a screen reader (lib/instruments/); screen.js draws it, main.js hears it.
 // The script makes the elements, not the page: so a page that a cache still holds works with new scripts, and an old script with a new page.
 import { DEFAULTS as PADS } from './harmony.js';
 import * as B from './bloom.js';
 import { C, bp, padNow, turnNow } from './clock.js';
-import * as bloomPart from './parts/instruments/bloom.js';
+import * as bloomPart from './lib/instruments/bloom.js';
 const make=html=>{const t=document.createElement('template');t.innerHTML=html;return /** @type {HTMLElement} */(t.content.firstElementChild);};
 const many=(n,f)=>Array.from({length:n},(_,i)=>f(i+1)).join(''),SURFACE='<div data-el="surface"></div>';
 const cv=/** @type {HTMLCanvasElement} */(document.getElementById('cv')),sc=document.getElementById('strip');
@@ -28,6 +28,6 @@ export function face(){for(const [view,part] of /** @type {[string, HTMLElement]
 export function lay(){
   const put=()=>{const plate=document.createElement('div');plate.id='plate';cv.before(plate);plate.append(cv,radar,pad,bloom);sc.after(strip);
     for(const c of [cv,sc]){c.removeAttribute('aria-label');c.setAttribute('aria-hidden','true');}};
-  const late=['plate.css','parts/instruments/radar.css','parts/instruments/bloom.css','parts/instruments/strip.css'].filter(f=>!document.querySelector(`link[href="${f}"]`));
+  const late=['plate.css','lib/instruments/radar.css','lib/instruments/bloom.css','lib/instruments/strip.css'].filter(f=>!document.querySelector(`link[href="${f}"]`));
   if(!late.length)return put();
   Promise.all(late.map(f=>new Promise(done=>{const l=document.createElement('link');l.rel='stylesheet';l.href=f;l.onload=l.onerror=done;document.head.append(l);}))).then(put);}

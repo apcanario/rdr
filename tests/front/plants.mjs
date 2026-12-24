@@ -1,7 +1,7 @@
 // Planted faults: a change of the app that a person could see, hear or feel. `npm run front -- plant` puts each one in the app that
 // the test serves (never on the disk) and looks if the record finds it. see: states to look at; feel: cases of behaviour; hear: long runs.
 const file = name => (from, to) => ({ [name]: t => t.replace(from, to) });
-const page = file('index.html'), main = file('main.js'), screen = file('screen.js'), sound = file('sound.js'), clock = file('clock.js'), token = file('tokens.css'), saw = file('saw.js'), engine = name => file(`engines/${name}.js`), part = name => file(`parts/instruments/${name}`), plate = file('plate.js'), css = rule => page('[hidden]{display:none!important}', `[hidden]{display:none!important}\n${rule}`);
+const page = file('index.html'), main = file('main.js'), screen = file('screen.js'), sound = file('sound.js'), clock = file('clock.js'), token = file('tokens.css'), saw = file('saw.js'), engine = name => file(`engines/${name}.js`), part = name => file(`lib/instruments/${name}`), plate = file('plate.js'), css = rule => page('[hidden]{display:none!important}', `[hidden]{display:none!important}\n${rule}`);
 export const PLANTS = [
   // ---- the look ----
   { name: 'a row of a range is 1 px higher', files: page('gap:12px;min-height:38px', 'gap:12px;min-height:39px'), see: ['p390 home'] },
@@ -92,7 +92,7 @@ export const PLANTS = [
   { name: 'one voice more before a note is left out', files: sound('voices>40', 'voices>41'), hear: ['run: radar: more notes'] },
   { name: 'the next seed of the dice', files: main('C.P.seed=1+Math', 'C.P.seed=2+Math'), hear: ['run: radar: five'] },
   { name: 'the last frame after the end is left out', files: main('draw(){bendTouches();draw();if(!C.playing&&!touches.size)show.stop();}', 'draw(){if(!C.playing&&!touches.size){show.stop();return;}bendTouches();draw();}'), hear: ['run: radar: seed 2'] },
-  { name: 'two loops of frames after a finger with music', files: engine('stage')('asked ||= requestAnimationFrame(frame)', 'asked = requestAnimationFrame(frame)'), hear: ['run: pad: one finger'] },
+  { name: 'two loops of frames after a finger with music', files: engine('stage')('if (asked) return false; asked = ', 'asked = '), hear: ['run: pad: one finger'] },
   { name: 'every second frame is left out', files: main('draw(){bendTouches();draw();', 'fps:31,draw(){bendTouches();draw();'), hear: ['run: low motion'] },
   { name: 'the pen keeps what it was set to when the size is the same', files: screen('cv.width=cv.width;', ''), hear: ['run: a phone that turns'] },
   { name: 'a canvas of one more pixel', files: engine('stage')('Math.round(w * k)', '1 + Math.round(w * k)'), hear: ['run: a phone with 2.625'] },
@@ -118,7 +118,7 @@ export const PLANTS = [
   { name: 'the ranges of the bloom side keep the old stage', files: main("choose(bloom,C.sel?C.sel.s:-1,C.sel?C.sel.v:-1);", ''), feel: ['bloom: the ranges'] },
   { name: 'the radar stays for the keys on the bloom side', files: main('  face();', '  '), feel: ['bloom: the keys'] },
   { name: 'Tab comes back to the first mark, not to the last one used', files: part('radar.js')("!== '0') rove(marksOf(part), mark)", "!== '0') return"), feel: ['radar: the keys'] },
-  { name: 'the page has lost a style of a part', files: page('<link rel="stylesheet" href="parts/instruments/strip.css">', ''), feel: ['bloom: which line'] },
+  { name: 'the page has lost a style of a part', files: page('<link rel="stylesheet" href="lib/instruments/strip.css">', ''), feel: ['bloom: which line'] },
   { name: 'a mark has no name', files: plate(' aria-label="Trigger point ${k}"', ''), feel: ['names: the page'] },
   { name: 'the names of the held notes are old', files: part('strip.js')('was.timer = 0; const data', 'const data'), feel: ['strip:'] },
   { name: 'Enter on a mark turns it two times', files: part('radar.js')("if (e.key === 'Enter' && e.repeat)", "if (e.key === 'Enter') turn(part, at, 'key'); if (e.key === 'Enter' && e.repeat)"), feel: ['radar: the keys'] },
@@ -156,11 +156,13 @@ export const PLANTS = [
   { name: 'the mark of the keys is there with no focus', files: file('plate.css')('[data-focus]:focus-within [data-el=surface]', ' [data-el=surface]'), feel: ['pad: the mark'] },
   { name: 'the mark goes when the note of a key is let go from outside', files: main('if(mark)pad.dataset.focus=mark;', ''), feel: ['pad: what lets go'] },
   { name: 'a finger lands on a range and not on the pad', files: file('plate.css')('height:100%;opacity:0;pointer-events:none}\n/* the place', 'height:100%;opacity:0}\n/* the place'), feel: ['pad: one finger, silent'] },
-  { name: 'a keyup with another code leaves the note', files: main("if(PLAYS.test(e.key)&&!held.delete(e.code))keysUp();", 'held.delete(e.code);'), feel: ['pad: a key that goes'] },
-  { name: 'a key of an old note counts for the next one', files: main('if(!byKey())held.clear();', ''), feel: ['pad: a key that goes'] },
+  { name: 'a keyup with another code leaves the note', files: main("if(PLAYS.test(e.key)&&!held.delete(e.code)){held.clear();keysUp();}", 'held.delete(e.code);'), feel: ['pad: a key that goes'] },
+  { name: 'the list of keys stays after a keyup was lost', files: main('{held.clear();keysUp();}', 'keysUp();'), feel: ['pad: a key that goes'] },
+  { name: 'an older key that goes up cuts the note of the next one', files: main('if(!e.repeat)held.set(', 'if(!e.repeat&&!byKey())held.clear();if(!e.repeat)held.set('), feel: ['pad: an older'] },
+  { name: 'a key that went down beside the pad cuts the note when it goes up', files: main('if(!e.repeat)held.set(e.code,here);', 'if(!e.repeat){if(here)held.set(e.code,here);}'), feel: ['pad: an older'] },
   { name: 'a key that does not play cuts the note', files: main('if(PLAYS.test(e.key)&&!held', 'if(!held'), feel: ['pad: what does not'] },
   { name: 'Tab that is held on the pad stops after one step', files: main('Home|End|Enter| )$/', 'Home|End|Enter|Tab| )$/'), feel: ['pad: what does not'] },
-  { name: 'a key that is held on the pad presses a button', files: main("if(!here&&held.has(e.code))e.preventDefault();", ''), feel: ['pad: a key that is held'] },
+  { name: 'a key that is held on the pad presses a button', files: main("else if(!here&&held.get(e.code))e.preventDefault();", ''), feel: ['pad: a key that is held'] },
   { name: 'the word after a touch is not the note of Enter', files: main('tellPad(on===undefined?null:at,', 'tellPad(at,'), feel: ['pad: the word is'] },
   { name: 'the word is a note of the new settings and an old one sounds', files: main('n=on?on.target:', 'n='), feel: ['pad: the word is'] },
   { name: 'with no sound the word is one step late', files: { 'main.js': t => t.replace('  try{if(phase', '  {if(phase').replace('  finally{const on', '  {const on') }, feel: ['pad: the words on'] },

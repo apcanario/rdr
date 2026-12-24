@@ -1,5 +1,7 @@
 # rdr on the shared library: what is there, and what is not (row RDR-2)
 
+**Done since, row RDR-4 (2026-12-24):** the toolkit has the three parts, rdr takes them from there, and the files that stood in `lib/` here are gone; git has them at `e4bb2af`. What the library still does not have: `docs/plans/rdr-4/README.md`.
+
 2026-12-24. The map before it: `docs/plans/rdr-1/map.md`. The record: `docs/CHANGELOG.md` of this day.
 
 ## Three parts for the library

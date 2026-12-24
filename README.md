@@ -50,12 +50,11 @@ Four engines that are pure maths, and one page that plays them. (`engines/` is a
 | `saw.js` | 29 | The saw layer on the pad: there only while its switch is on. |
 | `screen.js` | 144 | The drawing: radar, touch pad, bloom side, voice strip. |
 | `plate.js`, `plate.css` | 49 | What lies on the pictures for the fingers, the keys and a screen reader. |
-| `parts/` | | How the radar, the bloom side and the strip behave, with no look: a copy of `docs/plans/rdr-2/lib/`, on its way to the library. |
 | `tokens.css` | | Colours and the font stack, built from `design/tokens.json`. Do not edit it by hand. |
-| `lib/` | | Keys and names for the tabs, and the fingers of the touch pad: a copy of the behaviour library of `apcanario/toolkit`. Do not edit it by hand. |
+| `lib/` | | Keys and names for the tabs, and how the touch pad, the radar, the bloom side and the strip behave, with no look: a copy of the behaviour library of `apcanario/toolkit`. Do not edit it by hand. |
 | `engines/` | | Six small modules that other apps use too: the timer of the clock, the start of the audio, the canvas and its frames, vibration, the pitch of a note, the screen lock. A copy from `apcanario/toolkit`. Do not edit it by hand. |
 | `index.html` | 116 | The page: its markup and its look. |
-| `main.js` | 220 | The hands: controls, the three layouts, touches, and the wiring between the three above. |
+| `main.js` | 219 | The hands: controls, the three layouts, touches, and the wiring between the three above. |
 
 The engines hold no state, make no sound, draw nothing and do not know each other. The same settings and the same time always give the same answer. Time is measured in turns (one turn is one lap of the loop), so one tempo control stretches everything together. No framework, no runtime dependency, no build step: `npm run build` only copies the files into `dist/`. The formulas are in [docs/SPEC.md](docs/SPEC.md).
 
