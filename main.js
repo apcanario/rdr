@@ -184,9 +184,10 @@ function land(finger,at){
 }
 function lift(finger){const t=touches.get(finger);if(!t)return;touches.delete(finger);S.lift(t.v);draw();}
 pad.addEventListener('partchange',(/** @type {any} */ e)=>{const {phase,finger,at}=e.detail,t=touches.get(finger);
-  if(phase==='down')land(finger,at);else if(phase==='up')lift(finger);else if(t)aim(t,at);tellPad(at);});
-// For a screen reader: the note under the place of the keys, and if it sounds; how bright it is. With no `at` nothing moved, but the settings may have. The part keeps the words of a held note until it moves or goes.
-function tellPad(at){const x=named(pad,'x'),y=named(pad,'y'),[lo,hi]=padRange(),n=H.nearest(hi-(1-(at?at.y:+y.value))*(hi-lo),scalePcs());
+  try{if(phase==='down')land(finger,at);else if(phase==='up')lift(finger);else if(t)aim(t,at);}   // a phone with no sound throws, and has the words
+  finally{const on=phase==='up'?fingersOf(pad).sort((a,b)=>b.turn-a.turn)[0]?.slot:finger;tellPad(on===undefined?null:at,touches.get(on));}});
+// For a screen reader: the note that sounds (`on`), or the one that Enter would play at the place of the keys; and how bright it is. With no `at` nothing is held, or the settings changed: the part keeps the words of a held note.
+function tellPad(at,on){const x=named(pad,'x'),y=named(pad,'y'),[lo,hi]=padRange(),n=on?on.target:H.nearest(hi-(1-(at?at.y:+y.value))*(hi-lo),scalePcs());
   set(y,'data-text',NAMES[((n%12)+12)%12]+(Math.floor(n/12)-1)+(touches.size?', sounding':''));set(x,'data-text',pct(at?at.x:+x.value));}
 // No mouse events after a finger, so a touch leaves the focus where it is. The mark of the keys goes until the next key.
 pad.addEventListener('pointerdown',e=>{e.preventDefault();pad.removeAttribute('data-focus');});
@@ -195,13 +196,17 @@ function keysUp(){if(!fingersOf(pad).some(f=>f.by!=='hand'))return;const mark=pa
 pad.addEventListener('keydown',e=>{if(e.key==='Escape')letGo();else if(e.key==='Meta')keysUp();});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)keysUp();});
 for(const gone of ['blur','contextmenu'])addEventListener(gone,keysUp);
+// The keys that are down, and if they went down on the pad. One that goes up and never went down, or goes down two times, says that a keyup was lost: the note goes. One that began on the pad and repeats presses no button that a mouse gave the focus to.
+const downs=new Map();
+addEventListener('keydown',e=>{const here=pad.contains(/** @type {Node} */(e.target));if(e.repeat){if(!here&&downs.get(e.code))e.preventDefault();return;}if(downs.has(e.code))keysUp();downs.set(e.code,here);},true);
+addEventListener('keyup',e=>{if(!downs.delete(e.code))keysUp();},true);
 // The view changes: each finger goes up, as when the system takes it. So the part forgets it too.
 function letGo(){keysUp();for(const f of [...touches.keys()])pad.firstElementChild.dispatchEvent(new PointerEvent('pointercancel',{pointerId:fingersOf(pad).find(x=>x.slot===f)?.id,bubbles:true}));}
 // The view button cycles Radar, Pad, Bloom. Into or out of the bloom side the pad changes what it follows (chords or stages),
 // so that flip is a hand change: the voices glide from where they are (clock.js). The button names the view that comes next.
 const NEXT={radar:'pad',pad:'bloom',bloom:'radar'},LABEL={radar:'Radar',pad:'Pad',bloom:'Bloom'};
 $('view').onclick=()=>{buzz(15);const to=NEXT[C.view];
-  letGo();
+  letGo();if(pad.contains(document.activeElement))/** @type {HTMLElement} */(document.activeElement).blur();   // not each browser takes the focus from what is hidden
   if(to==='bloom'||C.view==='bloom')change(()=>{C.view=to});else C.view=to;
   $('view').textContent=LABEL[NEXT[C.view]];$('view').className=C.view==='radar'?'':'on';render();sync();};
 // Frame after frame while the music plays or a finger is on the pad; the last one is drawn when both have ended.
