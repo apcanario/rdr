@@ -29,7 +29,7 @@ Rings that play themselves, and chords that bloom. rdr is a small self-playing i
 
 **Three layouts.** On a phone the radar sits on top and the controls scroll beneath it. On a tablet held upright the sliders sit in two columns and nothing scrolls. On a tablet on its side the radar is in the middle with a panel of controls under each thumb; each side has its own tabs, so two layers are open at once. The APK runs full screen, with no status bar.
 
-**With a keyboard or a screen reader.** Tab goes to each row of tabs one time, and the arrow keys, Home and End choose in it. A screen reader hears which tab a panel belongs to, the word of each slider ("mid", not "66"), and if Unison start, Rings over it and Saw are on.
+**With a keyboard or a screen reader.** Tab goes to each row of tabs one time, and the arrow keys, Home and End choose in it. It goes to the picture one time too: on the radar the arrow keys go round the eight trigger bars, and Enter or Space turns one on or off; on the bloom side left and right choose a stage, up and down a voice. The touch pad needs a finger or a mouse. A screen reader hears which tab a panel belongs to, the word of each slider ("mid", not "66"), if Unison start, Rings over it and Saw are on, which trigger bars are on, which stage is chosen, and which notes the held voices have.
 
 **Haptics.** On Android the interface taps back: Play and Stop, Dice, Reset, the tabs, the radar's trigger bars, the switch between radar and pad, and the pad (a finger landing, and each new note it crosses, firmer on a chord note). Nothing on the sliders, nothing from the notes themselves.
 
@@ -48,12 +48,14 @@ Four engines that are pure maths, and one page that plays them. (`engines/` is a
 | `clock.js` | 63 | Where are we now, and what gets scheduled next? The only caller of the engines. |
 | `sound.js` | 127 | The audio: voices, effects chain, output. |
 | `saw.js` | 29 | The saw layer on the pad: there only while its switch is on. |
-| `screen.js` | 148 | The drawing: radar, touch pad, bloom side, voice strip. |
+| `screen.js` | 144 | The drawing: radar, touch pad, bloom side, voice strip. |
+| `plate.js`, `plate.css` | 43 | What lies on the pictures for the fingers, the keys and a screen reader. |
+| `parts/` | | How the radar, the bloom side and the strip behave, with no look: a copy of `docs/plans/rdr-2/lib/`, on its way to the library. |
 | `tokens.css` | | Colours and the font stack, built from `design/tokens.json`. Do not edit it by hand. |
-| `lib/` | | Keys and names for the tabs: a copy of the behaviour library of `apcanario/toolkit`. Do not edit it by hand. |
+| `lib/` | | Keys and names for the tabs, and the fingers of the touch pad: a copy of the behaviour library of `apcanario/toolkit`. Do not edit it by hand. |
 | `engines/` | | Six small modules that other apps use too: the timer of the clock, the start of the audio, the canvas and its frames, vibration, the pitch of a note, the screen lock. A copy from `apcanario/toolkit`. Do not edit it by hand. |
-| `index.html` | 112 | The page: its markup and its look. |
-| `main.js` | 196 | The hands: controls, the three layouts, touches, and the wiring between the three above. |
+| `index.html` | 116 | The page: its markup and its look. |
+| `main.js` | 202 | The hands: controls, the three layouts, touches, and the wiring between the three above. |
 
 The engines hold no state, make no sound, draw nothing and do not know each other. The same settings and the same time always give the same answer. Time is measured in turns (one turn is one lap of the loop), so one tempo control stretches everything together. No framework, no runtime dependency, no build step: `npm run build` only copies the files into `dist/`. The formulas are in [docs/SPEC.md](docs/SPEC.md).
 

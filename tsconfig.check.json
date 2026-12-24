@@ -12,5 +12,5 @@
     "types": []
   },
   // the copies in lib/ and engines/ are named too: a script in an HTML file that imports them is not seen. Tests and tools need the types of Node and stay out
-  "include": ["*.js", "engines/**/*.js", "lib/**/*.js"]
+  "include": ["*.js", "engines/**/*.js", "lib/**/*.js", "parts/**/*.js"]
 }

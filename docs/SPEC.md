@@ -80,6 +80,7 @@ The radar's tile can be switched to a pad. It adds no engine and no settings.
 - The pad shows one line per scale note, the current chord's notes brighter and named.
 - While the pad is showing, the rings fire no notes. Chords, bass, drum and noise carry on. It is one or the other: the machine's melody, or yours.
 - It does not record, loop, or offer a choice of sound.
+- The fingers are of the library's part `touch-pad`; the notes, the lean and the drawing are of rdr. No key plays it yet.
 
 ### The bloom side
 
@@ -88,6 +89,7 @@ The view button cycles Radar, Pad, Bloom. A flip into or out of the bloom side i
 - The pad and the bass take their pitches from `bloom.js`. The rings are silent unless Rings over it is on; then they play and read the stage's pitch classes. Drum, sound and effects are the same as on the radar.
 - The Harmony tab becomes the Bloom tab: progression (the six, then Mine), Stage length, Glide, Stagger, Order, Unison start, Rings over it, Saw, and the editor.
 - Editor: a tap on the canvas selects the stage under the finger; a tap within 14 px of a line also selects that voice. − ½ and + ½ move the voice (or, with no voice selected, the whole stage) by a half step and keep its cents; Copy puts a duplicate after the stage; Add puts a copy of stage 1 at the end; Del removes the stage, never the last one. At most 12 stages; pitches stay within MIDI 21 to 108. Fine sets the selected voice's cents in that stage, -50 to +50. Every edit glides while it plays.
+- With the keys: left and right go from stage to stage, up and down from voice to voice. On the radar the arrows go round the eight trigger points, and Enter or Space turns one.
 - Edited progressions are Mine, kept in `localStorage`. The six built-in ones never change: the first edit of one makes a copy, and the copy plays.
 
 ## 8. The screen

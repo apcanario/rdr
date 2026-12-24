@@ -11,8 +11,37 @@ Newest first. One entry per session or version: what was done, decided, rejected
 ### Changed
 - With a keyboard, the arrow keys, Home and End now choose a tab, and Tab stops one time at each row of tabs. A screen reader says which tab a panel belongs to.
 - A screen reader now says the word of a slider, for example "mid" and not "66", and if Unison start, Rings over it and Saw are on.
+- With a keyboard you can now set the trigger points of the radar and choose a stage and a voice on the bloom side: Tab goes to the picture, the arrow keys move in it. A screen reader says them, and which notes are held.
+- With a mouse only the main button works on the picture; before, the right one did too.
 - Project template updated to v0.23.0-24-g0aaecf9.
 - Project template updated to v0.27.0-22-g98390dc.
+
+## 2026-12-24 · the pictures and the pad on parts of the library (restructure run, row RDR-2)
+
+Model: in the commit trailer. A worker session of the restructure run. No row of the backlog: the run's direct instruction. For a finger, an eye and an ear the app is as before.
+
+- **Three new parts for the shared library**, written here in its form: `radar`, `bloom` and `strip` (`docs/plans/rdr-2/lib/instruments/`: behaviour with no look, layout, bare markup, contract, guide). They take plain data and draw only when they are told to, because rdr draws all in one frame. The app runs on a plain copy in `parts/`; `tests/parts.test.mjs` finds a letter that differs, and looks at the form of the contracts and guides. How they go to the toolkit: `docs/plans/rdr-2/README.md`.
+- **The touch pad** runs on `touch-pad` of the library, at `10a9068`, not changed. It has the fingers: which is down, where, the hold outside the pad, a finger that the system takes. The drawing stays in the engine `stage`; the voices, the lean and the vibration stay in rdr, in the task of the touch. The places come with no steps (`detail.at`).
+- **`plate.js`**, new: the elements of the four parts, and the data of the bloom side. The script makes the elements, not the page, so an old page from a cache works with new scripts, and an old script with a new page. **`plate.css`**, new: rdr's look for them, which is only the mark of the focus.
+- **A repair (backlog 06):** the trigger points of the radar and the stages of the bloom side can be reached with the keys and with a screen reader. On the radar each point is a button; on the bloom side the stage and the voice are two ranges. An arrow key vibrates as a tap does.
+- **Left off, for Pedro:** the keys and the name of the touch pad, and the focus at a tap. The part allows it with no change: its two ranges are `hidden`.
+- **The stage editor is not a part:** five native buttons that are off by three comparisons, and the rest is rdr's data.
+- **Proof.** 249 states with their pictures and the 21 long runs (1,108 notes, sound for sound, frame for frame): equal to the record. Of the 96 cases, seven differ, in Tab order and names only; their blocks are edited by hand. Ten new cases; the three on the pad are the same on the app before this row, but for the names of the strip. 26 new planted faults, 120 in all now, all found.
+- **The proof was corrected in four places.** It read all ranges of the page and now reads those of the panels. The list of links leaves out the styles of the parts, which are newer than the record; a case of its own names them. The fifth finger of an old case landed on the view button, so nothing held the limit of four: a new case does. The page test took the text `'--from'` in the library for an import.
+- **Two things that nobody sees, found by the proof and kept equal.** On a screen with 2.625 pixels the edge of the view button got other pixels, because it shared a layer with a part; the parts have a layer of their own. And a word written in the strip made the browser lay out the page; now it lays out the strip alone.
+- **Cost**, processor six times slower, old beside new in turns, medians. One picture, script alone: radar 2.7 and 1.9 ms, pad 0.1 and 0.1, bloom side 3.2 and 3.4. A step of a Harmony range: 10.4 and 7.5 ms, 4.1 and 4.4, 7.9 and 10.9. A real phone is not measured.
+- **First load:** 672 ms to the controls and not 657, with 150 ms of delay put on each file. 33 files and not 21, asked for beside each other.
+- **Lines.** The app: 1,032 before, 1,081 now. With it ship 274 lines of `parts/` and 288 more of `lib/`.
+- **A fresh agent** that had not built it: about 20,100 random steps on ten screens, old beside new, with 0 to 5 fingers, tabs, lists and edits: no difference in a sound, a vibration or a picture. Equal too: the view and the screen that turn with fingers down, a tab behind, no sound, less motion, forced colours, zoom, and all 8 mixes of an old page or script with new files. It found five small faults in the parts when they are used without rdr, all repaired: `bloom` that the app draws itself (`data-controlled`) lost its place with the keys, wrote a tab stop as `radar` did, took a stage that is not there, and mixed its keys before it had data; `strip` kept the names of notes that were gone.
+- **Differences, all named.** The right and the middle button of a mouse did what a tap does; now only the main one does, as everywhere in the library. A mouse that lets go of the pad outside the window ends its note at the next move; before, the note could stay. A held note of the mouse also ends at the next move when another button is clicked meanwhile; before, it went on, and could then stay for good.
+- **In the ten minutes after a deploy**, with a page from the cache: the canvas hears no tap until four small styles are there, and with the old `screen.js` the names of the held notes are empty.
+- **For Pedro's yes**, because a worker does not change the gate: in `.agent/gate.toml`, `"parts/**"` in `force`, beside the three of RDR-1. Without it the checks still run: a file in no list starts all of them.
+- **The case folder** (`portfolio/`): the corrected texts of row PF9b of `apcanario/portfolio`, byte for byte; its lines for the fact gate; and `ledger.jsonl` from the open pull request PF2. The portfolio's `tools/check.py`: 0 errors, one warning (a text that is longer than the limit). No number in it was made untrue by this row.
+- Ruling: the parts lie over the canvas and take the touches, and the canvas is `aria-hidden`. Cost if wrong: `plate.js`, 33 lines, and the old listeners from the archive.
+- Ruling: the copy is in `parts/`, not in `lib/`, whose lock allows only files of the toolkit; two one-line files lead from it to `lib/`. Cost if wrong: a rename.
+- Ruling: `plate.js` and `plate.css` are new files, and no old name of a file changes, for the pages in a cache. Cost if wrong: ten minutes of a dead page after a deploy.
+- Ruling: Home on the bloom side goes to "no stage", the low end of its range. Cost if wrong: one number.
+- Ruling: this entry names no model, by the rule of the run for a public repo. Cost if wrong: one word.
 
 ## 2026-12-24 · rdr on six engines of the toolkit (restructure run, row RDR-1)
 

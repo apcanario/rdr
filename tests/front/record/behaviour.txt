@@ -1039,6 +1039,122 @@ at the start: says release: page ready
     audio 6 calls, e01debb6a0
     draws 2 pictures, 434 calls, af4eee95
 
+## pad: no key and no name yet, and a touch leaves the focus (desk)
+at time 0: layout land, melody, play says Play, the page is 1, drawn ee075e74 in 1404 calls
+at the start: says release: page ready
+- tap #view
+    vibrates 15
+    view: radar, its button says Pad -> pad, its button says Bloom and is lit
+    focus: nothing -> #view
+    draws 1 pictures, 217 calls, 4682d17d
+    - button "Switch between the radar, the touch pad and the bloom side": Bloom
+    - group "The eight pad voices and the bass note":
+      - list:
+        - listitem: Voice 1 A3
+        - listitem: Voice 2 A3
+        - listitem: Voice 3 A3
+        - listitem: Voice 4 A3
+        - listitem: Voice 5 A3
+        - listitem: Voice 6 A3
+        - listitem: Voice 7 A3
+        - listitem: Voice 8 A3
+        - listitem: Bass note A1
+- focus #view
+- key Tab
+    focus: #view -> #s_tone (ring)
+- focus #play
+    focus: #s_tone (ring) -> #play (ring)
+- tap #cv at 0.4,0.6
+    vibrates 15 after the sound
+    audio 332 calls, e5dd8f9d4d
+    draws 2 pictures, 434 calls, 737c5955
+- key ArrowRight
+    audio 1 calls, bb3e07834f
+- key ArrowUp
+
+## pad: a fifth finger that is on the pad too
+at the start: says release: page ready
+- tap #view
+    vibrates 15
+    view: radar, its button says Pad -> pad, its button says Bloom and is lit
+    focus: nothing -> #view
+    draws 1 pictures, 217 calls, dd6b685d
+- finger 1 on #cv
+    vibrates 15 after the sound
+    fingers: 0 -> 1
+    audio 344 calls, 89113eff92
+    draws 6 pictures, 1356 calls, e437b63f
+- finger 2 on #cv
+    vibrates 15 after the sound
+    fingers: 1 -> 2
+    audio 94 calls, 9ecbdb3290
+    draws 7 pictures, 1645 calls, a20be8f5
+- finger 3 on #cv
+    vibrates 15 after the sound
+    fingers: 2 -> 3
+    audio 106 calls, c47e23f503
+    draws 6 pictures, 1464 calls, 152835c7
+- finger 4 on #cv
+    vibrates 15 after the sound
+    fingers: 3 -> 4
+    audio 124 calls, 7a47b5cfbe
+    draws 6 pictures, 1518 calls, aa398c05
+- finger 5 on #cv
+    audio 72 calls, 9c8e874f1f
+    draws 6 pictures, 1518 calls, f9818115
+- all move 20 px down
+    vibrates 10 before the sound
+    audio 160 calls, cf32ecd30c
+    draws 13 pictures, 3549 calls, d891ced1
+- all let go
+    fingers: 4 -> 0
+    audio 24 calls, db502a2c25
+    draws 5 pictures, 1169 calls, b7c0ad25
+
+## pad: the view changes with four fingers down, and a finger comes back
+at the start: says release: page ready
+- tap #view
+    vibrates 15
+    view: radar, its button says Pad -> pad, its button says Bloom and is lit
+    focus: nothing -> #view
+    draws 1 pictures, 217 calls, dd6b685d
+- 4 fingers
+    vibrates 15 after the sound
+    fingers: 0 -> 4
+    audio 554 calls, 79aceb5f51
+    draws 6 pictures, 1518 calls, c5098935
+- click #view
+    vibrates 15 before the sound
+    view: pad, its button says Bloom and is lit -> bloom, its button says Radar and is lit
+    tab words: Melody Harmony Sound FX Drum -> Melody Bloom Sound FX Drum
+    fingers: 4 -> 0
+    audio 46 calls, 0f3cb0afff
+    draws 6 pictures, 3626 calls, 8a5841fb
+- they move
+- click #view
+    vibrates 15 before the sound
+    view: bloom, its button says Radar and is lit -> radar, its button says Pad
+    tab words: Melody Bloom Sound FX Drum -> Melody Harmony Sound FX Drum
+    audio 26 calls, bd29444c94
+    draws 1 pictures, 1495 calls, 3e4b056f
+- click #view
+    vibrates 15 before the sound
+    view: radar, its button says Pad -> pad, its button says Bloom and is lit
+    audio 22 calls, 53b0335dd1
+    draws 1 pictures, 217 calls, dd6b685d
+- one more comes
+    vibrates 15 after the sound
+    fingers: 0 -> 1
+    audio 70 calls, 691ca453ab
+    draws 6 pictures, 1356 calls, 4a51f753
+- all move
+    audio 19 calls, 03c25ed014
+    draws 6 pictures, 1386 calls, 28e81363
+- all let go
+    fingers: 1 -> 0
+    audio 6 calls, 2ffb533898
+    draws 2 pictures, 434 calls, af4eee95
+
 ## pad: a mouse (desk)
 at time 0: layout land, melody, play says Play, the page is 1, drawn ee075e74 in 1404 calls
 at the start: says release: page ready
@@ -1129,6 +1245,470 @@ at the start: says release: page ready
     s_fine: 0 "0 ct" -> 0 "—"
     chosen: {"s":1,"v":3} -> {"s":5,"v":-1}
     draws 1 pictures, 1354 calls, 2210d838
+
+## radar: the keys (desk)
+at time 0: layout land, melody, play says Play, the page is 1, drawn ee075e74 in 1404 calls
+at the start: says release: page ready
+- focus #view
+    focus: nothing -> #view (ring)
+- key Tab
+    focus: #view (ring) -> #plate/1/1 (ring)
+- key Space
+    vibrates 8
+    setting bars: [1,0,0,0,0,0,0,0] -> [0,0,0,0,0,0,0,0]
+    draws 1 pictures, 1516 calls, 98a7dbcc
+- key ArrowRight
+    focus: #plate/1/1 (ring) -> #plate/1/2 (ring)
+- key ArrowDown
+    focus: #plate/1/2 (ring) -> #plate/1/3 (ring)
+- key Enter
+    vibrates 12
+    setting bars: [0,0,0,0,0,0,0,0] -> [0,0,1,0,0,0,0,0]
+    draws 1 pictures, 1521 calls, c55d0483
+- key Shift+Tab
+    focus: #plate/1/3 (ring) -> #view (ring)
+- key Tab
+    focus: #view (ring) -> #plate/1/3 (ring)
+- key ArrowLeft
+    focus: #plate/1/3 (ring) -> #plate/1/2 (ring)
+- key End
+    focus: #plate/1/2 (ring) -> #plate/1/8 (ring)
+- key Space
+    vibrates 12
+    setting bars: [0,0,1,0,0,0,0,0] -> [0,0,1,0,0,0,0,1]
+    draws 1 pictures, 1526 calls, cbbb0dc0
+- key ArrowRight
+    focus: #plate/1/8 (ring) -> #plate/1/1 (ring)
+- key ArrowUp
+    focus: #plate/1/1 (ring) -> #plate/1/8 (ring)
+- key Home
+    focus: #plate/1/8 (ring) -> #plate/1/1 (ring)
+- key Shift+Tab
+    focus: #plate/1/1 (ring) -> #view (ring)
+- key Tab
+    focus: #view (ring) -> #plate/1/1 (ring)
+- key Tab
+    focus: #plate/1/1 (ring) -> #s_tone (ring)
+- tap #play
+    vibrates 25 before the sound
+    play: Play -> Stop
+    sounds: false -> true
+    focus: #s_tone (ring) -> #play
+    wake on
+    audio 570 calls, 4016c338df
+    draws 25 pictures, 54026 calls, 3d426db7
+- focus #cv ~ [data-part=radar] [data-el=mark]:nth-of-type(5)
+    focus: #play -> #plate/1/5
+- key Space
+    vibrates 12 before the sound
+    setting bars: [0,0,1,0,0,0,0,1] -> [0,0,1,0,1,0,0,1]
+    focus: #plate/1/5 -> #plate/1/5 (ring)
+    audio 252 calls, 57f357016b
+    draws 26 pictures, 58760 calls, 09b33854
+- wait 2 s
+    audio 1082 calls, db02bc54c3
+    draws 125 pictures, 282500 calls, 68e4c120
+
+## radar: a click with no finger, then Reset
+at the start: says release: page ready
+- click #cv ~ [data-part=radar] [data-el=mark]:nth-of-type(1)
+    vibrates 8
+    setting bars: [1,0,0,0,0,0,0,0] -> [0,0,0,0,0,0,0,0]
+    draws 1 pictures, 1490 calls, 6b259da0
+- click #cv ~ [data-part=radar] [data-el=mark]:nth-of-type(4)
+    vibrates 12
+    setting bars: [0,0,0,0,0,0,0,0] -> [0,0,0,1,0,0,0,0]
+    draws 1 pictures, 1495 calls, c2850e99
+- click #cv ~ [data-part=radar] [data-el=mark]:nth-of-type(8)
+    vibrates 12
+    setting bars: [0,0,0,1,0,0,0,0] -> [0,0,0,1,0,0,0,1]
+    draws 1 pictures, 1500 calls, dc23c2fe
+- tap #cv at 0.825,0.825
+    vibrates 8
+    setting bars: [0,0,0,1,0,0,0,1] -> [0,0,0,0,0,0,0,1]
+    draws 1 pictures, 1495 calls, e9a5c1c5
+    - 'group "Radar: concentric rings with one to three dots each, and eight trigger points on the rim"':
+      - button "Trigger point 1"
+      - button "Trigger point 2"
+      - button "Trigger point 3"
+      - button "Trigger point 4"
+      - button "Trigger point 5"
+      - button "Trigger point 6"
+      - button "Trigger point 7"
+      - button "Trigger point 8" [pressed]
+- tap #reset
+    vibrates 40
+    setting bars: [0,0,0,0,0,0,0,1] -> [1,0,0,0,0,0,0,0]
+    focus: nothing -> #reset
+    draws 1 pictures, 1495 calls, e786f353
+    - 'group "Radar: concentric rings with one to three dots each, and eight trigger points on the rim"':
+      - button "Trigger point 1" [pressed]
+      - button "Trigger point 2"
+      - button "Trigger point 3"
+      - button "Trigger point 4"
+      - button "Trigger point 5"
+      - button "Trigger point 6"
+      - button "Trigger point 7"
+      - button "Trigger point 8"
+
+## radar and bloom: the other buttons of a mouse (desk)
+at time 0: layout land, melody, play says Play, the page is 1, drawn ee075e74 in 1404 calls
+at the start: says release: page ready
+- middle button on #cv
+- right button on #cv
+- tap #view
+    vibrates 15
+    view: radar, its button says Pad -> pad, its button says Bloom and is lit
+    focus: nothing -> #view
+    draws 1 pictures, 217 calls, 4682d17d
+- tap #view
+    vibrates 15
+    view: pad, its button says Bloom and is lit -> bloom, its button says Radar and is lit
+    tab words: Mel Har Snd FX Drm Mel Har Snd FX Drm -> Mel Blm Snd FX Drm Mel Blm Snd FX Drm
+    draws 1 pictures, 1498 calls, 492cec0c
+- tap #tabsL [data-tab=harmony]
+    vibrates 10
+    left tab: Melody -> Bloom
+    left panel: melody -> bloom
+    focus: #view -> #tabsL/1
+- middle button on #cv
+    focus: #tabsL/1 -> nothing
+- right button on #cv
+
+## bloom: the keys (desk)
+at time 0: layout land, melody, play says Play, the page is 1, drawn ee075e74 in 1404 calls
+at the start: says release: page ready
+- tap #view
+    vibrates 15
+    view: radar, its button says Pad -> pad, its button says Bloom and is lit
+    focus: nothing -> #view
+    draws 1 pictures, 217 calls, 4682d17d
+- tap #view
+    vibrates 15
+    view: pad, its button says Bloom and is lit -> bloom, its button says Radar and is lit
+    tab words: Mel Har Snd FX Drm Mel Har Snd FX Drm -> Mel Blm Snd FX Drm Mel Blm Snd FX Drm
+    draws 1 pictures, 1498 calls, 492cec0c
+- tap #tabsL [data-tab=harmony]
+    vibrates 10
+    left tab: Melody -> Bloom
+    left panel: melody -> bloom
+    focus: #view -> #tabsL/1
+- focus #view
+    focus: #tabsL/1 -> #view
+- key Tab
+    focus: #view -> #plate/3/1 (ring)
+- key ArrowUp
+- key ArrowRight
+    vibrates 12
+    lit: unison -> bdn + bup + unison
+    off: #bdn + #bup + #bcopy + #badd + #bdel + #s_fine -> #s_fine
+    stage: Stage · tap the canvas -> Stage 1 of 6
+    chosen: null -> {"s":0,"v":-1}
+    draws 1 pictures, 1500 calls, 35d0d067
+- key ArrowRight
+    vibrates 12
+    stage: Stage 1 of 6 -> Stage 2 of 6
+    chosen: {"s":0,"v":-1} -> {"s":1,"v":-1}
+    draws 1 pictures, 1500 calls, cb9b64c6
+- key ArrowUp
+    vibrates 12
+    off: #s_fine -> -
+    stage: Stage 2 of 6 -> Stage 2 of 6 · Voice 1
+    s_fine: 0 "—" -> 0 "0 ct"
+    chosen: {"s":1,"v":-1} -> {"s":1,"v":0}
+    focus: #plate/3/1 (ring) -> #plate/3/2 (ring)
+    draws 1 pictures, 1502 calls, 94ba6310
+- key ArrowUp
+    vibrates 12
+    stage: Stage 2 of 6 · Voice 1 -> Stage 2 of 6 · Voice 2
+    chosen: {"s":1,"v":0} -> {"s":1,"v":1}
+    draws 1 pictures, 1502 calls, e48bb0f0
+- key ArrowDown
+    vibrates 12
+    stage: Stage 2 of 6 · Voice 2 -> Stage 2 of 6 · Voice 1
+    chosen: {"s":1,"v":1} -> {"s":1,"v":0}
+    draws 1 pictures, 1502 calls, 94ba6310
+- key End
+    vibrates 12
+    stage: Stage 2 of 6 · Voice 1 -> Stage 2 of 6 · Voice 8
+    chosen: {"s":1,"v":0} -> {"s":1,"v":7}
+    draws 1 pictures, 1502 calls, 8d97dad0
+- key ArrowUp
+- key ArrowRight
+    vibrates 12
+    stage: Stage 2 of 6 · Voice 8 -> Stage 3 of 6 · Voice 8
+    chosen: {"s":1,"v":7} -> {"s":2,"v":7}
+    focus: #plate/3/2 (ring) -> #plate/3/1 (ring)
+    draws 1 pictures, 1502 calls, 73abfcb6
+- key End
+    vibrates 12
+    stage: Stage 3 of 6 · Voice 8 -> Stage 6 of 6 · Voice 8
+    chosen: {"s":2,"v":7} -> {"s":5,"v":7}
+    draws 1 pictures, 1502 calls, 568add2e
+- key ArrowRight
+- key Home
+    vibrates 12
+    lit: bdn + bup + unison -> unison
+    off: - -> #bdn + #bup + #bcopy + #badd + #bdel + #s_fine
+    stage: Stage 6 of 6 · Voice 8 -> Stage · tap the canvas
+    s_fine: 0 "0 ct" -> 0 "—"
+    chosen: {"s":5,"v":7} -> null
+    draws 1 pictures, 1498 calls, 492cec0c
+- key Shift+Tab
+    focus: #plate/3/1 (ring) -> #view (ring)
+- key Tab
+    focus: #view (ring) -> #plate/3/1 (ring)
+- tap #play
+    vibrates 25 before the sound
+    play: Play -> Stop
+    sounds: false -> true
+    focus: #plate/3/1 (ring) -> #play
+    wake on
+    audio 510 calls, 80f71f722e
+    draws 25 pictures, 37450 calls, 5ef53468
+- key ArrowRight
+    focus: #play -> #play (ring)
+    audio 192 calls, 4ed31340b2
+    draws 25 pictures, 37603 calls, 53da924e
+- focus #cv ~ [data-part=bloom] [data-el=stage]
+    focus: #play (ring) -> #plate/3/1 (ring)
+- key ArrowRight
+    vibrates 12 before the sound
+    lit: unison -> bdn + bup + unison
+    off: #bdn + #bup + #bcopy + #badd + #bdel + #s_fine -> #s_fine
+    stage: Stage · tap the canvas -> Stage 1 of 6
+    chosen: null -> {"s":0,"v":-1}
+    audio 213 calls, 95e5766dad
+    draws 26 pictures, 39234 calls, 00b88b0c
+- tap #bup
+    vibrates 10 before the sound
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[46,53,58,6... 227 letters, 1c8d8c7cdb
+    bprog: Line cliché · A minor (6) -> Mine · Line cliché · A minor (7)
+    setting bProg: 0 -> 6
+    mine: [] -> ["Line cliché: 46 53 58 61 65 70 73 77 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"]
+    focus: #plate/3/1 (ring) -> #bup
+    audio 213 calls, 68ef24627a
+    draws 26 pictures, 39286 calls, d5894d50
+- wait 1 s
+    audio 480 calls, 1f7b994ee2
+    draws 63 pictures, 95193 calls, a43bcd46
+
+## bloom: the ranges as a screen reader moves them, and the names
+at the start: says release: page ready
+- tap #view
+    vibrates 15
+    view: radar, its button says Pad -> pad, its button says Bloom and is lit
+    focus: nothing -> #view
+    draws 1 pictures, 217 calls, dd6b685d
+- tap #view
+    vibrates 15
+    view: pad, its button says Bloom and is lit -> bloom, its button says Radar and is lit
+    tab words: Melody Harmony Sound FX Drum -> Melody Bloom Sound FX Drum
+    draws 1 pictures, 1352 calls, 87ead094
+- tap #tabsL [data-tab=harmony]
+    vibrates 10
+    left tab: Melody -> Bloom
+    left panel: melody -> bloom
+    focus: #view -> #tabsL/1
+    - 'group "Bloom: time from left to right, one line for each voice"':
+      - slider "Stage": "0"
+      - slider "Voice" [disabled]: "0"
+    Stage is told as "none"
+    Voice is told as "all"
+- the range stage is moved to 2
+    vibrates 12
+    lit: unison -> bdn + bup + unison
+    off: #bdn + #bup + #bcopy + #badd + #bdel + #s_fine -> #s_fine
+    stage: Stage · tap the canvas -> Stage 2 of 6
+    chosen: null -> {"s":1,"v":-1}
+    draws 1 pictures, 1354 calls, df3c2fca
+- the range line is moved to 3
+    vibrates 12
+    off: #s_fine -> -
+    stage: Stage 2 of 6 -> Stage 2 of 6 · Voice 3
+    s_fine: 0 "—" -> 0 "0 ct"
+    chosen: {"s":1,"v":-1} -> {"s":1,"v":2}
+    draws 1 pictures, 1356 calls, d1aaf8bc
+    - 'group "Bloom: time from left to right, one line for each voice"':
+      - slider "Stage": "2"
+      - slider "Voice": "3"
+    Stage is told as "2 of 6"
+    Voice is told as "3 of 8"
+- tap #bcopy
+    vibrates 10
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 253 letters, 396cb7781e
+    stage: Stage 2 of 6 · Voice 3 -> Stage 3 of 7 · Voice 3
+    bprog: Line cliché · A minor (6) -> Mine · Line cliché · A minor (7)
+    setting bProg: 0 -> 6
+    chosen: {"s":1,"v":2} -> {"s":2,"v":2}
+    mine: [] -> ["Line cliché: 45 52 57 60 64 69 72 76 / 44 52 57 60 64 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"]
+    focus: #tabsL/1 -> #bcopy
+    draws 1 pictures, 1356 calls, 4c7d3bdc
+    - 'group "Bloom: time from left to right, one line for each voice"':
+      - slider "Stage": "3"
+      - slider "Voice": "3"
+    Stage is told as "3 of 7"
+    Voice is told as "3 of 8"
+- the range stage is moved to 0
+    vibrates 12
+    lit: bdn + bup + unison -> unison
+    off: - -> #bdn + #bup + #bcopy + #badd + #bdel + #s_fine
+    stage: Stage 3 of 7 · Voice 3 -> Stage · tap the canvas
+    s_fine: 0 "0 ct" -> 0 "—"
+    chosen: {"s":2,"v":2} -> null
+    focus: #bcopy -> nothing
+    draws 1 pictures, 1352 calls, 602fa08e
+- tap #cv at 0.55,0.97
+    vibrates 12
+    lit: unison -> bdn + bup + unison
+    off: #bdn + #bup + #bcopy + #badd + #bdel + #s_fine -> #s_fine
+    stage: Stage · tap the canvas -> Stage 1 of 7
+    chosen: null -> {"s":0,"v":-1}
+    draws 1 pictures, 1354 calls, 9a4ae237
+    - 'group "Bloom: time from left to right, one line for each voice"':
+      - slider "Stage": "1"
+      - slider "Voice": "0"
+    Stage is told as "1 of 7"
+    Voice is told as "all"
+- choose 3 in #bprog
+    lit: bdn + bup + unison -> unison
+    off: #s_fine -> #bdn + #bup + #bcopy + #badd + #bdel + #s_fine
+    stage: Stage 1 of 7 -> Stage · tap the canvas
+    bprog: Mine · Line cliché · A minor (7) -> Planing · lydian (7)
+    setting bProg: 6 -> 3
+    chosen: {"s":0,"v":-1} -> null
+    draws 1 pictures, 1346 calls, da36e87a
+    - 'group "Bloom: time from left to right, one line for each voice"':
+      - slider "Stage": "0"
+      - slider "Voice" [disabled]: "0"
+    Stage is told as "none"
+    Voice is told as "all"
+
+## bloom: which line each pixel takes, and where the parts lie
+at the start: says release: page ready
+    the surface is off the canvas by 0 0 0 0, the words off the strip by 0 0 0 0
+    styles tokens.css, parts/instruments/radar.css, parts/instruments/bloom.css, parts/instruments/strip.css, the page, plate.css
+- tap #view
+    vibrates 15
+    view: radar, its button says Pad -> pad, its button says Bloom and is lit
+    focus: nothing -> #view
+    draws 1 pictures, 217 calls, dd6b685d
+    the surface is off the canvas by 0 0 0 0, the words off the strip by 0 0 0 0
+    styles tokens.css, parts/instruments/radar.css, parts/instruments/bloom.css, parts/instruments/strip.css, the page, plate.css
+- tap #view
+    vibrates 15
+    view: pad, its button says Bloom and is lit -> bloom, its button says Radar and is lit
+    tab words: Melody Harmony Sound FX Drum -> Melody Bloom Sound FX Drum
+    draws 1 pictures, 1352 calls, 87ead094
+    the surface is off the canvas by 0 0 0 0, the words off the strip by 0 0 0 0
+    styles tokens.css, parts/instruments/radar.css, parts/instruments/bloom.css, parts/instruments/strip.css, the page, plate.css
+    down the column at 0.66: 0/-1 from 0, 0/7 from 31, 0/-1 from 59, 0/6 from 61, 0/5 from 87, 0/-1 from 112, 0/4 from 123, 0/-1 from 151, 0/3 from 153, 0/2 from 179, 0/-1 from 204, 0/1 from 214, 0/-1 from 242, 0/0 from 268, 0/-1 from 296
+- tap #view
+    vibrates 15
+    view: bloom, its button says Radar and is lit -> radar, its button says Pad
+    tab words: Melody Bloom Sound FX Drum -> Melody Harmony Sound FX Drum
+    draws 1 pictures, 1495 calls, e786f353
+
+## strip: the names of the notes, silent, with music, on the bloom side
+at the start: says release: page ready
+    - group "The eight pad voices and the bass note":
+      - list:
+        - listitem: Voice 1 A3
+        - listitem: Voice 2 A3
+        - listitem: Voice 3 A3
+        - listitem: Voice 4 A3
+        - listitem: Voice 5 A3
+        - listitem: Voice 6 A3
+        - listitem: Voice 7 A3
+        - listitem: Voice 8 A3
+        - listitem: Bass note A1
+- the ranges at loop 2
+    s_loop: 8 "8s" -> 2 "2s"
+    s_dHits: 4 "4 · 30bpm" -> 4 "4 · 120bpm"
+    setting loop: 8 -> 2
+    draws 1 pictures, 1495 calls, e786f353
+- tap #play
+    vibrates 25 before the sound
+    play: Play -> Stop
+    sounds: false -> true
+    focus: nothing -> #play
+    wake on
+    audio 570 calls, 83c4523abd
+    draws 25 pictures, 53368 calls, 600f2d2e
+- wait 3 s
+    audio 1643 calls, 79b7050356
+    draws 188 pictures, 418112 calls, b0e5bd8e
+    - group "The eight pad voices and the bass note":
+      - list:
+        - listitem: Voice 1 F#2
+        - listitem: Voice 2 C3
+        - listitem: Voice 3 D#3
+        - listitem: Voice 4 G#3
+        - listitem: Voice 5 B3
+        - listitem: Voice 6 C#4
+        - listitem: Voice 7 F4
+        - listitem: Voice 8 A4
+        - listitem: Bass note A1
+- wait 8 s
+    audio 4512 calls, b2fff3596b
+    draws 500 pictures, 1111877 calls, 058c29b3
+    - group "The eight pad voices and the bass note":
+      - list:
+        - listitem: Voice 1 D#2
+        - listitem: Voice 2 G#2
+        - listitem: Voice 3 C3
+        - listitem: Voice 4 F#3
+        - listitem: Voice 5 C4
+        - listitem: Voice 6 F4
+        - listitem: Voice 7 A4
+        - listitem: Voice 8 E5
+        - listitem: Bass note D#2
+- tap #view
+    vibrates 15 before the sound
+    view: radar, its button says Pad -> pad, its button says Bloom and is lit
+    focus: #play -> #view
+    audio 214 calls, 6b5eedbbb1
+    draws 26 pictures, 5382 calls, b70389d5
+- tap #view
+    vibrates 15 before the sound
+    view: pad, its button says Bloom and is lit -> bloom, its button says Radar and is lit
+    tab words: Melody Harmony Sound FX Drum -> Melody Bloom Sound FX Drum
+    audio 214 calls, fc5609faa3
+    draws 26 pictures, 35282 calls, decdf119
+- wait 9 s
+    audio 4328 calls, 64541f3e19
+    draws 562 pictures, 766382 calls, e36e0908
+    - group "The eight pad voices and the bass note":
+      - list:
+        - listitem: Voice 1 G2
+        - listitem: Voice 2 E3
+        - listitem: Voice 3 A3
+        - listitem: Voice 4 C4
+        - listitem: Voice 5 E4
+        - listitem: Voice 6 A4
+        - listitem: Voice 7 C5
+        - listitem: Voice 8 E5
+        - listitem: Bass note G1
+- tap #play
+    vibrates 15 before the sound
+    play: Stop -> Play
+    sounds: true -> false
+    focus: #view -> #play
+    wake off
+    audio 26 calls, 2429b78846
+    draws 2 pictures, 2738 calls, 396cbb31
+- wait 2 s
+    - group "The eight pad voices and the bass note":
+      - list:
+        - listitem: Voice 1 G2
+        - listitem: Voice 2 E3
+        - listitem: Voice 3 A3
+        - listitem: Voice 4 C4
+        - listitem: Voice 5 E4
+        - listitem: Voice 6 A4
+        - listitem: Voice 7 C5
+        - listitem: Voice 8 E5
+        - listitem: Bass note G1
 
 ## pad: a note that is held while a tablet turns (port)
 at time 0: layout port, melody, play says Play, the page is 1, drawn 70780695 in 1392 calls
@@ -4685,7 +5265,9 @@ at the start: says release: page ready
 - key Tab
     focus: #tabsL/0 (ring) -> #view (ring)
 - key Tab
-    focus: #view (ring) -> nothing
+    focus: #view (ring) -> #plate/1/1 (ring)
+- key Tab
+    focus: #plate/1/1 (ring) -> nothing
 - key Tab
     left panel is at: 130 -> 0
     focus: nothing -> #s_rings (ring)
@@ -4695,8 +5277,6 @@ at the start: says release: page ready
     focus: #s_maxDots (ring) -> #s_spread (ring)
 - key Tab
     focus: #s_spread (ring) -> #s_grid (ring)
-- key Tab
-    focus: #s_grid (ring) -> #s_drift (ring)
 
 ## page: Tab over it, two sides (desk)
 at time 0: layout land, melody, play says Play, the page is 1, drawn ee075e74 in 1404 calls
@@ -4726,7 +5306,9 @@ at the start: says release: page ready
 - key Tab
     focus: #tabsL/0 (ring) -> #view (ring)
 - key Tab
-    focus: #view (ring) -> #s_tone (ring)
+    focus: #view (ring) -> #plate/1/1 (ring)
+- key Tab
+    focus: #plate/1/1 (ring) -> #s_tone (ring)
 - key Tab
     focus: #s_tone (ring) -> #s_sweep (ring)
 - key Tab
@@ -4776,8 +5358,6 @@ at the start: says release: page ready
     focus: #s_centre (ring) -> #s_span (ring)
 - key Tab
     focus: #s_span (ring) -> #s_gap (ring)
-- key Tab
-    focus: #s_gap (ring) -> #play (ring)
 
 ## page: Shift+Tab from the end, the bloom side (desk)
 at time 0: layout land, melody, play says Play, the page is 1, drawn ee075e74 in 1404 calls
@@ -4849,7 +5429,9 @@ at the start: says release: page ready
 - key Shift+Tab
     focus: #s_sweep (ring) -> #s_tone (ring)
 - key Shift+Tab
-    focus: #s_tone (ring) -> #view (ring)
+    focus: #s_tone (ring) -> #plate/3/1 (ring)
+- key Shift+Tab
+    focus: #plate/3/1 (ring) -> #view (ring)
 - key Shift+Tab
     focus: #view (ring) -> #tabsL/1 (ring)
 - key Shift+Tab
@@ -4876,8 +5458,6 @@ at the start: says release: page ready
     focus: nothing -> #tabsR/3 (ring)
 - key Shift+Tab
     focus: #tabsR/3 (ring) -> #reset (ring)
-- key Shift+Tab
-    focus: #reset (ring) -> #dice (ring)
 
 ## click: with no finger and no key, as a screen reader does it
 at the start: says release: page ready
@@ -5206,6 +5786,26 @@ at the start: says release: page ready
         - tab "FX"
         - tab "Drum"
       - button "Switch between the radar, the touch pad and the bloom side": Pad
+      - 'group "Radar: concentric rings with one to three dots each, and eight trigger points on the rim"':
+        - button "Trigger point 1" [pressed]
+        - button "Trigger point 2"
+        - button "Trigger point 3"
+        - button "Trigger point 4"
+        - button "Trigger point 5"
+        - button "Trigger point 6"
+        - button "Trigger point 7"
+        - button "Trigger point 8"
+      - group "The eight pad voices and the bass note":
+        - list:
+          - listitem: Voice 1 A3
+          - listitem: Voice 2 A3
+          - listitem: Voice 3 A3
+          - listitem: Voice 4 A3
+          - listitem: Voice 5 A3
+          - listitem: Voice 6 A#3
+          - listitem: Voice 7 A#3
+          - listitem: Voice 8 A#3
+          - listitem: Bass note A#1
     s_loop is told as "8s"
     s_len is told as "2.5s"
     s_pad is told as "50%"
@@ -5253,6 +5853,26 @@ at the start: says release: page ready
         - tab "FX"
         - tab "Drum"
       - button "Switch between the radar, the touch pad and the bloom side": Pad
+      - 'group "Radar: concentric rings with one to three dots each, and eight trigger points on the rim"':
+        - button "Trigger point 1" [pressed]
+        - button "Trigger point 2"
+        - button "Trigger point 3"
+        - button "Trigger point 4"
+        - button "Trigger point 5"
+        - button "Trigger point 6"
+        - button "Trigger point 7"
+        - button "Trigger point 8"
+      - group "The eight pad voices and the bass note":
+        - list:
+          - listitem: Voice 1 A3
+          - listitem: Voice 2 A3
+          - listitem: Voice 3 A3
+          - listitem: Voice 4 A3
+          - listitem: Voice 5 A3
+          - listitem: Voice 6 A3
+          - listitem: Voice 7 A3
+          - listitem: Voice 8 A3
+          - listitem: Bass note A1
     s_rings is told as "5"
     s_maxDots is told as "2"
     s_spread is told as "0.40"
@@ -5495,10 +6115,26 @@ at the start: says release: page ready
         - tab "FX"
         - tab "Drum"
       - button "Switch between the radar, the touch pad and the bloom side": Radar
+      - 'group "Bloom: time from left to right, one line for each voice"':
+        - slider "Stage": "0"
+        - slider "Voice" [disabled]: "0"
+      - group "The eight pad voices and the bass note":
+        - list:
+          - listitem: Voice 1 A3
+          - listitem: Voice 2 A3
+          - listitem: Voice 3 A3
+          - listitem: Voice 4 A3
+          - listitem: Voice 5 A3
+          - listitem: Voice 6 A3
+          - listitem: Voice 7 A3
+          - listitem: Voice 8 A3
+          - listitem: Bass note A1
     s_fine is told as "—"
     s_stageLaps is told as "4 laps"
     s_bGlide is told as "2 laps"
     s_stagger is told as "60%"
+    Stage is told as "none"
+    Voice is told as "all"
 - tap #unison
     vibrates 12
     left panel is at: 0 -> 192
@@ -5594,6 +6230,26 @@ at the start: says release: page ready
         - tab "FX"
         - tab "Drum": Drm
       - button "Switch between the radar, the touch pad and the bloom side": Pad
+      - 'group "Radar: concentric rings with one to three dots each, and eight trigger points on the rim"':
+        - button "Trigger point 1" [pressed]
+        - button "Trigger point 2"
+        - button "Trigger point 3"
+        - button "Trigger point 4"
+        - button "Trigger point 5"
+        - button "Trigger point 6"
+        - button "Trigger point 7"
+        - button "Trigger point 8"
+      - group "The eight pad voices and the bass note":
+        - list:
+          - listitem: Voice 1 A3
+          - listitem: Voice 2 A3
+          - listitem: Voice 3 A3
+          - listitem: Voice 4 A3
+          - listitem: Voice 5 A3
+          - listitem: Voice 6 A3
+          - listitem: Voice 7 A3
+          - listitem: Voice 8 A3
+          - listitem: Bass note A1
       - tabpanel "FX":
         - text: Colour Tone
         - slider "Tone": "1"

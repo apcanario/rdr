@@ -1,2 +1,4 @@
 lib/* -text
 engines/* -text
+parts/** -text
+docs/plans/rdr-2/lib/** -text

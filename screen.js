@@ -5,6 +5,10 @@ import * as H from './harmony.js';
 import * as B from './bloom.js';
 import * as S from './sound.js';
 import { stage } from './engines/stage.js';
+import * as Radar from './parts/instruments/radar.js';
+import * as Bloom from './parts/instruments/bloom.js';
+import * as Strip from './parts/instruments/strip.js';
+import * as Plate from './plate.js';
 import { C, hp, bp, padNow, turnNow, padRange, scalePcs, padPitch } from './clock.js';
 export const NAMES=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
 // The colours are the page's own, from tokens.css. An empty answer (the stylesheet is late or missing) keeps the last good
@@ -34,38 +38,26 @@ function nebula(sets,tt){const ox=(CW-W)/2,oy=(CH-W)/2;
 function lattice(){const st=W/16;g.strokeStyle='rgba(236,236,241,.035)';g.beginPath();
   for(let x=(CW/2)%st;x<CW;x+=st){g.moveTo(Math.round(x)+.5,0);g.lineTo(Math.round(x)+.5,CH);}
   for(let y=(CH/2)%st;y<CH;y+=st){g.moveTo(0,Math.round(y)+.5);g.lineTo(CW,Math.round(y)+.5);}g.stroke();}
-// The pitches the bloom side can reach: every stage and the start, and where a flip began, with a little room.
-const stagesOf=b=>(typeof b.progression==='object'?b.progression:B.PROGRESSIONS[b.progression%B.PROGRESSIONS.length]).stages.length;
-function bloomRange(b){const L=stagesOf(b),all=[...B.stage(b,-1)];
-  for(let n=0;n<L;n++)all.push(...B.stage(b,n));if(C.manual)all.push(...C.manual.from.slice(0,8));
-  return [Math.min(...all)-2,Math.max(...all)+2];}
-// The bloom side's geometry: x to turns and back, pitch to y. Six stages fit across; the playhead is in the middle.
-function bloomGeo(b,Tn){const L=b.stageLaps,span=6*L,x0=CW/2,[lo,hi]=bloomRange(b),m=CH*0.08;
-  return {L,span,x0,lo,hi,X:t=>x0+(t-Tn)/span*CW,T:x=>Tn+(x-x0)/CW*span,Y:p=>m+(CH-2*m)*(hi-p)/(hi-lo)};}
 // A tap on the bloom side: the stage under the finger, and the voice whose line is within 14 px of it (or -1).
-export function bloomHit(px,py){const b=bp(),G=bloomGeo(b,turnNow()),t=G.T(px),n=Math.floor(t/G.L),len=stagesOf(b),vs=padNow(t);
-  let v=-1,d=14;for(let k=0;k<8;k++){const e=Math.abs(G.Y(vs[k])-py);if(e<d){d=e;v=k;}}
-  return {s:((n%len)+len)%len,v};}
+export function bloomHit(px,py){const {stage,line}=Bloom.hit(Plate.bloom,px,py);return {s:stage,v:line};}
 // The bloom side: time left to right, pitch bottom to top, one line per voice. The past is bright, the future dim.
-// Six stages fit across; the playhead is in the middle. The lines are the pad's own pitches (padNow), so a flip is drawn as it sounds.
-function drawBloom(now,Tn){
-  const b=bp(),L=b.stageLaps,n=Math.floor(Tn/L),lag=b.order==='together'?0:b.stagger,gl=B.glideLaps(b)*(1+lag),
-    x=gl>0?Math.min(1,Math.max(0,(Tn-n*L)/gl)):1,ge=x*x*(3-2*x),{span,x0,X,Y}=bloomGeo(b,Tn),sel=C.sel,len=stagesOf(b);
+// The part says where all is (parts/instruments/bloom.js): six stages across, the playhead in the middle.
+function drawBloom(view){
+  const {head:x0,y:Y,heights:vs,stages,chosen:sel}=view,now=S.now(),Tn=turnNow(),b=bp(),L=b.stageLaps,n=Math.floor(Tn/L),lag=b.order==='together'?0:b.stagger,gl=B.glideLaps(b)*(1+lag),
+    x=gl>0?Math.min(1,Math.max(0,(Tn-n*L)/gl)):1,ge=x*x*(3-2*x);
   C.flashes=[];C.thumps=C.thumps.filter(t=>now-t<0.45);   // the rings are heard here, not drawn
   nebula([[B.pcs(b,n-1),1-ge,n-1],[B.pcs(b,n),ge,n]],now*0.7);
   lattice();
   // the selected stage: a 4% tint wherever it comes round
-  if(sel){g.fillStyle=rgba(1,0.04);for(let k=Math.floor((Tn-span/2)/L);k*L<=Tn+span/2;k++)if(((k%len)+len)%len===sel.s)g.fillRect(X(k*L),0,X((k+1)*L)-X(k*L),CH);}
+  if(sel){g.fillStyle=rgba(1,0.04);for(const s of stages)if(s.stage===sel.stage)g.fillRect(s.from,0,s.to-s.from,CH);}
   // stage rules: a dotted line where each stage begins, and a short mark at the foot
   g.setLineDash([2,5]);g.strokeStyle='rgba(236,236,241,.09)';g.beginPath();
-  for(let k=Math.floor((Tn-span/2)/L);k*L<=Tn+span/2;k++){const sx=Math.round(X(k*L))+.5;g.moveTo(sx,0);g.lineTo(sx,CH);}g.stroke();g.setLineDash([]);
-  g.fillStyle='rgba(141,141,153,.45)';for(let k=Math.floor((Tn-span/2)/L);k*L<=Tn+span/2;k++)g.fillRect(Math.round(X(k*L))-6,CH-16,12,3);
-  // the lines: one sample every 3 px, each voice drawn twice, the part already played bright and the part to come dim
-  const N=Math.max(2,Math.ceil(CW/3)),vs=padNow(Tn),past=[],next=[[x0,vs]];
-  for(let i=0;i<=N;i++){const t=Tn-span/2+span*i/N;(t<Tn?past:next).push([X(t),padNow(t)]);}past.push([x0,vs]);
+  for(const s of stages){const sx=Math.round(s.from)+.5;g.moveTo(sx,0);g.lineTo(sx,CH);}g.stroke();g.setLineDash([]);
+  g.fillStyle='rgba(141,141,153,.45)';for(const s of stages)g.fillRect(Math.round(s.from)-6,CH-16,12,3);
+  // the lines: each voice drawn twice, the part already played bright and the part to come dim
   g.lineJoin='round';
-  /** @type {[any[], number, number][]} */ const parts=[[past,0.9,1.6],[next,0.28,1.2]];
-  for(let k=0;k<8;k++)for(const [pts,a,w0] of parts){const w=sel&&sel.v===k?w0+1.4:w0;g.strokeStyle=COL[k%6];g.globalAlpha=a;g.lineWidth=w;g.beginPath();
+  /** @type {[any[], number, number][]} */ const parts=[[view.past,0.9,1.6],[view.next,0.28,1.2]];
+  for(let k=0;k<8;k++)for(const [pts,a,w0] of parts){const w=sel&&sel.line===k?w0+1.4:w0;g.strokeStyle=COL[k%6];g.globalAlpha=a;g.lineWidth=w;g.beginPath();
     pts.forEach(([px,p],i)=>{const py=Y(p[k]);i?g.lineTo(px,py):g.moveTo(px,py);});g.stroke();}
   g.globalAlpha=1;g.lineWidth=1;
   // the playhead, and a glowing square where each voice is now
@@ -74,7 +66,7 @@ function drawBloom(now,Tn){
     gr.addColorStop(0,rgba(c,0.32));gr.addColorStop(1,rgba(c,0));g.fillStyle=gr;g.fillRect(x0-18,y-18,36,36);
     g.fillStyle=COL[c];g.fillRect(Math.round(x0)-3,Math.round(y)-3,7,7);}
   // the selected voice: a square outline round its mark on the playhead
-  if(sel&&sel.v>=0){g.strokeStyle=TX;g.strokeRect(Math.round(x0)-8.5,Math.round(Y(vs[sel.v]))-8.5,17,17);}
+  if(sel&&sel.line>=0){g.strokeStyle=TX;g.strokeRect(Math.round(x0)-8.5,Math.round(Y(vs[sel.line]))-8.5,17,17);}
 }
 function drawPad(now){
   const P=C.P,[lo,hi]=padRange(),Y=n=>CH*(hi-n)/(hi-lo),sc=scalePcs(),h0=hp(),ch=H.chordPcs(h0,H.progress(h0,turnNow()).n);
@@ -96,14 +88,22 @@ export function size(){if(!cv.clientWidth)return;const d=window.devicePixelRatio
   cv.width=cv.width;   // the pen starts new, also when the size is the same: else the round joins of the bloom side stay on the rings
   const {w,h}=radar.size();CW=w;CH=h;W=Math.min(CW,CH);g.setTransform(d,0,0,d,0,0);strip.size();sg.setTransform(d,0,0,d,0,0);draw();}
 export function draw(){
-  if(!W||!(coloured||colours()))return;const c=W/2,R=W*0.4,P=C.P,now=S.now(),Tn=turnNow(),lay=layout(P),TAU=2*Math.PI,A=t=>t*TAU-Math.PI/2;
+  if(!W||!(coloured||colours()))return;const now=S.now();
   g.clearRect(0,0,CW,CH);g.lineWidth=1;
-  if(C.view==='pad')drawPad(now);else if(C.view==='bloom')drawBloom(now,Tn);else{
+  if(C.view==='pad')drawPad(now);else if(C.view==='bloom')Bloom.draw(Plate.bloom);else Radar.draw(Plate.radar);
+  Strip.draw(Plate.strip);
+}
+// The radar: which ring, dot and mark is where and how bright a hit still is comes from the part (parts/instruments/radar.js). A hit lives as long as its note.
+const lifeOf=P=>Math.min(4,Math.max(0.6,P.len));
+Radar.feed(Plate.radar,()=>{const P=C.P,now=S.now(),Tn=turnNow(),life=lifeOf(P);C.flashes=C.flashes.filter(f=>now-f.at<life);
+  return {w:CW,h:CH,rings:layout(P).map((dots,i)=>dots.map(a=>angle(P,i,Tn,a))),marks:P.bars,hits:C.flashes,time:now,life};});
+Radar.wear(Plate.radar,{frame(_,view){
+  const {centre:c,radius:R,rings,marks}=view,now=S.now(),Tn=turnNow(),TAU=2*Math.PI,A=t=>t*TAU-Math.PI/2;
   // the chord as weather: where we are in the progression, how far through the glide, which way it bends
-  const h0=hp(),pg=H.progress(h0,Tn),ge=pg.g*pg.g*(3-2*pg.g),warp=pg.g<1?Math.sin(Math.PI*pg.g)*(pg.n%2?1:-1):0,ox=(CW-W)/2,oy=(CH-W)/2,tt=now*0.7;
+  const h0=hp(),pg=H.progress(h0,Tn),ge=pg.g*pg.g*(3-2*pg.g),warp=pg.g<1?Math.sin(Math.PI*pg.g)*(pg.n%2?1:-1):0,tt=now*0.7;
   nebula([[H.chordPcs(h0,pg.n-1),1-ge,pg.n-1],[H.chordPcs(h0,pg.n),ge,pg.n]],tt);
   lattice();
-  g.save();g.translate(ox,oy);
+  g.save();g.translate(view.left,view.top);
   // chart furniture: rim scale, cross hairs, dashed range rings, bearing spokes, a slow sweep
   for(let k=0;k<64;k++){const a=A(k/64),r0=R+W*0.022,r1=r0+(k%8?W*0.008:W*0.02);g.strokeStyle=k%8?'rgba(255,255,255,.10)':'rgba(255,255,255,.22)';g.beginPath();g.moveTo(c+Math.cos(a)*r0,c+Math.sin(a)*r0);g.lineTo(c+Math.cos(a)*r1,c+Math.sin(a)*r1);g.stroke();}
   g.strokeStyle='rgba(255,255,255,.05)';g.beginPath();g.moveTo(c-R,c);g.lineTo(c+R,c);g.moveTo(c,c-R);g.lineTo(c,c+R);g.stroke();
@@ -114,35 +114,31 @@ export function draw(){
     g.save();g.beginPath();g.arc(c,c,R,0,TAU);g.clip();g.fillStyle=cg;g.fillRect(0,0,W,W);g.restore();}
     g.strokeStyle='rgba(236,236,241,.12)';g.beginPath();g.moveTo(c,c);g.lineTo(c+Math.cos(sa)*R,c+Math.sin(sa)*R);g.stroke();}
   // trigger bars: a hairline to the rim and a square marker, softened so the notes stay the brightest thing
-  for(let k=0;k<8;k++){const a=A(k/8),mr=R+W*0.065,x=c+Math.cos(a)*mr,y=c+Math.sin(a)*mr,s=P.bars[k]?9:7;
-    if(P.bars[k]){g.strokeStyle='rgba(236,236,241,.22)';g.beginPath();g.moveTo(c,c);g.lineTo(c+Math.cos(a)*(R+W*0.022),c+Math.sin(a)*(R+W*0.022));g.stroke();g.fillStyle='rgba(236,236,241,.38)';g.fillRect(x-s/2,y-s/2,s,s);}
+  for(const {at,on} of marks){const a=A(at),mr=R+W*0.065,x=c+Math.cos(a)*mr,y=c+Math.sin(a)*mr,s=on?9:7;
+    if(on){g.strokeStyle='rgba(236,236,241,.22)';g.beginPath();g.moveTo(c,c);g.lineTo(c+Math.cos(a)*(R+W*0.022),c+Math.sin(a)*(R+W*0.022));g.stroke();g.fillStyle='rgba(236,236,241,.38)';g.fillRect(x-s/2,y-s/2,s,s);}
     else{g.strokeStyle='rgba(255,255,255,.28)';g.strokeRect(Math.round(x-s/2)+.5,Math.round(y-s/2)+.5,s,s);}}
-  // a hit lives as long as its note: the ring brightens and breathes, the dot's tail swells and thins back
-  const life=Math.min(4,Math.max(0.6,P.len)),ringGlow={},dotGlow={};
-  C.flashes=C.flashes.filter(f=>now-f.at<life);
-  for(const f of C.flashes){const age=now-f.at;if(age<0)continue;const v=1-age/life;ringGlow[f.ring]=Math.max(ringGlow[f.ring]||0,v);dotGlow[f.ring+':'+f.dot]=Math.max(dotGlow[f.ring+':'+f.dot]||0,v);}
   // rings: outlines that breathe with their notes and warp while the chord glides
-  for(let i=0;i<P.rings;i++){const rr=R*(i+1)/P.rings,gl=ringGlow[i]||0,amp=gl*R*0.018,wp=warp*R*0.014;
+  rings.forEach(({radius:rr,level:gl},i)=>{const amp=gl*R*0.018,wp=warp*R*0.014;
     g.strokeStyle=COL[i%6];g.globalAlpha=0.2+gl*gl*0.5;g.beginPath();
     if(amp||wp){for(let k=0;k<=144;k++){const th=k/144*TAU,r=rr+amp*Math.sin(6*th+tt*1.3+i*1.7)+wp*Math.sin(3*th-tt*2+i);const x=c+Math.cos(th)*r,y=c+Math.sin(th)*r;k?g.lineTo(x,y):g.moveTo(x,y);}}
     else g.arc(c,c,rr,0,TAU);
-    g.stroke();g.globalAlpha=1;}
+    g.stroke();g.globalAlpha=1;});
   // comet tails: every dot trails an arc; a hit thickens it, and it thins back over the length of the note
   g.lineCap='round';
-  for(let i=0;i<P.rings;i++){const rr=R*(i+1)/P.rings;lay[i].forEach((a,j)=>{const v=dotGlow[i+':'+j]||0,e=v*v*(3-2*v),head=angle(P,i,Tn,a),len=0.07+0.05*e,lw=1.2+3.6*e,M=20;
+  rings.forEach(({radius:rr,dots},i)=>dots.forEach(({at:head,level:v})=>{const e=v*v*(3-2*v),len=0.07+0.05*e,lw=1.2+3.6*e,M=20;
     g.strokeStyle=COL[i%6];
-    for(let s=0;s<M;s++){const f=(s+1)/M;g.globalAlpha=f*f*(0.45+0.5*e);g.lineWidth=lw*(0.35+0.65*f);g.beginPath();g.arc(c,c,rr,A(head-len*(1-s/M)),A(head-len*(1-(s+1)/M))+0.002);g.stroke();}});}
+    for(let s=0;s<M;s++){const f=(s+1)/M;g.globalAlpha=f*f*(0.45+0.5*e);g.lineWidth=lw*(0.35+0.65*f);g.beginPath();g.arc(c,c,rr,A(head-len*(1-s/M)),A(head-len*(1-(s+1)/M))+0.002);g.stroke();}}));
   g.globalAlpha=1;g.lineWidth=1;g.lineCap='butt';
-  for(let i=0;i<P.rings;i++){const rr=R*(i+1)/P.rings;
-    lay[i].forEach((a,j)=>{const an=A(angle(P,i,Tn,a)),d=dotGlow[i+':'+j]||0;g.beginPath();g.arc(c+Math.cos(an)*rr,c+Math.sin(an)*rr,3.5+d*2.5,0,7);g.fillStyle=COL[i%6];g.fill();});}
+  rings.forEach(({radius:rr,dots},i)=>dots.forEach(({at,level:d})=>{const an=A(at);g.beginPath();g.arc(c+Math.cos(an)*rr,c+Math.sin(an)*rr,3.5+d*2.5,0,7);g.fillStyle=COL[i%6];g.fill();}));
   // the thump: a hairline ripple from the centre
-  C.thumps=C.thumps.filter(t=>now-t<0.45);for(const t of C.thumps){if(now<t)continue;const v=1-(now-t)/0.45;g.strokeStyle=TX;g.globalAlpha=v*0.7;g.beginPath();g.arc(c,c,2+(1-v)*R/P.rings*0.8,0,7);g.stroke();g.globalAlpha=1;}
-  g.restore();}
-  // pad strip: a pitch ruler, chord notes marked taller, one square per voice
-  // on the bloom side the marks are the stage's notes and the ruler spans the progression
-  const h0=hp(),bl=C.view==='bloom',b=bp(),br=bl?bloomRange(b):[h0.centre-h0.span*6,h0.centre+h0.span*6],vs=padNow(Tn),lo=Math.min(...vs,br[0])-3,hi=Math.max(...vs,br[1])+3,sw=sc.clientWidth,X=p=>10+(sw-20)*(p-lo)/(hi-lo),
-    pcs=bl?B.poolAt(b,Tn):H.chordPcs(h0,H.progress(h0,Tn).n);
-  sg.clearRect(0,0,sw,28);
-  for(let n=Math.ceil(lo);n<=hi;n++){const on=pcs.includes(((n%12)+12)%12);sg.fillStyle=on?'rgba(255,255,255,.30)':'rgba(255,255,255,.09)';sg.fillRect(Math.round(X(n)),on?6:11,1,on?16:6);}
-  vs.forEach((p,k)=>{sg.fillStyle=k<8?COL[k%6]:TX;k<8?sg.fillRect(Math.round(X(p))-3,10,7,7):sg.fillRect(Math.round(X(p))-4,5,9,18);});   // the tall white mark is the bass note
-}
+  C.thumps=C.thumps.filter(t=>now-t<0.45);for(const t of C.thumps){if(now<t)continue;const v=1-(now-t)/0.45;g.strokeStyle=TX;g.globalAlpha=v*0.7;g.beginPath();g.arc(c,c,2+(1-v)*R/rings.length*0.8,0,7);g.stroke();g.globalAlpha=1;}
+  g.restore();}});
+Bloom.wear(Plate.bloom,{frame(_,view){drawBloom(view);}});
+// The strip: a pitch ruler, chord notes marked taller, one square per voice.
+// On the bloom side the marks are the stage's notes and the ruler spans the progression.
+Strip.feed(Plate.strip,()=>{const Tn=turnNow(),h0=hp(),b=bp(),bl=C.view==='bloom',[low,high]=bl?Plate.bloomRange(b):[h0.centre-h0.span*6,h0.centre+h0.span*6],pcs=bl?B.poolAt(b,Tn):H.chordPcs(h0,H.progress(h0,Tn).n);
+  return {w:sc.clientWidth,h:28,low,high,notes:padNow(Tn),on:n=>pcs.includes(((n%12)+12)%12),name:n=>NAMES[((n%12)+12)%12]+(Math.floor(n/12)-1)};});
+Strip.wear(Plate.strip,{frame(_,{w,h,ticks,notes}){
+  sg.clearRect(0,0,w,h);
+  for(const {x,on} of ticks){sg.fillStyle=on?'rgba(255,255,255,.30)':'rgba(255,255,255,.09)';sg.fillRect(Math.round(x),on?6:11,1,on?16:6);}
+  for(const {i:k,x} of notes){sg.fillStyle=k<8?COL[k%6]:TX;k<8?sg.fillRect(Math.round(x)-3,10,7,7):sg.fillRect(Math.round(x)-4,5,9,18);}}});   // the tall white mark is the bass note

@@ -128,7 +128,7 @@
       }
     }
     for (const c of document.querySelectorAll('canvas')) { const d = last(c); out[`${name(c)}::drawing`] = { tag: 'drawing', style: out[name(c)].style, box: `${c.width} ${c.height}`, text: d }; } // the last picture, call by call
-    const head = [`title ${document.title}`, `lang ${document.documentElement.lang}`, ...[...document.querySelectorAll('meta[name=theme-color], meta[name=viewport]')].map(m => `${m.name} ${m.content}`), ...[...document.querySelectorAll('link')].map(l => `${l.rel} ${l.getAttribute('href')}`)].join(' | ');
+    const head = [`title ${document.title}`, `lang ${document.documentElement.lang}`, ...[...document.querySelectorAll('meta[name=theme-color], meta[name=viewport]')].map(m => `${m.name} ${m.content}`), ...[...document.querySelectorAll('link:not([href^="parts/"], [href="plate.css"])')].map(l => `${l.rel} ${l.getAttribute('href')}`)].join(' | ');
     return { list, values: [...values.keys()], styles: [...styles.keys()], out, head };
   }
 
@@ -144,10 +144,10 @@
     for (const [k, s] of [['left tab', '#tabsL'], ['right tab', '#tabsR']]) out[k] = few($$(`${s} button`).filter(b => seenBy(b) && on(b)).map(b => b.getAttribute('aria-label')));
     for (const [k, s] of [['left panel', '#panel'], ['right panel', '#panelR']]) { out[k] = few($$(`${s} .card`).filter(seenBy).map(c => c.id.slice(2))); out[`${k} is at`] = String($(s).scrollTop); }
     out['tab words'] = $$('[role=tab]').filter(seenBy).map(b => getComputedStyle(b, '::after').content.slice(1, -1)).join(' ');
-    out['lit'] = few($$('#panel button, #panelR button').filter(on).map(b => b.id)); out.off = few($$('button, input, select').filter(x => x.disabled).map(name));
+    out['lit'] = few($$('#panel button, #panelR button').filter(on).map(b => b.id)); out.off = few($$('button, input, select').filter(x => x.disabled && !x.closest('[data-part]')).map(name)); // the ranges of a part are in the trees of names
     out['drum words'] = `${$('#dSync').textContent}, ${$('#dOwn').textContent}`; out.stage = $('#bsel').textContent;
     for (const s of $$('select')) out[s.id] = `${s.selectedOptions[0]?.textContent} (${s.options.length})`;
-    for (const i of $$('input[type=range]')) out[i.id] = `${i.value} "${i.closest('.sl').querySelector('output').textContent}"${seenBy(i.closest('.sl')) || !seenBy(i.closest('.card')) ? '' : ' not there'}`;
+    for (const i of $$('.sl input[type=range]')) out[i.id] = `${i.value} "${i.closest('.sl').querySelector('output').textContent}"${seenBy(i.closest('.sl')) || !seenBy(i.closest('.card')) ? '' : ' not there'}`;
     for (const [k, v] of Object.entries(C.P)) if (!['chord', 'scale'].includes(k)) out[`setting ${k}`] = JSON.stringify(v);
     out['setting scale'] = `${C.scaleKey} ${C.P.scale}`; out['setting chords'] = C.progKey; out.chosen = JSON.stringify(C.sel); out.mine = JSON.stringify(C.mine.map(p => `${p.name}: ${p.stages.map(s => s.join(' ')).join(' / ')}`)); out.fingers = String(C.touches.size);
     out.down = few($$('button:active, select:active, input:active').map(name));

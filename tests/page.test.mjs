@@ -11,7 +11,7 @@ const links = (f, text) => f.endsWith('.css') ? [...text.replace(/\/\*[\s\S]*?\*
   : f.endsWith('.html') ? [...text.replace(/<!--[\s\S]*?-->/g, '').matchAll(/<(?:script|link|img)\b[^>]*?\s(?:src|href)=(?:"([^"]+)"|'([^']+)'|([^\s"'>]+))|url\(\s*['"]?([^'")]+)/g)].map(m => m[1] ?? m[2] ?? m[3] ?? m[4])
     .concat([...text.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)].flatMap(m => links('inline.js', m[1])))
   : f.endsWith('.webmanifest') ? JSON.parse(text).icons.map(i => i.src)
-  : f.endsWith('.js') ? [...text.replace(/\/\*[\s\S]*?\*\/|(?<=^|\s)\/\/.*$/gm, '').matchAll(/(?:\bfrom\s*|\bimport\s*\(?\s*|\bnew URL\(\s*)['"`]([^'"`]+)['"`]/g)].map(m => m[1]) : [];
+  : f.endsWith('.js') ? [...text.replace(/\/\*[\s\S]*?\*\/|(?<=^|\s)\/\/.*$/gm, '').matchAll(/(?:(?<![-.\w])from\s*|\bimport\s*\(?\s*|\bnew URL\(\s*)['"`]([^'"`]+)['"`]/g)].map(m => m[1]) : [];
 function loaded(get = read) { const all = new Set(['index.html']); for (const f of all) if (/\.(html|css|js|webmanifest)$/.test(f)) for (const to of links(f, get(f))) if (!/^(data|https?):/.test(to)) all.add(posix.normalize(posix.join(dirname(f), to))); return [...all]; }
 const list = /for \(const f of \[(.*?)\]\)/.exec(read('tools/build.mjs'))[1].match(/[^', ]+/g), missing = (files, l = list) => files.filter(f => !l.some(s => f === s || f.startsWith(`${s}/`)));
 const files = loaded();
