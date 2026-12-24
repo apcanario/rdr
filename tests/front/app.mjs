@@ -1,6 +1,6 @@
 // Serve the app and open it on a phone, a tablet or a desk, with time held still (still.js). For the tests alone.
 // From apcanario/esc test/front/app.mjs, commit 475ccd8, with small edits: the address, the storage, the panels, the drawing.
-// front.mjs beside it is that commit's file byte for byte: change it there. Its paths say test/front/; here it is tests/front/.
+// front.mjs beside it is byte for byte the file of commit 070c8f4 there: change it there. Its paths say test/front/; here it is tests/front/.
 import { createServer } from 'node:http';
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
@@ -47,14 +47,14 @@ export const browser = () => chromium.launch({ args: ARGS }).catch(e => {
 });
 
 // The app on one screen, ready, at time 1 s. low: reduced motion. saved: the text in the storage, under rdr.mine. broken: 'audio', the phone has no sound; 'storage', it is blocked; 'full', nothing more goes in. unstarted: the script of the page does not run. media: other wishes of the person.
-export async function open(b, url, screen, { saved, low, media, broken = '', unstarted, names = {} } = {}) {
+export async function open(b, url, screen, { saved, low, media, broken = '', unstarted, script, names = {} } = {}) {
   const context = await b.newContext({ ...SCREENS[screen], reducedMotion: low ? 'reduce' : 'no-preference', serviceWorkers: 'block', ...media }), page = await context.newPage();
   const cdp = await context.newCDPSession(page), touch = !!SCREENS[screen].hasTouch, at = { x: 0, y: 0 };
   await cdp.send('Animation.enable'); await cdp.send('Animation.setPlaybackRate', { playbackRate: 0 });
   await page.addInitScript(`window.__names = ${JSON.stringify(names)}; window.__broken = '${broken}';`);
   if (saved) await page.addInitScript(`if (!localStorage.getItem('rdr.mine')) localStorage.setItem('rdr.mine', ${JSON.stringify(saved)});`);
-  await page.addInitScript(STILL);
-  if (unstarted) await page.route('**/index.html', async r => { const x = await r.fetch(); await r.fulfill({ response: x, body: (await x.text()).replace('<script type="module">', '<script type="text/plain">') }); });
+  await page.addInitScript(STILL); if (script) await page.addInitScript(script);
+  if (unstarted) await page.route('**/index.html', async r => { const x = await r.fetch(); await r.fulfill({ response: x, body: (await x.text()).replace('<script type="module"', '<script type="text/plain"') }); });
   // The thumb of a range is in the browser's own tree. The page cannot see its transition and still.js cannot move it, so it is moved here.
   const thumbs = new Map(), moving = new Map(), extra = [];
   cdp.on('Animation.animationStarted', ({ animation: { id, name, source: x } }) => { const where = thumbs.get(x.backendNodeId); if (!where) return;

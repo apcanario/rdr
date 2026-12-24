@@ -4,6 +4,7 @@ import { layout, angle } from './engine.js';
 import * as H from './harmony.js';
 import * as B from './bloom.js';
 import * as S from './sound.js';
+import { stage } from './engines/stage.js';
 import { C, hp, bp, padNow, turnNow, padRange, scalePcs, padPitch } from './clock.js';
 export const NAMES=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
 // The colours are the page's own, from tokens.css. An empty answer (the stylesheet is late or missing) keeps the last good
@@ -15,9 +16,11 @@ function colours(){
   ['red','orange','yellow','green','blue','purple'].map(token).forEach((h,i)=>{if(h){COL[i]=h;RGB[i]=[1,3,5].map(k=>parseInt(h.slice(k,k+2),16));}});
   TX=token('tx')||TX;return coloured=TX!==''&&COL.every(Boolean);}
 const rgba=(i,a)=>'rgba('+RGB[i].join(',')+','+a+')';
-const $=id=>document.getElementById(id);
+/** @type {(id: string) => any} */ const $=id=>document.getElementById(id);
+/** @type {HTMLCanvasElement} */
 export const cv=$('cv');
-const g=cv.getContext('2d'),sc=$('strip'),sg=sc.getContext('2d');
+/** @type {HTMLCanvasElement} */ const sc=$('strip');
+const g=cv.getContext('2d'),sg=sc.getContext('2d');
 let W=0,CW=0,CH=0;
 // The chord as weather: each tone a faint colour cloud over the whole tile. `sets` is [[pitch classes, weight, n]].
 function nebula(sets,tt){const ox=(CW-W)/2,oy=(CH-W)/2;
@@ -61,7 +64,8 @@ function drawBloom(now,Tn){
   const N=Math.max(2,Math.ceil(CW/3)),vs=padNow(Tn),past=[],next=[[x0,vs]];
   for(let i=0;i<=N;i++){const t=Tn-span/2+span*i/N;(t<Tn?past:next).push([X(t),padNow(t)]);}past.push([x0,vs]);
   g.lineJoin='round';
-  for(let k=0;k<8;k++)for(const [pts,a,w0] of [[past,0.9,1.6],[next,0.28,1.2]]){const w=sel&&sel.v===k?w0+1.4:w0;g.strokeStyle=COL[k%6];g.globalAlpha=a;g.lineWidth=w;g.beginPath();
+  /** @type {[any[], number, number][]} */ const parts=[[past,0.9,1.6],[next,0.28,1.2]];
+  for(let k=0;k<8;k++)for(const [pts,a,w0] of parts){const w=sel&&sel.v===k?w0+1.4:w0;g.strokeStyle=COL[k%6];g.globalAlpha=a;g.lineWidth=w;g.beginPath();
     pts.forEach(([px,p],i)=>{const py=Y(p[k]);i?g.lineTo(px,py):g.moveTo(px,py);});g.stroke();}
   g.globalAlpha=1;g.lineWidth=1;
   // the playhead, and a glowing square where each voice is now
@@ -86,8 +90,11 @@ function drawPad(now){
     g.globalAlpha=1;g.lineWidth=1;const x=t.x*CW,y=t.y*CH,ys=Y(padPitch(t,now));
     g.beginPath();g.arc(x,y,13,0,7);g.stroke();g.fillStyle=col;g.fillRect(x-22,Math.round(ys)-1,44,3);}
 }
-export function size(){const d=window.devicePixelRatio||1,w=cv.clientWidth;if(!w)return;CW=w;CH=cv.clientHeight;W=Math.min(CW,CH);cv.width=Math.round(CW*d);cv.height=Math.round(CH*d);g.setTransform(d,0,0,d,0,0);
-  sc.width=Math.round(sc.clientWidth*d);sc.height=Math.round(28*d);sg.setTransform(d,0,0,d,0,0);draw();}
+// Each canvas has the size of its box. Only the size is taken here: the frames are asked for in main.js, and both canvases are drawn in one.
+const radar=stage(cv,{draw}),strip=stage(sc,{draw,box:()=>[sc.clientWidth,28]});
+export function size(){if(!cv.clientWidth)return;const d=window.devicePixelRatio||1;
+  cv.width=cv.width;   // the pen starts new, also when the size is the same: else the round joins of the bloom side stay on the rings
+  const {w,h}=radar.size();CW=w;CH=h;W=Math.min(CW,CH);g.setTransform(d,0,0,d,0,0);strip.size();sg.setTransform(d,0,0,d,0,0);draw();}
 export function draw(){
   if(!W||!(coloured||colours()))return;const c=W/2,R=W*0.4,P=C.P,now=S.now(),Tn=turnNow(),lay=layout(P),TAU=2*Math.PI,A=t=>t*TAU-Math.PI/2;
   g.clearRect(0,0,CW,CH);g.lineWidth=1;
