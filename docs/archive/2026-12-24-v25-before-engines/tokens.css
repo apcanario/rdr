@@ -1,0 +1,17 @@
+:root {
+  --red: #ff6b6b;
+  --orange: #f4a261;
+  --yellow: #e9c46a;
+  --green: #14b383;
+  --blue: #5d95b8;
+  --purple: #aa75e9;
+  --mono: "Space Mono",ui-monospace,Menlo,monospace;
+  --bg: #0a0a0c;
+  --tx: #ececf1;
+  --mut: #8d8d99;
+  --rule: #26262d;
+  --c: var(--red);
+}
+#view.on {
+  --c: var(--tx);
+}

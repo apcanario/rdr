@@ -1,5 +1,5 @@
 // Planted faults: a change of the app that a person could see, hear or feel. `npm run front -- plant` puts each one in the app that
-// the test serves (never on the disk) and looks if the record finds it. see: states to look at; feel: cases of behaviour.
+// the test serves (never on the disk) and looks if the record finds it. see: states to look at; feel: cases of behaviour; hear: long runs.
 const file = name => (from, to) => ({ [name]: t => t.replace(from, to) });
 const page = file('index.html'), screen = file('screen.js'), sound = file('sound.js'), clock = file('clock.js'), token = file('tokens.css'), saw = file('saw.js'), css = rule => page('[hidden]{display:none!important}', `[hidden]{display:none!important}\n${rule}`);
 export const PLANTS = [
@@ -78,6 +78,25 @@ export const PLANTS = [
   { name: 'a word is told two times', files: page("o.setAttribute('aria-live','off')", '0'), feel: ['names: the page'] },
   { name: 'Rings over it says that it is on, and it is not', files: page("['rover',P.rOver]", "['rover',1]"), feel: ['names: the bloom side'] },
   { name: 'Saw does not say that it went on', files: page("set($(id),'aria-pressed',!!on)", "$(id).ariaPressed??set($(id),'aria-pressed',!!on)"), feel: ['names: the bloom side'] },
+  // ---- the long runs (run.mjs): time, pitch, loudness, frames, the screen lock ----
+  { name: 'each melody note 1 ms late', files: clock('S.note(ev,tS+', 'S.note(ev,0.001+tS+'), hear: ['run: radar: seed 2'] },
+  { name: 'each thump 1 ms late', files: clock('S.thump(ev,tS+', 'S.thump(ev,0.001+tS+'), hear: ['run: radar: the drum'] },
+  { name: 'the held voices arrive 1 ms late', files: clock('S.move(padNow(C.T),end)', 'S.move(padNow(C.T),end+0.001)'), hear: ['run: harmony'] },
+  { name: 'the sounds are asked for 0.29 s ahead and not 0.3', files: clock('S.now()+0.3', 'S.now()+0.29'), hear: ['run: a busy page'] },
+  { name: 'the clock looks each 26 ms and not 25', files: clock('setInterval(tick,25)', 'setInterval(tick,26)'), hear: ['run: on and off'] },
+  { name: 'after a long wait the turns that were missed are left out', files: clock('const dT=dt/P.loop;', 'const dT=Math.min(dt,1)/P.loop;'), hear: ['run: a busy page', 'run: a tab'] },
+  { name: 'the music goes on while the audio clock stands', files: clock('S.now()+0.3', '(C.n=(C.n??S.now())+0.025)+0.3'), hear: ['run: a phone call'] },
+  { name: 'A is 440.1 Hz', files: sound('440*Math.pow', '440.1*Math.pow'), hear: ['run: bloom: the rings'] },
+  { name: 'the second wave of a note is a little sharp', files: sound('f*2.003', 'f*2.004'), hear: ['run: radar: seed 2'] },
+  { name: 'a note is 1 % louder', files: sound('0.14*ev.velocity', '0.1414*ev.velocity'), hear: ['run: radar: five'] },
+  { name: 'one voice more before a note is left out', files: sound('voices>40', 'voices>41'), hear: ['run: radar: more notes'] },
+  { name: 'the next seed of the dice', files: page('C.P.seed=1+Math', 'C.P.seed=2+Math'), hear: ['run: radar: five'] },
+  { name: 'the last frame after the end is left out', files: page('function frame(){bendTouches();draw();if(', 'function frame(){if(!C.playing&&!touches.size){looping=false;return;}bendTouches();draw();if('), hear: ['run: radar: seed 2'] },
+  { name: 'two loops of frames after a finger with music', files: page('function kick(){if(!looping)', 'function kick(){if(!looping||touches.size===1)'), hear: ['run: pad: one finger'] },
+  { name: 'every second frame is left out', files: page('function frame(){bendTouches();draw();', 'let odd=0;function frame(){if(odd^=1){bendTouches();draw();}'), hear: ['run: low motion'] },
+  { name: 'the pen keeps what it was set to when the size is the same', files: screen('cv.width=Math.round(CW*d);cv.height=Math.round(CH*d);', 'if(cv.width!==Math.round(CW*d)||cv.height!==Math.round(CH*d)){cv.width=Math.round(CW*d);cv.height=Math.round(CH*d);}'), hear: ['run: a phone that turns'] },
+  { name: 'a canvas of one more pixel', files: screen('cv.width=Math.round(CW*d)', 'cv.width=1+Math.round(CW*d)'), hear: ['run: a phone with 2.625'] },
+  { name: 'the screen lock stays after stop', files: page('if(wake){try{wake.release()', 'if(0){try{wake.release()'), hear: ['run: on and off'] },
   // ---- the start, and what a screen reader is told ----
   { name: 'a tab says its short word to a screen reader', files: page('aria-label="Sound" ', ''), feel: ['names: two sides'] },
   { name: 'an error at the start', files: page("console.log('release: page ready');", "console.log('release: page ready');console.error('x');"), feel: ['vibration:'] },

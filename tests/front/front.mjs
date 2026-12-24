@@ -3,6 +3,7 @@
 //   node test/front/front.mjs plant           planted faults: each one must be found
 //   node test/front/front.mjs twice           two runs of the same app: 0 differences
 //   node test/front/front.mjs write <commit>  make the record again, from a commit of main (never to make a red check green)
+//   node test/front/front.mjs write-run <commit>  the same for the long runs alone (run.mjs: notes, times, sound values, vibrations, frames)
 //   --only a,b  states or cases whose name begins with a or b    --screens p390,desk    --shots <dir>  keep every picture; those of the record in <dir>/record
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -13,11 +14,12 @@ import { gunzipSync, gzipSync, inflateSync } from 'node:zlib';
 import { browser, HERE, open, pool, ROOT, serve } from './app.mjs';
 import { PICTURES, STATES } from './states.mjs';
 import { behaviour } from './cases.mjs';
+import { runs } from './run.mjs';
 import { PLANTS } from './plants.mjs';
 
 const args = process.argv.slice(2), opt = k => { const i = args.indexOf(k); return i < 0 ? undefined : args.splice(i, 2)[1]; };
 const only = opt('--only')?.split(','), screens = opt('--screens')?.split(','), shots = opt('--shots'), [command = 'check', from] = args;
-const LOOKS = join(HERE, 'record/looks.json.gz'), WORDS = join(HERE, 'record/behaviour.txt'), WORKERS = 2 * availableParallelism();
+const LOOKS = join(HERE, 'record/looks.json.gz'), WORDS = join(HERE, 'record/behaviour.txt'), RUN = join(HERE, 'record/run.txt.gz'), WORKERS = 2 * availableParallelism();
 const known = JSON.parse(readFileSync(join(HERE, 'known.json'), 'utf8')); // { names: { old: selector }, looks: [{ states, where, what, why }] }, each a whole regular expression
 const RULES = known.looks.map(r => { if (Object.keys(r).sort().join() !== 'states,what,where,why' || Object.values(r).some(v => typeof v !== 'string' || !v)) throw new Error(`known.json: a rule needs states, where, what and why: ${JSON.stringify(r)}`);
   const [s, w, x] = [r.states, r.where, r.what].map(v => new RegExp(`^(?:${v})$`)); return (id, k, p) => s.test(id) && w.test(k) && x.test(p); });
@@ -99,7 +101,7 @@ function lines(was, now, room = 80) {
 
 // ---- the commands ----
 const jobs = JOBS.filter(j => wanted(j.name) && (!screens || screens.includes(j.screen))), t0 = Date.now(), secs = () => Math.round((Date.now() - t0) / 1000);
-const cases = text => text.split(/^## /m).length - 1, said = async url => behaviour(b, url, WORKERS, known.names, only);
+const cases = text => text.split(/^## /m).length - 1, ran = url => runs(b, url, WORKERS, only), notes = text => `${cases(text)} long runs with ${text.split(/^ +[\d.]+ note /m).length - 1} notes`, said = async url => behaviour(b, url, WORKERS, known.names, only);
 const b = await browser();
 let bad = 0;
 const fail = text => { bad++; console.log(`DIFFERENT ${text}`); };
@@ -109,15 +111,21 @@ try {
     const app = execFileSync('git', ['rev-parse', `${from}^{commit}`], { cwd: ROOT }).toString().trim(), s = await serve(`git:${app}`); mkdirSync(join(HERE, 'record'), { recursive: true });
     const got = await looks(s.url, jobs, b), t = secs(); writeFileSync(LOOKS, pack(got, b.version(), app)); writeFileSync(WORDS, await said(s.url)); s.close();
     console.log(`the record: ${jobs.length} states in ${t} s, the behaviour in ${secs() - t} s, from ${app}`);
+  } else if (command === 'write-run') {
+    if (!from || only) throw new Error('write-run <commit>: all runs, from a commit of main');
+    const app = execFileSync('git', ['rev-parse', `${from}^{commit}`], { cwd: ROOT }).toString().trim(), s = await serve(`git:${app}`), got = await ran(s.url), again = await ran(s.url); s.close();
+    if (got !== again) throw new Error(`two runs differ\n${lines(got, again).join('\n')}`);
+    writeFileSync(RUN, gzipSync(got, { level: 9 })); console.log(`the record of the runs: ${notes(got)}, equal two times, from ${app}; ${secs()} s`);
   } else if (command === 'twice') {
     const s = await serve(from), one = await looks(s.url, jobs, b), two = await looks(s.url, jobs, b), x = await said(s.url), y = await said(s.url); s.close();
     const d = differ(one, two), p = jobs.filter(j => one[j.id].picture !== two[j.id].picture); console.log(`${jobs.length} states and ${cases(x)} cases twice: ${d.length} differences of style, ${p.length} pictures; behaviour ${x === y ? 'equal' : 'DIFFERENT'}; ${secs()} s`);
     if (d.length) console.log(tell(d)); if (p.length) console.log(p.map(j => j.id).join(', ')); if (x !== y) console.log(lines(x, y).join('\n')); bad = d.length + p.length + (x === y ? 0 : 1);
   } else if (command === 'plant') {
     const { was } = unpack(readFileSync(LOOKS)), words = readFileSync(WORDS, 'utf8'); let n = 0;
-    for (const { name, files, see, feel, breaks } of PLANTS.filter(p => wanted(p.name))) {
+    for (const { name, files, see, feel, hear, breaks } of PLANTS.filter(p => wanted(p.name))) {
       const s = await serve(ROOT, files); let found;
       if (see) { const js = JOBS.filter(j => see.includes(j.id)); if (js.length !== see.length) throw new Error(`${name}: no such state`); const got = await looks(s.url, js, b); found = tell(differ(was, got), 1) || (js.some(j => was[j.id].picture !== got[j.id].picture) ? '  only the picture' : ''); }
+      else if (hear) { const got = await runs(b, s.url, WORKERS, hear); if (!cases(got)) throw new Error(`${name}: no such run`); found = lines(pick(gunzipSync(readFileSync(RUN)).toString(), hear), got).slice(1, 3).join('\n'); }
       else { const got = await behaviour(b, s.url, WORKERS, known.names, feel).catch(e => { if (!breaks) throw e; return `## it does not start\n${e.message.split('\n')[0]}`; }); if (!cases(got)) throw new Error(`${name}: no such case`); found = lines(pick(words, feel), got).slice(1, 3).join('\n'); }
       s.close(); if (found) { n++; console.log(`found: ${name}\n${found.replace(/^(.{200}).*$/gm, '$1...')}`); } else fail(`NOT FOUND: ${name}`);
     }
@@ -130,10 +138,11 @@ try {
     const drawn = jobs.filter(j => got[j.id].picture), p = drawn.filter(j => was[j.id]?.picture !== got[j.id].picture);
     if (p.length) { const o = await serve(`git:${app}`), old = await looks(o.url, p, b, false, shots && join(shots, 'record'), {}); o.close();
       const far = j => old[j.id].px.reduce((m, v, i) => Math.max(m, Math.abs(v - got[j.id].px[i])), 0), q = p.filter(j => old[j.id].picture !== got[j.id].picture && far(j) > NEAR && !RULES.some(r => r(j.id, '-', 'picture'))); if (q.length) fail(`${q.length} pictures: ${q.slice(0, 12).map(j => j.id).join(', ')}`); }
-    const w = pick(readFileSync(WORDS, 'utf8'), only), now = await said(s.url); s.close();
+    const w = pick(readFileSync(WORDS, 'utf8'), only), now = await said(s.url), h = pick(gunzipSync(readFileSync(RUN)).toString(), only), heard = await ran(s.url); s.close();
     if (w.trim() !== now.trim()) fail(`behaviour\n${lines(w, now).join('\n')}`);
-    if (!jobs.length && !cases(now)) fail('nothing was compared: no state and no case has this name');
-    console.log(`${bad ? 'DIFFERENT' : 'EQUAL'}: ${jobs.length} states (${t} s), ${drawn.length} pictures${p.length ? `, ${p.length} of them drawn again from ${app.slice(0, 7)}` : ' as in the record'}, ${cases(now)} cases of behaviour; ${secs()} s; Chromium ${b.version()}`);
+    if (h.trim() !== heard.trim()) fail(`the long runs\n${lines(h, heard).join('\n')}`);
+    if (!jobs.length && !cases(now) && !cases(heard)) fail('nothing was compared: no state and no case has this name');
+    console.log(`${bad ? 'DIFFERENT' : 'EQUAL'}: ${jobs.length} states (${t} s), ${drawn.length} pictures${p.length ? `, ${p.length} of them drawn again from ${app.slice(0, 7)}` : ' as in the record'}, ${cases(now)} cases of behaviour, ${notes(heard)}; ${secs()} s; Chromium ${b.version()}`);
   } else throw new Error(`no command ${command}`);
 } finally { await b.close(); }
 process.exitCode = bad ? 1 : 0;

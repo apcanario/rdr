@@ -8,20 +8,23 @@
   const frame = window.requestAnimationFrame.bind(window); // the real one: an input arrives with a frame
   let t = 0, ids = 0, seed = 1;
   const epoch = Date.UTC(2026, 0, 1), queue = new Map(), log = [], Real = Date;
-  const say = (kind, what) => log.push([kind, what]);
+  let lost = 0, held = null, away = false; // the audio clock: how long it stood in all, and since when it stands now (a phone call). away: the page is behind another
+  const say = (kind, what, at = t) => log.push(window.__stamp ? [kind, what, at] : [kind, what]); // the long runs (run.mjs) want the time of each line
   const add = (fn, at, every, args) => { queue.set(++ids, { fn, at, every, args }); return ids; };
   const wait = ms => Math.max(1, Number(ms) || 0);
   window.setTimeout = (fn, ms, ...args) => add(fn, t + wait(ms), 0, args);
   window.setInterval = (fn, ms, ...args) => add(fn, t + wait(ms), wait(ms), args);
-  window.requestAnimationFrame = fn => add(fn, (Math.floor(t / 16) + 1) * 16, 0);
+  window.requestAnimationFrame = fn => { const id = add(fn, (Math.floor(t / 16) + 1) * 16, 0); queue.get(id).frame = true; return id; };
   window.clearTimeout = window.clearInterval = window.cancelAnimationFrame = id => { queue.delete(id); };
   window.Date = class extends Real { constructor(...a) { super(...(a.length ? a : [epoch + t])); } static now() { return epoch + t; } };
   performance.now = () => t;
   Math.random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 
   // ---- the phone: vibration, storage, wake lock ----
+  const locks = []; // the browser takes them away when the page is hidden
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') for (const l of locks.splice(0)) l.released = true; }, true);
   Object.defineProperty(Navigator.prototype, 'vibrate', { value: p => { say('buzz', JSON.stringify(p)); return true; } });
-  Object.defineProperty(Navigator.prototype, 'wakeLock', { value: { request: async () => { say('wake', 'on'); return { release: async () => say('wake', 'off') }; } } });
+  Object.defineProperty(Navigator.prototype, 'wakeLock', { value: { request: async () => { say('wake', 'on'); if (document.visibilityState === 'hidden') throw new Error('the page is hidden'); const lock = { released: false, release: async () => { say('wake', 'off'); lock.released = true; } }; locks.push(lock); return lock; } } });
   const put = Storage.prototype.setItem;
   if (window.__broken === 'storage') Object.defineProperty(window, 'localStorage', { get() { throw new Error('the storage is blocked'); } });
   Storage.prototype.setItem = function (k, v) { if (window.__broken === 'full') throw new Error('the storage is full'); say('stored', `${k} ${v}`); return put.call(this, k, v); };
@@ -37,11 +40,12 @@
     Param.prototype[m] = function (...a) { if (m !== 'cancelScheduledValues') this.v = a[0]; say('audio', `${this.id}.${m}(${a.map(num)})`); return this; };
   const make = (kind, params) => function (...how) { const id = `${kind}${++nodes}`, o = { id, connect: x => { say('audio', `${id}>${x.id ?? 'out'}`); return x; }, disconnect: () => say('audio', `${id}.disconnect`),
     start: (...a) => say('audio', `${id}.start(${a.map(num)})`),
-    stop: (...a) => { say('audio', `${id}.stop(${a.map(num)})`); add(() => o.onended?.(), Math.max(t, (a[0] ?? 0) * 1000), 0); } }; // the note ends when it was told to: rdr counts its voices there
+    stop: (...a) => { say('audio', `${id}.stop(${a.map(num)})`); const at = (a[0] ?? 0) * 1000, end = () => (sounding() + 1e-6 < at ? add(end, t + Math.max(1, at - sounding()), 0) : o.onended?.()); add(end, Math.max(t, at + lost), 0); } }; // the note ends when it was told to: rdr counts its voices there
     if (how.length) say('audio', `${id} made with ${how.map(num)}`);
     for (const p of params) { const q = `${id}.${p}`; o[p] = told(new Param(q), q); } return told(o, id); };
+  const sounding = () => (held ?? t) - lost;
   class Fake { constructor(how) { this.state = 'running'; this.sampleRate = 800; this.destination = { id: 'speaker' }; say('audio', `made ${JSON.stringify(how)}`); if (window.__broken === 'audio') throw new Error('no audio'); }
-    get currentTime() { return t / 1000; }
+    get currentTime() { return sounding() / 1000; }
     async resume() { this.state = 'running'; say('audio', 'resume'); } async suspend() { this.state = 'suspended'; say('audio', 'suspend'); }
     createBuffer(ch, n, rate) { const d = Array.from({ length: ch }, () => new Float32Array(n)); return { get id() { return `buffer ${n} ${rate} ${d.map(sum)}`; }, duration: n / rate, getChannelData: i => d[i] }; } }
   for (const [k, p] of Object.entries({ Gain: ['gain'], BiquadFilter: ['frequency', 'Q', 'detune'], Convolver: [], DynamicsCompressor: ['threshold', 'knee', 'ratio', 'attack', 'release'],
@@ -52,7 +56,11 @@
   const sheets = new Map(), all = { n: 0, frames: 0, h: 0x811c9dc5 }, G = CanvasRenderingContext2D.prototype;
   const mix = (h, a) => { if (typeof a === 'number') return Math.imul(h ^ Math.round(a * 1e4), 0x01000193); // 0.0001 of a pixel
     if (Array.isArray(a)) return a.reduce(mix, h ^ a.length); const w = a instanceof CanvasGradient ? `gradient ${a.sum}` : String(a); for (let i = 0; i < w.length; i++) h = Math.imul(h ^ w.charCodeAt(i), 0x01000193); return h; };
-  const mark = (c, k, a) => { if (!sheets.has(c)) sheets.set(c, { n: 0, h: 0x811c9dc5 }); const s = sheets.get(c); if (k === 'clearRect') { s.n = 0; s.h = 0x811c9dc5; if (c.id === 'cv') all.frames++; }
+  // for the long runs: each picture is a line, with the size of both canvases, what the pen is set to before it begins, and a sum of all that is drawn on both
+  let picture = null; const shut = () => { if (picture) say('frame', `${picture.head} ${sheets.get(picture.c).n} ${hex(sheets.get(picture.c).h)} ${last(document.querySelector('#strip'))}`, picture.at); picture = null; };
+  const PEN = ['lineWidth', 'lineCap', 'lineJoin', 'globalAlpha', 'globalCompositeOperation', 'font', 'textBaseline', 'strokeStyle', 'fillStyle'];
+  const begin = c => { shut(); const g = c.getContext('2d'), s = document.querySelector('#strip'), m = g.getTransform(); picture = { c, at: t, head: `${c.width}x${c.height} ${s.width}x${s.height} ${mix(0, [...PEN.map(k => g[k]), m.a, m.d, m.e, m.f]) >>> 0}` }; queueMicrotask(shut); };
+  const mark = (c, k, a) => { if (window.__stamp && k === 'clearRect' && c.id === 'cv') begin(c); if (!sheets.has(c)) sheets.set(c, { n: 0, h: 0x811c9dc5 }); const s = sheets.get(c); if (k === 'clearRect') { s.n = 0; s.h = 0x811c9dc5; if (c.id === 'cv') all.frames++; }
     for (const x of [s, all]) { x.n++; x.h = mix(mix(x.h, k), a); } };
   for (const [k, d] of Object.entries(Object.getOwnPropertyDescriptors(G))) {
     if (d.set) Object.defineProperty(G, k, { ...d, set(v) { mark(this.canvas, k, [v]); d.set.call(this, v); } });
@@ -83,12 +91,12 @@
     if (a.playState === 'idle' || a.playState === 'finished') seen.delete(a);
     else if (at + ms >= end) { seen.delete(a); a.finish(); } else { seen.set(a, at + ms); a.currentTime = at + ms; } } }
   const turn = async () => { for (let i = 0; i < 12; i++) await null; };
-  async function timers(ms) {
+  async function timers(ms) { // a timer that is late comes now, not at its old time; one that repeats does not catch up
     const end = t + ms;
     for (;;) { let id, next;
-      for (const [k, v] of queue) if (v.at <= end && (!next || v.at < next.at)) { id = k; next = v; }
+      for (const [k, v] of queue) if (v.at <= end && !(away && v.frame) && (!next || v.at < next.at)) { id = k; next = v; }
       if (!next) break;
-      t = next.at; if (next.every) next.at += next.every; else queue.delete(id);
+      t = Math.max(t, next.at); if (next.every) next.at = Math.max(next.at + next.every, t + (away ? 1000 : t > next.at ? next.every : 0)); else queue.delete(id);
       next.fn(...(next.args ?? [t])); await turn(); }
     t = end;
   }
@@ -147,6 +155,10 @@
     out.focus = a && a !== document.body ? `${name(a)}${a.matches(':focus-visible') ? ' (ring)' : ''}` : 'nothing';
     return out;
   }
-  window.__still = { skip: SKIP.source, frames: () => new Promise(done => frame(() => frame(done))), run, look, state, drawn, last: () => last(document.querySelector('#cv')), name: el => (bind(), name(el)), log: () => log.splice(0) };
+  // late: the page does nothing for so long, the sound goes on. call: the phone rings, the audio clock stands and the timers go on.
+  // behind: another page is in front: no frames, a timer each second, and the page is told
+  const late = ms => { t += ms; }, call = on => { if (on) held = t; else if (held !== null) { lost += t - held; held = null; } };
+  const behind = on => { away = on; Object.defineProperty(document, 'hidden', { value: on, configurable: true }); Object.defineProperty(document, 'visibilityState', { value: on ? 'hidden' : 'visible', configurable: true }); document.dispatchEvent(new Event('visibilitychange', { bubbles: true })); };
+  window.__still = { late, call, behind, skip: SKIP.source, frames: () => new Promise(done => frame(() => frame(done))), run, look, state, drawn, last: () => last(document.querySelector('#cv')), name: el => (bind(), name(el)), log: () => log.splice(0) };
   addEventListener('error', e => say('error', e.message)); addEventListener('unhandledrejection', e => say('error', String(e.reason)));
 })();
