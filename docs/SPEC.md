@@ -80,7 +80,7 @@ The radar's tile can be switched to a pad. It adds no engine and no settings.
 - The pad shows one line per scale note, the current chord's notes brighter and named.
 - While the pad is showing, the rings fire no notes. Chords, bass, drum and noise carry on. It is one or the other: the machine's melody, or yours.
 - It does not record, loop, or offer a choice of sound.
-- The fingers are of the library's part `touch-pad`; the notes, the lean and the drawing are of rdr. No key plays it yet.
+- The fingers are of the library's part `touch-pad`; the notes, the lean and the drawing are of rdr. The keys are one of the four fingers: a key that is held is a finger that is held. A step is a hundredth of the pad, a large step a tenth.
 
 ### The bloom side
 

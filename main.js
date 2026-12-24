@@ -12,7 +12,7 @@ import { marksOf } from './parts/instruments/radar.js';
 import { choose } from './parts/instruments/bloom.js';
 import { fingersOf } from './lib/instruments/touch-pad.js';
 import './lib/tabs.js';   // the toolkit's behaviour library: arrow keys, one Tab stop, named panels (lib/lock.json)
-import { mount, set } from './lib/core.js';
+import { mount, named, set } from './lib/core.js';
 import { buzz as vibrate } from './engines/haptics.js';
 import { awake } from './engines/wake-lock.js';
 import { stage } from './engines/stage.js';
@@ -57,7 +57,7 @@ for(const [k,label,min,max,step,fmt,tab,glides,head,show] of DEF){
   const o=document.createElement('output');
   i.addEventListener('input',()=>{const v=parseFloat(i.value);
     if(glides)hand(()=>{C.P[k]=v});else{C.P[k]=v;for(const q in ui)word(ui[q][1],ui[q][2](C.P[q]),ui[q][0]);}
-    if(C.playing)S.level(k,C.P);S.apply(C.P,C.playing);draw();});
+    if(C.playing)S.level(k,C.P);S.apply(C.P,C.playing);tellPad();draw();});
   r.append(l,i,o);grp[tab].append(r);ui[k]=[i,o,fmt,r,show,hd];
 }
 // The rest of the Bloom tab: the order the voices leave in, the unison start, the melody rings over the stages, and the saw layer on the pad.
@@ -130,7 +130,7 @@ function sync(){const P=C.P;for(const k in ui){const u=ui[k];u[0].value=P[k];wor
   $('root').value=String(P.root);$('scale').value=C.scaleKey;$('prog').value=C.progKey;derive();
   if(P.bProg>=NB+C.mine.length)P.bProg=0;$('bprog').value=String(P.bProg);$('border').value=P.bOrder;$('unison').className=P.unison?'on':'';$('rover').className=P.rOver?'on':'';$('saw').className=P.saw?'on':'';for(const [id,on] of /** @type {[string, any][]} */([['unison',P.unison],['rover',P.rOver],['saw',P.saw]]))set($(id),'aria-pressed',!!on);W.set(P.saw);editUI();
   face();marksOf(radar).forEach((b,k)=>set(b,'aria-pressed',!!P.bars[k]));choose(bloom,C.sel?C.sel.s:-1,C.sel?C.sel.v:-1);
-  S.apply(P,C.playing);draw();}
+  S.apply(P,C.playing);tellPad();draw();}
 const hand=apply=>{change(apply);sync();};   // a Harmony change made by hand glides (see clock.js)
 $('root').onchange=e=>hand(()=>{C.P.root=+chosen(e)});
 $('scale').onchange=e=>hand(()=>{C.scaleKey=chosen(e)});
@@ -153,7 +153,7 @@ function play(){start();
   $('play').textContent='Stop';kick();}
 function halt(){stop();awake(false);$('play').textContent='Play';draw();}
 $('play').onclick=()=>{buzz(C.playing?15:25);try{C.playing?halt():play()}catch(e){$('play').textContent='Audio blocked'}};
-$('reset').onclick=()=>{buzz(40);reset();C.sel=null;sync();};
+$('reset').onclick=()=>{buzz(40);keysUp();reset();C.sel=null;sync();};
 $('dice').onclick=()=>{buzz(25);C.P.seed=1+Math.floor(Math.random()*9999);draw();};
 // The rim of the radar: a tap turns the nearest of the eight on or off. On the bloom side a tap picks the stage under the finger, and the voice if it lands on a line.
 // The parts hear the finger, the keys and a screen reader (plate.js), and say it here in the same task.
@@ -184,15 +184,33 @@ function land(finger,at){
 }
 function lift(finger){const t=touches.get(finger);if(!t)return;touches.delete(finger);S.lift(t.v);draw();}
 pad.addEventListener('partchange',(/** @type {any} */ e)=>{const {phase,finger,at}=e.detail,t=touches.get(finger);
-  if(phase==='down')land(finger,at);else if(phase==='up')lift(finger);else if(t)aim(t,at);});
-pad.addEventListener('pointerdown',e=>e.preventDefault());   // no mouse events after a finger, so a touch leaves the focus where it is
+  try{if(phase==='down')land(finger,at);else if(phase==='up')lift(finger);else if(t)aim(t,at);}   // a phone with no sound throws, and has the words
+  finally{const on=phase==='up'?fingersOf(pad).sort((a,b)=>b.turn-a.turn)[0]?.slot:finger;tellPad(on===undefined?null:at,touches.get(on));}});
+// For a screen reader: the note that sounds (`on`), or the one that Enter would play at the place of the keys; and how bright it is. With no `at` nothing is held, or the settings changed: the part keeps the words of a held note.
+function tellPad(at,on){const x=named(pad,'x'),y=named(pad,'y'),[lo,hi]=padRange(),n=on?on.target:H.nearest(hi-(1-(at?at.y:+y.value))*(hi-lo),scalePcs());
+  set(y,'data-text',NAMES[((n%12)+12)%12]+(Math.floor(n/12)-1)+(touches.size?', sounding':''));set(x,'data-text',pct(at?at.x:+x.value));}
+// No mouse events after a finger, so a touch leaves the focus where it is. The mark of the keys goes until the next key.
+pad.addEventListener('pointerdown',e=>{e.preventDefault();pad.removeAttribute('data-focus');});
+// The note of a key goes, as when the focus goes: the part hears that, and the mark stays where it was. No keyup comes from a page that is behind, from a menu, or while the Command key of a Mac is down.
+const byKey=()=>fingersOf(pad).some(f=>f.by!=='hand');
+function keysUp(){if(!byKey())return;const mark=pad.dataset.focus;pad.dispatchEvent(new FocusEvent('focusout',{bubbles:true}));if(mark)pad.dataset.focus=mark;}
+pad.addEventListener('keydown',e=>{if(e.key==='Escape')letGo();else if(e.key==='Meta')keysUp();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)keysUp();});
+for(const gone of ['blur','contextmenu'])addEventListener(gone,keysUp);
+// The keys that play and went down on the pad, as the part has them. One that goes up and is not among them says that a keyup was lost: the note goes. One that repeats presses no button that a mouse gave the focus to.
+const PLAYS=/^(Arrow\w+|Page\w+|Home|End|Enter| )$/,held=new Set();
+addEventListener('keydown',e=>{if(!PLAYS.test(e.key))return;const here=pad.contains(/** @type {Node} */(e.target));
+  if(e.repeat){if(!here&&held.has(e.code))e.preventDefault();return;}
+  if(!byKey())held.clear();if(here)held.add(e.code);},true);
+addEventListener('keyup',e=>{if(PLAYS.test(e.key)&&!held.delete(e.code))keysUp();},true);
 // The view changes: each finger goes up, as when the system takes it. So the part forgets it too.
-function letGo(){for(const f of [...touches.keys()])pad.firstElementChild.dispatchEvent(new PointerEvent('pointercancel',{pointerId:fingersOf(pad).find(x=>x.slot===f)?.id,bubbles:true}));}
+function letGo(){keysUp();for(const f of [...touches.keys()])pad.firstElementChild.dispatchEvent(new PointerEvent('pointercancel',{pointerId:fingersOf(pad).find(x=>x.slot===f)?.id,bubbles:true}));}
 // The view button cycles Radar, Pad, Bloom. Into or out of the bloom side the pad changes what it follows (chords or stages),
 // so that flip is a hand change: the voices glide from where they are (clock.js). The button names the view that comes next.
 const NEXT={radar:'pad',pad:'bloom',bloom:'radar'},LABEL={radar:'Radar',pad:'Pad',bloom:'Bloom'};
 $('view').onclick=()=>{buzz(15);const to=NEXT[C.view];
   letGo();
+  if(pad.contains(document.activeElement))/** @type {HTMLElement} */(document.activeElement).blur();   // not each browser takes the focus from what is hidden
   if(to==='bloom'||C.view==='bloom')change(()=>{C.view=to});else C.view=to;
   $('view').textContent=LABEL[NEXT[C.view]];$('view').className=C.view==='radar'?'':'on';render();sync();};
 // Frame after frame while the music plays or a finger is on the pad; the last one is drawn when both have ended.
