@@ -44,6 +44,9 @@ export const CASES = [
   { name: 'pad: one finger with music, the saw on', go: async r => { await bloom(r); await r.tap('#saw'); await view(r, 2); await r.tap('#play'); await r.drag('#cv', [[0.3, 0.7], [0.5, 0.5]]); await r.up(); await r.tap('#play'); } },
   { name: 'pad: five fingers, one after the other', go: async r => { await view(r, 1); await r.many('#cv', [[0.1, 0.9], [0.3, 0.7], [0.5, 0.5], [0.7, 0.3], [0.9, 0.1]]); } },
   { name: 'pad: the system takes the finger', go: async r => { await view(r, 1); await r.down('#cv', 300, [0.5, 0.5]); await r.cancel(); } },
+  { name: 'pad: no key and no name yet, and a touch leaves the focus', screen: 'desk', go: async r => { await view(r, 1); await r.tree('.stage'); await r.focus('#view'); await r.key('Tab'); await r.focus('#play'); await r.tap('#cv', [0.4, 0.6]); await keys(['ArrowRight', 'ArrowUp'])(r); } },
+  { name: 'pad: a fifth finger that is on the pad too', go: async r => { await view(r, 1); await r.many('#cv', [[0.1, 0.9], [0.3, 0.7], [0.5, 0.5], [0.7, 0.4], [0.9, 0.6]]); } },
+  { name: 'pad: the view changes with four fingers down, and a finger comes back', go: async r => { await view(r, 1); await r.four('#cv', [[0.2, 0.8], [0.4, 0.6], [0.6, 0.4], [0.8, 0.2]]); } },
   { name: 'pad: a mouse', screen: 'desk', go: async r => { await view(r, 1); await r.drag('#cv', [[0.3, 0.7], [0.6, 0.4], [2, 0.4]]); await r.up(); await r.hover('#cv', [0.5, 0.5]); } },
   { name: 'bloom: a tap on each stage, on lines, between them', go: async r => { await bloom(r); for (const p of [[0.05, 0.97], [0.55, 0.97], [0.7, 0.97], [0.95, 0.97], [0.55, 0.3], [0.55, 0.5], [0.7, 0.42], [0.4, 0.6]]) await r.tap('#cv', p); } },
   { name: 'radar: the keys', screen: 'desk', go: async r => { await r.focus('#view'); await keys(['Tab', 'Space', 'ArrowRight', 'ArrowDown', 'Enter', 'Shift+Tab', 'Tab', 'ArrowLeft', 'End', 'Space', 'ArrowRight', 'ArrowUp', 'Home', 'Shift+Tab', 'Tab', 'Tab'])(r); await r.tap('#play'); await r.focus(mark(5)); await r.key('Space'); await r.wait(2000); } },
@@ -152,6 +155,10 @@ async function play(b, url, { name, fault, go, ...how }, names) {
       for (let i = 1; i <= at.length; i++) { await touch('touchStart', at.slice(0, i)); await frames(); await after(`finger ${i} on ${s}`, 100); }
       const next = at.map(p => ({ ...p, y: p.y + 20 })); await touch('touchMove', next); await frames(); await after('all move 20 px down', 200);
       await touch('touchEnd', []); await frames(); await after('all let go', 400); },
+    // fingers that are down while the view goes round; then they move, a fifth comes, and all go
+    four: async (s, points) => { const at = await a.page.evaluate(([q, l]) => { const b = document.querySelector(q).getBoundingClientRect(); return l.map(([x, y], id) => ({ x: b.x + b.width * x, y: b.y + b.height * y, id })); }, [s, points]);
+      for (let i = 1; i <= at.length; i++) { await touch('touchStart', at.slice(0, i)); await frames(); } await after(`${at.length} fingers`, 100); await r.click('#view'); const next = at.map(p => ({ ...p, y: p.y + 20 })); await touch('touchMove', next); await frames(); await after('they move', 100);
+      await r.click('#view'); await r.click('#view'); await touch('touchStart', [...next, { x: at[0].x + 40, y: at[0].y, id: 9 }]); await frames(); await after('one more comes', 100); await touch('touchMove', at.map(p => ({ ...p, x: p.x + 9 })).concat({ x: at[0].x + 60, y: at[0].y, id: 9 })); await frames(); await after('all move', 100); await touch('touchEnd', []); await frames(); await after('all let go', 400); },
     key: async (k, ms = 400) => { await a.key(k); await after(`key ${k}`, ms); }, wait: ms => after(`wait ${ms / 1000} s`, ms),
     focus: async s => { await a.page.focus(s); await a.run(0); await after(`focus ${s}`, 0); },
     click: async s => { await a.page.evaluate(q => document.querySelector(q).click(), s); await frames(); await a.run(0); await after(`click ${s}`, 400); },

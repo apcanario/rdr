@@ -37,7 +37,7 @@ def one(url,sets,mode):
         if mode=='pad':
             pg.click('#view'); r=pg.evaluate("(()=>{const r=document.getElementById('cv').getBoundingClientRect();return [r.left,r.top,r.width,r.height]})()")
             for i in range(4):
-                pg.evaluate("([i,x,y])=>document.getElementById('cv').dispatchEvent(new PointerEvent('pointerdown',{pointerId:i+1,clientX:x,clientY:y,bubbles:true,cancelable:true,pointerType:'touch'}))",[i,r[0]+r[2]*(0.2+0.2*i),r[1]+r[3]*(0.8-0.15*i)])
+                pg.evaluate("([i,x,y])=>(document.querySelector('[data-part=touch-pad] [data-el=surface]')||document.getElementById('cv')).dispatchEvent(new PointerEvent('pointerdown',{pointerId:i+1,clientX:x,clientY:y,bubbles:true,cancelable:true,pointerType:'touch'}))",[i,r[0]+r[2]*(0.2+0.2*i),r[1]+r[3]*(0.8-0.15*i)])
         if mode=='stop': pg.wait_for_timeout(500); pg.click('#play'); pg.wait_for_timeout(1500)
         pg.wait_for_timeout(WARM*1000)
         t=thread(); 

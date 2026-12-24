@@ -66,7 +66,7 @@ export const PLANTS = [
   { name: 'a tab has a tooltip', files: page('data-short="Snd"', 'data-short="Snd" title="Snd"'), see: ['desk home'] },
   { name: 'another look for a person who wants it dark', files: css('@media (prefers-color-scheme:dark){.tabs button{color:#fff}}'), see: ['p390 dark-wish'] },
   { name: 'the music stops when the page is hidden', files: main("addEventListener('resize'", "document.addEventListener('visibilitychange',()=>{if(document.hidden&&C.playing)halt();});addEventListener('resize'"), feel: ['page: hidden'] },
-  { name: 'a held note stops when the tablet turns', files: main('main.className=m;render();}', 'main.className=m;render();for(const id of [...touches.keys()])lift({pointerId:id});}'), feel: ['pad: a note that is held'] },
+  { name: 'a held note stops when the tablet turns', files: main('main.className=m;render();}', 'main.className=m;render();letGo();}'), feel: ['pad: a note that is held'] },
   { name: 'Space does not press Dice', files: main("$('dice').onclick=", "$('dice').onkeydown=e=>{if(e.key===' ')e.preventDefault()};$('dice').onclick="), feel: ['keys: Enter and Space on each'] },
   { name: 'the site cannot be installed', files: page('<link rel="manifest" href="manifest.webmanifest">', ''), see: ['p390 home'] },
   // ---- the tabs and the library ----
@@ -122,6 +122,13 @@ export const PLANTS = [
   { name: 'a mark has no name', files: plate(' aria-label="Trigger point ${k}"', ''), feel: ['names: the page'] },
   { name: 'the names of the held notes are old', files: part('strip.js')('was.timer = 0; const data', 'const data'), feel: ['strip:'] },
   { name: 'Enter on a mark turns it two times', files: part('radar.js')("if (e.key === 'Enter' && e.repeat)", "if (e.key === 'Enter') turn(part, at, 'key'); if (e.key === 'Enter' && e.repeat)"), feel: ['radar: the keys'] },
+  { name: 'the pad takes five fingers', files: plate('many(4,', 'many(5,'), feel: ['pad: a fifth'] },
+  { name: 'the pad rounds the place of a finger to a hundredth', files: main('t.y=1-at.y', 't.y=1-Math.round(at.y*100)/100'), feel: ['pad: one finger, silent'] },
+  { name: 'the first four fingers have other colours', files: main('[0,3,4,5][finger]', '[0,4,3,5][finger]'), feel: ['pad: five fingers'] },
+  { name: 'fingers stay on the pad when the view changes', files: main('  letGo();\n', ''), feel: ['pad: the view changes', 'view: on while'] },
+  { name: 'the part keeps a finger that the app let go', files: main("pad.firstElementChild.dispatchEvent(new PointerEvent('pointercancel',{pointerId:fingersOf(pad).find(x=>x.slot===f)?.id,bubbles:true}))", 'lift(f)'), feel: ['pad: the view changes'] },
+  { name: 'the keys reach the pad before Pedro has said so', files: plate('<input data-el="x" type="range" min="0" max="1" step="any" hidden>', '<input data-el="x" type="range" min="0" max="1" step="any">'), feel: ['pad: no key'] },
+  { name: 'a touch on the pad takes the focus away', files: main("pad.addEventListener('pointerdown',e=>e.preventDefault());", ''), feel: ['view: on while'] },
   // ---- the start, and what a screen reader is told ----
   { name: 'a tab says its short word to a screen reader', files: page('aria-label="Sound" ', ''), feel: ['names: two sides'] },
   { name: 'an error at the start', files: main("console.log('release: page ready');", "console.log('release: page ready');console.error('x');"), feel: ['vibration:'] },
