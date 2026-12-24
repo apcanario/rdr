@@ -7,6 +7,7 @@ Newest first. One entry per session or version: what was done, decided, rejected
 ### Fixed
 - In the browser the screen now stays on also after you leave the page and come back while it plays.
 - When the colours of the page load late, the picture now starts as soon as they are there. Before, it stayed empty.
+- With a keyboard on the touch pad, a held note no longer stops when you let go of an older key.
 
 ### Changed
 - With a keyboard, the arrow keys, Home and End now choose a tab, and Tab stops one time at each row of tabs. A screen reader says which tab a panel belongs to.
@@ -16,6 +17,25 @@ Newest first. One entry per session or version: what was done, decided, rejected
 - With a mouse only the main button works on the picture; before, the right one did too.
 - Project template updated to v0.23.0-24-g0aaecf9.
 - Project template updated to v0.27.0-22-g98390dc.
+
+## 2026-12-24 · the radar, the bloom and the strip come from the library (restructure run, row RDR-4)
+
+Model: in the commit trailer. A worker session of the restructure run. No row of the backlog: the run's direct instruction. For a finger, an eye and an ear the app is as before.
+
+- **Three parts come back.** `lib/` is taken again with `ui/take.py`, at `8a11e9a`, now with `radar`, `bloom` and `strip`. Their scripts and styles have the bytes that rdr had. rdr's own copies are gone: `parts/`, `docs/plans/rdr-2/lib/` and `tests/parts.test.mjs`; `tests/taken.mjs` holds the files by the lock. In `lib/` one file that ships differs: `frames.js` has one function more, which rdr does not call. The contract and the guide of each part come with it and do not ship.
+- **The six engines** at the same commit. `pitch`, `sound-start` and `wake-lock` are the same. `clock` and `haptics` have other words for the same thing. `stage` has three more calls and a second function that rdr does not use, and it never gives a time that goes back; rdr does not read that time. `haptics-native.js` comes along and does not ship.
+- **Proof.** Before: equal. After each step, equal again: 249 states with their pictures, 120 cases, 21 long runs with 1,108 notes. In the record three lines are edited by hand, the paths of three styles. 157 planted faults, all found; one of them was written again for the new text of `stage`.
+- **A repair: a note of a key that ended too early** (named in RDR-3). The cause: `main.js` emptied its list of keys that are down when a new note began. An older key was then unknown, and when it went up the app took it for a lost keyup. Now the list keeps each key until it goes up, also one that went down beside the pad, and is emptied only after a keyup was lost. One new case, three planted faults. 1,500 random sequences (23,880 steps) of a keyboard that tells all: 0 differ from an app with no watch at all; on `main` 282 did.
+- **The price of it.** With a keyboard that loses or renames one half of its keyups, 57 of 1,500 sequences leave a note on when all keys are up, and 40 on `main`; with no watch, 130. Escape ends it, and so does each way out of the pad. No keyboard is known that does this.
+- **A second cause is in the library**, not here: Control with an arrow while Enter is held ends the note 0.4 s later. The proof and the patch of one line: `docs/plans/rdr-4/`.
+- **A page that a cache still holds** for the ten minutes after the deploy. With `parts/` gone, each page with an old script did not start: 14 of 32 mixes of old and new files. `tools/build.mjs` now writes six files of one line at the old addresses, which lead to the new ones: all 14 play. In four mixes with the old parts still in the cache a tap on the bloom side chooses no stage, until the ten minutes are over.
+- **Cost.** 31 files at the first load and not 33, 722 and 734 ms to the controls with 150 ms of delay on each file. The script of one picture and of one move of a finger: no difference outside the noise, and `main` beside itself differs as much. A real phone is not measured.
+- **What the library still does not have:** `docs/plans/rdr-4/README.md`.
+- Not done: backlog 02, 03, 04 and 06 are in the inbox, so Pedro sorts them first. 01 waits for the toolkit.
+- The version before the change: `docs/archive/2026-12-24-v25-before-taking-back/`.
+- Ruling: `docs/plans/rdr-2/lib/` goes too, because it was a second copy of the same files. Cost if wrong: one `git checkout` from `e4bb2af`.
+- Ruling: six small files at the old addresses, for ten minutes of one deploy. They may go in any later change. Cost if wrong: five lines of the build.
+- Ruling: this entry names no model, by the rule of the run for a public repo. Cost if wrong: one word.
 
 ## 2026-12-24 · The gate knows the new folders (restructure run)
 
