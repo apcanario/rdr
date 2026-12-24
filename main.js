@@ -9,6 +9,7 @@ import { C, PROG, bloomSide, bProgOf, change, derive, reset, start, stop, padNow
 import { NAMES, cv, draw, size, bloomHit } from './screen.js';
 import './lib/tabs.js';   // the toolkit's behaviour library: arrow keys, one Tab stop, named panels (lib/lock.json)
 import { mount, set } from './lib/core.js';
+import { buzz as vibrate } from './engines/haptics.js';
 const where=(lo,hi)=>v=>['low','low-mid','mid','mid-high','high'][Math.min(4,Math.floor(5*(v-lo)/(hi-lo+1)))];
 const oct=v=>v+' oct',gapf=v=>v?Math.round(v*100)+'%':'even',pct=v=>Math.round(v*100)+'%',off=v=>v?Math.round(v*100)+'%':'off';
 // [key, label, min, max, step, format, tab, glides?, heading]
@@ -159,9 +160,9 @@ cv.addEventListener('pointerdown',e=>{if(C.view!=='bloom')return;const r=cv.getB
 // that grows while a note is held, and the glide between notes are the theremin in it. Up to four fingers.
 // While the pad is showing, the rings do not play: the chords, the bass and the drum carry on, and the melody is yours.
 const touches=C.touches;
-// Haptics: navigator.vibrate in the Android WebView, a tap is a length in ms. Interface events only, never the audio path.
+// Haptics: a tap is a length in ms. Interface events only, never the audio path.
 // One tap at a time, at least 30 ms apart, so four fingers on the pad cannot buzz.
-let buzzAt=0;const buzz=ms=>{const n=performance.now();if(n-buzzAt<30)return;buzzAt=n;try{navigator.vibrate&&navigator.vibrate(ms);}catch(e){}};
+const buzz=ms=>vibrate(ms,30);
 function aim(t,e){
   const r=cv.getBoundingClientRect(),[lo,hi]=padRange(),now=S.now();t.x=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));t.y=Math.min(1,Math.max(0,(e.clientY-r.top)/r.height));
   t.p=hi-t.y*(hi-lo);const was=t.target;t.target=H.nearest(t.p,scalePcs());

@@ -29,7 +29,7 @@ export const PLANTS = [
   // ---- vibration ----
   { name: 'a tab vibrates 11 ms and not 10', files: main("b.onclick=()=>{buzz(10)", "b.onclick=()=>{buzz(11)"), feel: ['tabs: a tap on each'] },
   { name: 'a second tap on the chosen tab does not vibrate', files: main("b.onclick=()=>{buzz(10)", "b.onclick=()=>{if(b.getAttribute('aria-selected')!=='true')buzz(10)"), feel: ['tabs: a tap on each'] },
-  { name: 'the pause between two vibrations is 31 ms and not 30', files: main('if(n-buzzAt<30)return', 'if(n-buzzAt<31)return'), feel: ['vibration:'] },
+  { name: 'the pause between two vibrations is 31 ms and not 30', files: main('vibrate(ms,30)', 'vibrate(ms,31)'), feel: ['vibration:'] },
   { name: 'a switch of the drum vibrates', files: main("$('dSync').onclick=()=>{", "$('dSync').onclick=()=>{buzz(12);"), feel: ['switches: drum'] },
   // ---- the sound ----
   { name: 'one audio call less: the reverb does not follow its range', files: sound('set(wet.gain,P.space);', ''), feel: ['ranges: fx, a tap'] },
