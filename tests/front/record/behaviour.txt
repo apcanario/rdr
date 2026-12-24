@@ -1476,6 +1476,139 @@ at the start: says release: page ready
     audio 6 calls, bf4e6e1411
     draws 2 pictures, 434 calls, 737c5955
 
+## pad: an older key that goes up leaves the note of the next one (desk)
+at time 0: layout land, melody, play says Play, the page is 1, drawn ee075e74 in 1404 calls
+at the start: says release: page ready
+- tap #view
+    vibrates 15
+    view: radar, its button says Pad -> pad, its button says Bloom and is lit
+    focus: nothing -> #view
+    draws 1 pictures, 217 calls, 4682d17d
+- focus #cv ~ [data-part=touch-pad] [data-el=y]
+    focus: #view -> #plate/2/1
+- hold Enter
+    vibrates 15 after the sound
+    fingers: 0 -> 1
+    focus: #plate/2/1 -> #plate/2/1 (ring)
+    audio 401 calls, a1d1152c6a
+    draws 25 pictures, 5650 calls, e845d826
+- key Escape
+    fingers: 1 -> 0
+    audio 6 calls, 7a597abfdc
+    draws 2 pictures, 434 calls, 737c5955
+- hold Space
+    vibrates 15 after the sound
+    fingers: 0 -> 1
+    audio 128 calls, 47f05cc58b
+    draws 25 pictures, 5650 calls, e845d826
+- let go of Enter
+    audio 75 calls, 620f68f620
+    draws 25 pictures, 5650 calls, e23a82f6
+- wait 1 s
+    audio 189 calls, 5a0015ff15
+    draws 63 pictures, 14238 calls, 7a4cfaa8
+- let go of Space
+    fingers: 1 -> 0
+    audio 6 calls, 08c7532b02
+    draws 2 pictures, 434 calls, 737c5955
+- hold Enter
+    vibrates 15 after the sound
+    fingers: 0 -> 1
+    audio 128 calls, 0de8449613
+    draws 25 pictures, 5650 calls, 015cf726
+- click #reset
+    vibrates 40 before the sound
+    fingers: 1 -> 0
+    audio 28 calls, a92dddbaf2
+    draws 3 pictures, 651 calls, cb4d6fed
+- hold Space
+    vibrates 15 after the sound
+    fingers: 0 -> 1
+    audio 128 calls, e9ac59e30f
+    draws 25 pictures, 5650 calls, 015cf726
+- let go of Enter
+    audio 75 calls, f072da3822
+    draws 25 pictures, 5650 calls, f1acd826
+- wait 1 s
+    audio 186 calls, 8d7e9f6081
+    draws 62 pictures, 14012 calls, 38071ad7
+- let go of Space
+    fingers: 1 -> 0
+    audio 6 calls, 934ef28fa0
+    draws 2 pictures, 434 calls, 737c5955
+- hold Enter
+    vibrates 15 after the sound
+    fingers: 0 -> 1
+    audio 128 calls, acd1b98382
+    draws 25 pictures, 5650 calls, e845d826
+- the window says blur
+    fingers: 1 -> 0
+    audio 6 calls, 0c7f34e4fb
+    draws 2 pictures, 434 calls, 737c5955
+- hold Space
+    vibrates 15 after the sound
+    fingers: 0 -> 1
+    audio 128 calls, fdeed716e1
+    draws 25 pictures, 5650 calls, e845d826
+- let go of Enter
+    audio 75 calls, 4c96ae74f3
+    draws 25 pictures, 5650 calls, e23a82f6
+- wait 1 s
+    audio 189 calls, f14e2f4b10
+    draws 63 pictures, 14238 calls, 7a4cfaa8
+- let go of Space
+    fingers: 1 -> 0
+    audio 6 calls, edc070ff82
+    draws 2 pictures, 434 calls, 737c5955
+- hold Enter
+    vibrates 15 after the sound
+    fingers: 0 -> 1
+    audio 128 calls, 93357a68aa
+    draws 25 pictures, 5650 calls, 015cf726
+- focus #play
+    fingers: 1 -> 0
+    focus: #plate/2/1 (ring) -> #play (ring)
+    audio 6 calls, 3040fd33ac
+    draws 1 pictures, 217 calls, 4682d17d
+- focus #cv ~ [data-part=touch-pad] [data-el=y]
+    focus: #play (ring) -> #plate/2/1 (ring)
+- hold Space
+    vibrates 15 after the sound
+    fingers: 0 -> 1
+    audio 127 calls, eb3b8b5dd5
+    draws 25 pictures, 5650 calls, 015cf726
+- let go of Enter
+    audio 76 calls, 9092346523
+    draws 25 pictures, 5650 calls, f1acd826
+- wait 1 s
+    audio 186 calls, 5a04e68043
+    draws 62 pictures, 14012 calls, 38071ad7
+- let go of Space
+    fingers: 1 -> 0
+    audio 6 calls, 8c69ef3723
+    draws 2 pictures, 434 calls, 737c5955
+- focus #s_tone
+    focus: #plate/2/1 (ring) -> #s_tone (ring)
+- hold ArrowUp
+    audio 1 calls, 0858dfc59c
+- focus #cv ~ [data-part=touch-pad] [data-el=y]
+    focus: #s_tone (ring) -> #plate/2/1 (ring)
+- hold Space
+    vibrates 15 after the sound
+    fingers: 0 -> 1
+    audio 127 calls, 66e6afec12
+    draws 25 pictures, 5650 calls, e845d826
+- let go of ArrowUp
+    audio 75 calls, 295a9f238d
+    draws 25 pictures, 5650 calls, e23a82f6
+- wait 1 s
+    audio 189 calls, 8682921942
+    draws 63 pictures, 14238 calls, 7a4cfaa8
+- let go of Space
+    fingers: 1 -> 0
+    audio 6 calls, 2d67275ff0
+    draws 2 pictures, 434 calls, 737c5955
+
 ## pad: what does not let go of the note of a key (desk)
 at time 0: layout land, melody, play says Play, the page is 1, drawn ee075e74 in 1404 calls
 at the start: says release: page ready
