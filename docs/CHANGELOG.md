@@ -8,6 +8,7 @@ Newest first. One entry per session or version: what was done, decided, rejected
 - In the browser the screen now stays on also after you leave the page and come back while it plays.
 - When the colours of the page load late, the picture now starts as soon as they are there. Before, it stayed empty.
 - With a keyboard on the touch pad, a held note no longer stops when you let go of an older key.
+- After a quick stroke on the pad, the radar, the bloom side or the strip of notes, the next tap on a button now always works. Before, it could do nothing.
 
 ### Changed
 - With a keyboard, the arrow keys, Home and End now choose a tab, and Tab stops one time at each row of tabs. A screen reader says which tab a panel belongs to.
@@ -17,6 +18,19 @@ Newest first. One entry per session or version: what was done, decided, rejected
 - With a mouse only the main button works on the picture; before, the right one did too.
 - Project template updated to v0.23.0-24-g0aaecf9.
 - Project template updated to v0.27.0-22-g98390dc.
+
+## 2026-12-24 · a quick stroke no longer takes the next tap away (restructure run, row RDR-5)
+
+Model: in the commit trailer. A worker session of the restructure run. No row of the backlog: the run's direct instruction.
+
+- **The fault.** Chromium takes a finger that leaves the glass while it moves for a throw, also where nothing scrolls. The next tap then only ends the throw: the button gets `pointerup` and no `click`. The toolkit found it; here it is the same.
+- **First the test:** `tests/front/throw.mjs`, real touches in real time, one to five fingers on each of the four places, then one tap on Dice. On `715998e`: 154 of 160 taps lost, and 153 in a second run. Now: 0 of 160, in each of four runs. It is part of `npm run front`, before the record, and takes 11 seconds.
+- **The repair.** `lib/` is taken again with `ui/take.py`, at `81103dd`. Its radar, bloom and touch pad call `noThrow()` of `core.js`, one line each. The strip of the library does not, for nobody can touch that part: the finger is on rdr's canvas under it, so `plate.js` calls it there. The engines stay at their commit.
+- **`core.js` has a new address** (`index.html`, one line). A new part beside an old `core.js` from a cache does not start the page: 30 of 64 mixes of old and new files, and a reload does not help for up to ten minutes. With the line, each mix with the new page plays. In 15 mixes with the old page the page does not start until a reload.
+- **Proof that all else is equal:** `npm run front`, with no meant difference and no edit of the record: 249 states with their pictures, 121 cases, 21 long runs with 1,108 notes.
+- **Left:** a quick drag on a slider can still take the next tap away. The slider is the browser's own, and the toolkit found no way there: backlog 06. That item now also points to the seven old things of RDR-4. None of them is repaired.
+- The version before the change: `docs/archive/2026-12-24-v25-before-no-throw/`.
+- Ruling: the new address of `core.js`, for ten minutes of one deploy. It may go in any later change. Cost if wrong: one line of the page.
 
 ## 2026-12-24: the test settings name one folder less
 `.agent/gate.toml`, `force`: `parts/**` is out, on Pedro's yes. The folder went out when rdr took radar, bloom and strip from the library. No test and no page changes.
