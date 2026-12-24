@@ -1,7 +1,7 @@
 // Planted faults: a change of the app that a person could see, hear or feel. `npm run front -- plant` puts each one in the app that
 // the test serves (never on the disk) and looks if the record finds it. see: states to look at; feel: cases of behaviour; hear: long runs.
 const file = name => (from, to) => ({ [name]: t => t.replace(from, to) });
-const page = file('index.html'), main = file('main.js'), screen = file('screen.js'), sound = file('sound.js'), clock = file('clock.js'), token = file('tokens.css'), saw = file('saw.js'), engine = name => file(`engines/${name}.js`), part = name => file(`parts/instruments/${name}`), plate = file('plate.js'), css = rule => page('[hidden]{display:none!important}', `[hidden]{display:none!important}\n${rule}`);
+const page = file('index.html'), main = file('main.js'), screen = file('screen.js'), sound = file('sound.js'), clock = file('clock.js'), token = file('tokens.css'), saw = file('saw.js'), engine = name => file(`engines/${name}.js`), part = name => file(`lib/instruments/${name}`), plate = file('plate.js'), css = rule => page('[hidden]{display:none!important}', `[hidden]{display:none!important}\n${rule}`);
 export const PLANTS = [
   // ---- the look ----
   { name: 'a row of a range is 1 px higher', files: page('gap:12px;min-height:38px', 'gap:12px;min-height:39px'), see: ['p390 home'] },
@@ -118,7 +118,7 @@ export const PLANTS = [
   { name: 'the ranges of the bloom side keep the old stage', files: main("choose(bloom,C.sel?C.sel.s:-1,C.sel?C.sel.v:-1);", ''), feel: ['bloom: the ranges'] },
   { name: 'the radar stays for the keys on the bloom side', files: main('  face();', '  '), feel: ['bloom: the keys'] },
   { name: 'Tab comes back to the first mark, not to the last one used', files: part('radar.js')("!== '0') rove(marksOf(part), mark)", "!== '0') return"), feel: ['radar: the keys'] },
-  { name: 'the page has lost a style of a part', files: page('<link rel="stylesheet" href="parts/instruments/strip.css">', ''), feel: ['bloom: which line'] },
+  { name: 'the page has lost a style of a part', files: page('<link rel="stylesheet" href="lib/instruments/strip.css">', ''), feel: ['bloom: which line'] },
   { name: 'a mark has no name', files: plate(' aria-label="Trigger point ${k}"', ''), feel: ['names: the page'] },
   { name: 'the names of the held notes are old', files: part('strip.js')('was.timer = 0; const data', 'const data'), feel: ['strip:'] },
   { name: 'Enter on a mark turns it two times', files: part('radar.js')("if (e.key === 'Enter' && e.repeat)", "if (e.key === 'Enter') turn(part, at, 'key'); if (e.key === 'Enter' && e.repeat)"), feel: ['radar: the keys'] },

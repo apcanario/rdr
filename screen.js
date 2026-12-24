@@ -5,9 +5,9 @@ import * as H from './harmony.js';
 import * as B from './bloom.js';
 import * as S from './sound.js';
 import { stage } from './engines/stage.js';
-import * as Radar from './parts/instruments/radar.js';
-import * as Bloom from './parts/instruments/bloom.js';
-import * as Strip from './parts/instruments/strip.js';
+import * as Radar from './lib/instruments/radar.js';
+import * as Bloom from './lib/instruments/bloom.js';
+import * as Strip from './lib/instruments/strip.js';
 import * as Plate from './plate.js';
 import { C, hp, bp, padNow, turnNow, padRange, scalePcs, padPitch } from './clock.js';
 export const NAMES=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
@@ -41,7 +41,7 @@ function lattice(){const st=W/16;g.strokeStyle='rgba(236,236,241,.035)';g.beginP
 // A tap on the bloom side: the stage under the finger, and the voice whose line is within 14 px of it (or -1).
 export function bloomHit(px,py){const {stage,line}=Bloom.hit(Plate.bloom,px,py);return {s:stage,v:line};}
 // The bloom side: time left to right, pitch bottom to top, one line per voice. The past is bright, the future dim.
-// The part says where all is (parts/instruments/bloom.js): six stages across, the playhead in the middle.
+// The part says where all is (lib/instruments/bloom.js): six stages across, the playhead in the middle.
 function drawBloom(view){
   const {head:x0,y:Y,heights:vs,stages,chosen:sel}=view,now=S.now(),Tn=turnNow(),b=bp(),L=b.stageLaps,n=Math.floor(Tn/L),lag=b.order==='together'?0:b.stagger,gl=B.glideLaps(b)*(1+lag),
     x=gl>0?Math.min(1,Math.max(0,(Tn-n*L)/gl)):1,ge=x*x*(3-2*x);
@@ -93,7 +93,7 @@ export function draw(){
   if(C.view==='pad')drawPad(now);else if(C.view==='bloom')Bloom.draw(Plate.bloom);else Radar.draw(Plate.radar);
   Strip.draw(Plate.strip);
 }
-// The radar: which ring, dot and mark is where and how bright a hit still is comes from the part (parts/instruments/radar.js). A hit lives as long as its note.
+// The radar: which ring, dot and mark is where and how bright a hit still is comes from the part (lib/instruments/radar.js). A hit lives as long as its note.
 const lifeOf=P=>Math.min(4,Math.max(0.6,P.len));
 Radar.feed(Plate.radar,()=>{const P=C.P,now=S.now(),Tn=turnNow(),life=lifeOf(P);C.flashes=C.flashes.filter(f=>now-f.at<life);
   return {w:CW,h:CH,rings:layout(P).map((dots,i)=>dots.map(a=>angle(P,i,Tn,a))),marks:P.bars,hits:C.flashes,time:now,life};});

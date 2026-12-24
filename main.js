@@ -8,8 +8,8 @@ import * as W from './saw.js';
 import { C, PROG, bloomSide, bProgOf, change, derive, reset, start, stop, padNow, padRange, scalePcs, padPitch, hp, turnNow } from './clock.js';
 import { NAMES, cv, draw, size } from './screen.js';
 import { radar, pad, bloom, face, lay } from './plate.js';   // the parts that lie on the canvases
-import { marksOf } from './parts/instruments/radar.js';
-import { choose } from './parts/instruments/bloom.js';
+import { marksOf } from './lib/instruments/radar.js';
+import { choose } from './lib/instruments/bloom.js';
 import { fingersOf } from './lib/instruments/touch-pad.js';
 import './lib/tabs.js';   // the toolkit's behaviour library: arrow keys, one Tab stop, named panels (lib/lock.json)
 import { mount, named, set } from './lib/core.js';

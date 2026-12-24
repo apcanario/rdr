@@ -2528,21 +2528,21 @@ at the start: says release: page ready
 ## bloom: which line each pixel takes, and where the parts lie
 at the start: says release: page ready
     the surface is off the canvas by 0 0 0 0, the words off the strip by 0 0 0 0
-    styles tokens.css, parts/instruments/radar.css, parts/instruments/bloom.css, parts/instruments/strip.css, the page, plate.css
+    styles tokens.css, lib/instruments/radar.css, lib/instruments/bloom.css, lib/instruments/strip.css, the page, plate.css
 - tap #view
     vibrates 15
     view: radar, its button says Pad -> pad, its button says Bloom and is lit
     focus: nothing -> #view
     draws 1 pictures, 217 calls, dd6b685d
     the surface is off the canvas by 0 0 0 0, the words off the strip by 0 0 0 0
-    styles tokens.css, parts/instruments/radar.css, parts/instruments/bloom.css, parts/instruments/strip.css, the page, plate.css
+    styles tokens.css, lib/instruments/radar.css, lib/instruments/bloom.css, lib/instruments/strip.css, the page, plate.css
 - tap #view
     vibrates 15
     view: pad, its button says Bloom and is lit -> bloom, its button says Radar and is lit
     tab words: Melody Harmony Sound FX Drum -> Melody Bloom Sound FX Drum
     draws 1 pictures, 1352 calls, 87ead094
     the surface is off the canvas by 0 0 0 0, the words off the strip by 0 0 0 0
-    styles tokens.css, parts/instruments/radar.css, parts/instruments/bloom.css, parts/instruments/strip.css, the page, plate.css
+    styles tokens.css, lib/instruments/radar.css, lib/instruments/bloom.css, lib/instruments/strip.css, the page, plate.css
     down the column at 0.66: 0/-1 from 0, 0/7 from 31, 0/-1 from 59, 0/6 from 61, 0/5 from 87, 0/-1 from 112, 0/4 from 123, 0/-1 from 151, 0/3 from 153, 0/2 from 179, 0/-1 from 204, 0/1 from 214, 0/-1 from 242, 0/0 from 268, 0/-1 from 296
 - tap #view
     vibrates 15
