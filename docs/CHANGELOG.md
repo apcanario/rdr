@@ -20,6 +20,7 @@ Model: in the commit trailer. A worker session of the restructure run. No row of
 - **The proof first** (`tests/front/run.mjs`, a part of `npm run front`): 20 long runs with 1,106 notes and 435 thumps, each with its time, pitch, loudness and end; a sum of all 247,151 audio calls with their times; where the held voices are; the vibrations, the screen lock, and 24,685 frames (when, the size of both canvases, what the pen is set to, all that is drawn). The three views, six seeds, late timers, a tab in the background, a phone call, on and off fast, turns of the phone. The record is of `a0b1fd7`, two times equal. 18 planted faults, all found. 20 s more.
 - `tests/front/front.mjs` is byte for byte the file of `apcanario/esc` at `070c8f4`. The runs are not a copy: there a late timer turns the time back, so nothing is late. Here time only goes on.
 - The version before the change is in `docs/archive/2026-12-24-v25-before-engines/`.
+- **The script of the page is a file now:** `main.js`, moved out of `index.html` byte for byte, so that the type check sees it. The proof is equal. The planted faults that were in the page are in `main.js`. `tests/page.test.mjs` follows each file that the page loads and is red when `tools/build.mjs` (the site and the APK) leaves one out. The first load has one step more: the page, then `main.js`, then its parts.
 
 ## 2026-12-23 · the record brought up to date (restructure run, row CL-rdr)
 

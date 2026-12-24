@@ -54,7 +54,7 @@ export async function open(b, url, screen, { saved, low, media, broken = '', uns
   await page.addInitScript(`window.__names = ${JSON.stringify(names)}; window.__broken = '${broken}';`);
   if (saved) await page.addInitScript(`if (!localStorage.getItem('rdr.mine')) localStorage.setItem('rdr.mine', ${JSON.stringify(saved)});`);
   await page.addInitScript(STILL); if (script) await page.addInitScript(script);
-  if (unstarted) await page.route('**/index.html', async r => { const x = await r.fetch(); await r.fulfill({ response: x, body: (await x.text()).replace('<script type="module">', '<script type="text/plain">') }); });
+  if (unstarted) await page.route('**/index.html', async r => { const x = await r.fetch(); await r.fulfill({ response: x, body: (await x.text()).replace('<script type="module"', '<script type="text/plain"') }); });
   // The thumb of a range is in the browser's own tree. The page cannot see its transition and still.js cannot move it, so it is moved here.
   const thumbs = new Map(), moving = new Map(), extra = [];
   cdp.on('Animation.animationStarted', ({ animation: { id, name, source: x } }) => { const where = thumbs.get(x.backendNodeId); if (!where) return;

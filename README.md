@@ -51,7 +51,8 @@ Four engines that are pure maths, and one page that plays them.
 | `screen.js` | 141 | The drawing: radar, touch pad, bloom side, voice strip. |
 | `tokens.css` | | Colours and the font stack, built from `design/tokens.json`. Do not edit it by hand. |
 | `lib/` | | Keys and names for the tabs: a copy of the behaviour library of `apcanario/toolkit`. Do not edit it by hand. |
-| `index.html` | | The page: controls, the three layouts, touches, and the wiring between the three above |
+| `index.html` | 110 | The page: its markup and its look. |
+| `main.js` | 190 | The hands: controls, the three layouts, touches, and the wiring between the three above. |
 
 The engines hold no state, make no sound, draw nothing and do not know each other. The same settings and the same time always give the same answer. Time is measured in turns (one turn is one lap of the loop), so one tempo control stretches everything together. No framework, no runtime dependency, no build step: `npm run build` only copies the files into `dist/`. The formulas are in [docs/SPEC.md](docs/SPEC.md).
 
