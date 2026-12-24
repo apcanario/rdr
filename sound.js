@@ -1,9 +1,10 @@
 // Sound. Everything that makes or shapes audio, and nothing else: no engine, no screen, no clock of its own.
 // It takes two kinds of message. Play this at this time: note, thump, and the touch pad's voice. Move this voice to
 // this pitch by this time: move, hold, bend. The rest is levels and effects, each one number from the settings.
+import { hz } from './engines/pitch.js';
+export { hz };   // saw.js takes it from here
 let ac=null,out=null,mus=null,mel=null,bassOsc=[],bassGain=null,wet=null,fx=null,wob=null,padGain=null,pads=[],tris=[],voices=0,saw=null;
 const KD=41;   // the hardest drive: the one fixed curve is tanh(KD*x)
-export const hz=p=>440*Math.pow(2,(p-69)/12);
 export const ready=()=>!!ac,now=()=>ac?ac.currentTime:0;
 export function wake(){const p=ac.resume&&ac.resume();if(p&&p.catch)p.catch(()=>{});}
 // Slow modulations (phaser, tone sweep, wobble) are worked out once per audio block, not per sample: the same sound for far less work.

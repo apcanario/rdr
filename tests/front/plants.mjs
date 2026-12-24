@@ -1,7 +1,7 @@
 // Planted faults: a change of the app that a person could see, hear or feel. `npm run front -- plant` puts each one in the app that
 // the test serves (never on the disk) and looks if the record finds it. see: states to look at; feel: cases of behaviour; hear: long runs.
 const file = name => (from, to) => ({ [name]: t => t.replace(from, to) });
-const page = file('index.html'), main = file('main.js'), screen = file('screen.js'), sound = file('sound.js'), clock = file('clock.js'), token = file('tokens.css'), saw = file('saw.js'), css = rule => page('[hidden]{display:none!important}', `[hidden]{display:none!important}\n${rule}`);
+const page = file('index.html'), main = file('main.js'), screen = file('screen.js'), sound = file('sound.js'), clock = file('clock.js'), token = file('tokens.css'), saw = file('saw.js'), engine = name => file(`engines/${name}.js`), css = rule => page('[hidden]{display:none!important}', `[hidden]{display:none!important}\n${rule}`);
 export const PLANTS = [
   // ---- the look ----
   { name: 'a row of a range is 1 px higher', files: page('gap:12px;min-height:38px', 'gap:12px;min-height:39px'), see: ['p390 home'] },
@@ -86,7 +86,7 @@ export const PLANTS = [
   { name: 'the clock looks each 26 ms and not 25', files: clock('setInterval(tick,25)', 'setInterval(tick,26)'), hear: ['run: on and off'] },
   { name: 'after a long wait the turns that were missed are left out', files: clock('const dT=dt/P.loop;', 'const dT=Math.min(dt,1)/P.loop;'), hear: ['run: a busy page', 'run: a tab'] },
   { name: 'the music goes on while the audio clock stands', files: clock('S.now()+0.3', '(C.n=(C.n??S.now())+0.025)+0.3'), hear: ['run: a phone call'] },
-  { name: 'A is 440.1 Hz', files: sound('440*Math.pow', '440.1*Math.pow'), hear: ['run: bloom: the rings'] },
+  { name: 'A is 440.1 Hz', files: engine('pitch')('440 * 2', '440.1 * 2'), hear: ['run: bloom: the rings'] },
   { name: 'the second wave of a note is a little sharp', files: sound('f*2.003', 'f*2.004'), hear: ['run: radar: seed 2'] },
   { name: 'a note is 1 % louder', files: sound('0.14*ev.velocity', '0.1414*ev.velocity'), hear: ['run: radar: five'] },
   { name: 'one voice more before a note is left out', files: sound('voices>40', 'voices>41'), hear: ['run: radar: more notes'] },

@@ -1,7 +1,7 @@
 // The page takes its colours and its font stack from tokens.css. Without the link it has none, and nothing else fails.
 // And the build, so the site and the APK, has each file that the page loads: scripts, styles, icons, and what these import, from index.html on.
 // The walk is from apcanario/esc test/engines.test.mjs, commit 070c8f4.
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, posix } from 'node:path';
 
 const read = f => readFileSync(f, 'utf8'), bad = [], ok = (c, m) => { if (!c) bad.push(m); };
@@ -14,7 +14,7 @@ const links = (f, text) => f.endsWith('.css') ? [...text.replace(/\/\*[\s\S]*?\*
 function loaded(get = read) { const all = new Set(['index.html']); for (const f of all) if (/\.(html|css|js|webmanifest)$/.test(f)) for (const to of links(f, get(f))) if (!/^(data|https?):/.test(to)) all.add(posix.normalize(posix.join(dirname(f), to))); return [...all]; }
 const list = /for \(const f of \[(.*?)\]\)/.exec(read('tools/build.mjs'))[1].match(/[^', ]+/g), missing = (files, l = list) => files.filter(f => !l.some(s => f === s || f.startsWith(`${s}/`)));
 const files = loaded();
-for (const f of ['main.js', 'engine.js', 'saw.js', 'lib/core.js', 'lib/tabs.js', 'fonts/space-mono-700.woff2', 'icons/icon-512.png']) ok(files.includes(f), `${f} is not found from index.html`);
+for (const f of ['main.js', 'engine.js', 'saw.js', 'lib/core.js', 'lib/tabs.js', 'fonts/space-mono-700.woff2', 'icons/icon-512.png', ...readdirSync('engines').filter(f => f.endsWith('.js') && !f.endsWith('-native.js')).map(f => `engines/${f}`)]) ok(files.includes(f), `${f} is not found from index.html`);
 for (const f of files) ok(existsSync(f), `${f}: the page loads it and it is not there`);
 for (const f of missing(files)) ok(false, `${f}: the page loads it and tools/build.mjs leaves it out`);
 ok(JSON.parse(read('capacitor.config.json')).webDir === 'dist', 'the APK does not take dist/');
