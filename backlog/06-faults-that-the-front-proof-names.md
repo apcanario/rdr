@@ -18,6 +18,8 @@ Faults of today, found by `tests/front/` on 23 Dec 2026. The trigger points of t
 
 A quick drag on a slider can take the next tap away, in Chromium (24 Dec 2026, row RDR-5). The slider is the browser's own, and the toolkit found no way to stop it there. The pad, the radar, the bloom and the strip are repaired.
 
-When `noThrow()` of the library also ends a stroke that comes back to its start: take the parts again, and in `plate.js` the line with `touchmove` is for the strip alone.
+A tap can also still be lost when one finger strokes a surface and another is on the View button, or scrolls the panel: `docs/plans/rdr-5/README.md`.
+
+When `noThrow()` of the library also ends a stroke that comes back to its start, and fingers that begin in small steps: take the parts again, and in `plate.js` the line with `touchmove` is for the strip alone.
 
 Seven more that a fresh player named on 24 Dec 2026: the end of `docs/plans/rdr-4/README.md`.
