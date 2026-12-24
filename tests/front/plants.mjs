@@ -98,6 +98,7 @@ export const PLANTS = [
   { name: 'a canvas of one more pixel', files: screen('cv.width=Math.round(CW*d)', 'cv.width=1+Math.round(CW*d)'), hear: ['run: a phone with 2.625'] },
   { name: 'the screen lock stays after stop', files: main('awake(false);', ''), hear: ['run: on and off'] },
   { name: 'the screen may sleep when the page comes back', files: engine('wake-lock')("'visibilitychange'", "'none'"), hear: ['run: a tab'] },
+  { name: 'the audio is opened for a short way and not for a steady sound', files: sound("openSound('playback')", "openSound('interactive')"), hear: ['run: low motion'] },
   // ---- the start, and what a screen reader is told ----
   { name: 'a tab says its short word to a screen reader', files: page('aria-label="Sound" ', ''), feel: ['names: two sides'] },
   { name: 'an error at the start', files: main("console.log('release: page ready');", "console.log('release: page ready');console.error('x');"), feel: ['vibration:'] },

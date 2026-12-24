@@ -25,6 +25,7 @@ Model: in the commit trailer. A worker session of the restructure run. No row of
 - **`engines/`**, new: six small modules of the toolkit at `960ff7c`, taken with `ui/take.py`, with a lock. None is changed. `tests/taken.mjs` finds one that was edited here. One commit for each; the old code goes in the same commit. `tools/build.mjs` names each file that the page loads. **`pitch`**: `hz(midi)`. `sound.js` gives it on to `saw.js` as before, so a new file beside an old one from a cache still fits.
 - **`haptics`**: `buzz(pattern, gap)`. The lengths and the 30 ms stay in `main.js`. One thing nobody can feel: in the first 30 ms after the page opens, a vibration is not left out any more.
 - **`wake-lock`**: `awake(on)`. **Two differences, both repairs:** the browser takes the lock away when the page is hidden, and rdr never asked again, so the screen went dark in the middle of the music; now it asks when the page comes back. And a stop before the browser has given the lock now gives it back. The three lines `wake on` are in the record by hand. In the Android app nothing differs: it keeps the screen on by itself (`MainActivity.java`). `engines/wake-lock-native.js` comes with the copy; no page loads it and it does not ship.
+- **`sound-start`**: `openSound('playback')` gives `{ ctx, wake, sleep }`. The chain of the sound stays in `sound.js`. rdr does not use `sleep`: it never let the audio sleep.
 
 ## 2026-12-23 · the record brought up to date (restructure run, row CL-rdr)
 

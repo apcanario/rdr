@@ -2,15 +2,16 @@
 // It takes two kinds of message. Play this at this time: note, thump, and the touch pad's voice. Move this voice to
 // this pitch by this time: move, hold, bend. The rest is levels and effects, each one number from the settings.
 import { hz } from './engines/pitch.js';
+import { openSound } from './engines/sound-start.js';
 export { hz };   // saw.js takes it from here
-let ac=null,out=null,mus=null,mel=null,bassOsc=[],bassGain=null,wet=null,fx=null,wob=null,padGain=null,pads=[],tris=[],voices=0,saw=null;
+let sound=null,ac=null,out=null,mus=null,mel=null,bassOsc=[],bassGain=null,wet=null,fx=null,wob=null,padGain=null,pads=[],tris=[],voices=0,saw=null;
 const KD=41;   // the hardest drive: the one fixed curve is tanh(KD*x)
 export const ready=()=>!!ac,now=()=>ac?ac.currentTime:0;
-export function wake(){const p=ac.resume&&ac.resume();if(p&&p.catch)p.catch(()=>{});}
+export function wake(){sound.wake();}
 // Slow modulations (phaser, tone sweep, wobble) are worked out once per audio block, not per sample: the same sound for far less work.
 // Builds the whole graph once. pitches: the eight pad voices and the bass note, where they are right now.
 export function init(P,pitches){
-  ac=new (window.AudioContext||/** @type {any} */(window).webkitAudioContext)({latencyHint:'playback'});   // a bigger output buffer: steadier on a phone, a touch slower under the finger
+  sound=openSound('playback');if(!sound)throw new Error('no audio');ac=sound.ctx;   // a bigger output buffer: steadier on a phone, a touch slower under the finger
   const G=v=>{const n=ac.createGain();n.gain.value=v;return n},lfo=(rate,depth,param)=>{const o=ac.createOscillator(),d=G(depth);o.frequency.value=rate;o.connect(d);d.connect(param);o.start();};
   wob=G(0);lfo(0.43,22,wob);lfo(6.3,5,wob);   // tape wobble: a slow wow and a quick flutter, in cents, fed to every pitched voice
   const comp=ac.createDynamicsCompressor(),sub=ac.createBiquadFilter();comp.threshold.value=-14;comp.knee.value=8;comp.ratio.value=4;comp.attack.value=0.012;comp.release.value=0.22;
