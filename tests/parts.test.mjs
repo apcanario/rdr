@@ -1,5 +1,5 @@
 // The parts that rdr gives to the library: docs/plans/rdr-2/lib/ has them, parts/ is a plain copy, and the app runs on the copy. Each file is the same in both.
-// And the form of each part, as the library wants it (apcanario/toolkit, ui/lib/instruments/, docs/plans/2026-12-24-design-system.md part 2).
+// And the files of each part, as the library wants them (apcanario/toolkit, ui/lib/instruments/ and ui/guide.md).
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 const FROM = 'docs/plans/rdr-2/lib/instruments', TO = 'parts/instruments', OURS = ['core.js', 'instruments/frames.js']; // the two that lead to lib/: only here
 const PARTS = ['radar', 'bloom', 'strip'], read = f => readFileSync(f, 'utf8'), ships = f => /\.(js|css)$/.test(f);
@@ -22,12 +22,8 @@ for (const part of PARTS) {
   for (const name of [...js.matchAll(/^export (?:const|function) (\w+)/gm)].map(m => m[1])) if (!JSON.stringify(contract.calls).includes(name)) bad.push(`${part}.json: calls does not name ${name}`);
   const places = Object.keys(contract.elements).flatMap(k => k.split(', '));
   for (const [, el] of html.matchAll(/data-el="([^"]+)"/g)) if (!places.includes(el)) bad.push(`${part}.json: elements does not name ${el}`);
-  // rules 2 to 6 of the check of a guide
-  if (guide.is.length > 140) bad.push(`${part}.guide.json: \`is\` has ${guide.is.length} letters`);
-  if (!guide.use_when.every(u => /^https:\/\/github\.com\/apcanario\/\w+ at [0-9a-f]{7}, |^docs\/plans\//.test(u.seen))) bad.push(`${part}.guide.json: a use_when with no proof`);
-  if (['keys', 'states', 'events', 'elements', 'calls'].some(k => k in guide) || /\b(Arrow\w+|Enter|Space|Tab|Home|End)\b/.test(from[`${part}.guide.json`])) bad.push(`${part}.guide.json: it says what the contract says`);
+  // the guide itself is the matter of ui/guide-check.mjs of the toolkit: here only that its examples are there
   if (!guide.examples[0].good || guide.examples.some(e => !from[e.markup])) bad.push(`${part}.guide.json: the first example is good, and each has its file`);
-  if (!PARTS.some(p => p !== part && JSON.parse(from[`${p}.guide.json`]).related.includes(part))) bad.push(`${part}: no other guide names it`);
 }
 console.log(bad.length ? `parts FAILED:\n${bad.join('\n')}` : `parts ok: ${Object.keys(to).length} files are those of ${FROM}/`);
 if (bad.length) process.exitCode = 1;

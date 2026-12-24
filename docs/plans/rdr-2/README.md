@@ -3,11 +3,11 @@
 2026-12-24. The map before it: `docs/plans/rdr-1/map.md`. The record: `docs/CHANGELOG.md` of this day.
 
 ## Three parts for the library
-`lib/instruments/` here has the form of `ui/lib/instruments/` of `apcanario/toolkit`: for `radar`, `bloom` and `strip` the behaviour (`.js`), the layout (`.css`), the bare markup (`.html`), the contract (`.json`), the guide (`.guide.json`) and one bad example. No file of the library changes for them: they import `../core.js` and `./frames.js`.
+`lib/instruments/` here has the form of `ui/lib/instruments/` of `apcanario/toolkit`: for `radar`, `bloom` and `strip` the behaviour (`.js`), the layout (`.css`), the bare markup (`.html`), the contract (`.json`), and the guide (`.guide.json`) with a good example that plays when it is copied and a bad one. `ui/guide-check.mjs` of the toolkit at `9514fb4` finds no fault, and its test mounts all six examples. No file of the library changes for them: they import `../core.js` and `./frames.js`.
 
 One thing they have in common, and the parts before them do not: **they draw only when they are told to.** `feed(part, ask)`: where the data comes from. `wear(part, look)`: what draws it. `draw(part)`: now. An app that has a clock has a frame already, and rdr draws the big canvas and the strip in one.
 
-**To bring them in:** copy the files, put the commit in the place of `<commit>` in each guide, add a look, and a line in the README there. A page with no clock of its own needs a loop that calls `draw(part)`.
+**To bring them in:** copy the files, put the commit of the toolkit in `since` of each guide (now it is the one of rdr), add a look, and a line in the README there. A page with no clock of its own needs a loop that calls `draw(part)`.
 **Then in rdr:** `take.py tabs touch-pad radar bloom strip --into lib`, change `parts/instruments/` to `lib/instruments/` in `screen.js`, `main.js`, `plate.js`, `index.html` and `tools/build.mjs`, and delete `parts/` and `tests/parts.test.mjs`.
 
 ## What still does not run on the library or an engine
