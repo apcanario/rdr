@@ -5,9 +5,11 @@ import { DEFAULTS as PADS } from './harmony.js';
 import * as B from './bloom.js';
 import { C, bp, padNow, turnNow } from './clock.js';
 import * as bloomPart from './lib/instruments/bloom.js';
+import { noThrow } from './lib/core.js';
 const make=html=>{const t=document.createElement('template');t.innerHTML=html;return /** @type {HTMLElement} */(t.content.firstElementChild);};
 const many=(n,f)=>Array.from({length:n},(_,i)=>f(i+1)).join(''),SURFACE='<div data-el="surface"></div>';
 const cv=/** @type {HTMLCanvasElement} */(document.getElementById('cv')),sc=document.getElementById('strip');
+noThrow(sc,'#strip');   // the three parts below say it themselves. The part of the strip has no touches: a finger is on the canvas, and a quick stroke there took the next tap away too
 export const radar=make(`<div data-part="radar" aria-label="Radar: concentric rings with one to three dots each, and eight trigger points on the rim">${SURFACE}${many(8,k=>`<button data-el="mark" type="button" aria-label="Trigger point ${k}"></button>`)}</div>`);
 // The pad takes four fingers, and the keys are one of them. Its two ranges are for the keys and a screen reader alone: no finger reaches them (plate.css).
 // Tab comes to the note first. A step is a hundredth of the pad: at two octaves a quarter of a half step, so the keys can bend; Page and Shift go a tenth, Home and End to the edge.

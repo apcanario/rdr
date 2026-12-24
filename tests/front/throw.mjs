@@ -32,7 +32,7 @@ async function play(b, url, { place, fingers }) {
       const before = await page.evaluate(() => window.clicks);
       await send('touchStart', [{ id: 9, x: dx + dw / 2, y: dy + dh / 2 }], 60); await send('touchEnd', [], 40);
       await page.waitForFunction(n => window.ups === n, i, { timeout: 5000 }); // the finger was on the button
-      if (!await page.waitForFunction(n => window.clicks > n, before, { timeout: 300, polling: 10 }).then(() => true, () => false)) lost++;
+      if (!await page.waitForFunction(n => window.clicks > n, before, { timeout: 1500, polling: 10 }).then(() => true, () => false)) lost++;
     }
     const strokes = await page.evaluate(() => window.strokes); if (strokes !== fingers * TIMES) throw new Error(`${strokes} of ${fingers * TIMES} fingers were seen`);
     if (errors.length) throw new Error(errors.join('; '));

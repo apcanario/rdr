@@ -8,6 +8,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <meta name="description" content="rdr: rings that play themselves. A self-playing instrument of melody rings, blooming chords, effects and a soft thump.">
+<!-- core.js has one name more, and the parts ask for it: with an old core.js from a cache the page would not start. So it has a new address. Older browsers do not read this. It may go in any later change. -->
+<script type="importmap">{"imports":{"./lib/core.js":"./lib/core.js?2"}}</script>
 <!-- Colours and the font stack: tokens.css, built from design/tokens.json (npm run tokens). -->
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="lib/instruments/radar.css">
