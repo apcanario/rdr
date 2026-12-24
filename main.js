@@ -6,7 +6,10 @@ import * as B from './bloom.js';
 import * as S from './sound.js';
 import * as W from './saw.js';
 import { C, PROG, bloomSide, bProgOf, change, derive, reset, start, stop, padNow, padRange, scalePcs, padPitch, hp, turnNow } from './clock.js';
-import { NAMES, cv, draw, size, bloomHit } from './screen.js';
+import { NAMES, cv, draw, size } from './screen.js';
+import { radar, bloom, face, lay } from './plate.js';   // the parts that lie on the canvases
+import { marksOf } from './parts/instruments/radar.js';
+import { choose } from './parts/instruments/bloom.js';
 import './lib/tabs.js';   // the toolkit's behaviour library: arrow keys, one Tab stop, named panels (lib/lock.json)
 import { mount, set } from './lib/core.js';
 import { buzz as vibrate } from './engines/haptics.js';
@@ -125,6 +128,7 @@ function sync(){const P=C.P;for(const k in ui){const u=ui[k];u[0].value=P[k];wor
   word($('dSync'),P.dSync?'Tempo: synced':'Tempo: free');word($('dOwn'),P.dOwn?'Effects: own':'Effects: song');$('dSync').className=P.dSync?'':'on';$('dOwn').className=P.dOwn?'on':'';
   $('root').value=String(P.root);$('scale').value=C.scaleKey;$('prog').value=C.progKey;derive();
   if(P.bProg>=NB+C.mine.length)P.bProg=0;$('bprog').value=String(P.bProg);$('border').value=P.bOrder;$('unison').className=P.unison?'on':'';$('rover').className=P.rOver?'on':'';$('saw').className=P.saw?'on':'';for(const [id,on] of /** @type {[string, any][]} */([['unison',P.unison],['rover',P.rOver],['saw',P.saw]]))set($(id),'aria-pressed',!!on);W.set(P.saw);editUI();
+  face();marksOf(radar).forEach((b,k)=>set(b,'aria-pressed',!!P.bars[k]));choose(bloom,C.sel?C.sel.s:-1,C.sel?C.sel.v:-1);
   S.apply(P,C.playing);draw();}
 const hand=apply=>{change(apply);sync();};   // a Harmony change made by hand glides (see clock.js)
 $('root').onchange=e=>hand(()=>{C.P.root=+chosen(e)});
@@ -150,10 +154,10 @@ function halt(){stop();awake(false);$('play').textContent='Play';draw();}
 $('play').onclick=()=>{buzz(C.playing?15:25);try{C.playing?halt():play()}catch(e){$('play').textContent='Audio blocked'}};
 $('reset').onclick=()=>{buzz(40);reset();C.sel=null;sync();};
 $('dice').onclick=()=>{buzz(25);C.P.seed=1+Math.floor(Math.random()*9999);draw();};
-cv.addEventListener('pointerdown',e=>{if(C.view!=='radar')return;const P=C.P,r=cv.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;
-  if(Math.hypot(x,y)<Math.min(r.width,r.height)*0.3)return;let t=(Math.atan2(y,x)+Math.PI/2)/(2*Math.PI);t=((t%1)+1)%1;const k=Math.round(t*8)%8;P.bars[k]=P.bars[k]?0:1;buzz(P.bars[k]?12:8);draw();});
-// On the bloom side a tap picks the stage under the finger, and the voice if it lands on a line.
-cv.addEventListener('pointerdown',e=>{if(C.view!=='bloom')return;const r=cv.getBoundingClientRect();C.sel=bloomHit(e.clientX-r.left,e.clientY-r.top);buzz(12);sync();});
+// The rim of the radar: a tap turns the nearest of the eight on or off. On the bloom side a tap picks the stage under the finger, and the voice if it lands on a line.
+// The parts hear the finger, the keys and a screen reader (plate.js), and say it here in the same task.
+radar.addEventListener('partchange',(/** @type {any} */ e)=>{const {index,on}=e.detail;C.P.bars[index]=on?1:0;buzz(on?12:8);draw();});
+bloom.addEventListener('partchange',(/** @type {any} */ e)=>{const {stage,line}=e.detail;C.sel=stage<0?null:{s:stage,v:line};buzz(12);sync();});
 // ---------- The touch pad: the radar's tile turned into something to play.
 // Up and down is pitch across the Melody range; left to right is brightness. A finger always aims at the nearest note
 // of the scale, so it cannot rest out of key. But while it moves it is loose: the pitch leans towards where the finger
@@ -192,5 +196,5 @@ $('view').onclick=()=>{buzz(15);const to=NEXT[C.view];
 // Frame after frame while the music plays or a finger is on the pad; the last one is drawn when both have ended.
 const show=stage(cv,{draw(){bendTouches();draw();if(!C.playing&&!touches.size)show.stop();}});
 function kick(){show.start();}
-addEventListener('resize',()=>{arrange();size();});arrange();sync();size();mount(document);
+addEventListener('resize',()=>{arrange();size();});arrange();sync();size();lay();mount(document);
 console.log('release: page ready');

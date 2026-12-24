@@ -1,7 +1,7 @@
 // Planted faults: a change of the app that a person could see, hear or feel. `npm run front -- plant` puts each one in the app that
 // the test serves (never on the disk) and looks if the record finds it. see: states to look at; feel: cases of behaviour; hear: long runs.
 const file = name => (from, to) => ({ [name]: t => t.replace(from, to) });
-const page = file('index.html'), main = file('main.js'), screen = file('screen.js'), sound = file('sound.js'), clock = file('clock.js'), token = file('tokens.css'), saw = file('saw.js'), engine = name => file(`engines/${name}.js`), css = rule => page('[hidden]{display:none!important}', `[hidden]{display:none!important}\n${rule}`);
+const page = file('index.html'), main = file('main.js'), screen = file('screen.js'), sound = file('sound.js'), clock = file('clock.js'), token = file('tokens.css'), saw = file('saw.js'), engine = name => file(`engines/${name}.js`), part = name => file(`parts/instruments/${name}`), plate = file('plate.js'), css = rule => page('[hidden]{display:none!important}', `[hidden]{display:none!important}\n${rule}`);
 export const PLANTS = [
   // ---- the look ----
   { name: 'a row of a range is 1 px higher', files: page('gap:12px;min-height:38px', 'gap:12px;min-height:39px'), see: ['p390 home'] },
@@ -57,7 +57,7 @@ export const PLANTS = [
   { name: 'Dice and Reset are dead on two sides', files: main("$('reset').onclick=()=>{", "$('reset').onclick=()=>{if(mode==='land')return;"), feel: ['dice and reset'] },
   { name: 'a tap on the left takes the right panel to its top too', files: main("$(side==='R'?'panelR':'panel').scrollTop=0;", "$('panelR').scrollTop=0;if(side==='L')$('panel').scrollTop=0;"), feel: ['tabs: two sides, the place'] },
   { name: 'the panel jumps to its top when the bar of the browser comes', files: main('main.className=m;render();}', "main.className=m;render();}else pick('L',tabL);"), feel: ['page: a little lower'] },
-  { name: 'the page starts 0.3 s late and fades in', files: main('arrange();sync();size();mount(document);\n', "setTimeout(()=>{arrange();sync();size();mount(document);main.animate([{opacity:0},{opacity:1}],300)},300);\n"), feel: ['names: the page'] },
+  { name: 'the page starts 0.3 s late and fades in', files: main('arrange();sync();size();lay();mount(document);\n', "setTimeout(()=>{arrange();sync();size();lay();mount(document);main.animate([{opacity:0},{opacity:1}],300)},300);\n"), feel: ['names: the page'] },
   { name: 'a switch drops a second tap in 0.3 s', files: main("$('rover').onclick=()=>{", "$('rover').onclick=()=>{if(Date.now()-(window.q??0)<300)return;window.q=Date.now();"), feel: ['switches: two taps'] },
   { name: 'a blocked storage stops the page', files: main('try{const m=JSON', "localStorage.getItem('rdr.mine');try{const m=JSON"), feel: ['storage: blocked'], breaks: true },
   { name: 'a full storage stops the thumb of Fine', files: main("const keep=()=>{try{localStorage.setItem('rdr.mine',JSON.stringify(C.mine));}catch(e){}}", "const keep=()=>{localStorage.setItem('rdr.mine',JSON.stringify(C.mine));}"), feel: ['storage: full'] },
@@ -72,7 +72,7 @@ export const PLANTS = [
   // ---- the tabs and the library ----
   { name: 'an arrow key chooses a tab but does not vibrate', files: main('e.detail.item.click()', "pick(side,e.detail.item.dataset.tab)"), feel: ['tabs: arrows'] },
   { name: 'an arrow key on the right swaps nothing', files: main('e.detail.item.click()', "side==='L'&&e.detail.item.click()"), feel: ['tabs: arrows'] },
-  { name: 'the library is not started', files: main('size();mount(document);', 'size();'), feel: ['page: Tab over it, a phone'] },
+  { name: 'the library is not started', files: main('lay();mount(document);', 'lay();'), feel: ['page: Tab over it, a phone'] },
   { name: 'the right tabs name the left panel', files: main("c.setAttribute('aria-controls','panelR');", ''), feel: ['names: two sides'] },
   { name: 'a range says its number again', files: main("range?.setAttribute('aria-valuetext',t);", ''), feel: ['ranges: melody, each value', 'names: the page'] },
   { name: 'a word is told two times', files: main("o.setAttribute('aria-live','off')", '0'), feel: ['names: the page'] },
@@ -102,6 +102,26 @@ export const PLANTS = [
   { name: 'the clock asks for the end of a window two times', files: engine('clock')('next = to;', 'next = to - 0.0005;'), hear: ['run: radar: seed 2'] },
   { name: 'a lock that comes after stop is kept', files: engine('wake-lock')('if (!wanted)', 'if (false)'), hear: ['run: the screen lock comes late'] },
   { name: 'the strip forgets the pixels of a fine screen', files: screen('sg.setTransform(d,0,0,d,0,0)', 'sg.setTransform(1,0,0,1,0,0)'), hear: ['run: a phone with 2.625'] },
+  // ---- the parts on the canvases ----
+  { name: 'a tap in the middle of the radar turns a mark', files: part('radar.js')('MIDDLE = 0.3', 'MIDDLE = 0.28'), feel: ['radar: a tap in the middle'] },
+  { name: 'a mark that is turned on vibrates 8 ms and not 12', files: main('buzz(on?12:8)', 'buzz(8)'), feel: ['radar: a tap on each'] },
+  { name: 'the outer ring is a little smaller', files: part('radar.js')('RADIUS = 0.4', 'RADIUS = 0.399'), see: ['p390 home'] },
+  { name: 'a hit is seen a little longer than its note', files: part('radar.js')('1 - age / life, one', '1 - age / life / 1.01, one'), hear: ['run: radar: seed 2'] },
+  { name: 'a line is taken from 15 px and not 14', files: part('bloom.js')('NEAR = 14', 'NEAR = 15'), feel: ['bloom: which line'] },
+  { name: 'a line has a sample every 4 px and not 3', files: part('bloom.js')('STEP = 3', 'STEP = 4'), see: ['p390 bloom'] },
+  { name: 'a tap on the bloom side takes the line of the last picture', files: plate('turn:turnNow()', 'turn:Math.floor(turnNow()*20)/20'), hear: ['run: bloom: silent'] },
+  { name: 'the ruler of the strip is a step longer', files: part('strip.js')('ROOM = 3', 'ROOM = 4'), see: ['p390 home'] },
+  { name: 'the plate is 1 px lower than the canvas', files: file('plate.css')('#plate>[data-part]{position:absolute;top:0', '#plate>[data-part]{position:absolute;top:1px'), feel: ['bloom: which line'] },
+  { name: 'the edge of the view button has other pixels', files: file('plate.css')('will-change:transform', ''), see: ['p412 home'] },
+  { name: 'the big canvas is not as high as it can be on two sides', files: file('plate.css')('main.land #plate{flex:1;', 'main.land #plate{'), see: ['land home'] },
+  { name: 'Reset leaves a mark pressed for a screen reader', files: main("marksOf(radar).forEach((b,k)=>set(b,'aria-pressed',!!P.bars[k]));", ''), feel: ['radar: a click'] },
+  { name: 'the ranges of the bloom side keep the old stage', files: main("choose(bloom,C.sel?C.sel.s:-1,C.sel?C.sel.v:-1);", ''), feel: ['bloom: the ranges'] },
+  { name: 'the radar stays for the keys on the bloom side', files: main('  face();', '  '), feel: ['bloom: the keys'] },
+  { name: 'Tab comes back to the first mark, not to the last one used', files: part('radar.js')("!== '0') rove(marksOf(part), mark)", "!== '0') return"), feel: ['radar: the keys'] },
+  { name: 'the page has lost a style of a part', files: page('<link rel="stylesheet" href="parts/instruments/strip.css">', ''), feel: ['bloom: which line'] },
+  { name: 'a mark has no name', files: plate(' aria-label="Trigger point ${k}"', ''), feel: ['names: the page'] },
+  { name: 'the names of the held notes are old', files: part('strip.js')('was.timer = 0; const data', 'const data'), feel: ['strip:'] },
+  { name: 'Enter on a mark turns it two times', files: part('radar.js')("if (e.key === 'Enter' && e.repeat)", "if (e.key === 'Enter') turn(part, at, 'key'); if (e.key === 'Enter' && e.repeat)"), feel: ['radar: the keys'] },
   // ---- the start, and what a screen reader is told ----
   { name: 'a tab says its short word to a screen reader', files: page('aria-label="Sound" ', ''), feel: ['names: two sides'] },
   { name: 'an error at the start', files: main("console.log('release: page ready');", "console.log('release: page ready');console.error('x');"), feel: ['vibration:'] },

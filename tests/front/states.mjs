@@ -39,8 +39,8 @@ export const EVERY = { home: none, ...TAB,
   'bloom-lit': async a => { await bloom(a); for (const b of ['#unison', '#rover', '#saw']) await a.tap(b); }, 'bloom-mine': async a => { await stage(a); await a.tap('#bup'); await a.tap('#bcopy'); await to(a, '#panel', 0); },
   'drum-free': async a => { await tab(a, 'drum'); await a.tap('#dSync'); await a.tap('#dOwn'); await a.run(100); }, 'drum-free-end': async a => { await tab(a, 'drum'); await a.tap('#dSync'); await a.tap('#dOwn'); await to(a, '#panel'); },
   'range-start': a => a.tap('#s_rings', [0.001, 0.5]), 'range-end': a => a.tap('#s_rings', [0.999, 0.5]), 'range-held': async a => { await a.down('#s_spread', [0.4, 0.5]); await a.move('#s_spread', [0.7, 0.5]); await a.run(100); },
-  'all-low': async a => { await a.page.evaluate(() => { for (const i of document.querySelectorAll('input[type=range]')) { i.value = i.min; i.dispatchEvent(new Event('input', { bubbles: true })); } }); await tab(a, 'fx'); },
-  'all-high': async a => { await a.page.evaluate(() => { for (const i of document.querySelectorAll('input[type=range]')) { i.value = i.max; i.dispatchEvent(new Event('input', { bubbles: true })); } }); await tab(a, 'drum'); },
+  'all-low': async a => { await a.page.evaluate(() => { for (const i of document.querySelectorAll('.sl input[type=range]')) { i.value = i.min; i.dispatchEvent(new Event('input', { bubbles: true })); } }); await tab(a, 'fx'); },
+  'all-high': async a => { await a.page.evaluate(() => { for (const i of document.querySelectorAll('.sl input[type=range]')) { i.value = i.max; i.dispatchEvent(new Event('input', { bubbles: true })); } }); await tab(a, 'drum'); },
 };
 // ---- the layout with two panels, each with its own tabs: which layer is on which side ----
 const pairs = TABS.flatMap(l => TABS.filter(r => r !== l).map(r => [l, r])), two = async (a, l, r) => { await tab(a, l); await tab(a, r, 'R'); };

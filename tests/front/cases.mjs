@@ -14,6 +14,7 @@ const bloom = async r => { await view(r, 2); await tab(r, 'harmony'); };
 const place = async (r, t) => { if (t === 'bloom') await bloom(r); else await tab(r, t); if (t === 'drum') { await r.tap('#dSync'); await r.tap('#dOwn'); } };
 const keys = list => async r => { for (const k of list) await r.key(k); };
 const mine = (...p) => JSON.stringify(p), one = { name: 'Planing', key: 'lydian', start: 55, stages: [[39, 46, 50, 55, 57, 62, 67, 69.25], [41, 48, 52, 57, 59, 64, 69, 71]] };
+const mark = k => `#cv ~ [data-part=radar] [data-el=mark]:nth-of-type(${k})`;
 const rim = k => [0.5 + 0.46 * Math.sin(k * Math.PI / 4), 0.5 - 0.46 * Math.cos(k * Math.PI / 4)];
 
 export const CASES = [
@@ -45,6 +46,13 @@ export const CASES = [
   { name: 'pad: the system takes the finger', go: async r => { await view(r, 1); await r.down('#cv', 300, [0.5, 0.5]); await r.cancel(); } },
   { name: 'pad: a mouse', screen: 'desk', go: async r => { await view(r, 1); await r.drag('#cv', [[0.3, 0.7], [0.6, 0.4], [2, 0.4]]); await r.up(); await r.hover('#cv', [0.5, 0.5]); } },
   { name: 'bloom: a tap on each stage, on lines, between them', go: async r => { await bloom(r); for (const p of [[0.05, 0.97], [0.55, 0.97], [0.7, 0.97], [0.95, 0.97], [0.55, 0.3], [0.55, 0.5], [0.7, 0.42], [0.4, 0.6]]) await r.tap('#cv', p); } },
+  { name: 'radar: the keys', screen: 'desk', go: async r => { await r.focus('#view'); await keys(['Tab', 'Space', 'ArrowRight', 'ArrowDown', 'Enter', 'Shift+Tab', 'Tab', 'ArrowLeft', 'End', 'Space', 'ArrowRight', 'ArrowUp', 'Home', 'Shift+Tab', 'Tab', 'Tab'])(r); await r.tap('#play'); await r.focus(mark(5)); await r.key('Space'); await r.wait(2000); } },
+  { name: 'radar: a click with no finger, then Reset', go: async r => { for (const k of [1, 4, 8]) await r.click(mark(k)); await r.tap('#cv', rim(3)); await r.tree('#plate'); await r.tap('#reset'); await r.tree('#plate'); } },
+  { name: 'radar and bloom: the other buttons of a mouse', screen: 'desk', go: async r => { for (const k of ['middle', 'right']) await r.button('#cv', k); await bloom(r); for (const k of ['middle', 'right']) await r.button('#cv', k); } },
+  { name: 'bloom: the keys', screen: 'desk', go: async r => { await bloom(r); await r.focus('#view'); await keys(['Tab', 'ArrowUp', 'ArrowRight', 'ArrowRight', 'ArrowUp', 'ArrowUp', 'ArrowDown', 'End', 'ArrowUp', 'ArrowRight', 'End', 'ArrowRight', 'Home', 'Shift+Tab', 'Tab'])(r); await r.tap('#play'); await r.key('ArrowRight'); await r.focus('#cv ~ [data-part=bloom] [data-el=stage]'); await r.key('ArrowRight'); await r.tap('#bup'); await r.wait(1000); } },
+  { name: 'bloom: the ranges as a screen reader moves them, and the names', go: async r => { await bloom(r); await r.tree('#plate'); await r.told('stage', 2); await r.told('line', 3); await r.tree('#plate'); await r.tap('#bcopy'); await r.tree('#plate'); await r.told('stage', 0); await r.tap('#cv', [0.55, 0.97]); await r.tree('#plate'); await r.choose('#bprog', 3); await r.tree('#plate'); } },
+  { name: 'bloom: which line each pixel takes, and where the parts lie', go: async r => { for (let i = 0; i < 3; i++) { await r.lies(); if (i === 2) await r.column(0.66); await r.tap('#view'); } } },
+  { name: 'strip: the names of the notes, silent, with music, on the bloom side', go: async r => { await r.tree('[data-part=strip]'); await r.give({ loop: 2 }); await r.tap('#play'); await r.wait(3000); await r.tree('[data-part=strip]'); await r.wait(8000); await r.tree('[data-part=strip]'); await view(r, 2); await r.wait(9000); await r.tree('[data-part=strip]'); await r.tap('#play'); await r.wait(2000); await r.tree('[data-part=strip]'); } },
   { name: 'pad: a note that is held while a tablet turns', screen: 'port', go: async r => { await view(r, 1); await r.down('#cv', 300, [0.4, 0.5]); await r.turn(1180, 820); await r.up(); } },
   // ---- the editor ----
   { name: 'editor: a stage up and down, silent', go: async r => { await bloom(r); await r.tap('#bup'); await r.tap('#cv', [0.55, 0.97]); await r.tap('#bup'); await r.tap('#bup'); await r.tap('#bdn'); } },
@@ -147,6 +155,13 @@ async function play(b, url, { name, fault, go, ...how }, names) {
     key: async (k, ms = 400) => { await a.key(k); await after(`key ${k}`, ms); }, wait: ms => after(`wait ${ms / 1000} s`, ms),
     focus: async s => { await a.page.focus(s); await a.run(0); await after(`focus ${s}`, 0); },
     click: async s => { await a.page.evaluate(q => document.querySelector(q).click(), s); await frames(); await a.run(0); await after(`click ${s}`, 400); },
+    // the surface of the view that is on lies on the big canvas, the words of the strip on the small one, and the page has their styles
+    lies: async () => { out.push(...await a.page.evaluate(() => { const box = q => { const b = document.querySelector(q)?.getBoundingClientRect(); return b && [b.x, b.y, b.width, b.height]; }, off = (p, q) => box(p)?.map((v, i) => +(v - box(q)[i]).toFixed(3)).join(' ') ?? 'not there';
+      return [`    the surface is off the canvas by ${off('#plate > :not([hidden]) > [data-el=surface]', '#cv')}, the words off the strip by ${off('[data-el=notes]', '#strip')}`, `    styles ${[...document.styleSheets].map(s => s.href?.split('/rdr/')[1] ?? 'the page').join(', ')}`]; })); },
+    // the stage and the voice that a tap at each pixel of one column would take
+    column: async x => { out.push(`    down the column at ${x}: ${await a.page.evaluate(async x => { const { bloomHit } = await import(new URL('screen.js', location)), c = document.querySelector('#cv'), list = []; for (let y = 0; y <= c.clientHeight; y++) { const { s, v } = bloomHit(c.clientWidth * x, y), one = `${s}/${v}`; if (list.at(-1)?.[0] !== one) list.push([one, y]); } return list.map(([k, y]) => `${k} from ${y}`).join(', '); }, x)}`); },
+    // a range of the bloom part, moved with no key and no finger
+    told: async (el, v) => { await a.page.evaluate(([q, x]) => { const i = document.querySelector(`#cv ~ [data-part=bloom] [data-el=${q}]`); i.value = x; i.dispatchEvent(new Event('input', { bubbles: true })); }, [el, v]); await frames(); await a.run(0); await after(`the range ${el} is moved to ${v}`, 400); },
     choose: async (s, v) => { await a.page.selectOption(s, String(v)); await frames(); await a.run(0); await after(`choose ${v} in ${s}`, 400); },
     give: async set => { await a.page.evaluate(o => { for (const [k, v] of Object.entries(o)) { const i = document.querySelector(`#s_${k}`); i.value = v; i.dispatchEvent(new Event('input', { bubbles: true })); } }, set); await after(`the ranges at ${Object.entries(set).map(x => x.join(' ')).join(', ')}`, 0); },
     line: async v => { await r.tap('#cv', await lineOf(a, v)); },
@@ -162,7 +177,7 @@ async function play(b, url, { name, fault, go, ...how }, names) {
     reload: async () => { await a.reload(); await a.drawn(); await after('reload', 0); },
     hide: async on => { await a.page.evaluate(h => { Object.defineProperty(document, 'hidden', { value: h, configurable: true }); Object.defineProperty(document, 'visibilityState', { value: h ? 'hidden' : 'visible', configurable: true }); document.dispatchEvent(new Event('visibilitychange', { bubbles: true })); }, on); await after(on ? 'the page is hidden' : 'the page is seen again', 400); },
     tree: async (s = 'body') => { out.push(...(await a.page.locator(s).ariaSnapshot()).split('\n').map(l => `    ${l}`)); // the tree prints the number of a slider and not its words
-      out.push(...await a.page.evaluate(q => [...document.querySelector(q).querySelectorAll('[aria-valuetext]')].filter(x => x.checkVisibility()).map(x => `    ${x.id} is told as "${x.getAttribute('aria-valuetext')}"`), s));
+      out.push(...await a.page.evaluate(q => [...document.querySelector(q).querySelectorAll('[aria-valuetext]')].filter(x => x.checkVisibility()).map(x => `    ${x.id || x.getAttribute('aria-label')} is told as "${x.getAttribute('aria-valuetext')}"`), s));
       out.push(...await a.page.evaluate(q => [...document.querySelector(q).querySelectorAll('output:not([aria-live=off])')].filter(x => x.checkVisibility()).map(x => `    the word "${x.textContent}" is told two times`), s)); } };
   try { await go(r); return out.join('\n'); } catch (e) { throw new Error(`case "${name}": ${e.message}`); } finally { await a.close(); }
 }

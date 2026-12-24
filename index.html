@@ -10,6 +10,9 @@
 <meta name="description" content="rdr: rings that play themselves. A self-playing instrument of melody rings, blooming chords, effects and a soft thump.">
 <!-- Colours and the font stack: tokens.css, built from design/tokens.json (npm run tokens). -->
 <link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="parts/instruments/radar.css">
+<link rel="stylesheet" href="parts/instruments/bloom.css">
+<link rel="stylesheet" href="parts/instruments/strip.css">
 <style>
 /* Space Mono is bundled (fonts/, SIL Open Font License) so the app needs no network, in the browser or the APK. */
 @font-face{font-family:"Space Mono";font-weight:400;font-display:swap;src:url(fonts/space-mono-400.woff2) format("woff2")}
@@ -68,6 +71,7 @@ main.land .tabs button::after{content:attr(data-short)}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="plate.css">
 </head>
 <body>
 <main>
