@@ -1039,7 +1039,7 @@ at the start: says release: page ready
     audio 6 calls, e01debb6a0
     draws 2 pictures, 434 calls, af4eee95
 
-## pad: no key and no name yet, and a touch leaves the focus (desk)
+## pad: its names, one stop for Tab, and a touch leaves the focus (desk)
 at time 0: layout land, melody, play says Play, the page is 1, drawn ee075e74 in 1404 calls
 at the start: says release: page ready
 - tap #view
@@ -1048,6 +1048,9 @@ at the start: says release: page ready
     focus: nothing -> #view
     draws 1 pictures, 217 calls, 4682d17d
     - button "Switch between the radar, the touch pad and the bloom side": Bloom
+    - 'group "Touch pad: up and down is the note, left to right is the brightness. Enter or Space holds the note, Escape lets it go"':
+      - slider "Note": "0.5"
+      - slider "Brightness": "0.5"
     - group "The eight pad voices and the bass note":
       - list:
         - listitem: Voice 1 A3
@@ -1059,11 +1062,13 @@ at the start: says release: page ready
         - listitem: Voice 7 A3
         - listitem: Voice 8 A3
         - listitem: Bass note A1
+    Note is told as "F4"
+    Brightness is told as "50%"
 - focus #view
 - key Tab
-    focus: #view -> #s_tone (ring)
+    focus: #view -> #plate/2/1 (ring)
 - focus #play
-    focus: #s_tone (ring) -> #play (ring)
+    focus: #plate/2/1 (ring) -> #play (ring)
 - tap #cv at 0.4,0.6
     vibrates 15 after the sound
     audio 332 calls, e5dd8f9d4d
@@ -1071,6 +1076,645 @@ at the start: says release: page ready
 - key ArrowRight
     audio 1 calls, bb3e07834f
 - key ArrowUp
+    the mark: no line; no square
+
+## pad: the keys move the place, and hold a note (desk)
+at time 0: layout land, melody, play says Play, the page is 1, drawn ee075e74 in 1404 calls
+at the start: says release: page ready
+- tap #view
+    vibrates 15
+    view: radar, its button says Pad -> pad, its button says Bloom and is lit
+    focus: nothing -> #view
+    draws 1 pictures, 217 calls, 4682d17d
+- focus #view
+- key Tab
+    focus: #view -> #plate/2/1 (ring)
+- key ArrowUp
+    vibrates 15 after the sound
+    audio 332 calls, 27379e46c1
+    draws 2 pictures, 434 calls, 737c5955
+- key ArrowDown
+    vibrates 15 after the sound
+    audio 59 calls, 2086fe1d97
+    draws 2 pictures, 434 calls, 737c5955
+- key PageUp
+    vibrates 15 after the sound
+    audio 59 calls, f364c726ee
+    draws 2 pictures, 434 calls, 737c5955
+- key ArrowRight
+    vibrates 15 after the sound
+    focus: #plate/2/1 (ring) -> #plate/2/2 (ring)
+    audio 59 calls, af342565df
+    draws 2 pictures, 434 calls, 737c5955
+- key PageDown
+    vibrates 15 after the sound
+    audio 59 calls, fb19a7a473
+    draws 2 pictures, 434 calls, 737c5955
+- key Shift+ArrowLeft
+    vibrates 15 after the sound
+    audio 59 calls, d47f9c51ea
+    draws 2 pictures, 434 calls, 737c5955
+- key Shift+Tab
+    focus: #plate/2/2 (ring) -> #view (ring)
+    audio 1 calls, 94bb5177a6
+- key Tab
+    focus: #view (ring) -> #plate/2/2 (ring)
+- key Tab
+    focus: #plate/2/2 (ring) -> #s_tone (ring)
+- key Shift+Tab
+    focus: #s_tone (ring) -> #plate/2/2 (ring)
+- hold Enter
+    vibrates 15 after the sound
+    fingers: 0 -> 1
+    audio 127 calls, 0e6937392a
+    draws 25 pictures, 5650 calls, f101749e
+- wait 1 s
+    audio 189 calls, 48ec807672
+    draws 63 pictures, 14238 calls, ee994490
+- hold ArrowUp
+    focus: #plate/2/2 (ring) -> #plate/2/1 (ring)
+    audio 7 calls, b76ddb508f
+    draws 2 pictures, 462 calls, 780fa8e6
+- hold ArrowUp
+    audio 10 calls, 347590b2f6
+    draws 3 pictures, 708 calls, 8f71c654
+- hold ArrowUp
+    audio 7 calls, 161325485a
+    draws 2 pictures, 482 calls, a8636aba
+- hold ArrowUp
+    audio 10 calls, 890d3fa977
+    draws 3 pictures, 738 calls, 8c040780
+- hold ArrowUp
+    audio 7 calls, 78a69e5384
+    draws 2 pictures, 502 calls, 8f140506
+- let go of ArrowUp
+    audio 75 calls, 9a4f453943
+    draws 25 pictures, 6275 calls, f2e9ebb3
+- hold Space
+    audio 76 calls, 9d367e6ad3
+    draws 25 pictures, 6055 calls, 374e013d
+- let go of Enter
+    audio 75 calls, 9aaaf4938a
+    draws 25 pictures, 5745 calls, bba682a2
+    - 'group "Touch pad: up and down is the note, left to right is the brightness. Enter or Space holds the note, Escape lets it go"':
+      - slider "Note": "0.65"
+      - slider "Brightness": "0.31"
+    Note is told as "A4, sounding"
+    Brightness is told as "31%"
+- let go of Space
+    fingers: 1 -> 0
+    audio 6 calls, da004039ad
+    draws 2 pictures, 434 calls, 737c5955
+    - 'group "Touch pad: up and down is the note, left to right is the brightness. Enter or Space holds the note, Escape lets it go"':
+      - slider "Note": "0.65"
+      - slider "Brightness": "0.31"
+    Note is told as "A4"
+    Brightness is told as "31%"
+- key End
+    vibrates 15 after the sound
+    audio 59 calls, fb23e15f8b
+    draws 2 pictures, 434 calls, 737c5955
+- key ArrowUp
+    vibrates 15 after the sound
+    audio 59 calls, 03ed1c3e04
+    draws 2 pictures, 434 calls, 737c5955
+- key Home
+    vibrates 15 after the sound
+    audio 59 calls, 118f70269b
+    draws 2 pictures, 434 calls, 737c5955
+- key ArrowDown
+    vibrates 15 after the sound
+    audio 59 calls, cd4b5aee24
+    draws 2 pictures, 434 calls, 737c5955
+- key ArrowRight
+    vibrates 15 after the sound
+    focus: #plate/2/1 (ring) -> #plate/2/2 (ring)
+    audio 59 calls, 17b8391a05
+    draws 2 pictures, 434 calls, 737c5955
+- key End
+    vibrates 15 after the sound
+    audio 59 calls, 7cc45a186e
+    draws 2 pictures, 434 calls, 737c5955
+- key Home
+    vibrates 15 after the sound
+    audio 59 calls, 08309ec516
+    draws 2 pictures, 434 calls, 737c5955
+
+## pad: from edge to edge in steps, by the keys (desk)
+at time 0: layout land, melody, play says Play, the page is 1, drawn ee075e74 in 1404 calls
+at the start: says release: page ready
+- tap #view
+    vibrates 15
+    view: radar, its button says Pad -> pad, its button says Bloom and is lit
+    focus: nothing -> #view
+    draws 1 pictures, 217 calls, 4682d17d
+- focus #cv ~ [data-part=touch-pad] [data-el=y]
+    focus: #view -> #plate/2/1
+- key Home
+    vibrates 15 after the sound
+    focus: #plate/2/1 -> #plate/2/1 (ring)
+    audio 332 calls, 645ba3cd86
+    draws 1 pictures, 217 calls, 4682d17d
+- ArrowUp 100 times, to 1: F3, G3, A3, B3, C4, D4, E4, F4, G4, A4, B4, C5, D5, E5, F5, G5
+    audio 5858 calls, f753b91c40
+    draws 102 pictures, 22134 calls, 682f0335
+- PageDown 10 times, to 0: G5, E5, D5, B4, A4, F4, D4, C4, A3, G3, F3
+    vibrates 15 after the sound
+    audio 740 calls, de8a37d3f6
+    draws 12 pictures, 2604 calls, 5cb2ca65
+- ArrowRight 50 times, to 1: 50%, 51%, 52% ... 98%, 99%, 100%
+    vibrates 15 after the sound
+    focus: #plate/2/1 (ring) -> #plate/2/2 (ring)
+    audio 2969 calls, eaecc7b83a
+    draws 52 pictures, 11284 calls, c27ecb25
+- Shift+ArrowLeft 10 times, to 0: 100%, 90%, 80%, 70%, 60%, 50%, 40%, 30%, 20%, 10%, 0%
+    vibrates 15 after the sound
+    audio 689 calls, 4f5ffb0d01
+    draws 12 pictures, 2604 calls, 5cb2ca65
+
+## pad: what lets go of the note of a key (desk)
+at time 0: layout land, melody, play says Play, the page is 1, drawn ee075e74 in 1404 calls
+at the start: says release: page ready
+- tap #view
+    vibrates 15
+    view: radar, its button says Pad -> pad, its button says Bloom and is lit
+    focus: nothing -> #view
+    draws 1 pictures, 217 calls, 4682d17d
+- focus #cv ~ [data-part=touch-pad] [data-el=y]
+    focus: #view -> #plate/2/1
+- focus #cv ~ [data-part=touch-pad] [data-el=y]
+- hold Enter
+    vibrates 15 after the sound
+    fingers: 0 -> 1
+    focus: #plate/2/1 -> #plate/2/1 (ring)
+    audio 401 calls, a1d1152c6a
+    draws 25 pictures, 5650 calls, e845d826
+- key Escape
+    fingers: 1 -> 0
+    audio 6 calls, 7a597abfdc
+    draws 2 pictures, 434 calls, 737c5955
+- let go of Enter
+    audio 1 calls, bb3e07834f
+- focus #cv ~ [data-part=touch-pad] [data-el=y]
+- hold Space
+    vibrates 15 after the sound
+    fingers: 0 -> 1
+    audio 127 calls, 79917d5785
+    draws 25 pictures, 5650 calls, e845d826
+- key Meta
+    fingers: 1 -> 0
+    audio 6 calls, 5c36f03f4f
+    draws 2 pictures, 434 calls, 737c5955
+- let go of Space
+    audio 1 calls, 72cfbcbcda
+- focus #cv ~ [data-part=touch-pad] [data-el=y]
+- hold Enter
+    vibrates 15 after the sound
+    fingers: 0 -> 1
+    audio 127 calls, 567396430d
+    draws 25 pictures, 5650 calls, e845d826
+- click #reset
+    vibrates 40 before the sound
+    fingers: 1 -> 0
+    audio 28 calls, e866b131d8
+    draws 3 pictures, 651 calls, cb4d6fed
+- let go of Enter
+    audio 1 calls, c3138ac077
+- focus #cv ~ [data-part=touch-pad] [data-el=y]
+- hold ArrowUp
+    vibrates 15 after the sound
+    fingers: 0 -> 1
+    audio 127 calls, ea049127b0
+    draws 25 pictures, 5650 calls, bca260ee
+- click #reset
+    vibrates 40 before the sound
+    fingers: 1 -> 0
+    audio 28 calls, 1eace6f1ef
+    draws 3 pictures, 651 calls, cb4d6fed
+- let go of ArrowUp
+    audio 1 calls, a7cea0d755
+- focus #cv ~ [data-part=touch-pad] [data-el=y]
+- hold Space
+    vibrates 15 after the sound
+    fingers: 0 -> 1
+    audio 127 calls, 6e1b3e0956
+    draws 25 pictures, 5650 calls, bca260ee
+- the page is hidden
+    fingers: 1 -> 0
+    audio 6 calls, e6e9a41bb7
+    draws 2 pictures, 434 calls, 737c5955
+- the page is seen again
+    audio 1 calls, 06a736bf80
+- let go of Space
+- focus #cv ~ [data-part=touch-pad] [data-el=y]
+- hold Enter
+    vibrates 15 after the sound
+    fingers: 0 -> 1
+    audio 127 calls, 5d6a7caef4
+    draws 25 pictures, 5650 calls, bca260ee
+- the window says blur
+    fingers: 1 -> 0
+    audio 6 calls, af8389e863
+    draws 2 pictures, 434 calls, 737c5955
+- let go of Enter
+    audio 1 calls, 94bb5177a6
+- focus #cv ~ [data-part=touch-pad] [data-el=y]
+- hold Enter
+    vibrates 15 after the sound
+    fingers: 0 -> 1
+    audio 127 calls, ea0a21d0ca
+    draws 25 pictures, 5650 calls, bca260ee
+- the window says contextmenu
+    fingers: 1 -> 0
+    audio 6 calls, b33cec705e
+    draws 2 pictures, 434 calls, 737c5955
+- let go of Enter
+    audio 1 calls, 94ed8b9bd7
+- focus #cv ~ [data-part=touch-pad] [data-el=y]
+- hold Space
+    vibrates 15 after the sound
+    fingers: 0 -> 1
+    audio 127 calls, ce77dca6f0
+    draws 25 pictures, 5650 calls, bca260ee
+- focus #play
+    fingers: 1 -> 0
+    focus: #plate/2/1 (ring) -> #play (ring)
+    audio 6 calls, a801c32fbf
+    draws 1 pictures, 217 calls, 4682d17d
+- let go of Space
+    draws 1 pictures, 217 calls, 4682d17d
+- focus #cv ~ [data-part=touch-pad] [data-el=y]
+    focus: #play (ring) -> #plate/2/1 (ring)
+- hold Enter
+    vibrates 15 after the sound
+    fingers: 0 -> 1
+    audio 128 calls, 31ec3626b1
+    draws 25 pictures, 5650 calls, bca260ee
+- click #view
+    vibrates 15 before the sound
+    view: pad, its button says Bloom and is lit -> bloom, its button says Radar and is lit
+    tab words: Mel Har Snd FX Drm Mel Har Snd FX Drm -> Mel Blm Snd FX Drm Mel Blm Snd FX Drm
+    fingers: 1 -> 0
+    focus: #plate/2/1 (ring) -> nothing
+    audio 28 calls, c46f1b25a2
+    draws 3 pictures, 3213 calls, 798cba16
+- hold Enter
+    audio 1 calls, 9a2ca3cb1c
+- let go of Enter
+- click #view
+    vibrates 15 before the sound
+    view: bloom, its button says Radar and is lit -> radar, its button says Pad
+    tab words: Mel Blm Snd FX Drm Mel Blm Snd FX Drm -> Mel Har Snd FX Drm Mel Har Snd FX Drm
+    audio 22 calls, 7d337f91b0
+    draws 1 pictures, 1521 calls, 99805938
+- click #view
+    vibrates 15 before the sound
+    view: radar, its button says Pad -> pad, its button says Bloom and is lit
+    audio 22 calls, b21a022f20
+    draws 1 pictures, 217 calls, 4682d17d
+    the mark: no line; no square
+- focus #cv ~ [data-part=touch-pad] [data-el=y]
+    focus: nothing -> #plate/2/1 (ring)
+- hold Enter
+    vibrates 15 after the sound
+    fingers: 0 -> 1
+    audio 127 calls, 543e98894a
+    draws 25 pictures, 5650 calls, bca260ee
+- the page is hidden
+    fingers: 1 -> 0
+    audio 6 calls, 5e5e846cc1
+    draws 2 pictures, 434 calls, 737c5955
+    the mark: a line of 1px, rgb(236, 236, 241) on rgb(10, 10, 12), 16.8:1; a square of 17px at 205.328px from the left and 377.391px from the foot, 1px, rgb(236, 236, 241) on rgb(10, 10, 12), 16.8:1
+
+## pad: a held note keeps its words when the settings change (desk)
+at time 0: layout land, melody, play says Play, the page is 1, drawn ee075e74 in 1404 calls
+at the start: says release: page ready
+- tap #view
+    vibrates 15
+    view: radar, its button says Pad -> pad, its button says Bloom and is lit
+    focus: nothing -> #view
+    draws 1 pictures, 217 calls, 4682d17d
+- focus #cv ~ [data-part=touch-pad] [data-el=y]
+    focus: #view -> #plate/2/1
+- hold Space
+    vibrates 15 after the sound
+    fingers: 0 -> 1
+    focus: #plate/2/1 -> #plate/2/1 (ring)
+    audio 401 calls, a1d1152c6a
+    draws 25 pictures, 5650 calls, e845d826
+- the ranges at centre 45
+    s_centre: 66 "mid" -> 45 "low"
+    setting centre: 66 -> 45
+    audio 22 calls, f11d7d9955
+    draws 1 pictures, 223 calls, 3a10824c
+    - 'group "Touch pad: up and down is the note, left to right is the brightness. Enter or Space holds the note, Escape lets it go"':
+      - slider "Note": "0.5"
+      - slider "Brightness": "0.5"
+    Note is told as "F4, sounding"
+    Brightness is told as "50%"
+- let go of Space
+    fingers: 1 -> 0
+    audio 6 calls, 7a597abfdc
+    draws 2 pictures, 428 calls, db8336f1
+    - 'group "Touch pad: up and down is the note, left to right is the brightness. Enter or Space holds the note, Escape lets it go"':
+      - slider "Note": "0.5"
+      - slider "Brightness": "0.5"
+    Note is told as "A2"
+    Brightness is told as "50%"
+
+## pad: the keys with music, and a chord that changes under them (desk)
+at time 0: layout land, melody, play says Play, the page is 1, drawn ee075e74 in 1404 calls
+at the start: says release: page ready
+- tap #view
+    vibrates 15
+    view: radar, its button says Pad -> pad, its button says Bloom and is lit
+    focus: nothing -> #view
+    draws 1 pictures, 217 calls, 4682d17d
+- the ranges at loop 2
+    s_loop: 8 "8s" -> 2 "2s"
+    s_dHits: 4 "4 · 30bpm" -> 4 "4 · 120bpm"
+    setting loop: 8 -> 2
+    draws 1 pictures, 217 calls, 4682d17d
+- tap #play
+    vibrates 25 before the sound
+    play: Play -> Stop
+    sounds: false -> true
+    focus: #view -> #play
+    wake on
+    audio 510 calls, e12da5ac93
+    draws 25 pictures, 5389 calls, a3dbf00e
+- focus #cv ~ [data-part=touch-pad] [data-el=y]
+    focus: #play -> #plate/2/1
+- hold Space
+    vibrates 15 after the sound
+    fingers: 0 -> 1
+    focus: #plate/2/1 -> #plate/2/1 (ring)
+    audio 297 calls, 1708be05c4
+    draws 25 pictures, 5650 calls, 84df6676
+- wait 9 s
+    audio 6009 calls, f73fc26038
+    draws 563 pictures, 127560 calls, d6173ef4
+- hold ArrowDown
+    audio 268 calls, 93cd5d6a94
+    draws 25 pictures, 5605 calls, 288e4fd8
+- let go of ArrowDown
+    audio 267 calls, c54d4ea414
+    draws 25 pictures, 5512 calls, 14a70fda
+- click #play
+    vibrates 15 before the sound
+    play: Stop -> Play
+    sounds: true -> false
+    wake off
+    audio 101 calls, 58d49d2ab2
+    draws 26 pictures, 5616 calls, c2b92eaf
+- let go of Space
+    fingers: 1 -> 0
+    audio 6 calls, aa8efd9662
+    draws 2 pictures, 414 calls, 779ef125
+- wait 0.5 s
+    audio 1 calls, bb3e07834f
+
+## pad: fingers and keys together
+at the start: says release: page ready
+- tap #view
+    vibrates 15
+    view: radar, its button says Pad -> pad, its button says Bloom and is lit
+    focus: nothing -> #view
+    draws 1 pictures, 217 calls, dd6b685d
+- focus #cv ~ [data-part=touch-pad] [data-el=y]
+    focus: #view -> #plate/2/1
+    the mark: a line of 1px, rgb(236, 236, 241) on rgb(10, 10, 12), 16.8:1; a square of 17px at 183px from the left and 183px from the foot, 1px, rgb(236, 236, 241) on rgb(10, 10, 12), 16.8:1
+- hold Enter
+    vibrates 15 after the sound
+    fingers: 0 -> 1
+    focus: #plate/2/1 -> #plate/2/1 (ring)
+    audio 401 calls, a1d1152c6a
+    draws 25 pictures, 5650 calls, 26f3a9a6
+- finger 1 on #cv
+    vibrates 15 after the sound
+    fingers: 1 -> 2
+    audio 88 calls, 789224571f
+    draws 6 pictures, 1410 calls, 694adf95
+- finger 2 on #cv
+    vibrates 15 after the sound
+    fingers: 2 -> 3
+    audio 115 calls, f2a05f031a
+    draws 7 pictures, 1708 calls, 9c2d77e2
+- finger 3 on #cv
+    vibrates 15 after the sound
+    fingers: 3 -> 4
+    audio 124 calls, 5771bd84ca
+    draws 6 pictures, 1518 calls, d6d61995
+- finger 4 on #cv
+    audio 72 calls, b2dfedc561
+    draws 6 pictures, 1518 calls, 19220845
+- all move 20 px down
+    vibrates 10 before the sound
+    audio 159 calls, 720c73fa13
+    draws 13 pictures, 3484 calls, b663b605
+- all let go
+    fingers: 4 -> 1
+    audio 93 calls, d7de3186b4
+    draws 28 pictures, 6370 calls, c8398481
+    the mark: no line; no square
+- let go of Enter
+    fingers: 1 -> 0
+    audio 9 calls, 9e5d6997e5
+    draws 2 pictures, 434 calls, af4eee95
+- press #cv at 0.3,0.3
+    vibrates 15 after the sound
+    fingers: 0 -> 1
+    audio 107 calls, 5037cffdd0
+    draws 18 pictures, 4068 calls, 0a2d7043
+- hold Space
+    vibrates 15 after the sound
+    fingers: 1 -> 2
+    audio 202 calls, afa09d0acb
+    draws 25 pictures, 5875 calls, 6e74f305
+- let go
+    fingers: 2 -> 1
+    audio 81 calls, ca2ff2d7c8
+    draws 26 pictures, 5876 calls, 61a468d7
+- let go of Space
+    fingers: 1 -> 0
+    audio 7 calls, cf84d812a3
+    draws 2 pictures, 434 calls, af4eee95
+- press #cv at 0.3,0.3
+    vibrates 15 after the sound
+    fingers: 0 -> 1
+    audio 110 calls, 69f25f61e1
+    draws 19 pictures, 4294 calls, 23dbaf3c
+- hold Space
+    vibrates 15 after the sound
+    fingers: 1 -> 2
+    audio 202 calls, f500e18142
+    draws 25 pictures, 5875 calls, 6e74f305
+- let go of Space
+    fingers: 2 -> 1
+    audio 81 calls, 04e7472610
+    draws 26 pictures, 5876 calls, 972d837b
+- key Escape
+    fingers: 1 -> 0
+    audio 7 calls, 33ece716ca
+    draws 2 pictures, 434 calls, af4eee95
+- let go
+    audio 1 calls, 94ed8b9bd7
+- press #cv at 0.6,0.6
+    vibrates 15 after the sound
+    fingers: 0 -> 1
+    audio 109 calls, 8fdce7c69b
+    draws 19 pictures, 4294 calls, a487a90c
+- hold Enter
+    vibrates 15 after the sound
+    fingers: 1 -> 2
+    audio 202 calls, 5f219738da
+    draws 25 pictures, 5875 calls, b1d806a5
+- click #view
+    vibrates 15 before the sound
+    view: pad, its button says Bloom and is lit -> bloom, its button says Radar and is lit
+    tab words: Melody Harmony Sound FX Drum -> Melody Bloom Sound FX Drum
+    fingers: 2 -> 0
+    focus: #plate/2/1 (ring) -> nothing
+    audio 34 calls, e2ba594ac9
+    draws 4 pictures, 3147 calls, 53b01483
+- let go
+    audio 2 calls, 2a37c21cb2
+- let go of Enter
+
+## pad: a screen reader moves the ranges, and the words follow the settings
+at the start: says release: page ready
+- tap #view
+    vibrates 15
+    view: radar, its button says Pad -> pad, its button says Bloom and is lit
+    focus: nothing -> #view
+    draws 1 pictures, 217 calls, dd6b685d
+    - 'group "Touch pad: up and down is the note, left to right is the brightness. Enter or Space holds the note, Escape lets it go"':
+      - slider "Note": "0.5"
+      - slider "Brightness": "0.5"
+    Note is told as "F4"
+    Brightness is told as "50%"
+- the range y is moved to 0.9
+    vibrates 15 after the sound
+    audio 407 calls, 828ed4a945
+    draws 26 pictures, 5867 calls, a5044706
+- the range x is moved to 0.25
+    vibrates 15 after the sound
+    audio 133 calls, d10ef58858
+    draws 26 pictures, 5867 calls, d5ca0286
+    - 'group "Touch pad: up and down is the note, left to right is the brightness. Enter or Space holds the note, Escape lets it go"':
+      - slider "Note": "0.9"
+      - slider "Brightness": "0.25"
+    Note is told as "E5"
+    Brightness is told as "25%"
+- the ranges at centre 45
+    s_centre: 66 "mid" -> 45 "low"
+    setting centre: 66 -> 45
+    audio 22 calls, 7c9f564dcd
+    draws 1 pictures, 214 calls, 27baca2f
+- wait 0 s
+    - 'group "Touch pad: up and down is the note, left to right is the brightness. Enter or Space holds the note, Escape lets it go"':
+      - slider "Note": "0.9"
+      - slider "Brightness": "0.25"
+    Note is told as "G3"
+    Brightness is told as "25%"
+- tap #tabsL [data-tab=harmony]
+    vibrates 10 before the sound
+    left tab: Melody -> Harmony
+    left panel: melody -> harmony
+    focus: #view -> #tabsL/1
+    audio 1 calls, bb3e07834f
+    draws 1 pictures, 214 calls, 27baca2f
+- choose 6 in #root
+    root: A (12) -> F# (12)
+    setting root: 9 -> 6
+    audio 23 calls, e3f896b980
+    draws 1 pictures, 219 calls, 7f76df9a
+    - 'group "Touch pad: up and down is the note, left to right is the brightness. Enter or Space holds the note, Escape lets it go"':
+      - slider "Note": "0.9"
+      - slider "Brightness": "0.25"
+    Note is told as "F#3"
+    Brightness is told as "25%"
+- tap #reset
+    vibrates 40 before the sound
+    root: F# (12) -> A (12)
+    s_centre: 45 "low" -> 66 "mid"
+    setting centre: 45 -> 66
+    setting root: 6 -> 9
+    focus: #tabsL/1 -> #reset
+    audio 22 calls, 27f0b91145
+    draws 1 pictures, 217 calls, dd6b685d
+    - 'group "Touch pad: up and down is the note, left to right is the brightness. Enter or Space holds the note, Escape lets it go"':
+      - slider "Note": "0.9"
+      - slider "Brightness": "0.25"
+    Note is told as "E5"
+    Brightness is told as "25%"
+- the range y is moved to 0.2
+    vibrates 15 after the sound
+    fingers: 0 -> 1
+    audio 70 calls, 38eb8225ca
+    draws 6 pictures, 1356 calls, bf720d6f
+- click #view
+    vibrates 15 before the sound
+    view: pad, its button says Bloom and is lit -> bloom, its button says Radar and is lit
+    left tab: Harmony -> Bloom
+    left panel: harmony -> bloom
+    tab words: Melody Harmony Sound FX Drum -> Melody Bloom Sound FX Drum
+    fingers: 1 -> 0
+    focus: #reset -> nothing
+    audio 28 calls, 86fc73176e
+    draws 3 pictures, 2921 calls, 23d5f6e5
+
+## pad: the mark of the keys, and none after a touch
+at the start: says release: page ready
+- tap #view
+    vibrates 15
+    view: radar, its button says Pad -> pad, its button says Bloom and is lit
+    focus: nothing -> #view
+    draws 1 pictures, 217 calls, dd6b685d
+    the mark: no line; no square
+- tap #cv at 0.4,0.6
+    vibrates 15 after the sound
+    audio 332 calls, e0df944863
+    draws 2 pictures, 434 calls, af4eee95
+    the mark: no line; no square
+- focus #view
+- key Tab
+    focus: #view -> #plate/2/1 (ring)
+    audio 1 calls, bb3e07834f
+    the mark: a line of 1px, rgb(236, 236, 241) on rgb(10, 10, 12), 16.8:1; a square of 17px at 146.391px from the left and 146.391px from the foot, 1px, rgb(236, 236, 241) on rgb(10, 10, 12), 16.8:1
+- key PageUp
+    vibrates 15 after the sound
+    audio 58 calls, 0e4560466d
+    draws 2 pictures, 434 calls, af4eee95
+    the mark: a line of 1px, rgb(236, 236, 241) on rgb(10, 10, 12), 16.8:1; a square of 17px at 146.391px from the left and 183px from the foot, 1px, rgb(236, 236, 241) on rgb(10, 10, 12), 16.8:1
+- tap #cv at 0.2,0.3
+    vibrates 15 after the sound
+    audio 59 calls, 68270328ef
+    draws 2 pictures, 434 calls, af4eee95
+    the mark: no line; no square
+- key ArrowUp
+    vibrates 15 after the sound
+    audio 59 calls, 58123cf835
+    draws 2 pictures, 434 calls, af4eee95
+    the mark: a line of 1px, rgb(236, 236, 241) on rgb(10, 10, 12), 16.8:1; a square of 17px at 73.1875px from the left and 259.859px from the foot, 1px, rgb(236, 236, 241) on rgb(10, 10, 12), 16.8:1
+
+## pad: the mark of the keys in forced colours (desk)
+at time 0: layout land, melody, play says Play, the page is 1, drawn ee075e74 in 1404 calls
+at the start: says release: page ready
+- tap #view
+    vibrates 15
+    view: radar, its button says Pad -> pad, its button says Bloom and is lit
+    focus: nothing -> #view
+    draws 1 pictures, 217 calls, 4682d17d
+- focus #view
+- key Tab
+    focus: #view -> #plate/2/1 (ring)
+    the mark: a line of 1px, rgb(0, 0, 0) on rgb(255, 255, 255), 21.0:1; a square of 17px at 205.328px from the left and 370px from the foot, 1px, rgb(0, 0, 0) on rgb(255, 255, 255), 21.0:1
+- tap #cv at 0.2,0.3
+    vibrates 15 after the sound
+    audio 332 calls, ff80ca39b2
+    draws 2 pictures, 434 calls, 737c5955
+    the mark: no line; no square
 
 ## pad: a fifth finger that is on the pad too
 at the start: says release: page ready
