@@ -11,6 +11,7 @@ import './lib/tabs.js';   // the toolkit's behaviour library: arrow keys, one Ta
 import { mount, set } from './lib/core.js';
 import { buzz as vibrate } from './engines/haptics.js';
 import { awake } from './engines/wake-lock.js';
+import { stage } from './engines/stage.js';
 const where=(lo,hi)=>v=>['low','low-mid','mid','mid-high','high'][Math.min(4,Math.floor(5*(v-lo)/(hi-lo+1)))];
 const oct=v=>v+' oct',gapf=v=>v?Math.round(v*100)+'%':'even',pct=v=>Math.round(v*100)+'%',off=v=>v?Math.round(v*100)+'%':'off';
 // [key, label, min, max, step, format, tab, glides?, heading]
@@ -142,7 +143,6 @@ $('rover').onclick=()=>{buzz(12);C.P.rOver=C.P.rOver?0:1;sync();};
 $('saw').onclick=()=>{buzz(12);C.P.saw=C.P.saw?0:1;sync();};   // the saw layer (saw.js) follows whichever side is playing
 $('dSync').onclick=()=>{C.P.dSync=C.P.dSync?0:1;C.D=0;sync();};
 $('dOwn').onclick=()=>{C.P.dOwn=C.P.dOwn?0:1;sync();};
-let looping=false;
 function play(){start();
   awake(true);   // keep the screen on while it plays, where the browser allows
   $('play').textContent='Stop';kick();}
@@ -189,7 +189,8 @@ $('view').onclick=()=>{buzz(15);const to=NEXT[C.view];
   for(const id of [...touches.keys()])lift({pointerId:id});
   if(to==='bloom'||C.view==='bloom')change(()=>{C.view=to});else C.view=to;
   $('view').textContent=LABEL[NEXT[C.view]];$('view').className=C.view==='radar'?'':'on';render();sync();};
-function frame(){bendTouches();draw();if(C.playing||touches.size)requestAnimationFrame(frame);else looping=false;}
-function kick(){if(!looping){looping=true;requestAnimationFrame(frame);}}
+// Frame after frame while the music plays or a finger is on the pad; the last one is drawn when both have ended.
+const show=stage(cv,{draw(){bendTouches();draw();if(!C.playing&&!touches.size)show.stop();}});
+function kick(){show.start();}
 addEventListener('resize',()=>{arrange();size();});arrange();sync();size();mount(document);
 console.log('release: page ready');

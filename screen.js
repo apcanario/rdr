@@ -4,6 +4,7 @@ import { layout, angle } from './engine.js';
 import * as H from './harmony.js';
 import * as B from './bloom.js';
 import * as S from './sound.js';
+import { stage } from './engines/stage.js';
 import { C, hp, bp, padNow, turnNow, padRange, scalePcs, padPitch } from './clock.js';
 export const NAMES=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
 // The colours are the page's own, from tokens.css. An empty answer (the stylesheet is late or missing) keeps the last good
@@ -89,8 +90,11 @@ function drawPad(now){
     g.globalAlpha=1;g.lineWidth=1;const x=t.x*CW,y=t.y*CH,ys=Y(padPitch(t,now));
     g.beginPath();g.arc(x,y,13,0,7);g.stroke();g.fillStyle=col;g.fillRect(x-22,Math.round(ys)-1,44,3);}
 }
-export function size(){const d=window.devicePixelRatio||1,w=cv.clientWidth;if(!w)return;CW=w;CH=cv.clientHeight;W=Math.min(CW,CH);cv.width=Math.round(CW*d);cv.height=Math.round(CH*d);g.setTransform(d,0,0,d,0,0);
-  sc.width=Math.round(sc.clientWidth*d);sc.height=Math.round(28*d);sg.setTransform(d,0,0,d,0,0);draw();}
+// Each canvas has the size of its box. Only the size is taken here: the frames are asked for in main.js, and both canvases are drawn in one.
+const radar=stage(cv,{draw}),strip=stage(sc,{draw,box:()=>[sc.clientWidth,28]});
+export function size(){if(!cv.clientWidth)return;const d=window.devicePixelRatio||1;
+  cv.width=cv.width;   // the pen starts new, also when the size is the same: else the round joins of the bloom side stay on the rings
+  const {w,h}=radar.size();CW=w;CH=h;W=Math.min(CW,CH);g.setTransform(d,0,0,d,0,0);strip.size();sg.setTransform(d,0,0,d,0,0);draw();}
 export function draw(){
   if(!W||!(coloured||colours()))return;const c=W/2,R=W*0.4,P=C.P,now=S.now(),Tn=turnNow(),lay=layout(P),TAU=2*Math.PI,A=t=>t*TAU-Math.PI/2;
   g.clearRect(0,0,CW,CH);g.lineWidth=1;
