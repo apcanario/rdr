@@ -1,11 +1,11 @@
-The record brought up to date (CL-rdr): DONE
-Ran in: C-cloud, Sonnet
-Did: changelog, portfolio notes and the sentences that were false. No change of the app.
-Evidence: docs/CHANGELOG.md, 2026-12-23; `sh scripts/guard/verify.sh`.
-Not verified: the tabs and the words of 23 Dec on Safari, Firefox, a real phone or a real screen reader; the sound by ear.
-Rulings: none.
-For Pedro: (1) merge the pull request: it starts no deploy. (2) Two minutes on the phone, for G11: music on, change tabs fast with a thumb, drag Centre in Harmony. It must feel as before. (3) Pull request PF2 waits with its proposals and questions. (4) From before: a signed bundle needs the four `ANDROID_*` secrets of toolkit release/README.md; the old workflow reads them as `RDR_*`.
-NEXT: the queue has no ready row: Pedro sorts backlog 02, 03, 04 and 06.
+rdr on six engines of the toolkit (RDR-1): DONE
+Ran in: C-cloud
+Did: clock, sound-start, stage, haptics, pitch and wake-lock from the toolkit, none changed; `main.js` out of `index.html`; the loose type check; 21 long runs as a proof.
+Evidence: docs/CHANGELOG.md, 2026-12-24; `npm test`; `npm run front`.
+Not verified: a real phone, the APK, Safari, Firefox, the browser's own screen lock; the sound by ear.
+Rulings: four, in the changelog.
+For Pedro: (1) merge the pull request: it deploys the site and builds the APK. (2) Two minutes on the phone: Play, change the view, play the pad with two fingers, Dice. It must feel as before. In the browser: play, go to another app and back; the screen must stay on. (3) A yes for one line in `.agent/gate.toml` (the changelog has it). (4) From before: pull request PF2 waits with its proposals and questions; a signed bundle needs the four `ANDROID_*` secrets of toolkit release/README.md, and the old workflow reads them as `RDR_*`.
+NEXT: the queue has no ready row: Pedro sorts backlog 02, 03, 04 and 06, and says if the touch pad moves to the library (docs/plans/rdr-1/map.md).
 Where: M-phone | Model: none | Other place: C-cloud, when a row is ready
 Paste:
   Read AGENTS.md and docs/NEXT.md. Work the row that Pedro names.

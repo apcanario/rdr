@@ -54,7 +54,7 @@ Added on 10 December 2026 (rows B1 to B6). The bloom side's engine. It gives the
 - **Rings.** Ring i of N reads the old stage's pitch classes until the change (`glide * (1 + stagger)`) is i/N through, then the new stage's, so low rings switch first, as on the radar.
 - **Progressions.** Six, written for rdr as data: line cliché, modal bloom, top-note pedal, planing, ii-V-I, cluster. The cluster is the start (8 pitches within a quarter tone around D4), not a stage.
 
-## 7. The player (`clock.js`, `sound.js`, `saw.js`, `screen.js`, wired by `index.html`)
+## 7. The player (`clock.js`, `sound.js`, `saw.js`, `screen.js`, wired by `main.js`)
 
 Holds everything the engines must not: the clock, the audio, the screen, and "where things are right now".
 

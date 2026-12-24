@@ -24,7 +24,7 @@
   const locks = []; // the browser takes them away when the page is hidden
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') for (const l of locks.splice(0)) l.released = true; }, true);
   Object.defineProperty(Navigator.prototype, 'vibrate', { value: p => { say('buzz', JSON.stringify(p)); return true; } });
-  Object.defineProperty(Navigator.prototype, 'wakeLock', { value: { request: async () => { say('wake', 'on'); if (document.visibilityState === 'hidden') throw new Error('the page is hidden'); const lock = { released: false, release: async () => { say('wake', 'off'); lock.released = true; } }; locks.push(lock); return lock; } } });
+  Object.defineProperty(Navigator.prototype, 'wakeLock', { value: { request: async () => { say('wake', 'on'); if (window.__broken === 'late lock') await new Promise(done => window.setTimeout(done, 300)); if (document.visibilityState === 'hidden') throw new Error('the page is hidden'); const lock = { released: false, release: async () => { say('wake', 'off'); lock.released = true; } }; locks.push(lock); return lock; } } });
   const put = Storage.prototype.setItem;
   if (window.__broken === 'storage') Object.defineProperty(window, 'localStorage', { get() { throw new Error('the storage is blocked'); } });
   Storage.prototype.setItem = function (k, v) { if (window.__broken === 'full') throw new Error('the storage is full'); say('stored', `${k} ${v}`); return put.call(this, k, v); };
@@ -59,7 +59,7 @@
   // for the long runs: each picture is a line, with the size of both canvases, what the pen is set to before it begins, and a sum of all that is drawn on both
   let picture = null; const shut = () => { if (picture) say('frame', `${picture.head} ${sheets.get(picture.c).n} ${hex(sheets.get(picture.c).h)} ${last(document.querySelector('#strip'))}`, picture.at); picture = null; };
   const PEN = ['lineWidth', 'lineCap', 'lineJoin', 'globalAlpha', 'globalCompositeOperation', 'font', 'textBaseline', 'strokeStyle', 'fillStyle'];
-  const begin = c => { shut(); const g = c.getContext('2d'), s = document.querySelector('#strip'), m = g.getTransform(); picture = { c, at: t, head: `${c.width}x${c.height} ${s.width}x${s.height} ${mix(0, [...PEN.map(k => g[k]), m.a, m.d, m.e, m.f]) >>> 0}` }; queueMicrotask(shut); };
+  const begin = c => { shut(); const g = c.getContext('2d'), s = document.querySelector('#strip'), m = g.getTransform(), n = s.getContext('2d').getTransform(); picture = { c, at: t, head: `${c.width}x${c.height} ${s.width}x${s.height} ${mix(0, [...PEN.map(k => g[k]), m.a, m.d, m.e, m.f, n.a, n.d]) >>> 0}` }; queueMicrotask(shut); };
   const mark = (c, k, a) => { if (window.__stamp && k === 'clearRect' && c.id === 'cv') begin(c); if (!sheets.has(c)) sheets.set(c, { n: 0, h: 0x811c9dc5 }); const s = sheets.get(c); if (k === 'clearRect') { s.n = 0; s.h = 0x811c9dc5; if (c.id === 'cv') all.frames++; }
     for (const x of [s, all]) { x.n++; x.h = mix(mix(x.h, k), a); } };
   for (const [k, d] of Object.entries(Object.getOwnPropertyDescriptors(G))) {

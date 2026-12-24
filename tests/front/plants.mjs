@@ -52,7 +52,7 @@ export const PLANTS = [
   { name: 'Reset leaves Effects: own on its button', files: main("word($('dOwn'),P.dOwn?'Effects: own':'Effects: song');", "if(P.dOwn||!$('dOwn').textContent)word($('dOwn'),P.dOwn?'Effects: own':'Effects: song');"), feel: ['reset: after each'] },
   { name: 'Reset leaves Rings over it lit', files: main("$('rover').className=P.rOver?'on':'';", "if(P.rOver)$('rover').className='on';"), feel: ['reset: after each'] },
   { name: 'Reset leaves the old word in a list', files: main("$('prog').value=C.progKey;", ''), feel: ['reset: after each'] },
-  { name: 'Reset leaves the old progression in the list', files: main("$('bprog').value=P.bProg;", ''), feel: ['reset: after each'] },
+  { name: 'Reset leaves the old progression in the list', files: main("$('bprog').value=String(P.bProg);", ''), feel: ['reset: after each'] },
   { name: 'after a turn the same layer is on both sides', files: main("tabR=tabL==='fx'?'melody':'fx'", "tabR='melody'"), feel: ['page: a tablet that turns, Melody'] },
   { name: 'Dice and Reset are dead on two sides', files: main("$('reset').onclick=()=>{", "$('reset').onclick=()=>{if(mode==='land')return;"), feel: ['dice and reset'] },
   { name: 'a tap on the left takes the right panel to its top too', files: main("$(side==='R'?'panelR':'panel').scrollTop=0;", "$('panelR').scrollTop=0;if(side==='L')$('panel').scrollTop=0;"), feel: ['tabs: two sides, the place'] },
@@ -100,6 +100,8 @@ export const PLANTS = [
   { name: 'the screen may sleep when the page comes back', files: engine('wake-lock')("'visibilitychange'", "'none'"), hear: ['run: a tab'] },
   { name: 'the audio is opened for a short way and not for a steady sound', files: sound("openSound('playback')", "openSound('interactive')"), hear: ['run: low motion'] },
   { name: 'the clock asks for the end of a window two times', files: engine('clock')('next = to;', 'next = to - 0.0005;'), hear: ['run: radar: seed 2'] },
+  { name: 'a lock that comes after stop is kept', files: engine('wake-lock')('if (!wanted)', 'if (false)'), hear: ['run: the screen lock comes late'] },
+  { name: 'the strip forgets the pixels of a fine screen', files: screen('sg.setTransform(d,0,0,d,0,0)', 'sg.setTransform(1,0,0,1,0,0)'), hear: ['run: a phone with 2.625'] },
   // ---- the start, and what a screen reader is told ----
   { name: 'a tab says its short word to a screen reader', files: page('aria-label="Sound" ', ''), feel: ['names: two sides'] },
   { name: 'an error at the start', files: main("console.log('release: page ready');", "console.log('release: page ready');console.error('x');"), feel: ['vibration:'] },

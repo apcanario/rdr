@@ -37,7 +37,7 @@ Rings that play themselves, and chords that bloom. rdr is a small self-playing i
 
 ## How it is built
 
-Four engines that are pure maths, and one page that plays them.
+Four engines that are pure maths, and one page that plays them. (`engines/` is another thing: helpers for the browser.)
 
 | File | Lines | What it answers |
 |---|---|---|
@@ -46,13 +46,14 @@ Four engines that are pure maths, and one page that plays them.
 | `pulse.js` | 40 | Which drum hits fire in this slice of time? |
 | `bloom.js` | 118 | On the bloom side: where is each pad voice and the bass note in the written stages right now, and which stage does each ring read? |
 | `clock.js` | 63 | Where are we now, and what gets scheduled next? The only caller of the engines. |
-| `sound.js` | 125 | The audio: voices, effects chain, output. |
+| `sound.js` | 127 | The audio: voices, effects chain, output. |
 | `saw.js` | 29 | The saw layer on the pad: there only while its switch is on. |
-| `screen.js` | 141 | The drawing: radar, touch pad, bloom side, voice strip. |
+| `screen.js` | 148 | The drawing: radar, touch pad, bloom side, voice strip. |
 | `tokens.css` | | Colours and the font stack, built from `design/tokens.json`. Do not edit it by hand. |
 | `lib/` | | Keys and names for the tabs: a copy of the behaviour library of `apcanario/toolkit`. Do not edit it by hand. |
-| `index.html` | 110 | The page: its markup and its look. |
-| `main.js` | 190 | The hands: controls, the three layouts, touches, and the wiring between the three above. |
+| `engines/` | | Six small modules that other apps use too: the timer of the clock, the start of the audio, the canvas and its frames, vibration, the pitch of a note, the screen lock. A copy from `apcanario/toolkit`. Do not edit it by hand. |
+| `index.html` | 112 | The page: its markup and its look. |
+| `main.js` | 196 | The hands: controls, the three layouts, touches, and the wiring between the three above. |
 
 The engines hold no state, make no sound, draw nothing and do not know each other. The same settings and the same time always give the same answer. Time is measured in turns (one turn is one lap of the loop), so one tempo control stretches everything together. No framework, no runtime dependency, no build step: `npm run build` only copies the files into `dist/`. The formulas are in [docs/SPEC.md](docs/SPEC.md).
 
