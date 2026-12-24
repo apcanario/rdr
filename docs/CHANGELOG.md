@@ -30,6 +30,7 @@ Model: in the commit trailer. A worker session of the restructure run. No row of
 - **A second cause is in the library**, not here: Control with an arrow while Enter is held ends the note 0.4 s later. The proof and the patch of one line: `docs/plans/rdr-4/`.
 - **A page that a cache still holds** for the ten minutes after the deploy. With `parts/` gone, each page with an old script did not start: 14 of 32 mixes of old and new files. `tools/build.mjs` now writes six files of one line at the old addresses, which lead to the new ones: all 14 play. In four mixes with the old parts still in the cache a tap on the bloom side chooses no stage, until the ten minutes are over.
 - **Cost.** 31 files at the first load and not 33, 722 and 734 ms to the controls with 150 ms of delay on each file. The script of one picture and of one move of a finger: no difference outside the noise, and `main` beside itself differs as much. A real phone is not measured.
+- **A fresh player** at 390 px, new beside old, one to five fingers, about nine minutes, and a keyboard: no difference but the meant one. It named seven things that the old version has too. None is repaired, because this row keeps the touch and the look: `docs/plans/rdr-4/README.md`.
 - **What the library still does not have:** `docs/plans/rdr-4/README.md`.
 - Not done: backlog 02, 03, 04 and 06 are in the inbox, so Pedro sorts them first. 01 waits for the toolkit.
 - The version before the change: `docs/archive/2026-12-24-v25-before-taking-back/`.
