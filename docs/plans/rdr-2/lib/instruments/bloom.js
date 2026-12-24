@@ -15,8 +15,8 @@ const NONE = { stage: -1, line: -1 };
 
 /** The system asks for less motion, or the app does (data-still). */
 export const isStill = still;
-/** What is picked: { stage, line }, from 0; -1 is none. At the start it is what the markup says. */
-export const chosenOf = part => picked.get(part) ?? Object.fromEntries(AXES.map(a => [a, (named(part, a)?.getAttribute('value') || 0) - 1]));
+/** What is picked: { stage, line }, from 0; -1 is none. At the start, and always when the app draws the state itself, it is what the ranges say. */
+export const chosenOf = part => !isControlled(part) && picked.get(part) || Object.fromEntries(AXES.map(a => [a, (named(part, a)?.value || 0) - 1]));
 
 // ---- places: x is time, y is height ----
 function geometry(data) {
@@ -79,7 +79,8 @@ function stop(part, to = AXES.map(a => named(part, a)).find(r => r?.getAttribute
 /** The app picks, or nothing with -1: it is shown, and no event is sent. The app calls it too when it has more stages or fewer. */
 export function choose(part, stage = -1, line = -1) {
   if (isControlled(part)) return;
-  picked.set(part, stage < 0 ? NONE : { stage, line });
+  const data = asks.get(part)?.() ?? { stages: Infinity, lines: Infinity };
+  picked.set(part, stage < 0 ? NONE : { stage: Math.min(stage, data.stages - 1), line: Math.min(line, data.lines - 1) });
   show(part);
 }
 function tell(part, { stage, line }, by, item) {
@@ -93,6 +94,7 @@ const axisOf = (e, part) => part && AXES.find(a => e.target === named(part, a));
 define(PART, {
   sync(part) {
     give(part, 'role', 'group');
+    if (!picked.has(part)) picked.set(part, chosenOf(part));
     show(part);
   },
   on: {
@@ -103,19 +105,19 @@ define(PART, {
       tell(part, hit(part, e.clientX - r.left, e.clientY - r.top), 'hand', surface);
     },
     keydown(e) {
-      const part = partOf(e, PART), axis = axisOf(e, part), data = axis && asks.get(part)?.();
-      if (!data || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || isOff(part)) return;
+      const part = partOf(e, PART), axis = axisOf(e, part);
+      if (!axis || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || isOff(part)) return;
       // time goes to the right and height goes up, so each pair of arrows has its own range
       const way = { ArrowRight: ['stage', 1], ArrowLeft: ['stage', -1], ArrowUp: ['line', 1], ArrowDown: ['line', -1], Home: [axis, -Infinity], End: [axis, Infinity] }[e.key];
       if (!way) return;
       e.preventDefault();
-      const [a, by] = way, now = chosenOf(part), last = { stage: data.stages, line: data.lines }[a] - 1, to = Math.min(last, Math.max(-1, now[a] + by));
+      const [a, by] = way, now = chosenOf(part), last = named(part, a).max - 1, to = Math.min(last, Math.max(-1, now[a] + by));
       if (a === 'line' && now.stage < 0 || to === now[a]) return;
       tell(part, { ...now, [a]: to }, 'key', named(part, a));
       if (e.target !== named(part, a)) named(part, a).focus({ preventScroll: true }); // the range that moves says its name and its value
     },
     // a screen reader sets the range itself, and says no key
     input(e) { const part = partOf(e, PART), axis = axisOf(e, part); if (axis) tell(part, { ...chosenOf(part), [axis]: e.target.value - 1 }, 'click', e.target); },
-    focusin(e) { const part = partOf(e, PART), axis = axisOf(e, part); if (axis) stop(part, e.target); },
+    focusin(e) { const part = partOf(e, PART), axis = axisOf(e, part); if (axis && !isControlled(part)) stop(part, e.target); },
   },
 });

@@ -40,4 +40,4 @@ Dated lines from build chats: who said what, what was cut, what went wrong and w
 - 2026-12-24: the touch pad came back to the app that it was made from. The library's part was built from rdr's pad; rdr now runs on it, with no change of the part, and four fingers give the same sound calls, vibrations and pictures as before (`tests/front/cases.mjs`, the cases `pad:`).
 - 2026-12-24: the canvas had no keys and no names. Now native buttons and ranges lie over the drawing, so the trigger points and the stages work with a keyboard. The keys of the pad stay off until Pedro says yes (`plate.js`).
 - 2026-12-24: the proof caught what an eye cannot: the edge of one button had other pixels on one kind of screen, by at most 8 steps of 255 (`plate.css`, `docs/CHANGELOG.md`).
-- 2026-12-24: it did not make the app smaller. The code of the app went from 1,032 to 1,081 lines, and 560 lines of parts ship with it (`docs/CHANGELOG.md`).
+- 2026-12-24: it did not make the app smaller. The code of the app went from 1,032 to 1,081 lines, and 562 lines of parts ship with it (`docs/CHANGELOG.md`).

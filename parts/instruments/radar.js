@@ -3,7 +3,7 @@
 // How it plays comes from github.com/apcanario/rdr at db0bd61, main.js:153 (a tap takes the nearest mark, and nothing in the middle) and screen.js:91-140 (the places; a hit that dies with its note).
 //   import { wear, feed, draw } from './instruments/radar.js'; import { mount } from './core.js'; mount(document);
 //   part.addEventListener('partchange', e => { hits[e.detail.index] = e.detail.on; });   feed(part, () => data);   wear(part, look);   in each frame: draw(part)
-import { all, define, give, isOff, named, partOf, rove, send, set } from '../core.js';
+import { all, define, give, isControlled, isOff, named, partOf, rove, send, set } from '../core.js';
 import { still } from './frames.js';
 
 const PART = 'radar', MARK = '[data-el="mark"]';
@@ -81,6 +81,6 @@ define(PART, {
       e.preventDefault();
       free.at(to % free.length)?.focus({ preventScroll: true });
     },
-    focusin(e) { const part = partOf(e, PART), mark = part && e.target.closest(MARK); if (mark && mark.getAttribute('tabindex') !== '0') rove(marksOf(part), mark); },
+    focusin(e) { const part = partOf(e, PART), mark = part && e.target.closest(MARK); if (mark && !isControlled(part) && mark.getAttribute('tabindex') !== '0') rove(marksOf(part), mark); },
   },
 });

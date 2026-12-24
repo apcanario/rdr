@@ -33,11 +33,11 @@ function viewOf({ w, h, low, high, notes, on }) {
 
 // ---- the words: only a new one is written, and after a wait they are those of the last drawing ----
 function say(part, { notes, name }) {
-  const was = told.get(part) ?? { steps: '', timer: 0 }, steps = notes.map(Math.round).join();
+  const was = told.get(part) ?? { steps: null, timer: 0 }, steps = notes.map(Math.round).join();
   told.set(part, was);
   if (!name || was.steps === steps || was.timer) return;
   was.steps = steps;
-  all(part, NOTE).forEach((el, i) => { if (notes[i] !== undefined) spell(el, name(Math.round(notes[i]))); });
+  all(part, NOTE).forEach((el, i) => { spell(el, notes[i] === undefined ? '' : name(Math.round(notes[i]))); });
   was.timer = setTimeout(() => { was.timer = 0; const data = part.isConnected && asks.get(part)?.(); if (data && !isControlled(part)) say(part, data); }, SAID);
 }
 const spell = (el, text) => { if (el.firstChild) write(el, text); else el.textContent = text; };
