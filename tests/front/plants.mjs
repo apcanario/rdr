@@ -63,7 +63,7 @@ export const PLANTS = [
   { name: 'after a turn the same layer is on both sides', files: main("tabR=tabL==='fx'?'melody':'fx'", "tabR='melody'"), feel: ['page: a tablet that turns, Melody'] },
   { name: 'Dice and Reset are dead on two sides', files: main("$('reset').onclick=()=>{", "$('reset').onclick=()=>{if(mode==='land')return;"), feel: ['dice and reset'] },
   { name: 'a tap on the left takes the right panel to its top too', files: main("$(side==='R'?'panelR':'panel').scrollTop=0;", "$('panelR').scrollTop=0;if(side==='L')$('panel').scrollTop=0;"), feel: ['tabs: two sides, the place'] },
-  { name: 'the panel jumps to its top when the bar of the browser comes', files: main('main.className=m;render();}', "main.className=m;render();}else pick('L',tabL);"), feel: ['page: a little lower'] },
+  { name: 'the panel jumps to its top when the bar of the browser comes', files: main('if(m===mode)return;', "if(m===mode)return pick('L',tabL);"), feel: ['page: a little lower'] },
   { name: 'the page starts 0.3 s late and fades in', files: main('arrange();sync();size();lay();mount(document);\n', "setTimeout(()=>{arrange();sync();size();lay();mount(document);main.animate([{opacity:0},{opacity:1}],300)},300);\n"), feel: ['names: the page'] },
   { name: 'a switch drops a second tap in 0.3 s', files: main("$('rover').onclick=()=>{", "$('rover').onclick=()=>{if(Date.now()-(window.q??0)<300)return;window.q=Date.now();"), feel: ['switches: two taps'] },
   { name: 'a blocked storage stops the page', files: main('try{const m=JSON', "localStorage.getItem('rdr.mine');try{const m=JSON"), feel: ['storage: blocked'], breaks: true },
@@ -73,7 +73,7 @@ export const PLANTS = [
   { name: 'a tab has a tooltip', files: page('data-short="Snd"', 'data-short="Snd" title="Snd"'), see: ['desk home'] },
   { name: 'another look for a person who wants it dark', files: css('@media (prefers-color-scheme:dark){.tabs button{color:#fff}}'), see: ['p390 dark-wish'] },
   { name: 'the music stops when the page is hidden', files: main("addEventListener('resize'", "document.addEventListener('visibilitychange',()=>{if(document.hidden&&C.playing)halt();});addEventListener('resize'"), feel: ['page: hidden'] },
-  { name: 'a held note stops when the tablet turns', files: main('main.className=m;render();}', 'main.className=m;render();letGo();}'), feel: ['pad: a note that is held'] },
+  { name: 'a held note stops when the tablet turns', files: main('main.className=m;render();', 'main.className=m;render();letGo();'), feel: ['pad: a note that is held'] },
   { name: 'Space does not press Dice', files: main("$('dice').onclick=", "$('dice').onkeydown=e=>{if(e.key===' ')e.preventDefault()};$('dice').onclick="), feel: ['keys: Enter and Space on each'] },
   { name: 'the site cannot be installed', files: page('<link rel="manifest" href="manifest.webmanifest">', ''), see: ['p390 home'] },
   // ---- the tabs and the library ----
