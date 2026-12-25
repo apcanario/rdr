@@ -157,6 +157,7 @@ export const PLANTS = [
   { name: 'another view keeps the note of a key', files: main('function letGo(){keysUp();', 'function letGo(){'), feel: ['pad: what lets go', 'pad: fingers and keys'] },
   { name: 'a lost focus keeps the note of a key', files: file('lib/instruments/touch-pad.js')('if (fingers.get(KEYS)?.part === part) letGo();', ''), feel: ['pad: what lets go'] },
   { name: 'the note of a key stays when the key goes up', files: file('lib/instruments/touch-pad.js')('if (!codes.size) letGo();', ''), feel: ['pad: the keys with music'] },
+  { name: 'Control with an arrow ends the note of a key that is held', files: file('lib/instruments/touch-pad.js')('spoken = setTimeout(() => { if (!codes.size) letGo(); }, SPOKEN)', 'spoken = setTimeout(letGo, SPOKEN)'), feel: ['pad: Control'] },
   { name: 'the mark of the keys is not drawn', files: file('plate.css')('width:17px;height:17px;margin:0 0 -8.5px -8.5px;border:1px solid', 'width:17px;height:17px;margin:0 0 -8.5px -8.5px;border:0 solid'), feel: ['pad: the mark'] },
   { name: 'the line round the pad is not drawn for the keys', files: file('plate.css')('#plate [data-part=touch-pad][data-focus]:focus-within,', ''), feel: ['pad: the mark'] },
   { name: 'the mark of the keys stays after a touch', files: main("e.preventDefault();pad.removeAttribute('data-focus');", 'e.preventDefault();'), feel: ['pad: the mark'] },
