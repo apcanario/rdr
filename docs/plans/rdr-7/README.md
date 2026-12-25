@@ -3,30 +3,28 @@
 2026-12-25. `lib/` is taken at `da3b95a` of `apcanario/toolkit` (step TRAIN-5 of the library); before, `81103dd`. Real touch input in Chromium 159, 390 px, in real time, a page with much work. No real phone, no APK, no Safari, no Firefox.
 
 ## Does the library need the line with `touchmove` in `plate.js`?
-`tests/front/throw.mjs`, 288 taps: 180 after strokes with one to five fingers, 108 with one finger more that rests on a button, on the panel that scrolls or on a slider. Taps lost:
+`tests/front/throw.mjs`, 384 taps: 240 after strokes with one to five fingers, 144 with one finger more that rests on a button, on the panel that scrolls or on a slider. Taps lost:
 
 | | All four places | Radar, pad, bloom | Strip |
 |---|---|---|---|
 | `main` (`a9a7501`): old library, the line for all four | 0 | 0 | 0 |
-| Old library, no line | 131 | 86 | 45 |
-| New library, no line | 51 | 0 | 51 |
+| Old library, no line | 180 | 109 | 71 |
+| New library, no line | 74 | 0 | 74 |
 | **New library, the line for the strip alone (now)** | **0** | **0** | **0** |
 
 So the line is needless for three places and is needed for the strip: its part has no touches, the finger is on rdr's canvas.
 
 ## Why the test did not show the second gap before
-`docs/plans/rdr-5/README.md`, gap 2: fingers that begin together in small steps. Two tries to hold it in the test had shown no fault. The cause was in the test: the first finger stood at 60 % of the height and jumped to 35 % when the second one landed, about 90 px. That jump was already a move that the old library used. Now the first finger stays, and with the old library alone 35 of 36 taps are lost after such a stroke of two to five fingers on the radar, the pad and the bloom side.
+`docs/plans/rdr-5/README.md`, gap 2: fingers that begin together in small steps. Two tries to hold it in the test had shown no fault. The cause was in the test: the first finger stood at 60 % of the height and jumped to 35 % when the second one landed, about 90 px. That jump was already a move that the old library used. Now the first finger stays, and with the old library alone 46 of 48 taps are lost after such a stroke of two to five fingers on the radar, the pad and the bloom side.
 Also: the fingers must have rising numbers in the order in which they land. With a finger number 8 before number 1 Chromium threw nothing, and the strokes beside a second finger looked healthy in each version.
 
 ## The lost taps that backlog 06 names
 | A stroke on a surface, and a second finger | Now | `main` |
 |---|---|---|
-| rests on a button, the panel or a slider | **0 of 108: solved** | 0 of 108, by the line |
-| moves too, from a button | 31 of 36 lost | 31 of 36 |
-| moves too, on the panel that scrolls | 32 of 36 lost | 31 of 36 |
-| moves too, from a slider | 29 of 36 lost | 31 of 36 |
+| rests on a button, the panel or a slider | **0 of 144: solved** | 0 of 144, by the line |
+| moves too, from a button, on the panel that scrolls or from a slider, five runs | 619 of 720 lost | 600 of 720 |
 
-`node tests/front/throw.mjs . open` plays the last three rows. They are one recipe each, chosen because it loses taps. At random it is less, 85 s of random strokes on each version, the same strokes for both:
+`node tests/front/throw.mjs . open` plays the last row, one recipe for each of the three, chosen because it loses taps. The two numbers differ by chance: four runs were equal or a little worse than `main`, the fifth was better (118 and 125 of 144), and in both versions the browser lets no move on a surface be used there (768 of 768 cannot be cancelled), so neither the line nor the library can act. At random it is less, 95 s of random strokes on each version, the same strokes for both:
 
 | Random strokes | Now | `main` |
 |---|---|---|

@@ -26,15 +26,16 @@ Newest first. One entry per session or version: what was done, decided, rejected
 Model: in the commit trailer. A worker session of the restructure run. No row of the backlog: the run's direct instruction, and the steps at the end of `docs/plans/rdr-6/README.md`. All numbers: `docs/plans/rdr-7/README.md`.
 
 - **`lib/` is taken again** with `ui/take.py`, at `da3b95a`. `core.js` now also uses a stroke that comes back to its start and fingers that begin in small steps. `radar` and `bloom` can stand in a page that scrolls (`data-swipe="page"`): rdr does not set it. The engines stay at their commit. `core.js` has the address `?3`.
-- **The line with `touchmove` in `plate.js` is for the strip alone.** With the new library and no line at all: 0 taps lost on the radar, the pad and the bloom side, 51 on the strip, whose part has no touches. So there it stays.
-- **The test holds more,** `tests/front/throw.mjs`: a third stroke that begins with 3 px, and the strokes beside a finger that rests on a button, on the panel or on a slider. 288 taps, 0 lost; with the library before and no line 131. It takes 24 s and not 12.
-- **A fault of that test, repaired.** The first finger jumped about 90 px when the second one landed. That hid the second gap of RDR-5, which two tries could not show there. Each old stroke is still played.
+- **The line with `touchmove` in `plate.js` is for the strip alone.** With the new library and no line at all: 0 taps lost on the radar, the pad and the bloom side, 74 on the strip, whose part has no touches. So there it stays.
+- **The test holds more,** `tests/front/throw.mjs`: a third stroke that begins with 3 px, and the strokes beside a finger that rests on a button, on the panel or on a slider. 384 taps, 0 lost; with the library before and no line 180. It takes 30 s and not 12.
+- **A fault of that test, repaired.** The first finger jumped about 90 px when the second one landed. That hid the second gap of RDR-5, which two tries could not show there. The two old strokes are still played, four times each, now with no jump.
 - **Lost taps of backlog 06:** beside a finger that rests, none. Beside a finger that moves too, from a button, a scroll or a slider, and after a quick drag on a slider alone: still lost, as before. The library solves none of these.
 - **One meant difference,** with a keyboard: Control with an arrow no longer ends a held note after 0.4 s. A new case, red on the version before, and one new planted fault. In the record that one block is added by hand.
-- **All else is equal:** `npm run front`, 249 states with their pictures, 124 cases, 21 long runs with 1,108 notes. PLANTS planted faults, all found. 192 random strokes: the page is told the same as on the version before, each time.
+- **All else is equal:** `npm run front`, 249 states with their pictures, 124 cases, 21 long runs with 1,108 notes. 165 planted faults, all found. 192 random strokes: the page is told the same as on the version before, each time.
+- **A fresh review** that had not built it found no difference for a finger: 15 recipes in each view and 272 random strokes on each version, also on two tablets and with music, 0 taps lost. It found numbers and a sentence of this entry that were wrong; they are repaired.
 - Rejected: `noThrow()` of the library for the strip in place of the line. It does the same with one import more, and lets the first 5 px of a finger go.
 - The version before the change: `docs/archive/2026-12-25-v25-before-train-5/`.
-- Ruling: `core.js?3`, for ten minutes of one deploy: with an old `core.js` the new parts would not stop a throw. Cost if wrong: one line of the page.
+- Ruling: `core.js?3`, for ten minutes of one deploy: with an old `core.js` the new parts would not stop a throw. Two cases stay open until the cache ends: an old page with a new `plate.js`, and a browser that does not read import maps. The page starts in all 64 mixes of old and new files; in 16 a quick stroke can take the next tap away, as before RDR-5. Cost if wrong: one line of the page.
 
 ## 2026-12-25 · lighter and faster, with nothing that changes for a finger (restructure run, row RDR-6)
 
