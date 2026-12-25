@@ -8,6 +8,8 @@ let sound=null,ac=null,out=null,mus=null,mel=null,bassOsc=[],bassGain=null,wet=n
 const KD=41;   // the hardest drive: the one fixed curve is tanh(KD*x)
 export const ready=()=>!!ac,now=()=>ac?ac.currentTime:0;
 export function wake(){sound.wake();}
+// The wobble holds the detune of each voice that it bends until it is told to let go: without this, something of every note that has ended stays in the memory.
+const free=o=>wob.disconnect(o.detune);
 // Slow modulations (phaser, tone sweep, wobble) are worked out once per audio block, not per sample: the same sound for far less work.
 // Builds the whole graph once. pitches: the eight pad voices and the bass note, where they are right now.
 export function init(P,pitches){
@@ -97,7 +99,7 @@ export function note(ev,when,P){
   env.gain.setValueAtTime(0.0001,when);env.gain.exponentialRampToValueAtTime(0.14*ev.velocity,when+0.04);env.gain.exponentialRampToValueAtTime(0.0001,when+P.len);
   o1.detune.automationRate=o2.detune.automationRate='k-rate';wob.connect(o1.detune);wob.connect(o2.detune);o1.connect(env);o2.connect(g2);g2.connect(env);env.connect(mel);
   o1.start(when);o2.start(when);o1.stop(when+P.len+0.05);o2.stop(when+P.len+0.05);
-  voices++;o1.onended=()=>{voices--;env.disconnect();};
+  voices++;o1.onended=()=>{voices--;env.disconnect();free(o1);free(o2);};
   return when;
 }
 // The held voices (eight pad, then the bass): glide each to its pitch by this time.
@@ -124,4 +126,4 @@ export function touch(){
 export function bright(v,x){v.lp.frequency.setTargetAtTime(500*Math.pow(12,x),ac.currentTime,0.04);}
 export function begin(v,pitch){const f=hz(pitch);v.o.forEach((x,k)=>{x.frequency.setValueAtTime(f*(k?1.004:1),v.born);x.start();});}
 export function bend(v,pitch){const t=ac.currentTime,f=hz(pitch);v.o.forEach((o,k)=>o.frequency.setTargetAtTime(f*(k?1.004:1),t,0.045));v.vib.gain.setTargetAtTime(f*0.007*Math.min(1,(t-v.born)/1.2),t,0.1);}
-export function lift(v){const t=ac.currentTime;v.g1.gain.cancelScheduledValues(t);v.g1.gain.setTargetAtTime(0,t,0.09);[...v.o,v.lfo].forEach(x=>x.stop(t+0.7));v.o[0].onended=()=>v.g1.disconnect();}
+export function lift(v){const t=ac.currentTime;v.g1.gain.cancelScheduledValues(t);v.g1.gain.setTargetAtTime(0,t,0.09);[...v.o,v.lfo].forEach(x=>x.stop(t+0.7));v.o[0].onended=()=>{v.g1.disconnect();v.o.forEach(free);};}

@@ -41,13 +41,14 @@ function pixels(png) {
 }
 const JOBS = Object.entries(STATES).flatMap(([screen, states]) => Object.entries(states).map(([name, s]) => ({ screen, name, id: `${screen} ${name}`, ...(typeof s === 'function' ? { go: s } : s) })));
 
+const ROWS = new Map(); // equal styles of all states are one object, so that two styles are compared one time and not in each state
 /** One state of the app: { looks: { place: { tag, box, text, style: { property: value } } }, picture } */
 async function shoot(b, url, job, small = false, dir = shots, was = null) {
   const a = await open(b, url, job.screen, { ...job, names: known.names });
   try {
     await job.go(a); await a.run(0);
     const bad = [...a.loaded, ...await a.log()].filter(l => l[0] === 'error'); if (bad.length) throw new Error(`${job.id}: ${bad.map(l => l[1])}`);
-    const { list, values, styles, out, head } = await a.look(), rows = styles.map(s => Object.fromEntries(s.split(',').map((v, i) => [list[i], values[v]])));
+    const { list, values, styles, out, head } = await a.look(), rows = styles.map(s => { const all = s.split(',').map(v => values[v]), key = all.join('\n'); if (!ROWS.has(key)) ROWS.set(key, Object.fromEntries(all.map((v, i) => [list[i], v]))); return ROWS.get(key); });
     for (const o of Object.values(out)) o.style = rows[o.style];
     for (const [k, v] of Object.entries(await a.ranges())) out[k] = { tag: 'part', box: '', text: '', style: Object.fromEntries(v.map(p => [p.name, p.value])) };
     out.html.text = head;
@@ -75,14 +76,15 @@ function unpack(gz) {
 
 // ---- the comparison: [state, place, what, was, now] ----
 function differ(was, now) {
-  const out = [];
+  const out = [], seen = new Map();
+  const other = (a, b) => { if (!seen.has(a)) seen.set(a, new Map()); const of = seen.get(a); if (!of.has(b)) of.set(b, [...new Set([...Object.keys(a), ...Object.keys(b)])].filter(p => a[p] !== b[p])); return of.get(b); };
   for (const id of Object.keys(now)) {
     if (!was[id]) { out.push([id, '-', 'state', 'not in the record', '']); continue; }
     const a = was[id].looks, b = now[id].looks;
     for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) {
       if (!a[k] || !b[k]) { out.push([id, k, 'place', a[k] ? 'there' : 'none', b[k] ? 'there' : 'none']); continue; }
       for (const f of ['tag', 'box', 'text']) if (a[k][f] !== b[k][f]) out.push([id, k, f, a[k][f], b[k][f]]);
-      if (a[k].style !== b[k].style) for (const p of new Set([...Object.keys(a[k].style), ...Object.keys(b[k].style)])) if (a[k].style[p] !== b[k].style[p]) out.push([id, k, p, a[k].style[p] ?? 'none', b[k].style[p] ?? 'none']);
+      if (a[k].style !== b[k].style) for (const p of other(a[k].style, b[k].style)) out.push([id, k, p, a[k].style[p] ?? 'none', b[k].style[p] ?? 'none']);
     }
   }
   return out.filter(([id, k, p]) => !RULES.some(r => r(id, k, p)));

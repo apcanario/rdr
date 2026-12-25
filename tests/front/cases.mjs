@@ -23,6 +23,8 @@ export const CASES = [
   { name: 'play: on, off, on', go: async r => { await r.tap('#play'); await r.wait(3000); await r.tap('#play'); await r.wait(2000); await r.tap('#play'); } },
   { name: 'play: two chords with every sound on', go: async r => { await r.give({ loop: 2, noise: 0.5, waves: 1, wlen: 3, drum: 1, duck: 1, dPunch: 1, echo: 0.5, sweep: 1, wobble: 1, probability: 0.5, drift: 0.5 }); await r.tap('#play'); await r.wait(18000); } },
   { name: 'play: many notes at one time', go: async r => { await r.give({ rings: 12, maxDots: 4, len: 6, loop: 2 }); await r.tap('#cv', rim(2)); await r.tap('#cv', rim(4)); await r.tap('#play'); await r.wait(5000); } },
+  { name: 'play: a note, a finger and the saw leave nothing behind', go: async r => { await r.give({ loop: 2, len: 0.5 }); await r.tap('#play'); await r.wires(); await r.wait(8000); await r.tap('#play'); await r.wait(1000); await r.wires(); await view(r, 1); await r.many('#cv', [[0.2, 0.8], [0.6, 0.3]]); await r.wait(1000); await r.wires();
+    await view(r, 1); await tab(r, 'harmony'); await r.tap('#saw'); await r.wires(); await r.tap('#saw', undefined, 1000); await r.wires(); } },
   { name: 'play: the drum at its own tempo', go: async r => { await place(r, 'drum'); await r.give({ drum: 0.8, dRand: 1, dHits: 7, dBpm: 133, dDrive: 0.5 }); await r.tap('#play'); await r.wait(4000); await r.tap('#dSync'); await r.wait(1000); } },
   { name: 'play: two taps in 0.1 s', go: async r => { await r.tap('#play', undefined, 100); await r.tap('#play', undefined, 100); await r.tap('#play'); } },
   { name: 'play: the phone has no sound', broken: 'audio', go: async r => { await r.tap('#play'); await r.tap('#play'); } },
@@ -128,6 +130,7 @@ export const CASES = [
   { name: 'page: every size where the layout changes, with music', go: async r => { await tab(r, 'sound'); await r.tap('#play'); for (const [w, h] of [[599, 900], [600, 900], [600, 600], [601, 600], [899, 700], [900, 700], [900, 559], [900, 560], [900, 901], [390, 844]]) await r.turn(w, h); } },
   { name: 'page: a little lower, as when the bar of the browser comes', go: async r => { await tab(r, 'fx'); await r.scroll('#panel', 60); await r.turn(390, 800); await r.turn(390, 844); } },
   { name: 'page: a tablet that turns, Melody on both sides', screen: 'land', go: async r => { await tab(r, 'melody', 'R'); await r.turn(820, 1180); await tab(r, 'melody'); await r.turn(1180, 820); } },
+  { name: 'page: a tablet that turns, the keys keep their place', screen: 'desk', go: async r => { for (const [s, k] of [['#tabsR [aria-selected=true]', 'End'], ['#dice', 'Enter'], ['#s_loop', 'ArrowRight'], ['#s_drum', 'ArrowRight'], ['#play', 'Shift+Tab']]) { if (s === '#s_loop') await tab(r, 'sound'); await r.focus(s); await r.key(k); await r.turn(820, 1180); await r.key('Shift+Tab', 0); await r.key('Tab', 0); await r.turn(1280, 800); } } },
   { name: 'page: hidden and seen again while it plays', go: async r => { await r.tap('#play'); await r.hide(true); await r.wait(1000); await r.hide(false); } },
   { name: 'page: a tablet that turns, the same layer on both sides', screen: 'port', go: async r => { await tab(r, 'fx'); await r.turn(1180, 820); await tab(r, 'sound', 'R'); await tab(r, 'sound'); await r.turn(820, 1180); await tab(r, 'fx'); await r.turn(1180, 820); } },
   { name: 'page: Tab over it, a phone', screen: 'phonekeys', go: async r => { for (let i = 0; i < 20; i++) await r.key('Tab', 0); } },
@@ -203,6 +206,8 @@ async function play(b, url, { name, fault, go, ...how }, names) {
       return `    the mark: ${o.outlineStyle === 'none' ? 'no line' : `a line of ${o.outlineWidth}, ${far(o.outlineColor)}`}; ${s.content === 'none' ? 'no square' : `a square of ${s.width} at ${s.left} from the left and ${s.bottom} from the foot, ${s.borderTopWidth}, ${far(s.borderTopColor)}`}; the view button ${/, 0\)$/.test(getComputedStyle(document.querySelector('#view')).backgroundColor) ? 'hides nothing' : 'has a ground'}`; })); },
     choose: async (s, v) => { await a.page.selectOption(s, String(v)); await frames(); await a.run(0); await after(`choose ${v} in ${s}`, 400); },
     give: async set => { await a.page.evaluate(o => { for (const [k, v] of Object.entries(o)) { const i = document.querySelector(`#s_${k}`); i.value = v; i.dispatchEvent(new Event('input', { bubbles: true })); } }, set); await after(`the ranges at ${Object.entries(set).map(x => x.join(' ')).join(', ')}`, 0); },
+    // the wobble is the node that holds the most: what has ended must not be among it
+    wires: async () => { out.push(`    ${await a.page.evaluate(() => window.__still.wires())} parameters are held by the wobble`); },
     line: async v => { await r.tap('#cv', await lineOf(a, v)); },
     scroll: async (s, y) => { await a.page.evaluate(([q, v]) => { document.querySelector(q).scrollTop = v; }, [s, y]); await after(`${s} at ${y}`, 0); },
     wheel: async (s, y) => { await a.move(s); await a.page.mouse.wheel(0, y); await a.page.waitForFunction(q => document.querySelector(q).scrollTop > 0, s, { polling: 50, timeout: 3000 }).catch(() => {}); await after(`wheel over ${s}`, 0); },

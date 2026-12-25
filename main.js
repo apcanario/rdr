@@ -120,7 +120,11 @@ for(const side of ['L','R'])inside('tabs'+side).forEach(b=>b.onclick=()=>{buzz(1
 for(const side of ['L','R'])$('tabs'+side).addEventListener('partchange',(/** @type {any} */ e)=>e.detail.item.click());   // sent for an arrow key only: it does what a tap does
 function arrange(){
   const w=innerWidth,hh=innerHeight,m=(w>hh&&w>=900&&hh>=560)?'land':(w>=600&&hh>=w)?'port':'phone';
-  if(m!==mode){mode=m;main.className=m;render();}
+  if(m===mode)return;
+  const had=/** @type {HTMLElement} */(document.activeElement??document.body);mode=m;main.className=m;render();
+  // What moves to the other side, or goes with it, loses the focus of the keys: it gets it back, and what is gone, a tab of the right side or a card that closes, gives it to the chosen tab of the one row that is left.
+  const to=m!=='land'&&had.closest('#tabsR,.card[hidden]')?/** @type {HTMLElement} */($('tabsL').querySelector('[aria-selected=true]')):had;
+  if(to!==document.activeElement)to.focus({preventScroll:true});
 }
 const opts=(sel,list,vals)=>list.forEach((t,n)=>{const o=document.createElement('option');o.textContent=t;o.value=vals?vals[n]:t;sel.append(o)});
 opts($('root'),NAMES,NAMES.map((_,n)=>n));opts($('scale'),Object.keys(SCALES).filter(k=>k!=='chromatic'));opts($('prog'),Object.keys(PROG));

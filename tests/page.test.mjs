@@ -8,7 +8,7 @@ const read = f => readFileSync(f, 'utf8'), bad = [], ok = (c, m) => { if (!c) ba
 ok(/<link\s[^>]*href="tokens\.css"/.test(read('index.html').replace(/<!--.*?-->/gs, '')), 'index.html does not link tokens.css');
 
 const links = (f, text) => f.endsWith('.css') ? [...text.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/url\(\s*['"]?([^'")]+)|@import\s+['"]([^'"]+)/g)].map(m => m[1] ?? m[2])
-  : f.endsWith('.html') ? [...text.replace(/<!--[\s\S]*?-->/g, '').matchAll(/<(?:script|link|img)\b[^>]*?\s(?:src|href)=(?:"([^"]+)"|'([^']+)'|([^\s"'>]+))|url\(\s*['"]?([^'")]+)/g)].map(m => m[1] ?? m[2] ?? m[3] ?? m[4])
+  : f.endsWith('.html') ? [...text.replace(/<!--[\s\S]*?-->/g, '').matchAll(/<(?:script|link|img)\b[^>]*?\s(?:src|href)=(?:"([^"]+)"|'([^']+)'|([^\s"'>]+))|url\(\s*['"]?([^'")]+)/g)].map(m => (m[1] ?? m[2] ?? m[3] ?? m[4]).replace(/\?.*/, ''))
     .concat([...text.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)].flatMap(m => links('inline.js', m[1])))
   : f.endsWith('.webmanifest') ? JSON.parse(text).icons.map(i => i.src)
   : f.endsWith('.js') ? [...text.replace(/\/\*[\s\S]*?\*\/|(?<=^|\s)\/\/.*$/gm, '').matchAll(/(?:(?<![-.\w])from\s*|\bimport\s*\(?\s*|\bnew URL\(\s*)['"`]([^'"`]+)['"`]/g)].map(m => m[1]) : [];
@@ -19,6 +19,11 @@ for (const f of ['main.js', 'engine.js', 'saw.js', 'lib/core.js', 'lib/tabs.js',
 for (const f of files) ok(existsSync(f), `${f}: the page loads it and it is not there`);
 for (const f of missing(files)) ok(false, `${f}: the page loads it and tools/build.mjs leaves it out`);
 ok(JSON.parse(read('capacitor.config.json')).webDir === 'dist', 'the APK does not take dist/');
+// The browser is told of each module at once: the list in the page is that of the walk, with no module twice, none too many, and each at the address that the scripts ask for. Else a file is fetched for nothing, or late.
+const said = [...read('index.html').replace(/<!--.*?-->/gs, '').matchAll(/<link rel="modulepreload" href="([^"]+)">/g)].map(m => m[1]), moved = Object.fromEntries(Object.entries(JSON.parse(/<script type="importmap">(.*?)<\/script>/.exec(read('index.html'))?.[1] ?? '{}').imports ?? {}).map(l => l.map(f => f.replace('./', ''))));
+const first = (get = read) => { const all = new Set(['main.js']); for (const f of all) for (const to of links(f, get(f))) all.add(posix.normalize(posix.join(dirname(f), to))); return [...all].slice(1).map(f => moved[f] ?? f).sort().join(' '); };
+ok([...said].sort().join(' ') === first(), `modulepreload in index.html is not the list of the modules:\n  there ${[...said].sort().join(' ')}\n  asked ${first()}`);
+ok(first(f => (f === 'other/new.js' ? '' : read(f) + (f === 'saw.js' ? "\nimport './other/new.js';" : ''))).includes('other/new.js'), 'the test does not see a module that is not told');
 // the walk itself: it finds a file that the list has lost, and one that a module takes from a new place
 for (const f of files.filter(f => list.includes(f) && f !== 'index.html')) ok(missing(files, list.filter(x => x !== f)).join() === f, `the test does not see that ${f} is left out`);
 ok(missing(loaded(f => (f === 'other/new.js' ? '' : read(f) + (f === 'saw.js' ? "\nimport './other/new.js';" : '')))).length === 1, 'the test does not see a new file');
