@@ -36,7 +36,7 @@ No change, and none is claimed: nothing in how the canvas is drawn is touched. E
 The script is about 1 ms of a frame. The rest is the drawing of the browser, here by the processor. A trial with no colour clouds (`nebula()` in `screen.js`) gave 60 frames/s on the radar and on the bloom side. So the clouds are what a frame costs on a machine with no graphics chip; on a phone with one this is not known.
 
 ## The check of a pull request
-On GitHub it took 2 min 40 s to 3 min in the last two code changes (RDR-4, RDR-5), under the target of 5 minutes. `front.mjs` compared two equal styles again in each of 249 states; now one time. As the gate runs it (`GATE_TIER=small`), on a quiet machine, one run of each: 160 s before, 132 s now, with two cases more. The gate in full: 154 s. More browsers, more workers or more processes gave nothing on 4 cores: the processor is the limit.
+On GitHub it took 2 min 40 s to 3 min in the last two code changes (RDR-4, RDR-5), under the target of 5 minutes. `front.mjs` compared two equal styles again in each of 249 states; now one time. As the gate runs it (`GATE_TIER=small`), on a quiet machine, one run of each: 160 s before, 132 s now, with two cases more. On GitHub it is much less: the states took 68 s in RDR-5 and 60 s here, the proof 129 and 126 s, and the job 2 min 40 s and 2 min 42 s, so the job is not shorter. More browsers, more workers or more processes gave nothing on 4 cores: the processor is the limit.
 
 ## Left for Pedro, because a person would see, hear or feel it
 - The colour clouds: above. Backlog 06.
