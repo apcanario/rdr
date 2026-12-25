@@ -3,7 +3,7 @@
 //   node tests/front/throw.mjs [git:<commit>|<folder>] [place,...]    real touches in Chromium, on the app as it is, in real time (front.mjs holds time still, and a throw needs time)
 // Each place where a finger draws gets quick strokes of three kinds in turn, with one to five fingers, and after each stroke one tap on Dice. Each tap must give its click.
 // Then the same with one finger more that rests on a button, on the panel that scrolls or on a slider, and lifts with the others.
-//   node tests/front/throw.mjs . open    what is not repaired (backlog 06): that finger moves too. Taps are lost, so it is no part of the check
+//   node tests/front/throw.mjs . open    that finger moves too. The browser gives no click then: taps.js does. Part of the check since 25 Dec 2026
 import { browser, pool, SCREENS, serve } from './app.mjs';
 
 // place -> [taps on the view button before it, what the fingers draw on]

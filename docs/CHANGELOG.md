@@ -11,15 +11,36 @@ Newest first. One entry per session or version: what was done, decided, rejected
 - After a quick stroke on the pad, the radar, the bloom side or the strip of notes, the next tap on a button now always works. Before, it could do nothing.
 - With a keyboard on a tablet, the focus now stays when you turn the tablet.
 - With a keyboard on the touch pad, Control with an arrow key no longer ends the note that you hold.
+- Fine at its left end now says "-50 ct" and not "+50 ct", and the note no longer drops a half step when you move Fine away from there. Your saved progressions sound as before.
+- A tap on a button or a list now also works right after a quick stroke over the settings, and while another finger is on the pad.
 
 ### Changed
 - With a keyboard, the arrow keys, Home and End now choose a tab, and Tab stops one time at each row of tabs. A screen reader says which tab a panel belongs to.
 - A screen reader now says the word of a slider, for example "mid" and not "66", and if Unison start, Rings over it and Saw are on.
 - With a keyboard you can now set the trigger points of the radar and choose a stage and a voice on the bloom side: Tab goes to the picture, the arrow keys move in it. A screen reader says them, and which notes are held.
 - With a keyboard you can now play the touch pad: Tab goes to it, the arrow keys move, Enter or Space holds a note, Escape ends all notes. A screen reader says the note and if it sounds. For a finger and a mouse nothing changes.
+- A screen reader now says the word that the view button shows: "Pad", "Bloom" or "Radar", and then what it does.
 - With a mouse only the main button works on the picture; before, the right one did too.
 - Project template updated to v0.23.0-24-g0aaecf9.
 - Project template updated to v0.27.0-22-g98390dc.
+
+## 2026-12-25 · Fine at -50, and the taps that got lost (restructure run, row RDR-7, second part)
+
+Model: in the commit trailer. A worker session of the restructure run. Two faults of backlog 06; Pedro approved the work on them on 25 December 2026. All numbers: `docs/plans/rdr-7/taps-and-fine.md`.
+
+- **Fine at -50.** The sound was right and the words were wrong: C4 at -50 gave 254.178 Hz, 50 cents under C4, with "+50 ct" beside it and in a screen reader. The cause: 59.5 is C4 at -50 and also B3 at +50, and the app always took the lower note. So a second fault was in the sound: from -50 back to 0 gave B3 and not C4, a half step lower at each pass.
+- **The repair** (`main.js`). A progression that has a voice at -50 keeps that in `low`, beside its stages. Copy, Add, Del and the half steps take it along. The pitches in the stages do not change. An old saved state has no `low`: it sounds as before, and its half of a half step says "+50 ct", because nothing in it says which end it was. rdr has no shared states.
+- **The lost taps, the cause.** The browser gives a finger no click when something still rolls, for example the panel after a quick stroke that began on a slider: the tap only stops it, also on Play or Dice, which are not in the panel. And it gives none while another finger is on the glass. The page hears `pointerup` and nothing more.
+- **The repair** (`taps.js`, new). A short tap on a button or a list that gets no click in 80 ms gets it from there, one time; a click of the browser that comes later is one too many and goes. A finger that rests or moves is no tap. In the panel that still rolls a tap only stops it, as before.
+- **First the test,** `tests/front/taps.mjs`: 18 ways, with a mouse, one finger, two fingers, quick taps, a page that stands still, and music on a processor four times slower. Red on `2ae1bba`, now 0 lost and none too many. `throw.mjs . open`, 0 of 144 lost (619 of 720 before), is now part of `npm run front`.
+- **The name of the view button** begins with the word that it shows.
+- **The record:** eight blocks changed and two new ones, only those, each read; four new planted faults, all found.
+- **A fresh review** that had not built it found two faults in the first form of `taps.js`: two clicks for one tap on a page that stands still, a while after a repaired tap; and a real tap with a small move that got nothing, soon after a repaired one. The cause: late clicks were matched by their order. Now by the number of the finger. Both are in the test, red on the first form.
+- Known, not repaired: an old app from a cache that deletes one stage and adds another one leaves `low` on the wrong stage. A voice that is a half of a half step off there can then say -50 for +50; the sound changes only when Fine is moved.
+- Rejected: to mark the pitch itself with a very small number. It could change the order in which equal leaps leave.
+- Ruling: a second finger that taps View while the pad is held changes the view and ends the held note, as View always does. Cost if wrong: one condition in `taps.js`.
+- Not repaired: what needs a look or a choice (backlog 06).
+- The version before the change: `docs/archive/2026-12-25-v25-before-taps-and-fine/`.
 
 ## 2026-12-25 · the library's own repair of the lost tap (restructure run, row RDR-7)
 

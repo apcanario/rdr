@@ -87,6 +87,8 @@ export const CASES = [
   { name: 'editor: copy and add to twelve stages, delete to one', go: async r => { await bloom(r); await r.tap('#cv', [0.55, 0.97]); for (let i = 0; i < 4; i++) { await r.tap('#bcopy', undefined, 40); await r.tap('#badd', undefined, 40); } await r.tap('#bcopy'); for (let i = 0; i < 12; i++) await r.tap('#bdel', undefined, 40); } },
   { name: 'editor: fine, by the keys', screen: 'desk', go: async r => { await bloom(r); await r.line(3); await r.focus('#s_fine'); await keys(['ArrowRight', 'ArrowRight', 'PageUp', 'End', 'ArrowLeft', 'Home'])(r); } },
   { name: 'editor: fine, each value', go: async r => { await bloom(r); await r.line(4); await r.words('#s_fine'); } },
+  { name: 'editor: Fine at -50 keeps its note, its word and its place', go: async r => { await bloom(r); await r.line(4); for (const fine of [-50, -40, -50, 0, -50]) await r.give({ fine }); for (const s of ['#bup', '#bcopy', '#badd']) await r.tap(s); await r.line(4); await r.tap('#bdel'); await r.line(4); await r.reload(); await bloom(r); await r.choose('#bprog', 6); await r.line(4); await r.give({ fine: -49 }); } },
+  { name: 'editor: an old saved half of a half step, and a broken `low`', saved: mine({ ...one, stages: [[39, 46, 50, 54.5, 57, 62, 67, 69], one.stages[1]] }, { ...one, name: 'Broken', low: [[1]] }), go: async r => { await bloom(r); await r.choose('#bprog', 6); await r.line(3); await r.give({ fine: 49 }); await r.choose('#bprog', 7); await r.line(3); await r.give({ fine: -50 }); } },
   { name: 'editor: the stage on another progression, then on none', go: async r => { await bloom(r); await r.tap('#cv', [0.95, 0.97]); await r.choose('#bprog', 3); await r.tap('#cv', [0.95, 0.97]); await r.tap('#bup'); await r.choose('#bprog', 3); await r.tap('#cv', [0.55, 0.97]); await r.tap('#bup'); await r.reload(); await bloom(r); await r.choose('#bprog', 7); } },
   { name: 'storage: good, bad and broken progressions', saved: mine(one, { name: 'x' }, { ...one, stages: [[1, 2]] }, 7), go: async r => { await bloom(r); await r.choose('#bprog', 6); await r.wait(200); } },
   { name: 'storage: blocked', broken: 'storage', go: async r => { await bloom(r); await r.line(2); await r.tap('#s_fine', [0.8, 0.5]); await r.line(5); await r.tap('#bup'); await r.tap('#play'); } },
@@ -142,7 +144,7 @@ export const CASES = [
   // ---- what a screen reader is told ----
   { name: 'names: the page', go: r => r.tree() },
   { name: 'names: each layer', go: async r => { for (const t of TABS.slice(1)) { await tab(r, t); await r.tree('#panel'); } } },
-  { name: 'names: the bloom side', fault: 'the button of the view says the same in each view', go: async r => { await bloom(r); await r.tree(); await r.tap('#unison'); await r.tap('#saw'); await r.tree('#panel'); } },
+  { name: 'names: the bloom side', go: async r => { await bloom(r); await r.tree(); await r.tap('#unison'); await r.tap('#saw'); await r.tree('#panel'); } },
   { name: 'names: two sides', screen: 'land', go: async r => { await r.tree(); await tab(r, 'melody', 'R'); await r.tree('#colR'); } },
 ];
 const tab2 = (r, t, ms) => r.tap(`#tabsL [data-tab=${t}]`, undefined, ms);

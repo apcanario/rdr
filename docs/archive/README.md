@@ -33,6 +33,7 @@ Every earlier version of rdr, runnable, with a screenshot taken while it plays (
 | `2026-12-24-v25-before-parts` | 24 Dec | v25 as it was before the radar, the bloom, the strip and the touch pad ran on parts of the library, with its `lib/` and `engines/` |
 | `2026-12-24-v25-before-no-throw` | 24 Dec | v25 as it was before a quick stroke left the next tap alone: the two files of rdr that changed. Its `lib/` is that of commit `715998e` |
 | `2026-12-25-v25-before-train-5` | 25 Dec | v25 as it was before the library took the lost tap over for three of the four surfaces: the two files of rdr that changed. Its `lib/` is that of commit `a9a7501` |
+| `2026-12-25-v25-before-taps-and-fine` | 25 Dec | v25 as it was before the repair of Fine at -50 and of the lost taps: the two files that changed. The others are those of commit `2ae1bba` |
 
 From v12 on, versions are archived from the repo before each change, as `docs/RUN.md` says.
 
