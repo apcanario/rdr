@@ -102,6 +102,92 @@ at the start: says release: page ready
     audio 2660 calls, 90dc006775
     draws 313 pictures, 1532212 calls, 2c9bf939
 
+## play: a note, a finger and the saw leave nothing behind
+at the start: says release: page ready
+- the ranges at loop 2, len 0.5
+    s_loop: 8 "8s" -> 2 "2s"
+    s_len: 2.5 "2.5s" -> 0.5 "0.5s"
+    s_dHits: 4 "4 · 30bpm" -> 4 "4 · 120bpm"
+    setting loop: 8 -> 2
+    setting len: 2.5 -> 0.5
+    draws 2 pictures, 2990 calls, d7c022a1
+- tap #play
+    vibrates 25 before the sound
+    play: Play -> Stop
+    sounds: false -> true
+    focus: nothing -> #play
+    wake on
+    audio 570 calls, 5e1478567b
+    draws 25 pictures, 53368 calls, 1b2e1fa5
+    16 parameters are held by the wobble
+- wait 8 s
+    audio 4512 calls, 15f4782538
+    draws 500 pictures, 1018513 calls, 8d5238a0
+- tap #play
+    vibrates 15 before the sound
+    play: Stop -> Play
+    sounds: true -> false
+    wake off
+    audio 26 calls, 2d1bae2be9
+    draws 2 pictures, 4460 calls, e5264f3e
+- wait 1 s
+    audio 3 calls, e6076a652c
+    10 parameters are held by the wobble
+- tap #view
+    vibrates 15 before the sound
+    view: radar, its button says Pad -> pad, its button says Bloom and is lit
+    focus: #play -> #view
+    audio 22 calls, 20d39d068a
+    draws 1 pictures, 217 calls, 02d2554f
+- finger 1 on #cv
+    vibrates 15 after the sound
+    fingers: 0 -> 1
+    audio 70 calls, 5e9ce3775c
+    draws 6 pictures, 1356 calls, d5a4ec9f
+- finger 2 on #cv
+    vibrates 15 after the sound
+    fingers: 1 -> 2
+    audio 88 calls, a194dfa415
+    draws 6 pictures, 1410 calls, 5eefb0b9
+- all move 20 px down
+    vibrates 18 before the sound
+    audio 80 calls, b5772072f8
+    draws 13 pictures, 3185 calls, d70727bb
+- all let go
+    fingers: 2 -> 0
+    audio 12 calls, 7d6977743d
+    draws 3 pictures, 665 calls, 6cfc8ebb
+- wait 1 s
+    audio 2 calls, 4ec15a6ca5
+    10 parameters are held by the wobble
+- tap #view
+    vibrates 15 before the sound
+    view: pad, its button says Bloom and is lit -> bloom, its button says Radar and is lit
+    tab words: Melody Harmony Sound FX Drum -> Melody Bloom Sound FX Drum
+    audio 22 calls, c4a9207929
+    draws 1 pictures, 1369 calls, 9900fd80
+- tap #tabsL [data-tab=harmony]
+    vibrates 10
+    left tab: Melody -> Bloom
+    left panel: melody -> bloom
+    focus: #view -> #tabsL/1
+- tap #saw
+    vibrates 12 before the sound
+    left panel is at: 0 -> 192
+    lit: unison -> unison + saw
+    setting saw: 0 -> 1
+    focus: #tabsL/1 -> #saw
+    audio 102 calls, 01271bd488
+    draws 1 pictures, 1369 calls, cf5eeca7
+    18 parameters are held by the wobble
+- tap #saw
+    vibrates 12 before the sound
+    lit: unison + saw -> unison
+    setting saw: 1 -> 0
+    audio 58 calls, d36f72c058
+    draws 1 pictures, 1369 calls, 824fe667
+    10 parameters are held by the wobble
+
 ## play: the drum at its own tempo
 at the start: says release: page ready
 - tap #tabsL [data-tab=drum]
@@ -6226,19 +6312,185 @@ at the start: says release: page ready
     right tab: Melody -> -
     right panel: melody -> -
     tab words: Mel Har Snd FX Drm Mel Har Snd FX Drm -> Melody Harmony Sound FX Drum
-    focus: #tabsR/0 -> nothing
+    focus: #tabsR/0 -> #tabsL/3
     draws 1 pictures, 1511 calls, 55dd01f0
 - tap #tabsL [data-tab=melody]
     vibrates 10
     left tab: FX -> Melody
     left panel: fx -> melody
-    focus: nothing -> #tabsL/0
+    focus: #tabsL/3 -> #tabsL/0
 - the screen is 1180 x 820
     layout: port -> land
     right tab: - -> FX
     right panel: - -> fx
     tab words: Melody Harmony Sound FX Drum -> Mel Har Snd FX Drm Mel Har Snd FX Drm
     draws 1 pictures, 1531 calls, ab9b293b
+
+## page: a tablet that turns, the keys keep their place (desk)
+at time 0: layout land, melody, play says Play, the page is 1, drawn ee075e74 in 1404 calls
+at the start: says release: page ready
+- focus #tabsR [aria-selected=true]
+    focus: nothing -> #tabsR/3 (ring)
+- key End
+    vibrates 10
+    right tab: FX -> Drum
+    right panel: fx -> drum
+    s_dBpm: 100 "100 bpm" -> 100 "100 bpm" not there
+    s_dDrive: 0 "off" -> 0 "off" not there
+    s_dTone: 0.6 "warm" -> 0.6 "warm" not there
+    s_dRev: 0.1 "10%" -> 0.1 "10%" not there
+    focus: #tabsR/3 (ring) -> #tabsR/4 (ring)
+- the screen is 820 x 1180
+    layout: land -> port
+    right tab: Drum -> -
+    right panel: drum -> -
+    tab words: Mel Har Snd FX Drm Mel Har Snd FX Drm -> Melody Harmony Sound FX Drum
+    s_dBpm: 100 "100 bpm" not there -> 100 "100 bpm"
+    s_dDrive: 0 "off" not there -> 0 "off"
+    s_dTone: 0.6 "warm" not there -> 0.6 "warm"
+    s_dRev: 0.1 "10%" not there -> 0.1 "10%"
+    focus: #tabsR/4 (ring) -> #tabsL/0 (ring)
+    draws 1 pictures, 1511 calls, 55dd01f0
+- key Shift+Tab
+    focus: #tabsL/0 (ring) -> #reset (ring)
+- key Tab
+    focus: #reset (ring) -> #tabsL/0 (ring)
+- the screen is 1280 x 800
+    layout: port -> land
+    right tab: - -> Drum
+    right panel: - -> drum
+    tab words: Melody Harmony Sound FX Drum -> Mel Har Snd FX Drm Mel Har Snd FX Drm
+    s_dBpm: 100 "100 bpm" -> 100 "100 bpm" not there
+    s_dDrive: 0 "off" -> 0 "off" not there
+    s_dTone: 0.6 "warm" -> 0.6 "warm" not there
+    s_dRev: 0.1 "10%" -> 0.1 "10%" not there
+    draws 1 pictures, 1523 calls, e42a7ad7
+- focus #dice
+    focus: #tabsL/0 (ring) -> #dice (ring)
+- key Enter
+    vibrates 25
+    setting seed: 2 -> 1
+    draws 1 pictures, 1206 calls, 8afaa2e1
+- the screen is 820 x 1180
+    layout: land -> port
+    right tab: Drum -> -
+    right panel: drum -> -
+    tab words: Mel Har Snd FX Drm Mel Har Snd FX Drm -> Melody Harmony Sound FX Drum
+    s_dBpm: 100 "100 bpm" not there -> 100 "100 bpm"
+    s_dDrive: 0 "off" not there -> 0 "off"
+    s_dTone: 0.6 "warm" not there -> 0.6 "warm"
+    s_dRev: 0.1 "10%" not there -> 0.1 "10%"
+    draws 1 pictures, 1196 calls, fa44dd8b
+- key Shift+Tab
+    focus: #dice (ring) -> #play (ring)
+- key Tab
+    focus: #play (ring) -> #dice (ring)
+- the screen is 1280 x 800
+    layout: port -> land
+    right tab: - -> Drum
+    right panel: - -> drum
+    tab words: Melody Harmony Sound FX Drum -> Mel Har Snd FX Drm Mel Har Snd FX Drm
+    s_dBpm: 100 "100 bpm" -> 100 "100 bpm" not there
+    s_dDrive: 0 "off" -> 0 "off" not there
+    s_dTone: 0.6 "warm" -> 0.6 "warm" not there
+    s_dRev: 0.1 "10%" -> 0.1 "10%" not there
+    draws 1 pictures, 1208 calls, 1b9981b5
+- tap #tabsL [data-tab=sound]
+    vibrates 10
+    left tab: Melody -> Sound
+    left panel: melody -> sound
+    focus: #dice (ring) -> #tabsL/2
+- focus #s_loop
+    focus: #tabsL/2 -> #s_loop
+- key ArrowRight
+    s_loop: 8 "8s" -> 9 "9s"
+    s_dHits: 4 "4 · 30bpm" -> 4 "4 · 27bpm"
+    setting loop: 8 -> 9
+    focus: #s_loop -> #s_loop (ring)
+    draws 1 pictures, 1206 calls, 8afaa2e1
+- the screen is 820 x 1180
+    layout: land -> port
+    right tab: Drum -> -
+    right panel: drum -> -
+    tab words: Mel Har Snd FX Drm Mel Har Snd FX Drm -> Melody Harmony Sound FX Drum
+    s_dBpm: 100 "100 bpm" not there -> 100 "100 bpm"
+    s_dDrive: 0 "off" not there -> 0 "off"
+    s_dTone: 0.6 "warm" not there -> 0.6 "warm"
+    s_dRev: 0.1 "10%" not there -> 0.1 "10%"
+    draws 1 pictures, 1196 calls, fa44dd8b
+- key Shift+Tab
+    focus: #s_loop (ring) -> nothing
+- key Tab
+    focus: nothing -> #s_loop (ring)
+- the screen is 1280 x 800
+    layout: port -> land
+    right tab: - -> Drum
+    right panel: - -> drum
+    tab words: Melody Harmony Sound FX Drum -> Mel Har Snd FX Drm Mel Har Snd FX Drm
+    s_dBpm: 100 "100 bpm" -> 100 "100 bpm" not there
+    s_dDrive: 0 "off" -> 0 "off" not there
+    s_dTone: 0.6 "warm" -> 0.6 "warm" not there
+    s_dRev: 0.1 "10%" -> 0.1 "10%" not there
+    draws 1 pictures, 1208 calls, 1b9981b5
+- focus #s_drum
+    focus: #s_loop (ring) -> #s_drum (ring)
+- key ArrowRight
+    s_drum: 0 "off" -> 0.01 "1%"
+    setting drum: 0 -> 0.01
+    draws 1 pictures, 1206 calls, 8afaa2e1
+- the screen is 820 x 1180
+    layout: land -> port
+    right tab: Drum -> -
+    right panel: drum -> -
+    tab words: Mel Har Snd FX Drm Mel Har Snd FX Drm -> Melody Harmony Sound FX Drum
+    s_dBpm: 100 "100 bpm" not there -> 100 "100 bpm"
+    s_dDrive: 0 "off" not there -> 0 "off"
+    s_dTone: 0.6 "warm" not there -> 0.6 "warm"
+    s_dRev: 0.1 "10%" not there -> 0.1 "10%"
+    focus: #s_drum (ring) -> #tabsL/2 (ring)
+    draws 1 pictures, 1196 calls, fa44dd8b
+- key Shift+Tab
+    focus: #tabsL/2 (ring) -> #reset (ring)
+- key Tab
+    focus: #reset (ring) -> #tabsL/2 (ring)
+- the screen is 1280 x 800
+    layout: port -> land
+    right tab: - -> Drum
+    right panel: - -> drum
+    tab words: Melody Harmony Sound FX Drum -> Mel Har Snd FX Drm Mel Har Snd FX Drm
+    s_dBpm: 100 "100 bpm" -> 100 "100 bpm" not there
+    s_dDrive: 0 "off" -> 0 "off" not there
+    s_dTone: 0.6 "warm" -> 0.6 "warm" not there
+    s_dRev: 0.1 "10%" -> 0.1 "10%" not there
+    draws 1 pictures, 1208 calls, 1b9981b5
+- focus #play
+    focus: #tabsL/2 (ring) -> #play (ring)
+- key Shift+Tab
+    focus: #play (ring) -> #s_pad (ring)
+- the screen is 820 x 1180
+    layout: land -> port
+    right tab: Drum -> -
+    right panel: drum -> -
+    tab words: Mel Har Snd FX Drm Mel Har Snd FX Drm -> Melody Harmony Sound FX Drum
+    s_dBpm: 100 "100 bpm" not there -> 100 "100 bpm"
+    s_dDrive: 0 "off" not there -> 0 "off"
+    s_dTone: 0.6 "warm" not there -> 0.6 "warm"
+    s_dRev: 0.1 "10%" not there -> 0.1 "10%"
+    draws 1 pictures, 1196 calls, fa44dd8b
+- key Shift+Tab
+    focus: #s_pad (ring) -> #s_len (ring)
+- key Tab
+    focus: #s_len (ring) -> #s_pad (ring)
+- the screen is 1280 x 800
+    layout: port -> land
+    right tab: - -> Drum
+    right panel: - -> drum
+    tab words: Melody Harmony Sound FX Drum -> Mel Har Snd FX Drm Mel Har Snd FX Drm
+    s_dBpm: 100 "100 bpm" -> 100 "100 bpm" not there
+    s_dDrive: 0 "off" -> 0 "off" not there
+    s_dTone: 0.6 "warm" -> 0.6 "warm" not there
+    s_dRev: 0.1 "10%" -> 0.1 "10%" not there
+    draws 1 pictures, 1208 calls, 1b9981b5
 
 ## page: hidden and seen again while it plays
 at the start: says release: page ready

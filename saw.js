@@ -25,5 +25,5 @@ export function set(on){on=!!on;if(on===want)return;want=on;clearTimeout(timer);
   if(on){plug(hook);return;}
   if(!v){plug(null);return;}
   fade(false);
-  timer=setTimeout(()=>{if(want||!v)return;const {ac}=v.x,t=ac.currentTime;v.o.forEach(o=>{o.stop(t);o.disconnect();});v.lp.disconnect();v.g.disconnect();v=null;plug(null);},GONE);
+  timer=setTimeout(()=>{if(want||!v)return;const {ac,wob}=v.x,t=ac.currentTime;v.o.forEach(o=>{o.stop(t);o.disconnect();wob.disconnect(o.detune);});v.lp.disconnect();v.g.disconnect();v=null;plug(null);},GONE);
 }

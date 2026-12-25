@@ -1,6 +1,6 @@
 // Serve the app and open it on a phone, a tablet or a desk, with time held still (still.js). For the tests alone.
 // From apcanario/esc test/front/app.mjs, commit 475ccd8, with small edits: the address, the storage, the panels, the drawing.
-// front.mjs beside it is byte for byte the file of commit 070c8f4 there: change it there. Its paths say test/front/; here it is tests/front/.
+// front.mjs beside it is the file of commit 070c8f4 there; one thing is rdr's own: it compares two equal styles one time (ROWS, `other`). Its paths say test/front/; here it is tests/front/.
 import { createServer } from 'node:http';
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
