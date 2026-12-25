@@ -41,6 +41,8 @@ When `noThrow()` of the library also ends a stroke that comes back to its start,
 
 Seven more that a fresh player named on 24 Dec 2026: the end of `docs/plans/rdr-4/README.md`.
 
+The colour clouds are most of what a picture costs: with no graphics chip 27 pictures in a second with them and 60 without (25 Dec 2026, row RDR-6). A small picture that is made larger could cost less and could look a little different. Not measured on a phone.
+
 ## Dropped
 
 ### 05-music-stops-with-the-screen-off · Music stops with the screen off (closed 2026-12-08)

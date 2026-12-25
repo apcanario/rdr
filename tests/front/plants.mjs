@@ -37,6 +37,7 @@ export const PLANTS = [
   { name: 'the music is worked out every 26 ms and not every 25', files: clock('every:0.025', 'every:0.026'), feel: ['play: on, off'] },
   { name: 'a note that has ended is held in the memory', files: sound('free(o1);free(o2);', 'free(o1);'), feel: ['play: a note, a finger'] },
   { name: 'a finger that has gone is held in the memory', files: sound('v.o.forEach(free);', ''), feel: ['play: a note, a finger'] },
+  { name: 'a finger loses the wobble while it sounds', files: { 'sound.js': t => t.replace('v.o.forEach(free);', '').replace('x.start();});}', 'x.start();free(x);});}') }, feel: ['pad: one finger'] },
   { name: 'the saw that is off is held in the memory', files: saw('wob.disconnect(o.detune);', ''), feel: ['play: a note, a finger'] },
   { name: 'a tablet that turns takes the focus of a tab', files: main("'#tabsR,.card[hidden]'", "'.card[hidden]'"), feel: ['page: a tablet that turns, the keys'] },
   { name: 'a tablet that turns takes the focus of a range', files: main("'#tabsR,.card[hidden]'", "'#tabsR'"), feel: ['page: a tablet that turns, the keys'] },

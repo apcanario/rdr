@@ -30,7 +30,7 @@
   Storage.prototype.setItem = function (k, v) { if (window.__broken === 'full') throw new Error('the storage is full'); say('stored', `${k} ${v}`); return put.call(this, k, v); };
 
   // ---- the audio: each node and parameter has a number; each call and each written property is a line. The time is the held clock ----
-  let nodes = 0; const wires = new Set();
+  let nodes = 0; const wires = new Set(), ends = new Map(); // ends: when a node was told to stop
   const sum = list => { let h = 0x811c9dc5; for (const v of list) h = Math.imul(h ^ Math.round(v * 1e5), 0x01000193); return (h >>> 0).toString(16); };
   const num = v => (typeof v === 'number' ? +v.toFixed(5) : v?.id ?? (v?.length > 9 && typeof v !== 'string' ? `list ${v.length} ${sum(v)}` : typeof v === 'function' ? 'a function' : v));
   // a property that the app writes is a line too: type, curve, buffer, loop, onended, automationRate
@@ -39,10 +39,11 @@
   for (const m of ['setValueAtTime', 'linearRampToValueAtTime', 'exponentialRampToValueAtTime', 'setTargetAtTime', 'cancelScheduledValues'])
     Param.prototype[m] = function (...a) { if (m !== 'cancelScheduledValues') this.v = a[0]; say('audio', `${this.id}.${m}(${a.map(num)})`); return this; };
   const make = (kind, params) => function (...how) { const id = `${kind}${++nodes}`, o = { id, connect: x => { say('audio', `${id}>${x.id ?? 'out'}`); if (x instanceof Param) wires.add(`${id}>${x.id}`); return x; },
-    // to let go of one parameter makes no sound, so it is no line: wires is what is held. As in the browser, only what is connected can go
-    disconnect: x => { if (!x) say('audio', `${id}.disconnect`); else if (!wires.delete(`${id}>${x.id}`)) throw new Error(`${id} is not connected to ${x.id}`); },
+    // wires is what is held. To let go of a parameter of a voice that has ended makes no sound, so it is no line; of one that still sounds it is. As in the browser, only what is connected can go
+    disconnect: x => { if (!x) { say('audio', `${id}.disconnect`); for (const w of wires) if (w.startsWith(`${id}>`)) wires.delete(w); return; }
+      if (!wires.delete(`${id}>${x.id}`)) throw new Error(`${id} is not connected to ${x.id}`); if (!((ends.get(x.id.split('.')[0]) ?? Infinity) <= sounding() + 1e-6)) say('audio', `${id}.disconnect(${x.id})`); },
     start: (...a) => say('audio', `${id}.start(${a.map(num)})`),
-    stop: (...a) => { say('audio', `${id}.stop(${a.map(num)})`); const at = (a[0] ?? 0) * 1000, end = () => (sounding() + 1e-6 < at ? add(end, t + Math.max(1, at - sounding()), 0) : o.onended?.()); add(end, Math.max(t, at + lost), 0); } }; // the note ends when it was told to: rdr counts its voices there
+    stop: (...a) => { ends.set(id, (a[0] ?? 0) * 1000); say('audio', `${id}.stop(${a.map(num)})`); const at = (a[0] ?? 0) * 1000, end = () => (sounding() + 1e-6 < at ? add(end, t + Math.max(1, at - sounding()), 0) : o.onended?.()); add(end, Math.max(t, at + lost), 0); } }; // the note ends when it was told to: rdr counts its voices there
     if (how.length) say('audio', `${id} made with ${how.map(num)}`);
     for (const p of params) { const q = `${id}.${p}`; o[p] = told(new Param(q), q); } return told(o, id); };
   const sounding = () => (held ?? t) - lost;

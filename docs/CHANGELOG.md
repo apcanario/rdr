@@ -24,13 +24,16 @@ Newest first. One entry per session or version: what was done, decided, rejected
 
 Model: in the commit trailer. A worker session of the restructure run. No row of the backlog: the run's direct instruction. All numbers and how they were measured: `docs/plans/rdr-6/README.md`.
 
-- **The first load.** `index.html` names each module (`modulepreload`), so the browser asks for all at one time and not level by level. With 100 ms of delay on each file the controls work after 533 ms and not 782. On a slow line (1.6 Mbit/s) 892 and not 1,137, with the first paint as before. `tests/page.test.mjs` is red when the list is not what the scripts import.
-- **The memory.** Each note, each finger on the pad and the saw stayed in the memory after its end, because the wobble was still connected to it. Now they let go (`sound.js`, `saw.js`). 30,000 ended voices alone in a page: 151 MB before, 110 MB now. With the settings as they come it is too little to see in ten minutes.
+- **The first load.** `index.html` names each module (`modulepreload`), so the browser asks for all at one time and not level by level. With 100 ms of delay on each file the controls work after 527 ms and not 724, on a slow line (1.6 Mbit/s) 835 and not 1,013, with the first paint as before. With no delay 341 and not 387; the page with no controls yet is there 36 ms later (208 and not 172). `tests/page.test.mjs` is red when the list is not what the scripts import.
+- **The memory.** Of each note, each finger on the pad and the saw a small part stayed in the memory after its end, because the wobble was still connected to it. Now they let go (`sound.js`, `saw.js`). Ten minutes of dense music: the page grew by 21 MB before, by 3 MB now. With the settings as they come it is too little to see in ten minutes.
 - **A repair from backlog 06, for the keys.** When a tablet turned, a tab of the right side, Dice, Reset or a range that changes sides lost the focus. Now it stays (`main.js`, `arrange()`).
 - **The check.** `front.mjs` compares two equal styles one time and not in each state.
-- **The record.** Two new cases, and two lines of an old case, by hand: the focus after a turn. Six new planted faults, all found.
+- **The record.** Two new cases, and two lines of an old case, by hand: the focus after a turn. Seven new planted faults, all found.
+- Frames: no change. What a frame costs is the colour clouds, and they are a look: a line in backlog 06.
 - Rejected: the list of modules in the head of the page. There the first paint on a slow line came 164 ms later.
 - Rejected: more browsers or more workers for `npm run front`. No gain on 4 cores.
+- **A fresh review** found six things. Repaired: the stand-in of the audio did not write down a voice that loses the wobble while it still sounds; two gaps of the new tests; a reason that was not exact. Not repaired: Safari 14.0, by memory only.
+- Ruling: a range of the right side whose card closes at a turn gives its focus to the chosen tab. A person who holds an arrow key at that moment then goes through the tabs. Cost if wrong: a few letters in `arrange()`, and that focus is lost as before.
 - Not done: backlog 01 still waits, the media kit of the toolkit has not changed. 02 to 04 change what one hears. The rest of 06 changes a word, a look or a touch.
 - The version before the change: `docs/archive/2026-12-25-v25-before-lighter/`.
 

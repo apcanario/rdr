@@ -20,7 +20,7 @@ for (const f of files) ok(existsSync(f), `${f}: the page loads it and it is not 
 for (const f of missing(files)) ok(false, `${f}: the page loads it and tools/build.mjs leaves it out`);
 ok(JSON.parse(read('capacitor.config.json')).webDir === 'dist', 'the APK does not take dist/');
 // The browser is told of each module at once: the list in the page is that of the walk, with no module twice, none too many, and each at the address that the scripts ask for. Else a file is fetched for nothing, or late.
-const said = [...read('index.html').matchAll(/<link rel="modulepreload" href="([^"]+)">/g)].map(m => m[1]), moved = Object.fromEntries(Object.entries(JSON.parse(/<script type="importmap">(.*?)<\/script>/.exec(read('index.html'))?.[1] ?? '{}').imports ?? {}).map(l => l.map(f => f.replace('./', ''))));
+const said = [...read('index.html').replace(/<!--.*?-->/gs, '').matchAll(/<link rel="modulepreload" href="([^"]+)">/g)].map(m => m[1]), moved = Object.fromEntries(Object.entries(JSON.parse(/<script type="importmap">(.*?)<\/script>/.exec(read('index.html'))?.[1] ?? '{}').imports ?? {}).map(l => l.map(f => f.replace('./', ''))));
 const first = (get = read) => { const all = new Set(['main.js']); for (const f of all) for (const to of links(f, get(f))) all.add(posix.normalize(posix.join(dirname(f), to))); return [...all].slice(1).map(f => moved[f] ?? f).sort().join(' '); };
 ok([...said].sort().join(' ') === first(), `modulepreload in index.html is not the list of the modules:\n  there ${[...said].sort().join(' ')}\n  asked ${first()}`);
 ok(first(f => (f === 'other/new.js' ? '' : read(f) + (f === 'saw.js' ? "\nimport './other/new.js';" : ''))).includes('other/new.js'), 'the test does not see a module that is not told');

@@ -8,7 +8,7 @@ let sound=null,ac=null,out=null,mus=null,mel=null,bassOsc=[],bassGain=null,wet=n
 const KD=41;   // the hardest drive: the one fixed curve is tanh(KD*x)
 export const ready=()=>!!ac,now=()=>ac?ac.currentTime:0;
 export function wake(){sound.wake();}
-// The wobble holds each voice that it bends until it is told to let go: without this every note that has ended stays in the memory.
+// The wobble holds the detune of each voice that it bends until it is told to let go: without this, something of every note that has ended stays in the memory.
 const free=o=>wob.disconnect(o.detune);
 // Slow modulations (phaser, tone sweep, wobble) are worked out once per audio block, not per sample: the same sound for far less work.
 // Builds the whole graph once. pitches: the eight pad voices and the bass note, where they are right now.
