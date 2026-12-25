@@ -26,5 +26,7 @@ The words in `aria-valuetext` are the same as on the page, before and now.
 | A stroke, and a finger that moves from a button, from the panel or from a slider | 27 of 36 | 0 |
 | Another finger that rests on the pad or on the strip | 18 of 24 | 0 |
 
+Six ways more hold what must not change or double: quick taps, two at one time, a page that stands still, a finger that rests or moves. They are not in this table.
+
 In the second row the list is not counted: it is in the panel that rolls, where a tap only stops the panel, before and now. Of eleven ways to drag on a slider only the two that go up and roll the panel lost taps (5 and 7 of 8 on Dice); to the side none did.
 `node tests/front/throw.mjs . open`: 0 of 144 lost; 619 of 720 before.

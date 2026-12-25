@@ -79,7 +79,7 @@ for(const o of document.querySelectorAll('output'))o.setAttribute('aria-live','o
 const MAXST=12,NB=B.PROGRESSIONS.length;
 const okProg=p=>p&&typeof p.name==='string'&&Array.isArray(p.stages)&&p.stages.length>0&&p.stages.length<=MAXST&&p.stages.every(s=>Array.isArray(s)&&s.length===8&&s.every(Number.isFinite))&&(Number.isFinite(p.start)||(Array.isArray(p.start)&&p.start.length===8&&p.start.every(Number.isFinite)));
 // `low`, beside the stages and as long: 1 where Fine stands at -50, and not there when it stands so nowhere. A tie (62.5) is D4 at +50 or D#4 at -50, the same sound; with no `low`, as in all that is older, it is the lower note at +50.
-const LOW=()=>Array(8).fill(0),okLow=p=>Array.isArray(p.low)&&p.low.length===p.stages.length&&p.low.every(s=>Array.isArray(s)&&s.length===8);
+const LOW=()=>Array(8).fill(0),okLow=p=>Array.isArray(p.low)&&p.low.length===p.stages.length&&p.low.every(s=>Array.isArray(s)&&s.length===8&&s.every(x=>x===0||x===1));
 try{const m=JSON.parse(localStorage.getItem('rdr.mine')||'[]');if(Array.isArray(m)){C.mine=m.filter(okProg);for(const p of C.mine)if('low' in p&&!okLow(p))delete p.low;}}catch(e){}
 const keep=()=>{try{localStorage.setItem('rdr.mine',JSON.stringify(C.mine));}catch(e){}};
 function fillB(){const s=$('bprog');s.textContent='';opts(s,B.PROGRESSIONS.map(p=>p.name+' · '+p.key),B.PROGRESSIONS.map((_,n)=>n));

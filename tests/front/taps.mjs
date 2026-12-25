@@ -18,6 +18,8 @@ const WAYS = {
   'four quick taps in a row, while another finger rests on the pad': { view: 1, hold: '#cv', taps: 4 },
   'two fingers at one time': { and: '#reset' },
   'on a page that stands still for 0.2 s at each tap': { stall: 200 },
+  'on a page that stands still for 0.3 s, a while after a tap beside another finger': { earlier: 1300, stall: 300 },
+  'with a move of 12 px, soon after a tap beside another finger': { earlier: 250, goes: [12, 0] },
   'no tap: a finger that rests, beside another one': { hold: '#strip', rest: 600, none: true },
   'no tap: a finger that moves away, beside another one': { hold: '#strip', goes: [0, -30], none: true },
   'after a stroke with a finger that goes from a button': { before: beside('#reset', [[5, 37], [11, 73], [16, 110]]) },
@@ -28,7 +30,7 @@ const WAYS = {
 };
 
 async function play(b, url, name) {
-  const { screen = 'p390', view = 0, music, slow, before, hold, rolls, taps = 1, and, stall, rest = 40, goes, none } = WAYS[name], mouse = screen === 'desk', context = await b.newContext({ ...SCREENS[screen], serviceWorkers: 'block' }), page = await context.newPage(), cdp = await context.newCDPSession(page), errors = [];
+  const { screen = 'p390', view = 0, music, slow, before, hold, rolls, taps = 1, and, stall, rest = 40, goes, none, earlier } = WAYS[name], mouse = screen === 'desk', context = await b.newContext({ ...SCREENS[screen], serviceWorkers: 'block' }), page = await context.newPage(), cdp = await context.newCDPSession(page), errors = [];
   page.on('pageerror', e => errors.push(e.message));
   try {
     await page.goto(url); await page.waitForSelector('#plate', { state: 'attached' });
@@ -44,13 +46,14 @@ async function play(b, url, name) {
     const box = q => page.evaluate(s => { const r = document.querySelector(s).getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; }, q), at = async q => { const [x, y, w, h] = await box(q); return [x + w * 0.4, y + h / 2]; };
     let time = Date.now() / 1000; const send = (type, touchPoints, ms = 8) => { time = Math.max(time + ms / 1000, Date.now() / 1000); return cdp.send('Input.dispatchTouchEvent', { type, touchPoints, timestamp: time }); };
     const stroke = async (starts, steps) => { const pts = k => starts.map(([x, y], i) => ({ id: i + 1, x: x + (k ? k[i][0] : 0), y: y + (k ? k[i][1] : 0) })); for (let n = 1; n <= starts.length; n++) await send('touchStart', pts().slice(0, n)); for (const s of steps) await send('touchMove', pts(s)); await send('touchEnd', []); };
-    const lost = {}, twice = {}, targets = taps > 1 || and || none ? TARGETS.slice(0, 2) : TARGETS;
+    const lost = {}, twice = {}, targets = taps > 1 || and || none || earlier ? TARGETS.slice(0, 2) : TARGETS;
     for (let i = 0; i < ROUNDS * targets.length; i++) {
       const q = targets[i % targets.length], card = q === '#root' || q === '#s_chordLaps' ? 'harmony' : 'melody';
       await page.evaluate(([t, s, k]) => { document.activeElement?.blur(); document.querySelector('#panel').scrollTop = 0; document.querySelector(`#tabsL [data-tab=${t}]`).click(); const el = document.querySelector(s); if (el.matches('input')) { el.value = k ? 1 : 8; el.dispatchEvent(new Event('input')); } }, [card, q, i % 2]);
       await wait(600); // a throw of before is over
       if (before) await before({ at: s => at(s === SLIDER && card === 'harmony' ? '#s_glide' : s), box, stroke });
       const p = await at(q), held = hold ? [{ id: 1, x: (await at(hold))[0], y: (await at(hold))[1] }] : [];
+      if (earlier) { const [x, y] = await at('#strip'), rest = { id: 1, x, y }, tap = { id: 2, x: p[0], y: p[1] }; await send('touchStart', [rest]); await send('touchStart', [rest, tap]); await send('touchEnd', [tap], 40); await wait(130 + (stall ?? 0)); await send('touchEnd', []); await wait(earlier); }
       await page.evaluate(() => { window.seen = []; });
       if (hold) await send('touchStart', held);
       if (mouse) { await page.mouse.move(...p); await page.mouse.down(); await page.mouse.up(); }
