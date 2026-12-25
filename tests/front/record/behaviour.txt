@@ -1741,6 +1741,30 @@ at the start: says release: page ready
     focus: #s_tone (ring) -> #s_sweep (ring)
 - let go of Tab
 
+## pad: Control with an arrow does not end a held note (desk)
+at time 0: layout land, melody, play says Play, the page is 1, drawn ee075e74 in 1404 calls
+at the start: says release: page ready
+- tap #view
+    vibrates 15
+    view: radar, its button says Pad -> pad, its button says Bloom and is lit
+    focus: nothing -> #view
+    draws 1 pictures, 217 calls, 4682d17d
+- focus #cv ~ [data-part=touch-pad] [data-el=y]
+    focus: #view -> #plate/2/1
+- hold Enter
+    vibrates 15 after the sound
+    fingers: 0 -> 1
+    focus: #plate/2/1 -> #plate/2/1 (ring)
+    audio 401 calls, a1d1152c6a
+    draws 25 pictures, 5650 calls, e845d826
+- key Control+ArrowUp
+    audio 190 calls, a17083b0b0
+    draws 63 pictures, 14458 calls, 3c085e1d
+- let go of Enter
+    fingers: 1 -> 0
+    audio 6 calls, 1aa5d114b7
+    draws 2 pictures, 434 calls, 737c5955
+
 ## pad: a key that is held presses no button (desk)
 at time 0: layout land, melody, play says Play, the page is 1, drawn ee075e74 in 1404 calls
 at the start: says release: page ready
