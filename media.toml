@@ -20,24 +20,37 @@ height = 640
 scale = 3
 to = ["store"]
 
+[sizes.tablet-7]        # 1296x2304, 9:16; tools/media/names.mjs moves it to store/tablet-7/
+width = 648
+height = 1152
+scale = 2
+to = ["store"]
+
+[sizes.tablet-10]       # 2560x1440, 16:9; to store/tablet-10/
+width = 1280
+height = 720
+scale = 2
+to = ["store"]
+
 [lock]
 include = [
   "android/app/src/main/res/mipmap-*/*.png",
   "icons/*.png",
   "store/*.png",
+  "store/tablet-*/*.png",
 ]
 
 [[screens]]
 name = "01-melody"
 clicks = ["button[data-tab=melody]", "#play"]
 wait = "body[data-ready]"
-sizes = ["phone"]
+sizes = ["phone", "tablet-7", "tablet-10"]
 
 [[screens]]
 name = "02-harmony"
 clicks = ["button[data-tab=harmony]", "#play"]
 wait = "body[data-ready]"
-sizes = ["phone"]
+sizes = ["phone", "tablet-7", "tablet-10"]
 
 [[screens]]
 name = "03-fx"
@@ -48,5 +61,11 @@ sizes = ["phone"]
 [[screens]]
 name = "04-drum"
 clicks = ["button[data-tab=drum]", "#dSync", "#dOwn", "#play"]
+wait = "body[data-ready]"
+sizes = ["phone"]
+
+[[screens]]
+name = "05-sound"
+clicks = ["button[data-tab=sound]", "#play"]
 wait = "body[data-ready]"
 sizes = ["phone"]
