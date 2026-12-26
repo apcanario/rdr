@@ -9,7 +9,7 @@ L4 comes from the restructure run (22 Dec 2026). What was the list "Carried" is 
 
 ### 01-l4-duplicates-of-the-toolkit · L4. Duplicates of the toolkit (S · waits for toolkit: a media kit that draws from code and names a file without its size)
 
-Duplicates of the toolkit: `tools/make_icon.py` (icons and feature graphic) and `tools/media/names.mjs`. Remove each when the kit can do its work.
+Duplicates of the toolkit: `tools/make_icon.py` (icons and feature graphic) and `tools/media/store.mjs` (screenshots in their frame). Remove each when the kit can do its work.
 
 Why: Left by step F6: the kit cannot draw from code with the same pixels, and it cannot name a file without the size.
 
@@ -40,6 +40,14 @@ Seven more that a fresh player named on 24 Dec 2026: the end of `docs/plans/rdr-
 The colour clouds are most of what a picture costs: with no graphics chip 27 pictures in a second with them and 60 without (25 Dec 2026, row RDR-6). A small picture that is made larger could cost less and could look a little different. Not measured on a phone.
 
 ## Done
+
+### 12-store · STORE. New pictures for the store (S · closed 2026-12-26)
+
+Pedro, 26 December 2026: "redo all of the Play Store icon sets and showcase images for all of the apps, take new screenshots, update the everything that's needed to match the fonts and colors". The move of the listing to `fastlane/` is another row (PL-11).
+
+### 11-icon · ICON. The new icon (S · closed 2026-12-26)
+
+Pedro, 26 December 2026: "I wanted a plain font with the circles. Go back to the first ones you drew. Those are the ones." and "Maximize the space of the circles so that they have the same spacing on the left and right." The drawing is fixed. Nothing inside the page changes.
 
 ### 10-ks-name · KS-NAME. The installed name is "KS RDR" (S · closed 2026-12-26)
 

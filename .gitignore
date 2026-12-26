@@ -3,5 +3,4 @@ dist
 *.log
 __pycache__
 .watchdog
-.media
 .gate/

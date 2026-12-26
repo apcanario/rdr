@@ -1,7 +1,8 @@
 // The page takes its colours and its font stack from tokens.css. Without the link it has none, and nothing else fails.
 // And the build, so the site and the APK, has each file that the page loads: scripts, styles, icons, and what these import, from index.html on.
 // The walk is from apcanario/esc test/engines.test.mjs, commit 070c8f4.
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, posix } from 'node:path';
 
 const read = f => readFileSync(f, 'utf8'), bad = [], ok = (c, m) => { if (!c) bad.push(m); };
@@ -22,14 +23,36 @@ ok(JSON.parse(read('capacitor.config.json')).webDir === 'dist', 'the APK does no
 // Google Play: what a person saves stays on the phone, as the privacy page says, so Android copies nothing into a backup; and the link to that page (main.js) leaves the APK for the browser, for no other host may open inside the app.
 ok(/<application\s[^>]*android:allowBackup="false"/.test(read('android/app/src/main/AndroidManifest.xml')), 'the Android manifest does not turn the backup off');
 ok(existsSync('privacy.html') && read('main.js').includes("href:'https://apcanario.github.io/rdr/privacy.html',target:'_blank'") && !JSON.parse(read('capacitor.config.json')).server?.allowNavigation, 'the link to the privacy page is gone, or would open inside the app');
-// The name under the icon is "KS RDR" (KS is Kuro Suite): in the browser from the manifest, in Android from the label of the application and that of the activity, which the launcher shows. The app stays the same one for the browser: the address of the start, the scope and no id of its own are what an installed app is known by.
+// The name under the icon is NAME, in small letters (ks is Kuro Suite); this line and the places that the test names are all there is to change: in the browser from the manifest, in Android from the label of the application and that of the activity, which the launcher shows. The app stays the same one for the browser: the address of the start, the scope and no id of its own are what an installed app is known by.
+const NAME = 'ks rdr';
 const web = JSON.parse(read('manifest.webmanifest')), cap = JSON.parse(read('capacitor.config.json')), android = read('android/app/src/main/AndroidManifest.xml');
 const string = k => new RegExp(`<string name="${k}">([^<]*)</string>`).exec(read('android/app/src/main/res/values/strings.xml'))?.[1];
 const labels = [...android.matchAll(/android:label="([^"]*)"/g)].map(m => m[1]);
-for (const [where, name] of [['manifest name', web.name], ['manifest short_name', web.short_name], ['capacitor appName', cap.appName], ...labels.map(l => [`Android label ${l}`, string(l.replace('@string/', ''))])]) ok(name === 'KS RDR', `${where} is "${name}" and not "KS RDR"`);
+for (const [where, name] of [['manifest name', web.name], ['manifest short_name', web.short_name], ['capacitor appName', cap.appName], ...labels.map(l => [`Android label ${l}`, string(l.replace('@string/', ''))]),
+  ['title in store/README.md', /^\*\*App name\*\* \(30 max\): `(.*)`$/m.exec(read('store/README.md'))?.[1]], ['name in docs/INSTALL.md', /^3\. Tap Install\. The name under the icon is "(.*)"\.$/m.exec(read('docs/INSTALL.md'))?.[1]]]) ok(name === NAME, `${where} is "${name}" and not "${NAME}"`);
 ok(labels.join() === '@string/app_name,@string/title_activity_main', `the Android labels are ${labels.join()}`);
 ok(web.start_url === './' && web.scope === './' && !('id' in web), 'the browser would see another app: start_url, scope or id of the manifest is changed');
 ok(cap.appId === 'com.apcanario.rdr' && string('package_name') === 'com.apcanario.rdr', 'the package name is changed');
+// The icon (row ICON): one drawing, design/icon.svg, whose text is fixed; tools/make_icon.py makes each file from it. Each file is there in its size, with the ground of the drawing behind the Android layers, and with no alpha where the ground is part of the picture (PNG colour type 2; 6 has alpha). Google wants the store icon in 32 bit, which is 6.
+const png = f => { if (!existsSync(f)) return 'not there'; const b = readFileSync(f); return `${b.readUInt32BE(16)}x${b.readUInt32BE(20)} type ${b[25]}`; }, res = 'android/app/src/main/res';
+ok(createHash('sha256').update(readFileSync('design/icon.svg')).digest('hex') === 'bfc39374122fd4bf874700106a9bad2228e8e5454b0d48585a936360b174c42e', 'design/icon.svg is not the drawing that Pedro chose');
+const pictures = [['icons/icon-192.png', 192, 2], ['icons/icon-512.png', 512, 2], ['store/icon-512.png', 512, 6], ...Object.entries({ mdpi: 1, hdpi: 1.5, xhdpi: 2, xxhdpi: 3, xxxhdpi: 4 }).flatMap(([d, k]) => [['', 48, 2], ['_round', 48, 6], ['_foreground', 108, 6], ['_monochrome', 108, 6]].map(([n, dp, type]) => [`${res}/mipmap-${d}/ic_launcher${n}.png`, dp * k, type]))];
+for (const [f, size, type] of pictures) ok(png(f) === `${size}x${size} type ${type}`, `${f} is ${png(f)} and not ${size}x${size} type ${type}`);
+// What Google Play takes (https://support.google.com/googleplay/android-developer/answer/9866151): the icon under 1 MB, a banner without alpha, and of each kind 2 to 8 screenshots, no side under 320 or over 3840 px, none more than 2 times as long as it is wide. rdr has at least 4 for the phone, in its size.
+ok(statSync('store/icon-512.png').size < 1024 * 1024, 'store/icon-512.png is not under 1 MB');
+ok(png('store/feature-graphic-1024x500.png') === '1024x500 type 2', `the banner is ${png('store/feature-graphic-1024x500.png')}`);
+for (const [kind, least, size] of [['phone', 4, '1080x1920'], ['tablet-7', 2, '1296x2304'], ['tablet-10', 2, '1620x2880']]) {
+  const shots = readdirSync(`store/${kind}`), [w, h] = size.split('x').map(Number);
+  ok(shots.length >= least && shots.length <= 8 && Math.min(w, h) >= 320 && Math.max(w, h) <= 3840 && Math.max(w, h) <= 2 * Math.min(w, h), `store/${kind}: ${shots.length} screenshots of ${size}`);
+  for (const f of shots) ok(png(`store/${kind}/${f}`) === `${size} type 2`, `store/${kind}/${f} is ${png(`store/${kind}/${f}`)} and not ${size} type 2`);
+}
+// media.lock is of the images that are there, and of all: `npm run store` writes both.
+const locked = read('media.lock').trim().split('\n').map(l => l.split('  ')), shown = [...pictures.map(p => p[0]), 'store/feature-graphic-1024x500.png', ...['phone', 'tablet-7', 'tablet-10'].flatMap(k => readdirSync(`store/${k}`).map(f => `store/${k}/${f}`))];
+for (const f of shown) ok(locked.some(l => l[1] === f), `${f} is not in media.lock`);
+for (const [hash, f] of locked) { ok(existsSync(f) && createHash('sha256').update(readFileSync(f)).digest('hex') === hash, `${f} is not the image of media.lock`); }
+for (const i of web.icons) ok(png(i.src).startsWith(`${i.sizes} `), `${i.src} is ${png(i.src)} and the manifest says ${i.sizes}`);
+ok(read(`${res}/values/ic_launcher_background.xml`).includes('<color name="ic_launcher_background">#1C1D1F</color>'), 'the ground of the Android icon is not that of the drawing');
+for (const f of ['ic_launcher', 'ic_launcher_round']) for (const l of ['background android:drawable="@color/ic_launcher_background"', 'foreground android:drawable="@mipmap/ic_launcher_foreground"', 'monochrome android:drawable="@mipmap/ic_launcher_monochrome"']) ok(read(`${res}/mipmap-anydpi-v26/${f}.xml`).includes(`<${l}/>`), `${f}.xml has no ${l}`);
 // The browser is told of each module at once: the list in the page is that of the walk, with no module twice, none too many, and each at the address that the scripts ask for. Else a file is fetched for nothing, or late.
 const said = [...read('index.html').replace(/<!--.*?-->/gs, '').matchAll(/<link rel="modulepreload" href="([^"]+)">/g)].map(m => m[1]), moved = Object.fromEntries(Object.entries(JSON.parse(/<script type="importmap">(.*?)<\/script>/.exec(read('index.html'))?.[1] ?? '{}').imports ?? {}).map(l => l.map(f => f.replace('./', ''))));
 const first = (get = read) => { const all = new Set(['main.js']); for (const f of all) for (const to of links(f, get(f))) all.add(posix.normalize(posix.join(dirname(f), to))); return [...all].slice(1).map(f => moved[f] ?? f).sort().join(' '); };

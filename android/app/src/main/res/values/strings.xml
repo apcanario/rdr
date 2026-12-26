@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">KS RDR</string>
-    <string name="title_activity_main">KS RDR</string>
+    <string name="app_name">ks rdr</string>
+    <string name="title_activity_main">ks rdr</string>
     <string name="package_name">com.apcanario.rdr</string>
     <string name="custom_url_scheme">com.apcanario.rdr</string>
 </resources>

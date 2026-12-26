@@ -1,6 +1,6 @@
 {
   "appId": "com.apcanario.rdr",
-  "appName": "KS RDR",
+  "appName": "ks rdr",
   "webDir": "dist",
   "android": { "backgroundColor": "#0a0a0c" }
 }

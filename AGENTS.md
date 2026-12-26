@@ -33,8 +33,7 @@ Plain JavaScript modules and the Web Audio API. No framework, no runtime depende
 - `npm run build:android` builds, then syncs `dist/` into `android/`. Needs `npm ci` first.
 - `python3 tools/smoke.py dist` plays the built app in headless Chrome and counts the notes and errors. `python3 tools/peak.py dist` measures the output peak. Both are for when Pedro reports a fault, not a routine.
 - `python3 tools/clicks.py dist 200` freezes the page 200 ms at a time and counts the notes scheduled late. Also only for a reported fault.
-- `python3 tools/make_icon.py` redraws the icon set and the store graphics.
-- `npm run media:shots` retakes the store screenshots with the toolkit's media kit (`media.toml`; needs `$TOOLKIT`, a clone of `apcanario/toolkit`). `media.lock` holds the hashes of the committed images; write it again after a retake.
+- `npm run store` makes all pictures outside the page: the icon set from the one drawing, `design/icon.svg`, which is fixed (a test holds its hash), the banner, and the store screenshots in their frame (`tools/media/store.mjs`), then `media.lock`. Needs Pillow. Run it when the look of the app changes; two runs give the same files.
 
 ## Rules
 - Lean is the point. This app exists because grv grew too big. Before adding anything, ask: is it a new number in an existing formula? Then it goes in. Does it need a new formula? Then it is a new module, or it waits.
@@ -44,7 +43,7 @@ Plain JavaScript modules and the Web Audio API. No framework, no runtime depende
 - Tests prove the maths. They cannot judge how it sounds. Only Pedro's ears do that, so never claim a sound is good.
 - The interface stays still: nothing on screen may change height while it plays.
 - Look: square corners, 1px outlines, Space Mono, the pastel layer colours, a 2 to 5% tint for selected things. No rounded corners, no thick-edge highlights.
-- The app's name is written lowercase: rdr. Only the installed name, under the icon and in the store, is "KS RDR" (KS-NAME).
+- The app's name is written lowercase: rdr. Only the installed name, under the icon and in the store, is "ks rdr" (KS-NAME).
 - Work on a branch and open a pull request: the checks `gate` and `guard` run there. A merge to `main` deploys to GitHub Pages and builds the APK, unless it changes only paths that `pages.yml` and `apk.yml` ignore.
 - Record everything in the repo. Every session and every change gets a `docs/CHANGELOG.md` entry in the same commit: what was done, decided, rejected and why, and the model that ran. Every artifact a chat produces (specs, mockups, plans, reviews, prompts, earlier versions) is saved dated under `docs/archive/` as `YYYY-MM-DD-what`, never edited or deleted afterwards. Nothing lives only in a chat. What a user notices also gets one plain line under `[Unreleased]`, at the top of the changelog: the release notes are made from it.
 - Backlog: nothing is worked that is not a row, and no done row stays open: `board.py done <id>`, then `view`. Pedro adds the rows.
