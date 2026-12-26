@@ -8,8 +8,9 @@ Everything the Play Console asks for in the store listing, ready to paste or upl
 |---|---|---|
 | App icon | `icon-512.png` | 512 x 512 PNG, no alpha; Play rounds the corners |
 | Feature graphic | `feature-graphic-1024x500.png` | 1024 x 500 PNG, no alpha |
-| Phone screenshots | `phone/01-melody.png` to `phone/04-drum.png` | 4 of 1080 x 1920 (9:16) |
-| Tablet screenshots | not made yet | backlog R10 |
+| Phone screenshots | `phone/01-melody.png` to `phone/05-sound.png` | 5 of 1080 x 1920 (9:16) |
+| 7-inch tablet screenshots | `tablet-7/01-melody.png`, `tablet-7/02-harmony.png` | 2 of 1296 x 2304 (9:16) |
+| 10-inch tablet screenshots | `tablet-10/01-melody.png`, `tablet-10/02-harmony.png` | 2 of 2560 x 1440 (16:9) |
 
 The launcher icon in the APK is the same art: adaptive foreground, monochrome for themed icons, legacy square and round, every density, under `android/app/src/main/res/mipmap-*`.
 
@@ -46,9 +47,26 @@ Every sound is made live on the phone. No samples, no account, no ads, no networ
 
 **Category:** Music & Audio. **Tags:** ambient, generative, relaxation.
 
-## Before a release
+**Contact e-mail:** pedro.canario.92@gmail.com (public, the address of the other apps).
 
-- A private signing key and a release build (AAB). The APK on GitHub is debug-signed and must not go to the store.
-- A privacy policy URL. The app collects nothing and uses no network.
-- Content rating questionnaire and target audience.
-- Tablet screenshots, if tablets are listed.
+## Policy answers
+
+The answers for each form, with the proof from the code, are in `forms.md`: data safety, content rating, target age, ads, app access, category.
+
+**Privacy policy URL:** https://apcanario.github.io/rdr/privacy.html (`privacy.html`, live).
+
+## What is missing
+
+- **A signed bundle.** The APK on GitHub is debug-signed and must not go to the store. `release.yml` makes the bundle as soon as the four secrets are there.
+- **`android:allowBackup` is `true`** (`forms.md`, Backup). Set it to `false` before the first bundle.
+- **A way to the privacy page inside the app.** Google asks for it from every app. A line in the settings that opens the page is enough. Not built: this kit changes nothing in the app.
+
+## Pedro's steps
+
+1. **Secrets.** https://github.com/apcanario/rdr/settings/secrets/actions: `ANDROID_KEYSTORE_B64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`, the upload key that the other apps have. `release.yml` reads these four names.
+2. **Release.** A session opens the release pull request with `release.py`; his merge builds the signed bundle. It is `release-aab` at the bottom of the last run of `release`: https://github.com/apcanario/rdr/actions
+3. **Create the app.** https://play.google.com/console, *Create app*: the name, **App**, **Free**, accept the declarations. The package name `com.apcanario.rdr` can never change after the first upload.
+4. **Listing.** *Grow users > Store presence > Store listings*: the text and the pictures. *Store settings*: category, tags, contact e-mail.
+5. **Forms.** *Monitor and improve > Policy and programs > App content*: copy `forms.md`.
+6. **Closed test.** *Test and release > Testing > Closed testing > Create new release > Upload* the bundle, and accept Play App Signing. At least 12 testers, in for 14 days without a break (https://support.google.com/googleplay/android-developer/answer/14151465).
+7. **Production.** *Dashboard > Apply for production*.

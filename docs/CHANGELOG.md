@@ -24,6 +24,11 @@ Newest first. One entry per session or version: what was done, decided, rejected
 - Project template updated to v0.23.0-24-g0aaecf9.
 - Project template updated to v0.27.0-22-g98390dc.
 
+## 2026-12-26 · the kit for Google Play (restructure run)
+
+- **Done.** Store pictures of the app of today: five for phones (Sound is new), two for 7 inch and two for 10 inch tablets (`media.toml`, `tools/media/names.mjs`). `store/forms.md`: the answers for each form, with the proof from the code. `store/README.md`: what is missing, and the steps. The app is unchanged.
+- **Found.** `android:allowBackup` is `true`, so Android can copy the saved progressions into the account of the person, and the privacy page says that they stay on the phone. It should be `false` before the first bundle. Not changed here.
+
 ## 2026-12-25 · Fine at -50, and the taps that got lost (restructure run, row RDR-7, second part)
 
 Model: in the commit trailer. A worker session of the restructure run. Two faults of backlog 06; Pedro approved the work on them on 25 December 2026. All numbers: `docs/plans/rdr-7/taps-and-fine.md`.
