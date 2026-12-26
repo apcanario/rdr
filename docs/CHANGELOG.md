@@ -22,7 +22,7 @@ Newest first. One entry per session or version: what was done, decided, rejected
 
 ### Changed
 - The app has a new icon: the letters rdr and a violet circle.
-- The name under the icon is now "KS RDR" when you install the app.
+- The name under the icon is now "ks rdr" when you install the app.
 - The shared library is the newest one (toolkit `1b80b05`). When you come back to the page with Back, each control shows its real value.
 - With a keyboard, the arrow keys, Home and End now choose a tab, and Tab stops one time at each row of tabs. A screen reader says which tab a panel belongs to.
 - A screen reader now says the word of a slider, for example "mid" and not "66", and if Unison start, Rings over it and Saw are on.
@@ -37,7 +37,7 @@ Newest first. One entry per session or version: what was done, decided, rejected
 
 ## 2026-12-26 · the new icon and the pictures of the store (rows ICON, STORE)
 
-ICON, STORE · 2026-12-26 · 22:40 to 23:04 UTC · 24 min
+ICON, STORE · 2026-12-26 · 22:40 to 23:12 UTC · 32 min
 
 Model: in the commit trailer. A worker session of the product pipeline. Pedro chose the drawing: the letters rdr and one violet circle on `#1c1d1f`. Picture, before and after: `docs/plans/icon/before-after.png`.
 
@@ -52,6 +52,7 @@ Model: in the commit trailer. A worker session of the product pipeline. Pedro ch
 - **Google's limits** are in `tests/page.test.mjs`: the icon in 32 bit under 1 MB, the banner without alpha, 2 to 8 screenshots, their sides and ratio; and that each image is in `media.lock`, with its hash.
 - **New dev dependency:** `@fontsource/dm-sans` 6.0.0, the font of the captions, for this script alone; nothing of it ships.
 - **Gone:** `media.toml`, `tools/media/build.mjs`, `tools/media/names.mjs`, `npm run media:build` and `media:shots`, and the two Space Mono files in `tools/`. The toolkit's kit cannot draw the frame, and a second way would overwrite these files. The text of the listing is not changed: nothing in it is wrong.
+- **The name in small letters.** Pedro: "And it's all lowercase. It's always been lowercase." The installed name is "ks rdr" and not "KS RDR", as the row KS-NAME below made it today: in the manifest, the APK labels, the Capacitor config, the store title and `docs/INSTALL.md`. One constant in `tests/page.test.mjs` holds all of them. The icon, the banner and the captions have no "ks".
 - The four pictures of the app in `portfolio/shots/` show an older version and stay.
 - **Not proved:** a real phone, and when a browser gives an app that is already installed its new icon.
 
