@@ -35,6 +35,8 @@ Newest first. One entry per session or version: what was done, decided, rejected
 
 ## 2026-12-26 · three faults that a fresh player met (row RD-3)
 
+RD-3 · 2026-12-26 · 18:49 to 19:34 UTC · 45 min
+
 Model: in the commit trailer. A worker session of the product pipeline. The faults: `docs/plans/rdr-4/README.md`, points 1, 5 and 6. First the test, `tests/front/player.mjs`, new, in `npm run front`: 43 cases, 21 red on the version before (22 in the first run: with quick files the jump is not in each run), 0 now. Picture: `docs/plans/rd-3/desk-load.png`.
 
 - **Two fingers.** On the row of Play and on the tabs they made the page up to 5 times as large; on the pad, the strip and the sliders they did not, before and now. Now the rows and the stage with the view button allow one finger to move the page and no more (`touch-action: pan-x pan-y`). On the words of the settings two fingers still enlarge all of the page, the buttons too, and make it small again; one finger on a tab moves the enlarged page. So both can be had, and no choice was needed. Two notes sound on the pad while two fingers spread, and the music goes on.
@@ -48,6 +50,8 @@ Model: in the commit trailer. A worker session of the product pipeline. The faul
 - The version before the change: `docs/archive/2026-12-26-v25-before-fresh-player/`.
 
 ## 2026-12-26 · the privacy link and no backup, for Google Play (rows PL-8 and PL-21)
+
+PL-8, PL-21 · 2026-12-26 · 17:36 to 17:44 UTC · 8 min
 
 Model: in the commit trailer. A worker session of the product pipeline. Picture: `docs/plans/pl-8/drum-end-390.png`.
 
