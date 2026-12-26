@@ -41,6 +41,10 @@ The colour clouds are most of what a picture costs: with no graphics chip 27 pic
 
 ## Done
 
+### 11-icon · ICON. The new icon (S · closed 2026-12-26)
+
+Pedro, 26 December 2026: "I wanted a plain font with the circles. Go back to the first ones you drew. Those are the ones." and "Maximize the space of the circles so that they have the same spacing on the left and right." The drawing is fixed. Nothing inside the page changes.
+
 ### 10-ks-name · KS-NAME. The installed name is "KS RDR" (S · closed 2026-12-26)
 
 Pedro, 26 December 2026: "All app names now carry KS before the name when installed standalone", "Ks fnt, ks esc, ks rstr, etc". KS is Kuro Suite. Inside the page the app stays rdr.

@@ -1,6 +1,7 @@
 // The page takes its colours and its font stack from tokens.css. Without the link it has none, and nothing else fails.
 // And the build, so the site and the APK, has each file that the page loads: scripts, styles, icons, and what these import, from index.html on.
 // The walk is from apcanario/esc test/engines.test.mjs, commit 070c8f4.
+import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, posix } from 'node:path';
 
@@ -30,6 +31,14 @@ for (const [where, name] of [['manifest name', web.name], ['manifest short_name'
 ok(labels.join() === '@string/app_name,@string/title_activity_main', `the Android labels are ${labels.join()}`);
 ok(web.start_url === './' && web.scope === './' && !('id' in web), 'the browser would see another app: start_url, scope or id of the manifest is changed');
 ok(cap.appId === 'com.apcanario.rdr' && string('package_name') === 'com.apcanario.rdr', 'the package name is changed');
+// The icon (row ICON): one drawing, design/icon.svg, whose text is fixed; tools/make_icon.py makes each file from it. Each file is there in its size, with the ground of the drawing behind the Android layers, and with no alpha where the ground is part of the picture (PNG colour type 2; 6 has alpha).
+const png = f => { if (!existsSync(f)) return 'not there'; const b = readFileSync(f); return `${b.readUInt32BE(16)}x${b.readUInt32BE(20)} type ${b[25]}`; }, res = 'android/app/src/main/res';
+ok(createHash('sha256').update(readFileSync('design/icon.svg')).digest('hex') === 'bfc39374122fd4bf874700106a9bad2228e8e5454b0d48585a936360b174c42e', 'design/icon.svg is not the drawing that Pedro chose');
+const pictures = [['icons/icon-192.png', 192, 2], ['icons/icon-512.png', 512, 2], ['store/icon-512.png', 512, 2], ...Object.entries({ mdpi: 1, hdpi: 1.5, xhdpi: 2, xxhdpi: 3, xxxhdpi: 4 }).flatMap(([d, k]) => [['', 48, 2], ['_round', 48, 6], ['_foreground', 108, 6], ['_monochrome', 108, 6]].map(([n, dp, type]) => [`${res}/mipmap-${d}/ic_launcher${n}.png`, dp * k, type]))];
+for (const [f, size, type] of pictures) ok(png(f) === `${size}x${size} type ${type}`, `${f} is ${png(f)} and not ${size}x${size} type ${type}`);
+for (const i of web.icons) ok(png(i.src).startsWith(`${i.sizes} `), `${i.src} is ${png(i.src)} and the manifest says ${i.sizes}`);
+ok(read(`${res}/values/ic_launcher_background.xml`).includes('<color name="ic_launcher_background">#1C1D1F</color>'), 'the ground of the Android icon is not that of the drawing');
+for (const f of ['ic_launcher', 'ic_launcher_round']) for (const l of ['background android:drawable="@color/ic_launcher_background"', 'foreground android:drawable="@mipmap/ic_launcher_foreground"', 'monochrome android:drawable="@mipmap/ic_launcher_monochrome"']) ok(read(`${res}/mipmap-anydpi-v26/${f}.xml`).includes(`<${l}/>`), `${f}.xml has no ${l}`);
 // The browser is told of each module at once: the list in the page is that of the walk, with no module twice, none too many, and each at the address that the scripts ask for. Else a file is fetched for nothing, or late.
 const said = [...read('index.html').replace(/<!--.*?-->/gs, '').matchAll(/<link rel="modulepreload" href="([^"]+)">/g)].map(m => m[1]), moved = Object.fromEntries(Object.entries(JSON.parse(/<script type="importmap">(.*?)<\/script>/.exec(read('index.html'))?.[1] ?? '{}').imports ?? {}).map(l => l.map(f => f.replace('./', ''))));
 const first = (get = read) => { const all = new Set(['main.js']); for (const f of all) for (const to of links(f, get(f))) all.add(posix.normalize(posix.join(dirname(f), to))); return [...all].slice(1).map(f => moved[f] ?? f).sort().join(' '); };

@@ -21,6 +21,7 @@ Newest first. One entry per session or version: what was done, decided, rejected
 - On a computer or a tablet the page no longer jumps while it loads.
 
 ### Changed
+- The app has a new icon: the letters rdr and a violet circle.
 - The name under the icon is now "KS RDR" when you install the app.
 - The shared library is the newest one (toolkit `1b80b05`). When you come back to the page with Back, each control shows its real value.
 - With a keyboard, the arrow keys, Home and End now choose a tab, and Tab stops one time at each row of tabs. A screen reader says which tab a panel belongs to.
@@ -33,6 +34,20 @@ Newest first. One entry per session or version: what was done, decided, rejected
 - Project template updated to v0.23.0-24-g0aaecf9.
 - Project template updated to v0.27.0-22-g98390dc.
 - Project template updated to v0.27.0-799-g29442dac.
+
+## 2026-12-26 · the new icon (row ICON)
+
+ICON · 2026-12-26 · 22:40 to not measured
+
+Model: in the commit trailer. A worker session of the product pipeline. Pedro chose the drawing: the letters rdr and one violet circle on `#1c1d1f`. Picture, before and after: `docs/plans/icon/before-after.png`.
+
+- **One source.** `design/icon.svg`, not to be changed. `tools/make_icon.py` reads it and makes the same files as before, in the same sizes: the web icons (also the favicon), the store icon, and the 20 launcher images. No new kind of file: the manifest had no maskable icon and the page no apple-touch-icon, so there is none now.
+- **Two forms.** Square: the drawing as it is, for the web, the store and the old square launcher icon. Round: letters and circle at 0.8 and centred, for the adaptive icon, its one-colour layer and the old round launcher icon. In the 108 dp foreground the 96 units take 88 dp: the farthest point is 30.8 dp from the middle, and a launcher never cuts inside 33.
+- **The edges.** `ImageDraw.polygon` of Pillow paints one sample too many at the right and the bottom, so the script fills the shapes itself. Compared with the SVG in Chromium: the circle is where the drawing puts it, only soft edge pixels differ. Rejected: a browser or an SVG library to draw it, one more thing to install.
+- **Test.** `tests/page.test.mjs` holds the hash of the drawing, the size and colour type of the 23 images, the sizes that the manifest says, the ground and the three layers. Red before the change. `media.lock` has the new hashes.
+- **Not changed:** the page, the manifest, names and addresses. The feature graphic of the store shows the radar of the app and not the icon, so it stays, pixel for pixel. The front record is equal, with no new line in `known.json`.
+- Ruling: the feature graphic stays. Cost if wrong: it needs a new design, which the row does not give.
+- **Not proved:** a real phone, and when a browser gives an app that is already installed its new icon.
 
 ## 2026-12-26 · the installed name is "KS RDR" (row KS-NAME)
 

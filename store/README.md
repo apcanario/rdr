@@ -1,6 +1,6 @@
 # rdr on Google Play
 
-Everything the Play Console asks for in the store listing, ready to paste or upload. The icon and feature graphic are written by `python3 tools/make_icon.py`; the screenshots by `npm run media:shots` (the toolkit's media kit, `media.toml`). Rerun them when the look changes.
+Everything the Play Console asks for in the store listing, ready to paste or upload. The icon and feature graphic are written by `python3 tools/make_icon.py`, the icon from `design/icon.svg`; the screenshots by `npm run media:shots` (the toolkit's media kit, `media.toml`). Rerun them when the look changes.
 
 ## Graphics
 
@@ -12,7 +12,7 @@ Everything the Play Console asks for in the store listing, ready to paste or upl
 | 7-inch tablet screenshots | `tablet-7/01-melody.png`, `tablet-7/02-harmony.png` | 2 of 1296 x 2304 (9:16) |
 | 10-inch tablet screenshots | `tablet-10/01-melody.png`, `tablet-10/02-harmony.png` | 2 of 2560 x 1440 (16:9) |
 
-The launcher icon in the APK is the same art: adaptive foreground, monochrome for themed icons, legacy square and round, every density, under `android/app/src/main/res/mipmap-*`.
+The launcher icon in the APK is the same drawing: adaptive foreground, monochrome for themed icons, legacy square and round, every density, under `android/app/src/main/res/mipmap-*`.
 
 ## Store listing
 
