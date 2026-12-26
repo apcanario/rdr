@@ -37,7 +37,7 @@ Newest first. One entry per session or version: what was done, decided, rejected
 
 ## 2026-12-26 · the new icon (row ICON)
 
-ICON · 2026-12-26 · 22:40 to not measured
+ICON · 2026-12-26 · 22:40 to 22:49 UTC · 9 min
 
 Model: in the commit trailer. A worker session of the product pipeline. Pedro chose the drawing: the letters rdr and one violet circle on `#1c1d1f`. Picture, before and after: `docs/plans/icon/before-after.png`.
 
@@ -45,8 +45,8 @@ Model: in the commit trailer. A worker session of the product pipeline. Pedro ch
 - **Two forms.** Square: the drawing as it is, for the web, the store and the old square launcher icon. Round: letters and circle at 0.8 and centred, for the adaptive icon, its one-colour layer and the old round launcher icon. In the 108 dp foreground the 96 units take 88 dp: the farthest point is 30.8 dp from the middle, and a launcher never cuts inside 33.
 - **The edges.** `ImageDraw.polygon` of Pillow paints one sample too many at the right and the bottom, so the script fills the shapes itself. Compared with the SVG in Chromium: the circle is where the drawing puts it, only soft edge pixels differ. Rejected: a browser or an SVG library to draw it, one more thing to install.
 - **Test.** `tests/page.test.mjs` holds the hash of the drawing, the size and colour type of the 23 images, the sizes that the manifest says, the ground and the three layers. Red before the change. `media.lock` has the new hashes.
-- **Not changed:** the page, the manifest, names and addresses. The feature graphic of the store shows the radar of the app and not the icon, so it stays, pixel for pixel. The front record is equal, with no new line in `known.json`.
-- Ruling: the feature graphic stays. Cost if wrong: it needs a new design, which the row does not give.
+- **Not changed:** the page, the manifest, names and addresses. The feature graphic of the store stays, pixel for pixel. The front record is equal, with no new line in `known.json`.
+- Ruling: the feature graphic stays. It shows the radar, which is the picture of the app but was also the art of the old icon. Cost if wrong: it needs a new design, which the row does not give.
 - **Not proved:** a real phone, and when a browser gives an app that is already installed its new icon.
 
 ## 2026-12-26 · the installed name is "KS RDR" (row KS-NAME)
