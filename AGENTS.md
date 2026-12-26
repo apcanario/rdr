@@ -33,8 +33,7 @@ Plain JavaScript modules and the Web Audio API. No framework, no runtime depende
 - `npm run build:android` builds, then syncs `dist/` into `android/`. Needs `npm ci` first.
 - `python3 tools/smoke.py dist` plays the built app in headless Chrome and counts the notes and errors. `python3 tools/peak.py dist` measures the output peak. Both are for when Pedro reports a fault, not a routine.
 - `python3 tools/clicks.py dist 200` freezes the page 200 ms at a time and counts the notes scheduled late. Also only for a reported fault.
-- `python3 tools/make_icon.py` makes the icon set from the one drawing, `design/icon.svg`, which is fixed (a test holds its hash), and draws the feature graphic. After it, write `media.lock` again.
-- `npm run media:shots` retakes the store screenshots with the toolkit's media kit (`media.toml`; needs `$TOOLKIT`, a clone of `apcanario/toolkit`). `media.lock` holds the hashes of the committed images; write it again after a retake.
+- `npm run store` makes all pictures outside the page: the icon set from the one drawing, `design/icon.svg`, which is fixed (a test holds its hash), the banner, and the store screenshots in their frame (`tools/media/store.mjs`), then `media.lock`. Needs Pillow. Run it when the look of the app changes; two runs give the same files.
 
 ## Rules
 - Lean is the point. This app exists because grv grew too big. Before adding anything, ask: is it a new number in an existing formula? Then it goes in. Does it need a new formula? Then it is a new module, or it waits.

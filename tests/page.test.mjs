@@ -2,7 +2,7 @@
 // And the build, so the site and the APK, has each file that the page loads: scripts, styles, icons, and what these import, from index.html on.
 // The walk is from apcanario/esc test/engines.test.mjs, commit 070c8f4.
 import { createHash } from 'node:crypto';
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, posix } from 'node:path';
 
 const read = f => readFileSync(f, 'utf8'), bad = [], ok = (c, m) => { if (!c) bad.push(m); };
@@ -31,11 +31,21 @@ for (const [where, name] of [['manifest name', web.name], ['manifest short_name'
 ok(labels.join() === '@string/app_name,@string/title_activity_main', `the Android labels are ${labels.join()}`);
 ok(web.start_url === './' && web.scope === './' && !('id' in web), 'the browser would see another app: start_url, scope or id of the manifest is changed');
 ok(cap.appId === 'com.apcanario.rdr' && string('package_name') === 'com.apcanario.rdr', 'the package name is changed');
-// The icon (row ICON): one drawing, design/icon.svg, whose text is fixed; tools/make_icon.py makes each file from it. Each file is there in its size, with the ground of the drawing behind the Android layers, and with no alpha where the ground is part of the picture (PNG colour type 2; 6 has alpha).
+// The icon (row ICON): one drawing, design/icon.svg, whose text is fixed; tools/make_icon.py makes each file from it. Each file is there in its size, with the ground of the drawing behind the Android layers, and with no alpha where the ground is part of the picture (PNG colour type 2; 6 has alpha). Google wants the store icon in 32 bit, which is 6.
 const png = f => { if (!existsSync(f)) return 'not there'; const b = readFileSync(f); return `${b.readUInt32BE(16)}x${b.readUInt32BE(20)} type ${b[25]}`; }, res = 'android/app/src/main/res';
 ok(createHash('sha256').update(readFileSync('design/icon.svg')).digest('hex') === 'bfc39374122fd4bf874700106a9bad2228e8e5454b0d48585a936360b174c42e', 'design/icon.svg is not the drawing that Pedro chose');
-const pictures = [['icons/icon-192.png', 192, 2], ['icons/icon-512.png', 512, 2], ['store/icon-512.png', 512, 2], ...Object.entries({ mdpi: 1, hdpi: 1.5, xhdpi: 2, xxhdpi: 3, xxxhdpi: 4 }).flatMap(([d, k]) => [['', 48, 2], ['_round', 48, 6], ['_foreground', 108, 6], ['_monochrome', 108, 6]].map(([n, dp, type]) => [`${res}/mipmap-${d}/ic_launcher${n}.png`, dp * k, type]))];
+const pictures = [['icons/icon-192.png', 192, 2], ['icons/icon-512.png', 512, 2], ['store/icon-512.png', 512, 6], ...Object.entries({ mdpi: 1, hdpi: 1.5, xhdpi: 2, xxhdpi: 3, xxxhdpi: 4 }).flatMap(([d, k]) => [['', 48, 2], ['_round', 48, 6], ['_foreground', 108, 6], ['_monochrome', 108, 6]].map(([n, dp, type]) => [`${res}/mipmap-${d}/ic_launcher${n}.png`, dp * k, type]))];
 for (const [f, size, type] of pictures) ok(png(f) === `${size}x${size} type ${type}`, `${f} is ${png(f)} and not ${size}x${size} type ${type}`);
+// What Google Play takes (https://support.google.com/googleplay/android-developer/answer/9866151): the icon under 1 MB, a banner without alpha, and of each kind 2 to 8 screenshots, no side under 320 or over 3840 px, none more than 2 times as long as it is wide. rdr has at least 4 for the phone, in its size.
+ok(statSync('store/icon-512.png').size < 1024 * 1024, 'store/icon-512.png is not under 1 MB');
+ok(png('store/feature-graphic-1024x500.png') === '1024x500 type 2', `the banner is ${png('store/feature-graphic-1024x500.png')}`);
+for (const [kind, least, size] of [['phone', 4, '1080x1920'], ['tablet-7', 2, '1296x2304'], ['tablet-10', 2, '1620x2880']]) {
+  const shots = readdirSync(`store/${kind}`), [w, h] = size.split('x').map(Number);
+  ok(shots.length >= least && shots.length <= 8 && Math.min(w, h) >= 320 && Math.max(w, h) <= 3840 && Math.max(w, h) <= 2 * Math.min(w, h), `store/${kind}: ${shots.length} screenshots of ${size}`);
+  for (const f of shots) ok(png(`store/${kind}/${f}`) === `${size} type 2`, `store/${kind}/${f} is ${png(`store/${kind}/${f}`)} and not ${size} type 2`);
+}
+// media.lock is of the images that are there: `npm run store` writes both.
+for (const l of read('media.lock').trim().split('\n')) { const [hash, f] = l.split('  '); ok(existsSync(f) && createHash('sha256').update(readFileSync(f)).digest('hex') === hash, `${f} is not the image of media.lock`); }
 for (const i of web.icons) ok(png(i.src).startsWith(`${i.sizes} `), `${i.src} is ${png(i.src)} and the manifest says ${i.sizes}`);
 ok(read(`${res}/values/ic_launcher_background.xml`).includes('<color name="ic_launcher_background">#1C1D1F</color>'), 'the ground of the Android icon is not that of the drawing');
 for (const f of ['ic_launcher', 'ic_launcher_round']) for (const l of ['background android:drawable="@color/ic_launcher_background"', 'foreground android:drawable="@mipmap/ic_launcher_foreground"', 'monochrome android:drawable="@mipmap/ic_launcher_monochrome"']) ok(read(`${res}/mipmap-anydpi-v26/${f}.xml`).includes(`<${l}/>`), `${f}.xml has no ${l}`);

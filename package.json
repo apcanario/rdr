@@ -11,14 +11,14 @@
     "build": "node tools/build.mjs",
     "build:android": "npm run build && cap sync android",
     "icon": "python3 tools/make_icon.py",
-    "media:build": "node tools/media/build.mjs",
-    "media:shots": "npm run media:build && python3 \"$TOOLKIT/media/shots.py\" --config media.toml && node tools/media/names.mjs",
+    "store": "python3 tools/make_icon.py && node tools/media/store.mjs",
     "serve": "python3 -m http.server 8080"
   },
   "devDependencies": {
     "@capacitor/android": "8.6.3",
     "@capacitor/cli": "8.6.3",
     "@capacitor/core": "8.6.3",
+    "@fontsource/dm-sans": "6.0.0",
     "playwright-core": "1.63.0",
     "typescript": "7.1.2"
   }
