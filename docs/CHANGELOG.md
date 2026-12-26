@@ -23,6 +23,7 @@ Newest first. One entry per session or version: what was done, decided, rejected
 - With a mouse only the main button works on the picture; before, the right one did too.
 - Project template updated to v0.23.0-24-g0aaecf9.
 - Project template updated to v0.27.0-22-g98390dc.
+- Project template updated to v0.27.0-799-g29442dac.
 
 ## 2026-12-26 · the kit for Google Play (restructure run)
 
