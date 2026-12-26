@@ -39,6 +39,16 @@ Seven more that a fresh player named on 24 Dec 2026: the end of `docs/plans/rdr-
 
 The colour clouds are most of what a picture costs: with no graphics chip 27 pictures in a second with them and 60 without (25 Dec 2026, row RDR-6). A small picture that is made larger could cost less and could look a little different. Not measured on a phone.
 
+## Done
+
+### 08-pl-21-no-backup · PL-21. No Android backup (S · closed 2026-12-26)
+
+The privacy page says that the saved progressions stay on the phone, so Android must not copy them into a backup.
+
+### 07-pl-8-privacy-link · PL-8. A link to the privacy page in the app (S · closed 2026-12-26)
+
+Google Play asks for a way to the privacy page inside the app. It is the last line of the Drum tab.
+
 ## Dropped
 
 ### 05-music-stops-with-the-screen-off · Music stops with the screen off (closed 2026-12-08)

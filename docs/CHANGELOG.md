@@ -4,6 +4,9 @@ Newest first. One entry per session or version: what was done, decided, rejected
 
 ## [Unreleased]
 
+### Added
+- The Drum tab now ends with a link to the privacy policy.
+
 ### Fixed
 - In the browser the screen now stays on also after you leave the page and come back while it plays.
 - When the colours of the page load late, the picture now starts as soon as they are there. Before, it stayed empty.
@@ -22,9 +25,23 @@ Newest first. One entry per session or version: what was done, decided, rejected
 - With a keyboard you can now play the touch pad: Tab goes to it, the arrow keys move, Enter or Space holds a note, Escape ends all notes. A screen reader says the note and if it sounds. For a finger and a mouse nothing changes.
 - A screen reader now says the word that the view button shows: "Pad", "Bloom" or "Radar", and then what it does.
 - With a mouse only the main button works on the picture; before, the right one did too.
+- On Android your saved progressions no longer go into the backup of your Google account: they stay on the phone, as the privacy page says.
 - Project template updated to v0.23.0-24-g0aaecf9.
 - Project template updated to v0.27.0-22-g98390dc.
 - Project template updated to v0.27.0-799-g29442dac.
+
+## 2026-12-26 · the privacy link and no backup, for Google Play (rows PL-8 and PL-21)
+
+Model: in the commit trailer. A worker session of the product pipeline. Picture: `docs/plans/pl-8/drum-end-390.png`.
+
+- **PL-8.** The Drum tab ends with one link, "Privacy policy", to https://apcanario.github.io/rdr/privacy.html (it answered 200). It opens beside the app, so the music goes on. In the APK Capacitor gives an address of another host to the browser of the phone: read in its code (`Bridge.launchIntent`), not tried on a phone.
+- **PL-21.** `android:allowBackup` is `false`. `store/README.md` and `store/forms.md` say so.
+- **Tests.** `tests/front/privacy.mjs`, new, in `npm run front`: by tap and by Tab and Enter, on a phone, a tablet and a desk. `tests/page.test.mjs` holds the backup, the address, and that no other host may open inside the app.
+- **The record.** `known.json` has five rules for what the new line moves: the link, the size of the Drum card, how far its panel scrolls, the card at its end, the pictures that show it. `behaviour.txt` changed by hand in four cases, each read.
+- Ruling: the end of the Drum tab. rdr has no page for settings or help, and this is the last line of the last tab. Cost if wrong: one line in `main.js`.
+- Rejected: a line under each tab. It would change each layout for something that a person needs one time.
+- On an upright tablet the line made the Drum tab scroll 9 px when the drum has its own tempo and effects. It uses the empty edge under it, so nothing scrolls there, as before.
+- The version before the change: `docs/archive/2026-12-26-v25-before-privacy-link/`.
 
 ## 2026-12-26 · the kit for Google Play (restructure run)
 

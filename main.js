@@ -73,6 +73,8 @@ for(const [k,label,min,max,step,fmt,tab,glides,head,show] of DEF){
  const fr=document.createElement('div');fr.className='sl';const fl=document.createElement('label');fl.textContent='Fine';fl.htmlFor='s_fine';
  const fi=document.createElement('input');Object.assign(fi,{type:'range',id:'s_fine',min:-50,max:50,step:1});const fo=document.createElement('output');fo.id='o_fine';fr.append(fl,fi,fo);
  g3.append(hd,r3,fr);$('t_bloom').insertBefore(g3,$('t_bloom').children[1]);}
+// Google Play asks for a way to the privacy page inside the app: the last line of the last tab. In the APK the address is not the app's own, so Capacitor gives it to the browser of the phone.
+$('t_drum').append(Object.assign(document.createElement('a'),{id:'privacy',href:'https://apcanario.github.io/rdr/privacy.html',target:'_blank',rel:'noopener',textContent:'Privacy policy'}));
 for(const o of document.querySelectorAll('output'))o.setAttribute('aria-live','off');   // the range says the word: not a second time
 // "Mine": edited progressions, kept on the phone. If storage fails they live until the app closes.
 // The six built-in ones are never changed: editing one makes a copy, and the copy is what plays.

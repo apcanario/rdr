@@ -4104,6 +4104,7 @@ at the start: says release: page ready
     s_dRev: 0.1 "10%" -> 0.1 "10%" not there
     focus: #tabsR/3 -> #tabsL/4
 - #panel at 30
+    left panel is at: 0 -> 30
 - tap #tabsR [data-tab=harmony]
     vibrates 10
     right tab: FX -> Harmony
@@ -5572,7 +5573,7 @@ at the start: says release: page ready
     draws 1 pictures, 1495 calls, e786f353
 - let go
 - tap #s_dTone at 0.3,0.5
-    left panel is at: 180 -> 258
+    left panel is at: 180 -> 304
     s_dTone: 0.6 "warm" -> 0.29 "dark"
     setting dTone: 0.6 -> 0.29
     draws 1 pictures, 1495 calls, e786f353
@@ -5942,7 +5943,7 @@ at the start: says release: page ready
     audio 303 calls, 9ceb34a09f
     draws 20 pictures, 45128 calls, 4eb17e51
 - tap #s_dTone at 0.8,0.5
-    left panel is at: 180 -> 258
+    left panel is at: 180 -> 304
     s_dTone: 0.6 "warm" -> 0.82 "bright"
     setting dTone: 0.6 -> 0.82
     audio 339 calls, 9aa784fe89
@@ -7589,6 +7590,8 @@ at the start: says release: page ready
       - text: Random
       - slider "Random": "0"
       - status: even
+      - link "Privacy policy":
+        - /url: https://apcanario.github.io/rdr/privacy.html
     s_drum is told as "off"
     s_dPunch is told as "round"
     s_dLen is told as "0.30s"

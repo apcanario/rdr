@@ -2,5 +2,10 @@
   "#tabsL/0": "#tabsL button:nth-child(1)", "#tabsL/1": "#tabsL button:nth-child(2)", "#tabsL/2": "#tabsL button:nth-child(3)", "#tabsL/3": "#tabsL button:nth-child(4)", "#tabsL/4": "#tabsL button:nth-child(5)",
   "#tabsR/0": "#tabsR button:nth-child(1)", "#tabsR/1": "#tabsR button:nth-child(2)", "#tabsR/2": "#tabsR button:nth-child(3)", "#tabsR/3": "#tabsR button:nth-child(4)", "#tabsR/4": "#tabsR button:nth-child(5)"
 }, "looks": [
-  { "states": ".*", "where": "(#plate|body/0/1/3)(/.*)?", "what": "place", "why": "RDR-2: the parts on the canvases are new elements, for the keys and a screen reader; the pictures say that nobody sees them" }
+  { "states": ".*", "where": "(#plate|body/0/1/3)(/.*)?", "what": "place", "why": "RDR-2: the parts on the canvases are new elements, for the keys and a screen reader; the pictures say nobody sees them" },
+  { "states": ".*", "where": "#privacy", "what": "place", "why": "PL-8: the link to the privacy page, at the end of the Drum card" },
+  { "states": ".*", "where": "#t_drum", "what": "box|block-size|height|perspective-origin|transform-origin", "why": "PL-8: the Drum card is one line longer" },
+  { "states": "(p320|p360|p390|p412|side) (drum.*|thump|all-high|(focus|press)-(dsync|down))", "where": "#panel", "what": "box", "why": "PL-8: so the panel scrolls that much further" },
+  { "states": "p390 drum(-free)?-end", "where": "#t_drum/.*|#dSync|#dOwn|#s_d(rum|uck|Punch|Len|Hits|Rand|Bpm|Drive|Tone|Rev)", "what": "box", "why": "PL-8: at its end the card stands one line higher" },
+  { "states": "p390 drum(-free)?-end|port (drum.*|thump|all-high)|land (.*[+]drum|drum[+].*|drum-free-right|back-from-upright)|desk hover-(dsync|down)", "where": "-", "what": "picture", "why": "PL-8: the pictures that show the link" }
 ] }

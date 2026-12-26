@@ -58,8 +58,8 @@ The answers for each form, with the proof from the code, are in `forms.md`: data
 ## What is missing
 
 - **A signed bundle.** The APK on GitHub is debug-signed and must not go to the store. `release.yml` makes the bundle as soon as the four secrets are there.
-- **`android:allowBackup` is `true`** (`forms.md`, Backup). Set it to `false` before the first bundle.
-- **A way to the privacy page inside the app.** Google asks for it from every app. A line in the settings that opens the page is enough. Not built: this kit changes nothing in the app.
+
+Done since 26 December 2026: `android:allowBackup` is `false` (PL-21), and the Drum tab ends with the link "Privacy policy" (PL-8), which Google asks for from every app.
 
 ## Pedro's steps
 

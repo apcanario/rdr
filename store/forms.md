@@ -16,7 +16,7 @@ Play Console: **Monitor and improve > Policy and programs > App content**. The w
 | Health | **None** of these |
 | News app, if asked | **No** |
 | Permissions | `INTERNET` only, from the framework; nothing uses it |
-| Backup | `allowBackup` is **true** in the manifest: Android can copy the storage of the app (the saved progressions) into the Google account of the person. That is not data that I collect. But the privacy page says that they stay on the phone only: set it to `false`, as grv has it, before the first bundle |
+| Backup | `allowBackup` is **false** in the manifest (PL-21, before the first bundle): Android copies nothing of the app into the Google account of the person, so the saved progressions stay on the phone, as the privacy page says |
 | Type, price | App, **Free**, no purchases in the app |
 | Category | **Music & Audio** |
 | Tags | ambient, generative, relaxation |
@@ -45,7 +45,7 @@ An instrument. All sound is made by the app. Expected: the lowest rating in each
 
 | Claim | How it was checked |
 |---|---|
-| No request in the code | A search of `dist/` for `fetch`, `XMLHttpRequest`, `sendBeacon`, `WebSocket` and addresses with http: none but the name of the SVG format |
+| No request in the code | A search of `dist/` for `fetch`, `XMLHttpRequest`, `sendBeacon`, `WebSocket` and addresses with http: none but the name of the SVG format and, since PL-8, the link to the privacy page. That one opens only when the person taps it, in the browser of the phone |
 | No request in use | The built page, played on a phone and two tablet sizes in a browser: each request was for a file of the app |
 | What is stored | `localStorage`, one key, `rdr.mine`: the progressions that a person saves. No database, no cookie |
 

@@ -19,7 +19,7 @@ Rings that play themselves, and chords that bloom. rdr is a small self-playing i
 | Harmony (Bloom on the bloom side) | Root, scale, chord progression, how many laps a chord lasts, how long the glide between chords takes, the bass note's level, and the pad's pitch range |
 | Sound | Loop length (the tempo), note length, pad level |
 | FX | Tone, drive, chorus, phaser, echo, reverb, and a noise bed that can sit still or swell like waves |
-| Drum | A bass-drum thump, from soft to punchy: level, punch, length, hits, randomness, and Duck, which dips the music under each hit. Tempo is synced to the melody's lap or free at its own bpm. Effects are the song's or three of its own |
+| Drum | A bass-drum thump, from soft to punchy: level, punch, length, hits, randomness, and Duck, which dips the music under each hit. Tempo is synced to the melody's lap or free at its own bpm. Effects are the song's or three of its own The last line of the tab is the link to the privacy policy. |
 
 **The pad and the bass.** Under the pad sits one held bass note, the root of the current chord, as the foundation. Eight held voices start on one note, bloom into the first chord, and then glide from chord to chord. Voices move as little as possible; notes two chords share do not move. During a glide the rings switch to the new chord one by one, low rings first, so the melody blurs for a moment and then resolves. Changing the root, scale, progression or range by hand glides the same way.
 
