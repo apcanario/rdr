@@ -21,6 +21,7 @@ Newest first. One entry per session or version: what was done, decided, rejected
 - On a computer or a tablet the page no longer jumps while it loads.
 
 ### Changed
+- The name under the icon is now "KS RDR" when you install the app.
 - The shared library is the newest one (toolkit `1b80b05`). When you come back to the page with Back, each control shows its real value.
 - With a keyboard, the arrow keys, Home and End now choose a tab, and Tab stops one time at each row of tabs. A screen reader says which tab a panel belongs to.
 - A screen reader now says the word of a slider, for example "mid" and not "66", and if Unison start, Rings over it and Saw are on.
@@ -32,6 +33,18 @@ Newest first. One entry per session or version: what was done, decided, rejected
 - Project template updated to v0.23.0-24-g0aaecf9.
 - Project template updated to v0.27.0-22-g98390dc.
 - Project template updated to v0.27.0-799-g29442dac.
+
+## 2026-12-26 · the installed name is "KS RDR" (row KS-NAME)
+
+KS-NAME · 2026-12-26 · 22:03 to 22:11 UTC · 8 min
+
+Model: in the commit trailer. A worker session of the product pipeline. Pedro's rule: each app of the Kuro Suite carries KS before its name when it is installed.
+
+- **Changed** from "rdr" to "KS RDR": `name` and `short_name` in the web manifest, `app_name` and `title_activity_main` in `strings.xml` (the launcher shows the second), `appName` in the Capacitor config, the app name in `store/README.md`.
+- **The same app as before.** `start_url`, `scope`, the package name and the storage keys are not touched, and the manifest has no `id`, as before. Chromium read the manifest before and after: the same id, start and scope, only the name differs.
+- **Test.** `tests/page.test.mjs` holds the five names, that the Android manifest takes its labels from these strings, and that start, scope, id and package stay. The five names were red before the change.
+- **Not changed:** the title of the tab. The manifest gives the installed name, and there is no `apple-mobile-web-app-title`.
+- **Not proved:** a real phone. If an app that is already installed from the browser takes the new name, and when, the browser decides.
 
 ## 2026-12-26 · three faults that a fresh player met (row RD-3)
 

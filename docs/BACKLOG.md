@@ -41,6 +41,10 @@ The colour clouds are most of what a picture costs: with no graphics chip 27 pic
 
 ## Done
 
+### 10-ks-name · KS-NAME. The installed name is "KS RDR" (S · closed 2026-12-26)
+
+Pedro, 26 December 2026: "All app names now carry KS before the name when installed standalone", "Ks fnt, ks esc, ks rstr, etc". KS is Kuro Suite. Inside the page the app stays rdr.
+
 ### 09-rd-3-fresh-player · RD-3. Three faults that a fresh player met (S · closed 2026-12-26)
 
 Points 1, 5 and 6 at the end of `docs/plans/rdr-4/README.md`: two fingers zoom the page, an edited progression is gone from view after a reload, the page jumps on a desk.

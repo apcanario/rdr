@@ -22,6 +22,14 @@ ok(JSON.parse(read('capacitor.config.json')).webDir === 'dist', 'the APK does no
 // Google Play: what a person saves stays on the phone, as the privacy page says, so Android copies nothing into a backup; and the link to that page (main.js) leaves the APK for the browser, for no other host may open inside the app.
 ok(/<application\s[^>]*android:allowBackup="false"/.test(read('android/app/src/main/AndroidManifest.xml')), 'the Android manifest does not turn the backup off');
 ok(existsSync('privacy.html') && read('main.js').includes("href:'https://apcanario.github.io/rdr/privacy.html',target:'_blank'") && !JSON.parse(read('capacitor.config.json')).server?.allowNavigation, 'the link to the privacy page is gone, or would open inside the app');
+// The name under the icon is "KS RDR" (KS is Kuro Suite): in the browser from the manifest, in Android from the label of the application and that of the activity, which the launcher shows. The app stays the same one for the browser: the address of the start, the scope and no id of its own are what an installed app is known by.
+const web = JSON.parse(read('manifest.webmanifest')), cap = JSON.parse(read('capacitor.config.json')), android = read('android/app/src/main/AndroidManifest.xml');
+const string = k => new RegExp(`<string name="${k}">([^<]*)</string>`).exec(read('android/app/src/main/res/values/strings.xml'))?.[1];
+const labels = [...android.matchAll(/android:label="([^"]*)"/g)].map(m => m[1]);
+for (const [where, name] of [['manifest name', web.name], ['manifest short_name', web.short_name], ['capacitor appName', cap.appName], ...labels.map(l => [`Android label ${l}`, string(l.replace('@string/', ''))])]) ok(name === 'KS RDR', `${where} is "${name}" and not "KS RDR"`);
+ok(labels.join() === '@string/app_name,@string/title_activity_main', `the Android labels are ${labels.join()}`);
+ok(web.start_url === './' && web.scope === './' && !('id' in web), 'the browser would see another app: start_url, scope or id of the manifest is changed');
+ok(cap.appId === 'com.apcanario.rdr' && string('package_name') === 'com.apcanario.rdr', 'the package name is changed');
 // The browser is told of each module at once: the list in the page is that of the walk, with no module twice, none too many, and each at the address that the scripts ask for. Else a file is fetched for nothing, or late.
 const said = [...read('index.html').replace(/<!--.*?-->/gs, '').matchAll(/<link rel="modulepreload" href="([^"]+)">/g)].map(m => m[1]), moved = Object.fromEntries(Object.entries(JSON.parse(/<script type="importmap">(.*?)<\/script>/.exec(read('index.html'))?.[1] ?? '{}').imports ?? {}).map(l => l.map(f => f.replace('./', ''))));
 const first = (get = read) => { const all = new Set(['main.js']); for (const f of all) for (const to of links(f, get(f))) all.add(posix.normalize(posix.join(dirname(f), to))); return [...all].slice(1).map(f => moved[f] ?? f).sort().join(' '); };
