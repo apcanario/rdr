@@ -16,7 +16,7 @@ The launcher icon in the APK is the same art: adaptive foreground, monochrome fo
 
 ## Store listing
 
-**App name** (30 max): `rdr`
+**App name** (30 max): `KS RDR`
 
 **Short description** (80 max, 63 used):
 

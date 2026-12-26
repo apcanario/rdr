@@ -1,6 +1,6 @@
 {
-  "name": "rdr",
-  "short_name": "rdr",
+  "name": "KS RDR",
+  "short_name": "KS RDR",
   "description": "Rings that play themselves.",
   "start_url": "./",
   "scope": "./",
