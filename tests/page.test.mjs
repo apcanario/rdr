@@ -19,6 +19,9 @@ for (const f of ['main.js', 'engine.js', 'saw.js', 'lib/core.js', 'lib/tabs.js',
 for (const f of files) ok(existsSync(f), `${f}: the page loads it and it is not there`);
 for (const f of missing(files)) ok(false, `${f}: the page loads it and tools/build.mjs leaves it out`);
 ok(JSON.parse(read('capacitor.config.json')).webDir === 'dist', 'the APK does not take dist/');
+// Google Play: what a person saves stays on the phone, as the privacy page says, so Android copies nothing into a backup; and the link to that page (main.js) leaves the APK for the browser, for no other host may open inside the app.
+ok(/<application\s[^>]*android:allowBackup="false"/.test(read('android/app/src/main/AndroidManifest.xml')), 'the Android manifest does not turn the backup off');
+ok(existsSync('privacy.html') && read('main.js').includes("href:'https://apcanario.github.io/rdr/privacy.html',target:'_blank'") && !JSON.parse(read('capacitor.config.json')).server?.allowNavigation, 'the link to the privacy page is gone, or would open inside the app');
 // The browser is told of each module at once: the list in the page is that of the walk, with no module twice, none too many, and each at the address that the scripts ask for. Else a file is fetched for nothing, or late.
 const said = [...read('index.html').replace(/<!--.*?-->/gs, '').matchAll(/<link rel="modulepreload" href="([^"]+)">/g)].map(m => m[1]), moved = Object.fromEntries(Object.entries(JSON.parse(/<script type="importmap">(.*?)<\/script>/.exec(read('index.html'))?.[1] ?? '{}').imports ?? {}).map(l => l.map(f => f.replace('./', ''))));
 const first = (get = read) => { const all = new Set(['main.js']); for (const f of all) for (const to of links(f, get(f))) all.add(posix.normalize(posix.join(dirname(f), to))); return [...all].slice(1).map(f => moved[f] ?? f).sort().join(' '); };
