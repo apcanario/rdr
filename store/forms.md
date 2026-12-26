@@ -47,6 +47,6 @@ An instrument. All sound is made by the app. Expected: the lowest rating in each
 |---|---|
 | No request in the code | A search of `dist/` for `fetch`, `XMLHttpRequest`, `sendBeacon`, `WebSocket` and addresses with http: none but the name of the SVG format and, since PL-8, the link to the privacy page. That one opens only when the person taps it, in the browser of the phone |
 | No request in use | The built page, played on a phone and two tablet sizes in a browser: each request was for a file of the app |
-| What is stored | `localStorage`, one key, `rdr.mine`: the progressions that a person saves. No database, no cookie |
+| What is stored | `localStorage`, one key, `rdr.mine`: the progressions that a person saves, with a mark at the one that is chosen (RD-3). No database, no cookie |
 
 Look at this again each time a library or a permission is added. It was read from the code and seen in a browser.

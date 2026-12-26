@@ -28,11 +28,15 @@
 *{box-sizing:border-box;border-radius:0!important;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;background:var(--bg);color:var(--tx);overflow:hidden}
 body{font:400 12px/1.4 var(--mono);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+/* where arrange() will take a tablet layout, the page is seen when it has it: else all of it jumps one time. The numbers are those of arrange() */
+@media (min-width:900px) and (min-height:560px) and (orientation:landscape),(min-width:600px) and (orientation:portrait){main:not([class]){visibility:hidden}}
 main{height:100%;max-width:560px;margin:0 auto;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(12px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:8px}
 .stage{flex:0 0 auto;display:flex;flex-direction:column;gap:8px;order:1;position:relative}
 #view{position:absolute;top:8px;right:8px;z-index:1;flex:none;min-height:36px!important;padding:0 10px;font-size:10px;background:var(--bg)}
 #colL{display:contents}#colR{display:none}#trL{order:2}#tabsL{order:3}#panel{order:4}
 canvas{display:block;width:100%;border:1px solid var(--rule);touch-action:none}
+/* two fingers beside the pad do not enlarge the page, but one still moves a page that is enlarged. In the panel, on the words, two fingers enlarge it */
+.stage,#trL,#trR,#tabsL,#tabsR{touch-action:pan-x pan-y}
 #cv{aspect-ratio:1;max-height:46vh}#strip{height:28px}
 .row{display:flex;gap:8px}
 button,select{font:400 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);background:transparent;border:1px solid var(--rule);min-height:44px;padding:0 8px;min-width:0;flex:1;cursor:pointer}
