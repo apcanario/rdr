@@ -90,7 +90,7 @@ The view button cycles Radar, Pad, Bloom. A flip into or out of the bloom side i
 - The Harmony tab becomes the Bloom tab: progression (the six, then Mine), Stage length, Glide, Stagger, Order, Unison start, Rings over it, Saw, and the editor.
 - Editor: a tap on the canvas selects the stage under the finger; a tap within 14 px of a line also selects that voice. − ½ and + ½ move the voice (or, with no voice selected, the whole stage) by a half step and keep its cents; Copy puts a duplicate after the stage; Add puts a copy of stage 1 at the end; Del removes the stage, never the last one. At most 12 stages; pitches stay within MIDI 21 to 108. Fine sets the selected voice's cents in that stage, -50 to +50. 62.5 is D4 at +50 or D#4 at -50: a progression has `low` beside its stages when a voice stands at -50, and with no `low` it is the lower note at +50. Every edit glides while it plays.
 - With the keys: left and right go from stage to stage, up and down from voice to voice. On the radar the arrows go round the eight trigger points, and Enter or Space turns one.
-- Edited progressions are Mine, kept in `localStorage`. The six built-in ones never change: the first edit of one makes a copy, and the copy plays.
+- Edited progressions are Mine, kept in `localStorage`. The six built-in ones never change: the first edit of one makes a copy, and the copy plays. The chosen one of Mine has the mark `open`, and the page opens on it again; when a built-in one is chosen, or after Reset, the page opens on the first one.
 
 ## 8. The screen
 

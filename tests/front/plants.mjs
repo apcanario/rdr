@@ -51,7 +51,7 @@ export const PLANTS = [
   { name: 'the word of another range is not written again', files: main("for(const q in ui)word(ui[q][1],ui[q][2](C.P[q]),ui[q][0]);", 'word(o,fmt(v),i);'), feel: ['ranges: sound, a tap'] },
   { name: 'the panel stays where it is after a tab', files: main("$(side==='R'?'panelR':'panel').scrollTop=0;", ''), feel: ['tabs: the panel goes'] },
   { name: 'the same layer can be on both sides', files: main('if(t===tabL)tabL=tabR;tabR=t;', 'tabR=t;'), feel: ['tabs: two sides, each'] },
-  { name: 'an edited progression is not stored', files: main("  keep();}", '  }'), feel: ['editor: a stage'] },
+  { name: 'an edited progression is not stored', files: main("mark(C.mine);keep();}", 'mark(C.mine);}'), feel: ['editor: a stage'] },
   { name: 'two taps on the tabs in 0.05 s: the second is lost', files: main("b.onclick=()=>{buzz(10);", "b.onclick=()=>{if(Date.now()-(window.q??0)<50)return;window.q=Date.now();buzz(10);"), feel: ['tabs: two taps'] },
   { name: 'a range takes a finger that wants to scroll', files: css('input[type=range]{touch-action:none}'), feel: ['ranges: a finger that moves up'] },
   { name: 'the tablet begins at 901 px', files: main('w>=900', 'w>=901'), feel: ['page: every size'] },

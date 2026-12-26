@@ -675,7 +675,7 @@ at the start: says release: page ready
     focus: #rover (ring) -> #bup (ring)
 - key Enter
     vibrates 10 before the sound
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[46,53,58,6... 227 letters, 1c8d8c7cdb
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[46,53,58,6... 236 letters, c4b4bd27ee
     bprog: Line cliché · A minor (6) -> Mine · Line cliché · A minor (7)
     setting bProg: 0 -> 6
     mine: [] -> ["Line cliché: 46 53 58 61 65 70 73 77 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"]
@@ -683,7 +683,7 @@ at the start: says release: page ready
     draws 1 pictures, 1502 calls, a12a571c
 - key Space
     vibrates 10 before the sound
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[47,54,59,6... 227 letters, f403e0f460
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[47,54,59,6... 236 letters, b6ba52a7f5
     mine: ["Line cliché: 46 53 58 61 65 70 73 77 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"] -> ["Line cliché: 47 54 59 62 66 71 74 78 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"]
     audio 22 calls, d1c5dd8df3
     draws 1 pictures, 1504 calls, e6eb4600
@@ -691,7 +691,7 @@ at the start: says release: page ready
     focus: #bup (ring) -> #bcopy (ring)
 - key Enter
     vibrates 10 before the sound
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[47,54,59,6... 253 letters, e83fe3dbcd
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[47,54,59,6... 262 letters, 8ed80cf41b
     stage: Stage 1 of 6 -> Stage 2 of 7
     chosen: {"s":0,"v":-1} -> {"s":1,"v":-1}
     mine: ["Line cliché: 47 54 59 62 66 71 74 78 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"] -> ["Line cliché: 47 54 59 62 66 71 74 78 / 47 54 59 62 66 71 74 78 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"]
@@ -699,7 +699,7 @@ at the start: says release: page ready
     draws 1 pictures, 1504 calls, 27f62427
 - key Space
     vibrates 10 before the sound
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[47,54,59,6... 279 letters, 9930587aed
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[47,54,59,6... 288 letters, 622c994b75
     stage: Stage 2 of 7 -> Stage 3 of 8
     chosen: {"s":1,"v":-1} -> {"s":2,"v":-1}
     mine: ["Line cliché: 47 54 59 62 66 71 74 78 / 47 54 59 62 66 71 74 78 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"] -> ["Line cliché: 47 54 59 62 66 71 74 78 / 47 54 59 62 66 71 74 78 / 47 54 59 62 66 71 74 78 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"]
@@ -2666,7 +2666,7 @@ at the start: says release: page ready
     draws 26 pictures, 39234 calls, 00b88b0c
 - tap #bup
     vibrates 10 before the sound
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[46,53,58,6... 227 letters, 1c8d8c7cdb
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[46,53,58,6... 236 letters, c4b4bd27ee
     bprog: Line cliché · A minor (6) -> Mine · Line cliché · A minor (7)
     setting bProg: 0 -> 6
     mine: [] -> ["Line cliché: 46 53 58 61 65 70 73 77 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"]
@@ -2720,7 +2720,7 @@ at the start: says release: page ready
     Voice is told as "3 of 8"
 - tap #bcopy
     vibrates 10
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 253 letters, 396cb7781e
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 262 letters, 8d606bad8a
     stage: Stage 2 of 6 · Voice 3 -> Stage 3 of 7 · Voice 3
     bprog: Line cliché · A minor (6) -> Mine · Line cliché · A minor (7)
     setting bProg: 0 -> 6
@@ -2755,6 +2755,7 @@ at the start: says release: page ready
     Stage is told as "1 of 7"
     Voice is told as "all"
 - choose 3 in #bprog
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 253 letters, 396cb7781e
     lit: bdn + bup + unison -> unison
     off: #s_fine -> #bdn + #bup + #bcopy + #badd + #bdel + #s_fine
     stage: Stage 1 of 7 -> Stage · tap the canvas
@@ -2947,7 +2948,7 @@ at the start: says release: page ready
     draws 1 pictures, 1354 calls, 624930f1
 - tap #bup
     vibrates 10
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[46,53,58,6... 227 letters, 1c8d8c7cdb
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[46,53,58,6... 236 letters, c4b4bd27ee
     bprog: Line cliché · A minor (6) -> Mine · Line cliché · A minor (7)
     setting bProg: 0 -> 6
     mine: [] -> ["Line cliché: 46 53 58 61 65 70 73 77 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"]
@@ -2955,12 +2956,12 @@ at the start: says release: page ready
     draws 1 pictures, 1356 calls, b2f5c36b
 - tap #bup
     vibrates 10
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[47,54,59,6... 227 letters, f403e0f460
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[47,54,59,6... 236 letters, b6ba52a7f5
     mine: ["Line cliché: 46 53 58 61 65 70 73 77 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"] -> ["Line cliché: 47 54 59 62 66 71 74 78 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"]
     draws 1 pictures, 1358 calls, ba4ac344
 - tap #bdn
     vibrates 10
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[46,53,58,6... 227 letters, 1c8d8c7cdb
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[46,53,58,6... 236 letters, c4b4bd27ee
     mine: ["Line cliché: 47 54 59 62 66 71 74 78 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"] -> ["Line cliché: 46 53 58 61 65 70 73 77 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"]
     focus: #bup -> #bdn
     draws 1 pictures, 1356 calls, b2f5c36b
@@ -3002,7 +3003,7 @@ at the start: says release: page ready
     draws 26 pictures, 35409 calls, 080b8465
 - tap #bup
     vibrates 10 before the sound
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,58,6... 227 letters, cf5d4d215e
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,58,6... 236 letters, 19728cb425
     bprog: Line cliché · A minor (6) -> Mine · Line cliché · A minor (7)
     setting bProg: 0 -> 6
     mine: [] -> ["Line cliché: 45 52 58 60 64 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"]
@@ -3010,7 +3011,7 @@ at the start: says release: page ready
     audio 213 calls, c337b3a276
     draws 26 pictures, 35490 calls, 4e48823a
 - tap #s_fine at 0.8,0.5
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,58.3... 230 letters, 10daf80bc8
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,58.3... 239 letters, fac68e59a8
     s_fine: 0 "0 ct" -> 32 "+32 ct"
     mine: ["Line cliché: 45 52 58 60 64 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"] -> ["Line cliché: 45 52 58.32 60 64 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"]
     audio 213 calls, eb98c16ee3
@@ -3019,13 +3020,13 @@ at the start: says release: page ready
     audio 24 calls, 3e2df1d4cf
     draws 4 pictures, 5460 calls, 7f33e906
 - move to #s_fine at 0.3,0.5
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57.7... 230 letters, 1f872d0935
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57.7... 239 letters, d4de8416ea
     s_fine: 32 "+32 ct" -> -21 "-21 ct"
     mine: ["Line cliché: 45 52 58.32 60 64 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"] -> ["Line cliché: 45 52 57.79 60 64 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"]
     audio 45 calls, d0df962b06
     draws 5 pictures, 6825 calls, 3d0af1bd
 - move to #s_fine at 0.001,0.5
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57.5... 345 letters, 00bf67d663
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57.5... 354 letters, 17ab7af3a6
     s_fine: -21 "-21 ct" -> -50 "-50 ct"
     mine: ["Line cliché: 45 52 57.79 60 64 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"] -> ["Line cliché: 45 52 57.5 60 64 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"]
     audio 57 calls, 9e35d85e98
@@ -3035,7 +3036,7 @@ at the start: says release: page ready
     draws 25 pictures, 34125 calls, ae33be99
 - tap #bdn
     vibrates 10 before the sound
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,56.5... 345 letters, 0cf751405c
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,56.5... 354 letters, 94bfa5c89a
     mine: ["Line cliché: 45 52 57.5 60 64 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"] -> ["Line cliché: 45 52 56.5 60 64 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"]
     focus: #bup -> #bdn
     audio 213 calls, 99a99177fd
@@ -3071,7 +3072,7 @@ at the start: says release: page ready
     draws 1 pictures, 1354 calls, 624930f1
 - tap #bcopy
     vibrates 10
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 253 letters, 619bfd4617
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 262 letters, 9838ca519c
     stage: Stage 1 of 6 -> Stage 2 of 7
     bprog: Line cliché · A minor (6) -> Mine · Line cliché · A minor (7)
     setting bProg: 0 -> 6
@@ -3081,7 +3082,7 @@ at the start: says release: page ready
     draws 1 pictures, 1354 calls, e6b39db9
 - tap #badd
     vibrates 10
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 279 letters, 084b576a90
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 288 letters, f8f522eac9
     stage: Stage 2 of 7 -> Stage 8 of 8
     chosen: {"s":1,"v":-1} -> {"s":7,"v":-1}
     mine: ["Line cliché: 45 52 57 60 64 69 72 76 / 45 52 57 60 64 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"] -> ["Line cliché: 45 52 57 60 64 69 72 76 / 45 52 57 60 64 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76 / 45 52 57 60 64 69 72 76"]
@@ -3089,7 +3090,7 @@ at the start: says release: page ready
     draws 1 pictures, 1354 calls, fe3e94f7
 - tap #bcopy
     vibrates 10
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 305 letters, fa18fedd00
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 314 letters, 37f6772477
     stage: Stage 8 of 8 -> Stage 9 of 9
     chosen: {"s":7,"v":-1} -> {"s":8,"v":-1}
     mine: ["Line cliché: 45 52 57 60 64 69 72 76 / 45 52 57 60 64 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76 / 45 52 57 60 64 69 72 76"] -> ["Line cliché: 45 52 57 60 64 69 72 76 / 45 52 57 60 64 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76 / 45 52 57 60 64 69 72 76 / 45 52 57 60 64 69 72 76"]
@@ -3097,7 +3098,7 @@ at the start: says release: page ready
     draws 1 pictures, 1354 calls, fe3e94f7
 - tap #badd
     vibrates 10
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 331 letters, ea4edacd52
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 340 letters, ee9e9f5b0c
     stage: Stage 9 of 9 -> Stage 10 of 10
     chosen: {"s":8,"v":-1} -> {"s":9,"v":-1}
     mine: ["Line cliché: 45 52 57 60 64 69 72 76 / 45 52 57 60 64 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76 / 45 52 57 60 64 69 72 76 / 45 52 57 60 64 69 72 76"] -> ["Line cliché: 45 52 57 60 64 69 72 76 / 45 52 57 60 64 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76 / 45 52 57 60 64 69 72 76 / 45 52 57 60 64 69 72 76 / 45 52 57 60 64 69 72 76"]
@@ -3105,7 +3106,7 @@ at the start: says release: page ready
     draws 1 pictures, 1354 calls, fe3e94f7
 - tap #bcopy
     vibrates 10
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 357 letters, 39cba2d873
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 366 letters, 374d0566c1
     stage: Stage 10 of 10 -> Stage 11 of 11
     chosen: {"s":9,"v":-1} -> {"s":10,"v":-1}
     mine: ["Line cliché: 45 52 57 60 64 69 72 76 / 45 52 57 60 64 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76 / 45 52 57 60 64 69 72 76 / 45 52 57 60 64 69 72 76 / 45 52 57 60 64 69 72 76"] -> ["Line cliché: 45 52 57 60 64 69 72 76 / 45 52 57 60 64 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76 / 45 52 57 60 64 69 72 76 / 45 52 57 60 64 69 72 76 / 45 52 57 60 64 69 72 76 / 45 52 57 60 64 69 72 76"]
@@ -3113,7 +3114,7 @@ at the start: says release: page ready
     draws 1 pictures, 1354 calls, fe3e94f7
 - tap #badd
     vibrates 10
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 383 letters, 7a93cbf2d2
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 392 letters, 5b5fa8ab64
     off: #s_fine -> #bcopy + #badd + #s_fine
     stage: Stage 11 of 11 -> Stage 12 of 12
     chosen: {"s":10,"v":-1} -> {"s":11,"v":-1}
@@ -3125,7 +3126,7 @@ at the start: says release: page ready
 - tap #bcopy
 - tap #bdel
     vibrates 10
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 357 letters, 39cba2d873
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 366 letters, 374d0566c1
     off: #bcopy + #badd + #s_fine -> #s_fine
     stage: Stage 12 of 12 -> Stage 11 of 11
     chosen: {"s":11,"v":-1} -> {"s":10,"v":-1}
@@ -3134,70 +3135,70 @@ at the start: says release: page ready
     draws 1 pictures, 1354 calls, fe3e94f7
 - tap #bdel
     vibrates 10
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 331 letters, ea4edacd52
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 340 letters, ee9e9f5b0c
     stage: Stage 11 of 11 -> Stage 10 of 10
     chosen: {"s":10,"v":-1} -> {"s":9,"v":-1}
     mine: ["Line cliché: 45 52 57 60 64 69 72 76 / 45 52 57 60 64 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76 / 45 52 57 60 64 69 72 76 / 45 52 57 60 64 69 72 76 / 45 52 57 60 64 69 72 76 / 45 52 57 60 64 69 72 76"] -> ["Line cliché: 45 52 57 60 64 69 72 76 / 45 52 57 60 64 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76 / 45 52 57 60 64 69 72 76 / 45 52 57 60 64 69 72 76 / 45 52 57 60 64 69 72 76"]
     draws 1 pictures, 1354 calls, fe3e94f7
 - tap #bdel
     vibrates 10
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 305 letters, fa18fedd00
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 314 letters, 37f6772477
     stage: Stage 10 of 10 -> Stage 9 of 9
     chosen: {"s":9,"v":-1} -> {"s":8,"v":-1}
     mine: ["Line cliché: 45 52 57 60 64 69 72 76 / 45 52 57 60 64 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76 / 45 52 57 60 64 69 72 76 / 45 52 57 60 64 69 72 76 / 45 52 57 60 64 69 72 76"] -> ["Line cliché: 45 52 57 60 64 69 72 76 / 45 52 57 60 64 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76 / 45 52 57 60 64 69 72 76 / 45 52 57 60 64 69 72 76"]
     draws 1 pictures, 1354 calls, fe3e94f7
 - tap #bdel
     vibrates 10
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 279 letters, 084b576a90
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 288 letters, f8f522eac9
     stage: Stage 9 of 9 -> Stage 8 of 8
     chosen: {"s":8,"v":-1} -> {"s":7,"v":-1}
     mine: ["Line cliché: 45 52 57 60 64 69 72 76 / 45 52 57 60 64 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76 / 45 52 57 60 64 69 72 76 / 45 52 57 60 64 69 72 76"] -> ["Line cliché: 45 52 57 60 64 69 72 76 / 45 52 57 60 64 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76 / 45 52 57 60 64 69 72 76"]
     draws 1 pictures, 1354 calls, fe3e94f7
 - tap #bdel
     vibrates 10
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 253 letters, 619bfd4617
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 262 letters, 9838ca519c
     stage: Stage 8 of 8 -> Stage 7 of 7
     chosen: {"s":7,"v":-1} -> {"s":6,"v":-1}
     mine: ["Line cliché: 45 52 57 60 64 69 72 76 / 45 52 57 60 64 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76 / 45 52 57 60 64 69 72 76"] -> ["Line cliché: 45 52 57 60 64 69 72 76 / 45 52 57 60 64 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"]
     draws 1 pictures, 1354 calls, fe3e94f7
 - tap #bdel
     vibrates 10
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 227 letters, ac9d032c6a
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 236 letters, 54d584d343
     stage: Stage 7 of 7 -> Stage 6 of 6
     chosen: {"s":6,"v":-1} -> {"s":5,"v":-1}
     mine: ["Line cliché: 45 52 57 60 64 69 72 76 / 45 52 57 60 64 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"] -> ["Line cliché: 45 52 57 60 64 69 72 76 / 45 52 57 60 64 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76"]
     draws 1 pictures, 1354 calls, 6d2217b9
 - tap #bdel
     vibrates 10
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 201 letters, 0ee4df863e
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 210 letters, c82b014b94
     stage: Stage 6 of 6 -> Stage 5 of 5
     chosen: {"s":5,"v":-1} -> {"s":4,"v":-1}
     mine: ["Line cliché: 45 52 57 60 64 69 72 76 / 45 52 57 60 64 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76"] -> ["Line cliché: 45 52 57 60 64 69 72 76 / 45 52 57 60 64 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76"]
     draws 1 pictures, 1354 calls, abc7895b
 - tap #bdel
     vibrates 10
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 175 letters, 3461b0d333
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 184 letters, 2e5d834eff
     stage: Stage 5 of 5 -> Stage 4 of 4
     chosen: {"s":4,"v":-1} -> {"s":3,"v":-1}
     mine: ["Line cliché: 45 52 57 60 64 69 72 76 / 45 52 57 60 64 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76"] -> ["Line cliché: 45 52 57 60 64 69 72 76 / 45 52 57 60 64 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76"]
     draws 1 pictures, 1355 calls, f94bac98
 - tap #bdel
     vibrates 10
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 149 letters, a54351eb73
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 158 letters, ca3dec6906
     stage: Stage 4 of 4 -> Stage 3 of 3
     chosen: {"s":3,"v":-1} -> {"s":2,"v":-1}
     mine: ["Line cliché: 45 52 57 60 64 69 72 76 / 45 52 57 60 64 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76"] -> ["Line cliché: 45 52 57 60 64 69 72 76 / 45 52 57 60 64 69 72 76 / 44 52 57 60 64 69 72 76"]
     draws 1 pictures, 1355 calls, 54b4c52e
 - tap #bdel
     vibrates 10
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 123 letters, 562c301433
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 132 letters, 80e9b647d2
     stage: Stage 3 of 3 -> Stage 2 of 2
     chosen: {"s":2,"v":-1} -> {"s":1,"v":-1}
     mine: ["Line cliché: 45 52 57 60 64 69 72 76 / 45 52 57 60 64 69 72 76 / 44 52 57 60 64 69 72 76"] -> ["Line cliché: 45 52 57 60 64 69 72 76 / 45 52 57 60 64 69 72 76"]
     draws 1 pictures, 1357 calls, 215713c3
 - tap #bdel
     vibrates 10
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 97 letters, 9412c2192c
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 106 letters, 611886baaa
     off: #s_fine -> #bdel + #s_fine
     stage: Stage 2 of 2 -> Stage 1 of 1
     chosen: {"s":1,"v":-1} -> {"s":0,"v":-1}
@@ -3236,7 +3237,7 @@ at the start: says release: page ready
 - focus #s_fine
     focus: nothing -> #s_fine
 - key ArrowRight
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 26ecc70f63
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, ce3458efbb
     bprog: Line cliché · A minor (6) -> Mine · Line cliché · A minor (7)
     s_fine: 0 "0 ct" -> 1 "+1 ct"
     setting bProg: 0 -> 6
@@ -3244,27 +3245,27 @@ at the start: says release: page ready
     focus: #s_fine -> #s_fine (ring)
     draws 1 pictures, 1502 calls, 4c0c5e3b
 - key ArrowRight
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 8d40e290bd
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, bff700f222
     s_fine: 1 "+1 ct" -> 2 "+2 ct"
     mine: ["Line cliché: 45 52 57 60.01 64 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"] -> ["Line cliché: 45 52 57 60.02 64 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"]
     draws 1 pictures, 1502 calls, c67df1fa
 - key PageUp
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, ae686094b7
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, 0f9a565137
     s_fine: 2 "+2 ct" -> 12 "+12 ct"
     mine: ["Line cliché: 45 52 57 60.02 64 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"] -> ["Line cliché: 45 52 57 60.12 64 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"]
     draws 1 pictures, 1502 calls, da620f05
 - key End
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 229 letters, 9722c62a73
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 238 letters, c74a257c34
     s_fine: 12 "+12 ct" -> 50 "+50 ct"
     mine: ["Line cliché: 45 52 57 60.12 64 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"] -> ["Line cliché: 45 52 57 60.5 64 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"]
     draws 1 pictures, 1502 calls, 7ca66b27
 - key ArrowLeft
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 510e59d9e0
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, 42cea6039b
     s_fine: 50 "+50 ct" -> 49 "+49 ct"
     mine: ["Line cliché: 45 52 57 60.5 64 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"] -> ["Line cliché: 45 52 57 60.49 64 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"]
     draws 1 pictures, 1502 calls, 1f8e9a37
 - key Home
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,5... 345 letters, 26a5e12131
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,5... 354 letters, ed51103da3
     s_fine: 49 "+49 ct" -> -50 "-50 ct"
     mine: ["Line cliché: 45 52 57 60.49 64 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"] -> ["Line cliché: 45 52 57 59.5 64 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"]
     draws 1 pictures, 1502 calls, e8cca51e
@@ -3296,107 +3297,107 @@ at the start: says release: page ready
     focus: #tabsL/1 -> nothing
     draws 1 pictures, 1356 calls, 85a8a737
 - #s_fine, 101 values: -50 -50 ct, -49 -49 ct, -48 -48 ct ... 48 +48 ct, 49 +49 ct, 50 +50 ct, efbf9b98ff
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 345 letters, 944604f626
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, e34ad3e133
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 16a80198e9
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 77a0e37782
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 59cd3a3601
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 54e57ba45b
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 639d889ead
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 4374cedb40
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 834a6076a2
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 2b24da3264
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 229 letters, 962aee00be
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 50451a8844
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, e16df18a84
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 7886395d12
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 90a64fb2ec
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, f182b2e6c9
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 8611766986
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, a08853fb6d
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, adc1045ef9
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 71dcf21435
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 229 letters, 0c2e094c38
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 4a96919e18
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 621e93f013
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, f229ac8f7a
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 1d690d548f
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 8923e5335e
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, c39e93c2d4
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, e3fea20bae
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, dc24bb8423
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 427e6411f0
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 229 letters, 1f0a6cfe6c
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, e61c7da70e
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 2df73d9bae
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 08a9980421
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, b234294135
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, f9d0310741
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 881b019a73
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, cbbcafc03e
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, d04df22434
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 437e313509
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 229 letters, b4ef75837d
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 50b9294eaf
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, ab8fa017d8
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, a7443fd12a
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 2052a88341
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 5b11787e8c
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 40228ff7d4
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, fb14429c1c
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 434e724a7d
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 1830e7f242
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 227 letters, 76a5805695
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 55dac46c02
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 3856d92fdb
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 31827075d6
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 8bc649d87a
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 835edc6704
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 3842710ab7
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, ace0121e4d
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 2fd164e1d6
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 12e40410df
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 229 letters, 4e27515ac7
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 756a537818
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 66daa68b65
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 8285c84d38
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 5915c5acfe
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, fd6c26bd4b
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 5faa3ab379
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, c6ee2a1db9
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 7f70c4a464
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 7b40cec6a8
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 229 letters, 3d381daf40
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, dd0d94ef68
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 085279db46
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, b569716ce9
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 87d4d47dfb
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 84d2beab84
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 3cfeed4ac6
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 2910c01e73
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 8d6f530445
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 4ed90c0fd7
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 229 letters, 35d9e45ae5
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 2784162549
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 291077f34a
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, dd85854f86
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, fb1167ba50
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 25b37fd903
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, bfba7373a5
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 12f934d4a8
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, d63d459354
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 0f8da55af6
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 229 letters, 634746c461
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 93232481ce
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 1933ae37f7
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 0407085ec3
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 50c4d0cb63
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, d23ba7db93
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 908e1b8fcd
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 976e8e67e4
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, 731c018c21
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 230 letters, bc33d3a9da
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 229 letters, 5c23258b02
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 354 letters, b9502757b1
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, b8ce5deaaa
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, 861a453764
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, 828e78537e
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, 0116b79fe8
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, a7f91afc94
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, b90065e575
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, 86516dbd53
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, 31e8109f9e
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, 016739ab4d
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 238 letters, 7547ffbcbc
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, 653b4c80f8
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, 3b73ebc2a6
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, 14f5023039
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, 8346e6a432
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, 2995c70059
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, e191ad7961
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, bd38939799
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, 7d1fe3321f
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, 43e4fd201e
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 238 letters, 46634d01b1
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, d4f2698a51
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, c83d3459d5
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, ea87a38ac3
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, 3b66b45e71
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, dbb816cd9c
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, 492f7a3846
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, 8845f45298
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, 7e4ecf98c5
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, 8a2435df77
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 238 letters, 9864748e0d
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, 77bcbbe246
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, 09383c111f
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, 2f53686a7d
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, 16ad54582c
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, 8325c58f9d
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, 38c710a80c
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, caf26e2e41
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, 65eb399db4
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, 35c8359771
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 238 letters, 79c274df4a
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, 220f346be2
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, 64b5a781a9
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, 04fecbf97f
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, a59d9a017f
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, 2b2832f7b2
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, 9d80ee252a
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, bf2626a1c1
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, 24e3003f98
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, abfdc031d7
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 236 letters, 33e433a32d
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, 69bd7ecb89
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, 7cd28c78b4
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, 0ae750b4f7
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, dfbce74c9c
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, de156f5828
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, db3b65a0f2
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, bbe5a8e697
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, d98d44abde
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, 77f36df5cb
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 238 letters, c967067090
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, 0279c63c9f
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, 93d4df5a41
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, 85645d189a
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, 0cea5a68c2
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, bc1ad8fa8c
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, 7d702cadd3
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, 2081210f26
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, 49ddeb2fdb
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, b8b6de09c6
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 238 letters, 87f78df5c3
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, c14148d856
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, 8924d02faf
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, 10515b0984
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, 31e7b3e782
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, 880b9d2130
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, debc5ec661
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, 543d72bdfe
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, 6e0b46c6fc
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, 5ab7a447d1
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 238 letters, efdf49c36b
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, eae48249e2
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, 93b7a177ff
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, e41b5a0160
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, 62ddbfbdd1
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, a9a6713bbf
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, ae371460b8
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, fa55af1552
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, f7c13ac772
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, 087a3c24e4
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 238 letters, 3f6b4f1f7a
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, 9d39a1adf5
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, 04519e6610
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, 5b48a59ae6
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, 83bc6588a7
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, dbdf4f8196
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, 6be62e8346
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, 7afe2f6a7b
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, b65cb7123e
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 239 letters, 7ea24709d5
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 238 letters, d8ac5df05a
     bprog: Line cliché · A minor (6) -> Mine · Line cliché · A minor (7)
     s_fine: 0 "0 ct" -> 50 "+50 ct"
     setting bProg: 0 -> 6
@@ -3431,41 +3432,41 @@ at the start: says release: page ready
     focus: #tabsL/1 -> nothing
     draws 1 pictures, 1356 calls, 85a8a737
 - the ranges at fine -50
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 345 letters, 944604f626
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 354 letters, b9502757b1
     bprog: Line cliché · A minor (6) -> Mine · Line cliché · A minor (7)
     s_fine: 0 "0 ct" -> -50 "-50 ct"
     setting bProg: 0 -> 6
     mine: [] -> ["Line cliché: 45 52 57 60 63.5 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"]
     draws 1 pictures, 1356 calls, 8b576240
 - the ranges at fine -40
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 229 letters, 962aee00be
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 238 letters, 7547ffbcbc
     s_fine: -50 "-50 ct" -> -40 "-40 ct"
     mine: ["Line cliché: 45 52 57 60 63.5 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"] -> ["Line cliché: 45 52 57 60 63.6 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"]
     draws 1 pictures, 1356 calls, ae1f66ba
 - the ranges at fine -50
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 345 letters, 944604f626
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 354 letters, f2bb997f93
     s_fine: -40 "-40 ct" -> -50 "-50 ct"
     mine: ["Line cliché: 45 52 57 60 63.6 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"] -> ["Line cliché: 45 52 57 60 63.5 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"]
     draws 1 pictures, 1356 calls, 8b576240
 - the ranges at fine 0
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 227 letters, 76a5805695
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 236 letters, 33e433a32d
     s_fine: -50 "-50 ct" -> 0 "0 ct"
     mine: ["Line cliché: 45 52 57 60 63.5 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"] -> ["Line cliché: 45 52 57 60 64 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"]
     draws 1 pictures, 1356 calls, 85a8a737
 - the ranges at fine -50
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 345 letters, 944604f626
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 354 letters, f2bb997f93
     s_fine: 0 "0 ct" -> -50 "-50 ct"
     mine: ["Line cliché: 45 52 57 60 64 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"] -> ["Line cliché: 45 52 57 60 63.5 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"]
     draws 1 pictures, 1356 calls, 8b576240
 - tap #bup
     vibrates 10
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 345 letters, b59d972e38
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 354 letters, 0ec2f20045
     mine: ["Line cliché: 45 52 57 60 63.5 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"] -> ["Line cliché: 45 52 57 60 64.5 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"]
     focus: nothing -> #bup
     draws 1 pictures, 1356 calls, b23b2a97
 - tap #bcopy
     vibrates 10
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 391 letters, 8f7509afa5
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 400 letters, 1306b966fb
     stage: Stage 1 of 6 · Voice 5 -> Stage 2 of 7 · Voice 5
     chosen: {"s":0,"v":4} -> {"s":1,"v":4}
     mine: ["Line cliché: 45 52 57 60 64.5 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"] -> ["Line cliché: 45 52 57 60 64.5 69 72 76 / 45 52 57 60 64.5 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"]
@@ -3473,7 +3474,7 @@ at the start: says release: page ready
     draws 1 pictures, 1356 calls, 1da18292
 - tap #badd
     vibrates 10
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 437 letters, 04498f64e6
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 446 letters, b410bb112b
     stage: Stage 2 of 7 · Voice 5 -> Stage 8 of 8 · Voice 5
     chosen: {"s":1,"v":4} -> {"s":7,"v":4}
     mine: ["Line cliché: 45 52 57 60 64.5 69 72 76 / 45 52 57 60 64.5 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"] -> ["Line cliché: 45 52 57 60 64.5 69 72 76 / 45 52 57 60 64.5 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76 / 45 52 57 60 64.5 69 72 76"]
@@ -3487,7 +3488,7 @@ at the start: says release: page ready
     draws 1 pictures, 1356 calls, 5cc58d75
 - tap #bdel
     vibrates 10
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 391 letters, 1d8c19d877
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 400 letters, 8497a8d4ad
     stage: Stage 1 of 8 · Voice 5 -> Stage 1 of 7 · Voice 5
     mine: ["Line cliché: 45 52 57 60 64.5 69 72 76 / 45 52 57 60 64.5 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76 / 45 52 57 60 64.5 69 72 76"] -> ["Line cliché: 45 52 57 60 64.5 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76 / 45 52 57 60 64.5 69 72 76"]
     focus: nothing -> #bdel
@@ -3504,9 +3505,7 @@ at the start: says release: page ready
     lit: bdn + bup + unison -> unison
     off: - -> #bdn + #bup + #bcopy + #badd + #bdel + #s_fine
     stage: Stage 1 of 7 · Voice 5 -> Stage · tap the canvas
-    bprog: Mine · Line cliché · A minor (7) -> Line cliché · A minor (7)
     s_fine: -50 "-50 ct" -> 0 "—"
-    setting bProg: 6 -> 0
     chosen: {"s":0,"v":4} -> null
 - tap #view
     vibrates 15
@@ -3517,15 +3516,14 @@ at the start: says release: page ready
     vibrates 15
     view: pad, its button says Bloom and is lit -> bloom, its button says Radar and is lit
     tab words: Melody Harmony Sound FX Drum -> Melody Bloom Sound FX Drum
-    draws 1 pictures, 1352 calls, 87ead094
+    draws 1 pictures, 1352 calls, 897c524c
 - tap #tabsL [data-tab=harmony]
     vibrates 10
     left tab: Melody -> Bloom
     left panel: melody -> bloom
     focus: #view -> #tabsL/1
 - choose 6 in #bprog
-    bprog: Line cliché · A minor (7) -> Mine · Line cliché · A minor (7)
-    setting bProg: 0 -> 6
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 400 letters, 8497a8d4ad
     draws 1 pictures, 1352 calls, 897c524c
 - tap #cv at 0.66,0.367
     vibrates 12
@@ -3537,7 +3535,7 @@ at the start: says release: page ready
     focus: #tabsL/1 -> nothing
     draws 1 pictures, 1356 calls, b23b2a97
 - the ranges at fine -49
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 392 letters, 510e0f5a5d
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[45,52,57,6... 401 letters, c66d4eaa8d
     s_fine: -50 "-50 ct" -> -49 "-49 ct"
     mine: ["Line cliché: 45 52 57 60 64.5 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76 / 45 52 57 60 64.5 69 72 76"] -> ["Line cliché: 45 52 57 60 64.51 69 72 76 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76 / 45 52 57 60 64.5 69 72 76"]
     draws 1 pictures, 1356 calls, 5a906a57
@@ -3562,6 +3560,7 @@ at the start: says release: page ready
     left panel: melody -> bloom
     focus: #view -> #tabsL/1
 - choose 6 in #bprog
+    stores rdr.mine [{"name":"Planing","key":"lydian","start":55,"stages":[[39,46,50,54.5,5... 251 letters, aaac9ab976
     bprog: Line cliché · A minor (8) -> Mine · Planing · lydian (8)
     setting bProg: 0 -> 6
     draws 1 pictures, 1342 calls, 7510f0a6
@@ -3575,11 +3574,12 @@ at the start: says release: page ready
     focus: #tabsL/1 -> nothing
     draws 1 pictures, 1348 calls, 5da92d45
 - the ranges at fine 49
-    stores rdr.mine [{"name":"Planing","key":"lydian","start":55,"stages":[[39,46,50,54.49,... 231 letters, ff464fd037
+    stores rdr.mine [{"name":"Planing","key":"lydian","start":55,"stages":[[39,46,50,54.49,... 240 letters, f3bc06fca1
     s_fine: 50 "+50 ct" -> 49 "+49 ct"
     mine: ["Planing: 39 46 50 54.5 57 62 67 69 / 41 48 52 57 59 64 69 71","Broken: 39 46 50 55 57 62 67 69.25 / 41 48 52 57 59 64 69 71"] -> ["Planing: 39 46 50 54.49 57 62 67 69 / 41 48 52 57 59 64 69 71","Broken: 39 46 50 55 57 62 67 69.25 / 41 48 52 57 59 64 69 71"]
     draws 1 pictures, 1348 calls, f5a14ef7
 - choose 7 in #bprog
+    stores rdr.mine [{"name":"Planing","key":"lydian","start":55,"stages":[[39,46,50,54.49,... 240 letters, c12517cec8
     lit: bdn + bup + unison -> unison
     off: - -> #bdn + #bup + #bcopy + #badd + #bdel + #s_fine
     stage: Stage 1 of 2 · Voice 4 -> Stage · tap the canvas
@@ -3597,7 +3597,7 @@ at the start: says release: page ready
     chosen: null -> {"s":0,"v":3}
     draws 1 pictures, 1348 calls, 49120141
 - the ranges at fine -50
-    stores rdr.mine [{"name":"Planing","key":"lydian","start":55,"stages":[[39,46,50,54.49,... 277 letters, 384ab07a4b
+    stores rdr.mine [{"name":"Planing","key":"lydian","start":55,"stages":[[39,46,50,54.49,... 286 letters, 4d07e9b149
     s_fine: 0 "0 ct" -> -50 "-50 ct"
     mine: ["Planing: 39 46 50 54.49 57 62 67 69 / 41 48 52 57 59 64 69 71","Broken: 39 46 50 55 57 62 67 69.25 / 41 48 52 57 59 64 69 71"] -> ["Planing: 39 46 50 54.49 57 62 67 69 / 41 48 52 57 59 64 69 71","Broken: 39 46 50 54.5 57 62 67 69.25 / 41 48 52 57 59 64 69 71"]
     draws 1 pictures, 1348 calls, da28ef41
@@ -3644,13 +3644,14 @@ at the start: says release: page ready
     draws 1 pictures, 1349 calls, a75f0495
 - tap #bup
     vibrates 10
-    stores rdr.mine [{"name":"Planing","key":"lydian","start":55,"stages":[[39,46,50,55,57,... 170 letters, 268078e32f
+    stores rdr.mine [{"name":"Planing","key":"lydian","start":55,"stages":[[39,46,50,55,57,... 179 letters, c9b568c8c3
     bprog: Planing · lydian (6) -> Mine · Planing · lydian (7)
     setting bProg: 3 -> 6
     mine: [] -> ["Planing: 39 46 50 55 57 62 67 69 / 41 48 52 57 59 64 69 71 / 44 51 55 60 62 67 72 74 / 37 44 48 53 55 60 65 67"]
     focus: nothing -> #bup
     draws 1 pictures, 1351 calls, 94ee3feb
 - choose 3 in #bprog
+    stores rdr.mine [{"name":"Planing","key":"lydian","start":55,"stages":[[39,46,50,55,57,... 170 letters, 268078e32f
     lit: bdn + bup + unison -> unison
     off: #s_fine -> #bdn + #bup + #bcopy + #badd + #bdel + #s_fine
     stage: Stage 3 of 4 -> Stage · tap the canvas
@@ -3668,7 +3669,7 @@ at the start: says release: page ready
     draws 1 pictures, 1348 calls, a104d2b3
 - tap #bup
     vibrates 10
-    stores rdr.mine [{"name":"Planing","key":"lydian","start":55,"stages":[[39,46,50,55,57,... 332 letters, 9bbddcd257
+    stores rdr.mine [{"name":"Planing","key":"lydian","start":55,"stages":[[39,46,50,55,57,... 341 letters, 3de781a74b
     bprog: Planing · lydian (7) -> Mine · Planing 2 · lydian (8)
     setting bProg: 3 -> 7
     mine: ["Planing: 39 46 50 55 57 62 67 69 / 41 48 52 57 59 64 69 71 / 44 51 55 60 62 67 72 74 / 37 44 48 53 55 60 65 67"] -> ["Planing: 39 46 50 55 57 62 67 69 / 41 48 52 57 59 64 69 71 / 44 51 55 60 62 67 72 74 / 37 44 48 53 55 60 65 67","Planing 2: 40 47 51 56 58 63 68 70 / 41 48 52 57 59 64 69 71 / 43 50 54 59 61 66 71 73 / 37 44 48 53 55 60 65 67"]
@@ -3682,8 +3683,6 @@ at the start: says release: page ready
     lit: bdn + bup + unison -> unison
     off: #s_fine -> #bdn + #bup + #bcopy + #badd + #bdel + #s_fine
     stage: Stage 1 of 4 -> Stage · tap the canvas
-    bprog: Mine · Planing 2 · lydian (8) -> Line cliché · A minor (8)
-    setting bProg: 7 -> 0
     chosen: {"s":0,"v":-1} -> null
     focus: #bup -> nothing
 - tap #view
@@ -3695,15 +3694,14 @@ at the start: says release: page ready
     vibrates 15
     view: pad, its button says Bloom and is lit -> bloom, its button says Radar and is lit
     tab words: Melody Harmony Sound FX Drum -> Melody Bloom Sound FX Drum
-    draws 1 pictures, 1352 calls, 87ead094
+    draws 1 pictures, 1346 calls, eba39338
 - tap #tabsL [data-tab=harmony]
     vibrates 10
     left tab: Melody -> Bloom
     left panel: melody -> bloom
     focus: #view -> #tabsL/1
 - choose 7 in #bprog
-    bprog: Line cliché · A minor (8) -> Mine · Planing 2 · lydian (8)
-    setting bProg: 0 -> 7
+    stores rdr.mine [{"name":"Planing","key":"lydian","start":55,"stages":[[39,46,50,55,57,... 341 letters, 3de781a74b
     draws 1 pictures, 1346 calls, eba39338
 
 ## storage: good, bad and broken progressions
@@ -3726,6 +3724,7 @@ at the start: says release: page ready
     left panel: melody -> bloom
     focus: #view -> #tabsL/1
 - choose 6 in #bprog
+    stores rdr.mine [{"name":"Planing","key":"lydian","start":55,"stages":[[39,46,50,55,57,... 207 letters, 2c9bf99eb5
     bprog: Line cliché · A minor (7) -> Mine · Planing · lydian (7)
     setting bProg: 0 -> 6
     draws 1 pictures, 1342 calls, b2aded7a
@@ -7168,7 +7167,7 @@ at the start: says release: page ready
     draws 26 pictures, 35386 calls, 74a508ee
 - tap #bup
     vibrates 10 before the sound
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[46,53,58,6... 227 letters, 1c8d8c7cdb
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[46,53,58,6... 236 letters, c4b4bd27ee
     bprog: Line cliché · A minor (6) -> Mine · Line cliché · A minor (7)
     setting bProg: 0 -> 6
     mine: [] -> ["Line cliché: 46 53 58 61 65 70 73 77 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"]
@@ -7282,7 +7281,7 @@ at the start: says release: page ready
     draws 1 pictures, 1363 calls, 2708040c
 - tap #bup
     vibrates 10 before the sound
-    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[47,54,59,6... 227 letters, f403e0f460
+    stores rdr.mine [{"name":"Line cliché","key":"A minor","start":57,"stages":[[47,54,59,6... 236 letters, b6ba52a7f5
     mine: ["Line cliché: 46 53 58 61 65 70 73 77 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"] -> ["Line cliché: 47 54 59 62 66 71 74 78 / 44 52 57 60 64 69 72 76 / 43 52 57 60 64 69 72 76 / 42 52 57 60 64 69 72 76 / 41 52 57 60 64 69 72 76 / 40 52 56 62 64 68 71 76"]
     focus: nothing -> #bup
     audio 22 calls, 9960a21509

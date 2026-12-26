@@ -35,11 +35,15 @@ Faults of today, found by `tests/front/` on 23 Dec 2026. The trigger points of t
 
 The lost taps are repaired since 25 Dec 2026 (row RDR-7, second part, `taps.js`): after a quick stroke that rolls the panel, after a stroke of two fingers that both move, and while another finger rests on the glass. A tap in the panel that still rolls only stops it, as in each app. Not measured on a real phone.
 
-Seven more that a fresh player named on 24 Dec 2026: the end of `docs/plans/rdr-4/README.md`. Number 2 of them (a second finger on View or Dice while the pad is held) is repaired. The six others change a look or need a choice.
+Seven more that a fresh player named on 24 Dec 2026: the end of `docs/plans/rdr-4/README.md`. Number 2 of them (a second finger on View or Dice while the pad is held) is repaired. Numbers 1, 5 and 6 (the zoom, the progression after a reload, the jump on a desk) are repaired since 26 Dec 2026 (row RD-3). The three others change a look or need a choice.
 
 The colour clouds are most of what a picture costs: with no graphics chip 27 pictures in a second with them and 60 without (25 Dec 2026, row RDR-6). A small picture that is made larger could cost less and could look a little different. Not measured on a phone.
 
 ## Done
+
+### 09-rd-3-fresh-player · RD-3. Three faults that a fresh player met (S · closed 2026-12-26)
+
+Points 1, 5 and 6 at the end of `docs/plans/rdr-4/README.md`: two fingers zoom the page, an edited progression is gone from view after a reload, the page jumps on a desk.
 
 ### 08-pl-21-no-backup · PL-21. No Android backup (S · closed 2026-12-26)
 

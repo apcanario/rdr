@@ -7,5 +7,6 @@
   { "states": ".*", "where": "#t_drum", "what": "box|block-size|height|perspective-origin|transform-origin", "why": "PL-8: the Drum card is one line longer" },
   { "states": "(p320|p360|p390|p412|side) (drum.*|thump|all-high|(focus|press)-(dsync|down))", "where": "#panel", "what": "box", "why": "PL-8: so the panel scrolls that much further" },
   { "states": "p390 drum(-free)?-end", "where": "#t_drum/.*|#dSync|#dOwn|#s_d(rum|uck|Punch|Len|Hits|Rand|Bpm|Drive|Tone|Rev)", "what": "box", "why": "PL-8: at its end the card stands one line higher" },
-  { "states": "p390 drum(-free)?-end|port (drum.*|thump|all-high)|land (.*[+]drum|drum[+].*|drum-free-right|back-from-upright)|desk hover-(dsync|down)", "where": "-", "what": "picture", "why": "PL-8: the pictures that show the link" }
+  { "states": "p390 drum(-free)?-end|port (drum.*|thump|all-high)|land (.*[+]drum|drum[+].*|drum-free-right|back-from-upright)|desk hover-(dsync|down)", "where": "-", "what": "picture", "why": "PL-8: the pictures that show the link" },
+  { "states": ".*", "where": "#trL|#trR|#tabsL|#tabsR|body/0/1", "what": "touch-action", "why": "RD-3: two fingers on the rows of Play and of the tabs, or on View, do not enlarge the page" }
 ] }

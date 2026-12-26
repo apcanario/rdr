@@ -16,6 +16,9 @@ Newest first. One entry per session or version: what was done, decided, rejected
 - With a keyboard on the touch pad, Control with an arrow key no longer ends the note that you hold.
 - Fine at its left end now says "-50 ct" and not "+50 ct", and the note no longer drops a half step when you move Fine away from there. Your saved progressions sound as before.
 - A tap on a button or a list now also works right after a quick stroke over the settings, and while another finger is on the pad.
+- Two fingers on Play, on the tabs or on the view button no longer enlarge the page. On the words of the settings they still do.
+- After a reload the bloom side opens on the progression of yours that you had chosen, and not on "Line cliché".
+- On a computer or a tablet the page no longer jumps while it loads.
 
 ### Changed
 - The shared library is the newest one (toolkit `1b80b05`). When you come back to the page with Back, each control shows its real value.
@@ -29,6 +32,20 @@ Newest first. One entry per session or version: what was done, decided, rejected
 - Project template updated to v0.23.0-24-g0aaecf9.
 - Project template updated to v0.27.0-22-g98390dc.
 - Project template updated to v0.27.0-799-g29442dac.
+
+## 2026-12-26 · three faults that a fresh player met (row RD-3)
+
+Model: in the commit trailer. A worker session of the product pipeline. The faults: `docs/plans/rdr-4/README.md`, points 1, 5 and 6. First the test, `tests/front/player.mjs`, new, in `npm run front`: 43 cases, 21 red on the version before (22 in the first run: with quick files the jump is not in each run), 0 now. Picture: `docs/plans/rd-3/desk-load.png`.
+
+- **Two fingers.** On the row of Play and on the tabs they made the page up to 5 times as large; on the pad, the strip and the sliders they did not, before and now. Now the rows and the stage with the view button allow one finger to move the page and no more (`touch-action: pan-x pan-y`). On the words of the settings two fingers still enlarge all of the page, the buttons too, and make it small again; one finger on a tab moves the enlarged page. So both can be had, and no choice was needed. Two notes sound on the pad while two fingers spread, and the music goes on.
+- **The progression.** The chosen one of Mine has `open: 1` beside its stages, in the same key `rdr.mine`. A choice and Reset write only that mark into what is stored at that moment, so they take nothing away that another page saved. When a built-in one is chosen last, and after Reset, the page opens on "Line cliché", as before.
+- **What was saved before** has no mark: it opens as before, on "Line cliché" with Mine in the list, and gets its mark at the next choice or edit.
+- **The jump.** The page was painted as a phone, 560 px wide in the middle, and took its three columns when the script came: a layout shift of 0.39 to 0.41 on a desk and 0.11 to 0.45 on a tablet, now 0. Where a tablet layout comes, `main` is not seen until it has it: a dark page and then the app. Before, the buttons of that first picture did nothing. A phone shows its first picture as before.
+- **The record.** The 249 pictures are equal. `known.json` has one rule, for `touch-action`. `behaviour.txt` and `run.txt.gz` hold the new stored text. With the mark taken out of it, the app gave the old record, but for five cases: two reloads that keep the progression, and three choices that are now stored. One planted fault got its new line in `main.js`; all 169 are found.
+- Ruling: the mark is for Mine alone, because the privacy page says that nothing but the saved progressions is stored. Cost if wrong: one more key.
+- Rejected: `user-scalable=no`, for then nobody can enlarge the text. A second key with the number of the progression: it goes wrong when a broken one is left out. The layout in the head of the page: Dice, Reset and the right side would still move.
+- **Not proved:** a real finger and a real phone. The two fingers are the test input of Chromium; Safari was not tried.
+- The version before the change: `docs/archive/2026-12-26-v25-before-fresh-player/`.
 
 ## 2026-12-26 · the privacy link and no backup, for Google Play (rows PL-8 and PL-21)
 
