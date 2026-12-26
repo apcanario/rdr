@@ -15,6 +15,7 @@ Newest first. One entry per session or version: what was done, decided, rejected
 - A tap on a button or a list now also works right after a quick stroke over the settings, and while another finger is on the pad.
 
 ### Changed
+- The shared library is the newest one (toolkit `1b80b05`). When you come back to the page with Back, each control shows its real value.
 - With a keyboard, the arrow keys, Home and End now choose a tab, and Tab stops one time at each row of tabs. A screen reader says which tab a panel belongs to.
 - A screen reader now says the word of a slider, for example "mid" and not "66", and if Unison start, Rings over it and Saw are on.
 - With a keyboard you can now set the trigger points of the radar and choose a stage and a voice on the bloom side: Tab goes to the picture, the arrow keys move in it. A screen reader says them, and which notes are held.
