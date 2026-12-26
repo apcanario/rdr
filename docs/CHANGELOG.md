@@ -37,7 +37,7 @@ Newest first. One entry per session or version: what was done, decided, rejected
 
 ## 2026-12-26 · the new icon and the pictures of the store (rows ICON, STORE)
 
-ICON, STORE · 2026-12-26 · 22:40 to not measured
+ICON, STORE · 2026-12-26 · 22:40 to 23:04 UTC · 24 min
 
 Model: in the commit trailer. A worker session of the product pipeline. Pedro chose the drawing: the letters rdr and one violet circle on `#1c1d1f`. Picture, before and after: `docs/plans/icon/before-after.png`.
 
@@ -46,10 +46,10 @@ Model: in the commit trailer. A worker session of the product pipeline. Pedro ch
 - **The edges.** `ImageDraw.polygon` of Pillow paints one sample too many at the right and the bottom, so the script fills the shapes itself. Compared with the SVG in Chromium: the circle is where the drawing puts it, only soft edge pixels differ. Rejected: a browser or an SVG library to draw it, one more thing to install.
 - **Test.** `tests/page.test.mjs` holds the hash of the drawing, the size and colour type of the 23 icon images, the sizes that the manifest says, the ground and the three layers. Red before the change. `media.lock` has the new hashes.
 - **Not changed:** the page, the manifest, names and addresses. The front record is equal, with no new line in `known.json`.
-- **STORE, the pictures.** Pedro: "redo all of the Play Store icon sets and showcase images". `npm run store` makes them all: a new banner (the letters large and one circle, no radar), 5 phone screenshots, 2 for each tablet size, and `media.lock`. Two runs give the same files. The app is the one of the repo with some of its controls set, held in time by `tools/media/harness.js`. The frame is the same in all apps of the family.
+- **STORE, the pictures.** Pedro: "redo all of the Play Store icon sets and showcase images". `npm run store` makes them all: a new banner (the letters large and one circle, no radar), 5 phone screenshots, 2 for each tablet size, and `media.lock`. Two runs give the same files, and a run that fails changes no screenshot. In the drum picture the lower edge cuts the row Length: there the list of the app scrolls. The app is the one of the repo with some of its controls set, held in time by `tools/media/harness.js`. The frame is the same in all apps of the family.
 - **Captions.** In the listing: "The radar", "Chords that bloom", "Texture", "A soft thump". In the app, as the name of the pad: "Touch pad". "Rings that play themselves" is too wide for one line at 76 px.
 - **Ruling:** the 10-inch pictures are upright now, 1620 x 2880, not 2560 x 1440: the frame leaves a picture on its side a strip of 492 px for the app. Cost if wrong: the store does not show the three columns.
-- **Google's limits** are in `tests/page.test.mjs`: the icon in 32 bit under 1 MB, the banner without alpha, 2 to 8 screenshots, their sides and ratio; and that each image is the one of `media.lock`.
+- **Google's limits** are in `tests/page.test.mjs`: the icon in 32 bit under 1 MB, the banner without alpha, 2 to 8 screenshots, their sides and ratio; and that each image is in `media.lock`, with its hash.
 - **New dev dependency:** `@fontsource/dm-sans` 6.0.0, the font of the captions, for this script alone; nothing of it ships.
 - **Gone:** `media.toml`, `tools/media/build.mjs`, `tools/media/names.mjs`, `npm run media:build` and `media:shots`, and the two Space Mono files in `tools/`. The toolkit's kit cannot draw the frame, and a second way would overwrite these files. The text of the listing is not changed: nothing in it is wrong.
 - The four pictures of the app in `portfolio/shots/` show an older version and stay.

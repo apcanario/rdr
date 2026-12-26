@@ -44,8 +44,10 @@ for (const [kind, least, size] of [['phone', 4, '1080x1920'], ['tablet-7', 2, '1
   ok(shots.length >= least && shots.length <= 8 && Math.min(w, h) >= 320 && Math.max(w, h) <= 3840 && Math.max(w, h) <= 2 * Math.min(w, h), `store/${kind}: ${shots.length} screenshots of ${size}`);
   for (const f of shots) ok(png(`store/${kind}/${f}`) === `${size} type 2`, `store/${kind}/${f} is ${png(`store/${kind}/${f}`)} and not ${size} type 2`);
 }
-// media.lock is of the images that are there: `npm run store` writes both.
-for (const l of read('media.lock').trim().split('\n')) { const [hash, f] = l.split('  '); ok(existsSync(f) && createHash('sha256').update(readFileSync(f)).digest('hex') === hash, `${f} is not the image of media.lock`); }
+// media.lock is of the images that are there, and of all: `npm run store` writes both.
+const locked = read('media.lock').trim().split('\n').map(l => l.split('  ')), shown = [...pictures.map(p => p[0]), 'store/feature-graphic-1024x500.png', ...['phone', 'tablet-7', 'tablet-10'].flatMap(k => readdirSync(`store/${k}`).map(f => `store/${k}/${f}`))];
+for (const f of shown) ok(locked.some(l => l[1] === f), `${f} is not in media.lock`);
+for (const [hash, f] of locked) { ok(existsSync(f) && createHash('sha256').update(readFileSync(f)).digest('hex') === hash, `${f} is not the image of media.lock`); }
 for (const i of web.icons) ok(png(i.src).startsWith(`${i.sizes} `), `${i.src} is ${png(i.src)} and the manifest says ${i.sizes}`);
 ok(read(`${res}/values/ic_launcher_background.xml`).includes('<color name="ic_launcher_background">#1C1D1F</color>'), 'the ground of the Android icon is not that of the drawing');
 for (const f of ['ic_launcher', 'ic_launcher_round']) for (const l of ['background android:drawable="@color/ic_launcher_background"', 'foreground android:drawable="@mipmap/ic_launcher_foreground"', 'monochrome android:drawable="@mipmap/ic_launcher_monochrome"']) ok(read(`${res}/mipmap-anydpi-v26/${f}.xml`).includes(`<${l}/>`), `${f}.xml has no ${l}`);

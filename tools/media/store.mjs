@@ -7,7 +7,7 @@ import { serve, browser } from '../../tests/front/app.mjs';
 
 // The frame at a width of 1080 px, and how many pictures of a kind there are. A wider picture has each number times width / 1080.
 const FRAME = { ground: '#1c1d1f', violet: '#C79BF2', margin: 80, type: 76, baseline: 160, circle: { x: 795.6, y: 240, r: 34 }, top: 320, corner: 24 };
-const SIZES = { phone: { width: 1080, height: 1920, scale: 2.5 }, 'tablet-7': { width: 1296, height: 2304, scale: 16 / 9 }, 'tablet-10': { width: 1620, height: 2880, scale: 2 } };
+const SIZES = { phone: { width: 1080, height: 1920, scale: 40 / 17 }, 'tablet-7': { width: 1296, height: 2304, scale: 16 / 9 }, 'tablet-10': { width: 1620, height: 2880, scale: 2 } };
 
 // [file, caption, sizes, what a person does]. The captions stand in the listing (store/README.md) or in the app (plate.js, the name of the pad).
 const set = (page, values) => page.evaluate(v => { for (const [k, x] of Object.entries(v)) { const i = document.getElementById(`s_${k}`); i.value = x; i.dispatchEvent(new Event('input', { bubbles: true })); } }, values);
@@ -33,11 +33,12 @@ async function hold(page) {
 }
 
 const harness = readFileSync('tools/media/harness.js', 'utf8'), font = readFileSync('node_modules/@fontsource/dm-sans/files/dm-sans-latin-800-normal.woff2').toString('base64');
-const app = await serve(), chrome = await browser(), bad = [];
+const app = await serve(), chrome = await browser(), bad = [], done = [];
 async function picture([name, caption, , act], size) {
   const { width, height, scale } = SIZES[size], k = width / 1080, f = FRAME, w = width - 2 * f.margin * k, h = height - (f.top + f.margin) * k;
   const context = await chrome.newContext({ viewport: { width: Math.round(w / scale), height: Math.round(h / scale) }, deviceScaleFactor: scale, isMobile: true, hasTouch: true });
   await context.addInitScript(harness);
+  context.setDefaultTimeout(120000);   // a click on Play plays all its seconds before it returns
   const page = await context.newPage(); page.on('pageerror', e => bad.push(`${size}/${name}: ${e.message}`));
   await page.goto(app.url); await page.evaluate(() => document.fonts.ready);
   await act(page); await page.evaluate(() => document.activeElement?.blur());
@@ -51,11 +52,13 @@ async function picture([name, caption, , act], size) {
 <img src="data:image/png;base64,${shot}" style="position:absolute;left:${f.margin * k}px;top:${f.top * k}px;width:${w}px;height:${h}px;border-radius:${f.corner * k}px">`);
   const over = await paper.evaluate(async () => { await document.fonts.load('800 76px "DM Sans"'); await document.images[0].decode(); return document.fonts.check('800 76px "DM Sans"') ? document.querySelector('text').getBBox().width : 1e9; });
   if (over > 1080 - 2 * f.margin) bad.push(`${name}: the caption is wider than the app screen, or has not its font`);
-  mkdirSync(`store/${size}`, { recursive: true }); await paper.screenshot({ path: `store/${size}/${name}.png` }); await paper.close();
+  done.push([size, name, await paper.screenshot()]); await paper.close();
 }
-for (const size of all) rmSync(`store/${size}`, { recursive: true, force: true });
-await Promise.all(SCREENS.flatMap(s => s[2].map(size => picture(s, size))));
+const jobs = SCREENS.flatMap(s => s[2].map(size => [s, size]));
+try { await Promise.all([1, 2, 3].map(async () => { for (let j; (j = jobs.shift());) await picture(...j); })); } catch (e) { bad.push(e.message); }   // three at a time
 await chrome.close(); app.close();
-writeFileSync('media.lock', globSync(['android/app/src/main/res/mipmap-*/*.png', 'icons/*.png', 'store/*.png', 'store/*/*.png']).sort().map(f => `${createHash('sha256').update(readFileSync(f)).digest('hex')}  ${f}\n`).join(''));
-console.log(bad.length ? `store FAILED:\n${bad.join('\n')}` : 'store ok: the pictures and media.lock are written');
-if (bad.length) process.exitCode = 1;
+if (bad.length) { console.log(`store FAILED, no screenshot is changed:\n${bad.join('\n')}`); process.exit(1); }
+for (const size of all) { rmSync(`store/${size}`, { recursive: true, force: true }); mkdirSync(`store/${size}`, { recursive: true }); }
+for (const [size, name, png] of done) writeFileSync(`store/${size}/${name}.png`, png);
+writeFileSync('media.lock', globSync(['android/app/src/main/res/mipmap-*/*.png', 'icons/*.png', 'store/*.png', 'store/*/*.png', 'portfolio/shots/*.jpg']).sort().map(f => `${createHash('sha256').update(readFileSync(f)).digest('hex')}  ${f}\n`).join(''));
+console.log('store ok: the pictures and media.lock are written');
