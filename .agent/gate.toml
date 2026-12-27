@@ -9,19 +9,18 @@ force = ["*.js", "*.html", "*.css", "manifest.webmanifest", "fonts/**", "icons/*
 source = []
 shared = []
 
-[unit]
-full = "npm test"
+[unit]                           # `npm test` is the part `test`: a part can also start for the listing alone
 slow = []                        # no test loops over seeds long enough to need GATE_TIER
 
 # tools/smoke.py is no part: it needs a browser and a minute, and is for a reported fault (AGENTS.md).
 [smoke]
 command = "python3 scripts/release/release.py part"
 parts_env = "GATE_PART"
-parts = ["release", "front"]     # release.py runs `npm run <part>` for each part that is not its own
+parts = ["release", "test", "front"]    # release.py runs `npm run <part>` for each part that is not its own
 
-# A change of the store listing starts the Play length checks (toolkit release/README.md).
+# A change of the store listing starts the Play length checks (toolkit release/README.md) and `npm test`, no page.
 [smoke.map]
-"fastlane/**" = ["release"]
+"fastlane/**" = ["release", "test"]
 
 [seed]
 small = {}

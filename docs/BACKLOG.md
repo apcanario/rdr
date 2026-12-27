@@ -41,6 +41,10 @@ The colour clouds are most of what a picture costs: with no graphics chip 27 pic
 
 ## Done
 
+### 14-rd-8-download-link · RD-8. Store checks and the download link (S · closed 2026-12-27)
+
+A change of the store listing alone ran only a part of its checks, and its merge deployed the page and built the APK for nothing. And the APK build deleted the release `latest` with its tag on each run: in groovebox the likely cause of a release that became a draft, so that the download gave 404.
+
 ### 13-pl-11-listing-in-fastlane · PL-11. The store listing moves to `fastlane/` (S · closed 2026-12-27)
 
 The listing of the store moves from `store/` to `fastlane/`, in the form that ram and esc have. Moved, not copied; the words are Pedro's and stay as they are.

@@ -2,7 +2,7 @@
 
 ## Download
 
-A push to `main` that changes more than docs, records or the checks' own files builds a fresh APK. Get it from the release `latest`:
+A push to `main` that changes more than docs, records, the store listing or the checks' own files builds a fresh APK. Get it from the release `latest`:
 
 https://github.com/apcanario/rdr/releases/tag/latest
 

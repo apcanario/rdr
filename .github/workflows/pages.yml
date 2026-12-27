@@ -16,6 +16,7 @@ on:
       - 'docs/**'
       - 'design/**'
       - 'portfolio/**'
+      - 'fastlane/**'
       - '.agent/**'
       - '.agents/**'
       - '.claude/**'
