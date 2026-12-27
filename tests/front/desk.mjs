@@ -7,7 +7,8 @@ import { serve } from './app.mjs';
 const LEAST = 14, CONTRAST = 7, WORDS = ['Melody', 'Harmony', 'Sound', 'FX', 'Drum'], TABS = ['melody', 'harmony', 'sound', 'fx', 'drum'];
 const SIZES = [[1024, 768], [1440, 900], [1920, 1080], [1024, 600], [900, 560]]; // the last two: a low window, whose panels scroll, and the smallest one with three columns
 const s = await serve(process.argv[2]), bad = new Set();
-const b = await chromium.launch({ ignoreDefaultArgs: ['--hide-scrollbars'] }); // a bar that takes room must be there
+// A bar that takes room must be there. The letters of one browser are as wide as they are drawn, those of the other a whole number of pixels, as on some computers: there a word of 14 px is 5% wider
+const LETTERS = { 'free letters': 'none', 'whole letters': 'full' }, browsers = await Promise.all(Object.values(LETTERS).map(h => chromium.launch({ ignoreDefaultArgs: ['--hide-scrollbars'], args: [`--font-render-hinting=${h}`] })));
 let count = 0;
 
 /** In the page: what is wrong with the words that are seen now. */
@@ -34,8 +35,8 @@ function words([least, contrast]) {
   return out;
 }
 
-async function one([width, height]) {
-  const p = await (await b.newContext({ viewport: { width, height } })).newPage(), at = `${width} x ${height}`, ok = (c, m) => { if (!c) bad.add(`${at}: ${m}`); };
+async function one([width, height], b, letters) {
+  const p = await (await b.newContext({ viewport: { width, height } })).newPage(), at = `${width} x ${height}, ${letters}`, ok = (c, m) => { if (!c) bad.add(`${at}: ${m}`); };
   p.on('pageerror', e => bad.add(`${at}: ${e.message}`));
   await p.addInitScript(() => { window.__fonts = new Set(); const f = CanvasRenderingContext2D.prototype.fillText; CanvasRenderingContext2D.prototype.fillText = function (...a) { window.__fonts.add(parseFloat(this.font)); return f.apply(this, a); }; });
   await p.goto(s.url); await p.waitForSelector('#plate'); await p.evaluate(() => document.fonts.ready);
@@ -92,6 +93,6 @@ async function one([width, height]) {
     ok(/^Stage \d/.test(await p.textContent('#bsel')), 'a click does not pick a stage'); await mouse('#panel'); await keys('the bloom side');
   } finally { await p.context().close(); }
 }
-try { await Promise.all(SIZES.map(one)); } finally { await b.close(); s.close(); }
+try { for (const [i, l] of Object.keys(LETTERS).entries()) await Promise.all(SIZES.map(z => one(z, browsers[i], l))); } finally { await Promise.all(browsers.map(x => x.close())); s.close(); }
 const all = [...bad]; console.log(all.length ? `desk FAILED, ${all.length}:\n${all.slice(0, 40).join('\n')}${all.length > 40 ? `\nand ${all.length - 40} more` : ''}` : `desk ok: ${count} looks and ways at ${SIZES.map(z => z.join(' x ')).join(', ')}, no word under ${LEAST} px, all in reach of a mouse and of the keys`);
 if (all.length) process.exitCode = 1;

@@ -70,7 +70,7 @@ main.port .card{display:block;columns:2;column-gap:28px}main.port .card>.row,mai
 main.port .sl{grid-template-columns:112px 1fr 76px;min-height:44px}
 main.port .sl label{font-size:11.5px}main.port .sl output{font-size:12px}
 main.port button,main.land button{min-height:52px}main.port .tabs button{font-size:12px}
-/* tablet on its side, and a desk. All of its words have one size, --fs, and the columns of a slider follow it: 12 letters for the word, 11 for the value */
+/* tablet on its side, and a desk. All of its words have one size, --fs, and the columns of a slider follow it: 12 letters for the word, 11 for the value, also where the system makes a letter a whole number of pixels wide */
 main.land{max-width:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding-bottom:max(12px,env(safe-area-inset-bottom))}
 main.land #colL,main.land #colR{display:flex;flex-direction:column;gap:8px;min-height:0;min-width:0}
 main.land .stage,main.land #trL,main.land #tabsL,main.land #panel{order:0}main.land .stage{min-height:0}main.land #cv{aspect-ratio:auto;max-height:none;flex:1;min-height:0}
@@ -78,7 +78,7 @@ main.land #trL button,main.land #trR button{min-height:60px}
 main.land{--fs:14px;--soft:color-mix(in srgb,var(--tx) 50%,var(--mut));font-size:var(--fs)}
 @media (min-width:1400px) and (min-height:800px){main.land{--fs:16px}}
 @media (min-width:1800px) and (min-height:960px){main.land{--fs:18px}}
-main.land .sl{grid-template-columns:8em 1fr 6.75em;gap:10px;min-height:44px}
+main.land .sl{grid-template-columns:8.25em 1fr 7.15em;gap:10px;min-height:44px}
 main.land :is(button,select,.sub,.sl label,.sl output,#privacy){font-size:var(--fs)}
 main.land :is(button,.sub,.sl label,#privacy){letter-spacing:.04em}
 main.land :is(button:not(.on,[aria-selected=true],#play),.sl label,#privacy){color:var(--soft)}
@@ -86,7 +86,7 @@ main.land button{padding:0 4px}main.land #view{padding:0 10px}
 main.land :is(button,input):disabled{opacity:.5}
 /* the whole words on the tabs, as on a phone. On a narrow desk a tab is as wide as its word needs */
 main.land .tabs button{padding:0;letter-spacing:0}
-@media (max-width:1219px){main.land .tabs button{flex:1 1 auto;min-width:44px}}
+@media (max-width:1219px){main.land button{padding:0 2px}main.land .tabs button{flex:1 1 auto;min-width:44px}}
 @media (max-width:999px){main.land .tabs{gap:4px}main.land .tabs button{min-width:36px}}
 /* a low window: the rows of a phone, so that the longest panel fits from 768 px on */
 @media (max-height:859px){main.land .sl{min-height:38px}main.land #trL button,main.land #trR button{min-height:52px}}

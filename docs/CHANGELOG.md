@@ -40,7 +40,7 @@ Newest first. One entry per session or version: what was done, decided, rejected
 
 ## 2026-12-27 · the desktop layout (row DT-6)
 
-DT-6 · 2026-12-27 · 20:04 to 20:26 UTC · 22 min
+DT-6 · 2026-12-27 · 20:04 to 20:36 UTC · 32 min
 
 Model: in the commit trailer. A worker session, led by a conductor session. Before: `docs/archive/2026-12-27-v25-before-desk/`. Pictures: `docs/plans/dt-6/`.
 
@@ -52,6 +52,7 @@ Model: in the commit trailer. A worker session, led by a conductor session. Befo
 - **Test:** `tests/front/desk.mjs`, a part of `npm run front`, at 1024, 1440 and 1920 px and in two low windows: size, contrast and room of each word, with each slider at both ends; equal sides; each control by the mouse and by Tab; the pad held and dragged. Red with the app of before.
 - **The record of the front end.** 180 states of phones and of the upright tablet: no value and no picture differs. The 69 states of the wide layout have 15 rules in `known.json`. 28 blocks of `behaviour.txt` are changed: words of tabs, drawings of the pad, and how far a panel scrolls. No line of sound or vibration changed. The rules hide the pictures of those 69 states until the record is made again from `main`.
 - **Review:** a fresh agent: 0 errors, 2 should-fix, 3 minor. Done: the time line of this entry; the test now also moves each slider by an arrow key, looks at the top and the foot of the mark of the focus (it was cut there in a low window, repaired), and measures the contrast of what is off. Left: the wide rules of `known.json`, until the record is made again.
+- **The gate at GitHub was red one time:** there a letter is a whole number of pixels wide, so a word of 14 px is 5% wider, and "32 · 960bpm" and "Noise colour" did not fit. The two columns are wider now, and `desk.mjs` looks with both kinds of letters.
 - **Found on the way:** the first "before" pictures came from an old `origin/main`, and a smaller file format changed their colours. Both are taken again, from c1d915b.
 
 ## 2026-12-27 · the promise on the privacy page (row PV-7)
