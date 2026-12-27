@@ -39,7 +39,19 @@ Seven more that a fresh player named on 24 Dec 2026: the end of `docs/plans/rdr-
 
 The colour clouds are most of what a picture costs: with no graphics chip 27 pictures in a second with them and 60 without (25 Dec 2026, row RDR-6). A small picture that is made larger could cost less and could look a little different. Not measured on a phone.
 
+### 17-seven-idle-rules-in-the-front-proof · Seven idle rules in the front proof
+
+Found in row DT-9, 27 Dec 2026. The record of the front end is of `404457e`, which has the changes of RDR-2, PL-8 and RD-3 in it. So their seven rules in `tests/front/known.json` hide no difference of today, but they still hide a new one in the same places: the box of the Drum card, `touch-action` of the rows, and the pictures that show the Drum card: on the upright tablet, two at 390 px, and 12 of the 69 of the wide layout. The repair: take the seven out; the comparison must stay equal. The list `names` stays, the record needs it.
+
+### 18-speed-up-the-gate-front · Speed up the gate: front
+
+The check `gate` at GitHub said it on 27 Dec 2026 (row DT-9): 5 min 23 s, the limit is 5. The slowest step is `front`, 307 s. It does not stop a merge.
+
 ## Done
+
+### 16-dt-9-the-front-record-from-main-again · DT-9. The front record from main again (S · closed 2026-12-27)
+
+The conductor, 27 December 2026: the front record made again from `main`, and the 15 rules of DT-6 taken out of `tests/front/known.json`: they hide the meant differences of the wide layout, their pictures too.
 
 ### 15-dt-6-desktop-layout · DT-6. The desktop layout (S · closed 2026-12-27)
 
