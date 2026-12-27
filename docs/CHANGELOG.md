@@ -40,7 +40,7 @@ Newest first. One entry per session or version: what was done, decided, rejected
 
 ## 2026-12-27 · the front record from `main` again (row DT-9)
 
-DT-9 · 2026-12-27 · 21:23 to 21:32 UTC · 9 min
+DT-9 · 2026-12-27 · 21:23 to 21:44 UTC · 21 min
 
 Model: in the commit trailer. A worker session, led by a conductor session. The app is not changed.
 
@@ -49,8 +49,9 @@ Model: in the commit trailer. A worker session, led by a conductor session. The 
 - **Old record against new, value by value:** the same 249 states, the same Chromium. The 15 rules alone explain a difference in 69 states: all 37 of the tablet on its side and all 32 of the desk. On the phones and the upright tablet each difference is one of RDR-2, PL-8 or RD-3, which the old record (`22fce02`) did not have. No difference is without a rule.
 - **After the write:** equal with the 15 rules gone: 249 states and pictures, 126 cases, 21 long runs. Seven planted faults of the wide layout: all found.
 - **Not changed:** `behaviour.txt`: the write gave the same bytes. `run.txt.gz` is not made again: the long runs are equal to it.
-- **Found on the way:** the seven older rules hide no difference of today either, but can hide a new one. They are not in this row: backlog 17.
-- **Review:** a fresh agent, which compared the two records itself: 0 errors, 1 should-fix, 1 minor, both on the words of the records, both done.
+- **The gate at GitHub was red one time:** Chromium 159, the browser of the container that made the record, reads `align-self:flex-start` of the privacy link back as `flow-start`; the pinned 153 at GitHub says `flex-start`. The old record had no privacy link, so nobody saw it. `front.mjs` now writes one word for both, and the same for the end; in 159 the two are one value. Rejected: a rule in `known.json`, which would hide each change of that value. Red before and equal after, in 159; the run at GitHub is the proof for 153. The record is made again with it: only that word differs.
+- **Found on the way:** the seven older rules hide no difference of today either, but can hide a new one. They are not in this row: backlog 17. The gate took 5 min 23 s, over its limit of 5: backlog 18.
+- **Review:** a fresh agent, which compared the two records itself: 0 errors, 1 should-fix, 1 minor, both on the words of the records, both done. A second look, at the repair: 0 errors, 2 minor. One is done, the words above. Left: `word()` reads each property and not only the `align` and `justify` ones, because no other property has these two words as its value.
 
 ## 2026-12-27 · the desktop layout (row DT-6)
 

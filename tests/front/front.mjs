@@ -41,6 +41,8 @@ function pixels(png) {
 }
 const JOBS = Object.entries(STATES).flatMap(([screen, states]) => Object.entries(states).map(([name, s]) => ({ screen, name, id: `${screen} ${name}`, ...(typeof s === 'function' ? { go: s } : s) })));
 
+// Chromium 159 reads `flex-start` back as `flow-start` (one value there); 153, the one of the gate, says `flex-start`. One word for both.
+const SAME = { 'flow-start': 'flex-start', 'flow-end': 'flex-end' }, word = v => SAME[v] ?? v;
 const ROWS = new Map(); // equal styles of all states are one object, so that two styles are compared one time and not in each state
 /** One state of the app: { looks: { place: { tag, box, text, style: { property: value } } }, picture } */
 async function shoot(b, url, job, small = false, dir = shots, was = null) {
@@ -48,9 +50,9 @@ async function shoot(b, url, job, small = false, dir = shots, was = null) {
   try {
     await job.go(a); await a.run(0);
     const bad = [...a.loaded, ...await a.log()].filter(l => l[0] === 'error'); if (bad.length) throw new Error(`${job.id}: ${bad.map(l => l[1])}`);
-    const { list, values, styles, out, head } = await a.look(), rows = styles.map(s => { const all = s.split(',').map(v => values[v]), key = all.join('\n'); if (!ROWS.has(key)) ROWS.set(key, Object.fromEntries(all.map((v, i) => [list[i], v]))); return ROWS.get(key); });
+    const { list, values, styles, out, head } = await a.look(), rows = styles.map(s => { const all = s.split(',').map(v => word(values[v])), key = all.join('\n'); if (!ROWS.has(key)) ROWS.set(key, Object.fromEntries(all.map((v, i) => [list[i], v]))); return ROWS.get(key); });
     for (const o of Object.values(out)) o.style = rows[o.style];
-    for (const [k, v] of Object.entries(await a.ranges())) out[k] = { tag: 'part', box: '', text: '', style: Object.fromEntries(v.map(p => [p.name, p.value])) };
+    for (const [k, v] of Object.entries(await a.ranges())) out[k] = { tag: 'part', box: '', text: '', style: Object.fromEntries(v.map(p => [p.name, word(p.value)])) };
     out.html.text = head;
     if (small && !PICTURES.includes(job.id)) return { looks: out };
     const png = await a.picture(); // time stands, so nothing moves in it
