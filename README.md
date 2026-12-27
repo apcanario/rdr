@@ -5,7 +5,7 @@ Rings that play themselves, and chords that bloom. rdr is a small self-playing i
 - **Play it:** https://apcanario.github.io/rdr/
 - **Android APK:** release `latest`, see [docs/INSTALL.md](docs/INSTALL.md)
 
-![rdr playing](store/phone/01-melody.png)
+![rdr playing](fastlane/metadata/android/en-US/images/phoneScreenshots/01-melody.png)
 
 ## What it does today
 
@@ -80,7 +80,8 @@ A merge to `main` deploys the site and builds the APK, unless it changes only do
 | `docs/RUN.md` | How a chat works a row |
 | `.agent/`, `scripts/guard/` | The checks that run on each pull request, copied from `apcanario/toolkit` |
 | `docs/archive/` | Every earlier version, runnable, with a screenshot |
-| `store/` | Play Store kit: icon, feature graphic, screenshots, listing text |
+| `fastlane/metadata/android/` | The Play Store listing: text, icon, feature graphic, screenshots |
+| `store/` | The guide to the Play Console and the answers for its forms |
 | `android/` | The Capacitor wrapper that becomes the APK |
 | `tools/` | Build copy, icon and store-shot scripts |
 

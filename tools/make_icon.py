@@ -11,8 +11,8 @@ Writes:
   .../ic_launcher.png, ic_launcher_round.png                                         48 dp legacy icons: square, round
   android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml, ic_launcher_round.xml
   android/app/src/main/res/values/ic_launcher_background.xml
-  store/icon-512.png                    Play Store icon: square, 32 bit, all of it opaque
-  store/feature-graphic-1024x500.png    Play Store feature graphic: the letters large, one circle, no alpha
+  fastlane/metadata/android/en-US/images/icon.png             Play Store icon: square, 32 bit, all of it opaque
+  fastlane/metadata/android/en-US/images/featureGraphic.png   Play Store feature graphic: the letters large, one circle, no alpha
   icons/icon-192.png, icon-512.png      favicon and home-screen icons for the web app: square
 Run from the repo root: python3 tools/make_icon.py   (needs Pillow), or `npm run store`, which
 also takes the screenshots and writes media.lock
@@ -29,6 +29,7 @@ ICON_DP = 88  # the 96 units of the round form on the 108 dp foreground, so that
 ICON_SS = 8  # supersampling
 
 RES = "android/app/src/main/res"
+LISTING = "fastlane/metadata/android/en-US/images"
 SVG = open("design/icon.svg").read()
 UNITS = 96  # the drawing's viewBox
 GROUND = re.search(r'<rect[^>]* fill="(#\w+)"', SVG)[1]
@@ -154,10 +155,10 @@ def main():
     open(f"{RES}/values/ic_launcher_background.xml", "w").write(
         '<?xml version="1.0" encoding="utf-8"?>\n<!-- Written by tools/make_icon.py. -->\n<resources>\n'
         f'    <color name="ic_launcher_background">{GROUND.upper()}</color>\n</resources>\n')
-    save(icon(512).convert("RGBA"), "store/icon-512.png")
+    save(icon(512).convert("RGBA"), f"{LISTING}/icon.png")
     save(icon(512), "icons/icon-512.png")   # the web app's home-screen icons (manifest.webmanifest)
     save(icon(192), "icons/icon-192.png")
-    save(feature_graphic(), "store/feature-graphic-1024x500.png")
+    save(feature_graphic(), f"{LISTING}/featureGraphic.png")
     print(f"{len(written)} images written")
 
 

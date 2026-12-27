@@ -41,6 +41,10 @@ The colour clouds are most of what a picture costs: with no graphics chip 27 pic
 
 ## Done
 
+### 13-pl-11-listing-in-fastlane · PL-11. The store listing moves to `fastlane/` (S · closed 2026-12-27)
+
+The listing of the store moves from `store/` to `fastlane/`, in the form that ram and esc have. Moved, not copied; the words are Pedro's and stay as they are.
+
 ### 12-store · STORE. New pictures for the store (S · closed 2026-12-26)
 
 Pedro, 26 December 2026: "redo all of the Play Store icon sets and showcase images for all of the apps, take new screenshots, update the everything that's needed to match the fonts and colors". The move of the listing to `fastlane/` is another row (PL-11).
