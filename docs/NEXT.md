@@ -1,6 +1,6 @@
 # The front record from main again (DT-9): DONE
 Ran in: C-cloud
-Did: the record of the front end is made again from `main` (`404457e`), and the 15 rules of DT-6 are out of `tests/front/known.json`: the wide layout is compared again, its pictures too. The app is not changed.
+Did: the record of the front end is made again from `main` (`404457e`), and the 15 rules of DT-6 are out of `tests/front/known.json`: the wide layout is compared again, with 57 of its 69 pictures; the other 12 wait for backlog 17. The app is not changed.
 Evidence: docs/CHANGELOG.md, 2026-12-27, row DT-9; `npm run front` is equal.
 Not verified: from DT-6: a real desk with Safari or Firefox, and a real tablet; the test is in Chromium. From before: the live privacy page shows the new text after the merge. From before: the publish step at GitHub: the run of `apk.yml` that the merge starts must be green, and the download must answer. From before: an upload with `fastlane supply`; a real phone; when an app that is already installed from the browser takes the new icon.
 Rulings: the seven older rules of `known.json` stay, they are not in the row (backlog 17). From before: the tablet on its side has the same layout as the desk, so it gets the larger words too. From before: `test` is a part of the gate and `unit.full` is gone, so `npm test` runs one time for each change; the language of the listing is `en-US`; the 10-inch pictures are upright.

@@ -44,12 +44,12 @@ DT-9 · 2026-12-27 · 21:23 to not measured UTC
 
 Model: in the commit trailer. A worker session, led by a conductor session. The app is not changed.
 
-- **Done.** The record of the looks is made again from `404457e`, the merge of DT-6 (`node tests/front/front.mjs write 404457e`). The 15 rules of DT-6 are out of `known.json`, so the 69 states of the wide layout and their pictures are compared again.
+- **Done.** The record of the looks is made again from `404457e`, the merge of DT-6 (`node tests/front/front.mjs write 404457e`). The 15 rules of DT-6 are out of `known.json`, so all values of the 69 states of the wide layout are compared again, and 57 of their 69 pictures. The other 12 show the Drum card: the picture rule of PL-8 still hides them (backlog 17).
 - **Before the write:** with the old record and the 15 rules the comparison was equal, so nothing else was hidden by the write.
 - **Old record against new, value by value:** the same 249 states, the same Chromium. The 15 rules alone explain a difference in 69 states: all 37 of the tablet on its side and all 32 of the desk. On the phones and the upright tablet each difference is one of RDR-2, PL-8 or RD-3, which the old record (`22fce02`) did not have. No difference is without a rule.
 - **Not changed:** `behaviour.txt`: the write gave the same bytes. `run.txt.gz` is not made again: the long runs are equal to it.
 - **Found on the way:** the seven older rules hide no difference of today either, but can hide a new one. They are not in this row: backlog 17.
-- **Review:** a fresh agent: not done yet.
+- **Review:** a fresh agent, which compared the two records itself: 0 errors, 1 should-fix, 1 minor, both on the words of the records, both done.
 
 ## 2026-12-27 · the desktop layout (row DT-6)
 
