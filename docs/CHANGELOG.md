@@ -37,7 +37,7 @@ Newest first. One entry per session or version: what was done, decided, rejected
 
 ## 2026-12-27 · store checks and the download link (row RD-8)
 
-RD-8 · 2026-12-27 · 10:52 to @END@ UTC · @MIN@ min
+RD-8 · 2026-12-27 · 10:52 to 11:01 UTC · 9 min
 
 Model: in the commit trailer. A worker session, led by Conductor 16. The guarded lines are a proposal; authorization reported by Conductor 16.
 
@@ -46,6 +46,7 @@ Model: in the commit trailer. A worker session, led by Conductor 16. The guarded
 - **The download.** The step "Publish release latest" deleted the release and its tag and made both again. Now the release stays: its tag moves, its file is replaced, and the step is red when the download does not answer 200 or the release is a draft. The lines are those of groovebox (pull request 45), with the names of rdr. That the delete made the draft there is likely, not proved; the release of rdr was no draft on 27 December.
 - **Test.** `tests/latest.test.mjs`, in `npm test`: it runs the step as it stands in `apk.yml` with a stand-in for `gh` and `curl`, in 17 cases. Red with the old lines. It needs Node and bash, no package, because the deploy of the site installs none. `npm test` takes about 1 s more.
 - **Left:** while the new file goes up, or after an upload that fails, the release has no file: `--clobber` deletes the old one first. The run is then red, and the next one repairs it.
+- **Review:** a fresh agent: 0 errors, 0 should-fix, 2 minor. One is done (`README.md`). The other waits: line 2 of `.agent/gate.toml` still says that `npm test` takes under 2 s, it is about 2.5 s now, and that guarded line is outside this row.
 - **Not proved:** the step at GitHub itself. Only a real run of `apk.yml` shows it; the merge of this row starts one.
 
 ## 2026-12-27 · the store listing is in `fastlane/` (row PL-11)

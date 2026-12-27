@@ -61,7 +61,7 @@ The engines hold no state, make no sound, draw nothing and do not know each othe
 ## Run it
 
 ```
-npm test          # the engines' checks, tokens.css against the token file and lib/ against its lock, Node only
+npm test          # the engines' checks, tokens.css against the token file and lib/ against its lock, and the step of apk.yml that publishes the APK; Node and bash only
 npm run serve     # http://localhost:8080
 npm run tokens    # rebuilds tokens.css after a change of design/tokens.json
 npm run build     # copies the app into dist/ (what Pages serves and the APK wraps)
