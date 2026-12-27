@@ -38,7 +38,7 @@ Newest first. One entry per session or version: what was done, decided, rejected
 
 ## 2026-12-27 · the promise on the privacy page (row PV-7)
 
-PV-7 · 2026-12-27 · 19:26 to 19:32 UTC · 6 min
+PV-7 · 2026-12-27 · 19:26 to 19:42 UTC · 16 min
 
 Model: in the commit trailer. A worker session, led by a conductor session. The row is in the run of the conductor, for all privacy pages of Pedro; it has no file in `backlog/`.
 
@@ -48,6 +48,7 @@ Model: in the commit trailer. A worker session, led by a conductor session. The 
 - **What the platform can do, outside the code of rdr:** Google Play shows a developer crash figures of people who agreed to share them (Android vitals); the WebView of Android can send its own diagnostics to Google, and has Safe Browsing on by default; the manifest sets no opt-out. `allowBackup` is false, but on some phones that does not stop a move of the data to a new phone. Read in the documents of Google, not measured.
 - **Measured:** the built page in Chromium, all five tabs, the view button, Play and Dice: every request went to its own files; one more went out after the tap on the link. The Android side is read in the source, not on a phone.
 - **Review:** a fresh agent on the check of the code: 0 errors, 3 should-fix, all on the scope of this entry, all done. A second one on the page: 0 errors, 1 should-fix, 3 minor. Done: the place of the row, and two lines of `docs/NEXT.md`. Left: "That promise" stands four headings below the promise; these are the approved words.
+- **Later addition "Copyright": not added yet.** The paragraph "All rights reserved. ..." and the tag `tdm-reservation` came with the condition to stop when a licence file gives others more rights. `lib/LICENSE` and `engines/LICENSE` do: MIT, for the toolkit code of Pedro. **Decided by Pedro:** all rights reserved for the toolkit code. Order of the work: the toolkit changes its licence, rdr takes `lib/` and `engines/` again, then the paragraph and the tag go in. Rejected: a change of the two files here, because they are locked copies. Copies that people took under MIT keep MIT.
 - **No other copy.** No second copy of the page and no test of its text is in this repo; `pages.yml` copies `privacy.html` to the site.
 
 ## 2026-12-27 · store checks and the download link (row RD-8)
