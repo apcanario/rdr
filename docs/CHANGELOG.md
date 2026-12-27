@@ -5,6 +5,7 @@ Newest first. One entry per session or version: what was done, decided, rejected
 ## [Unreleased]
 
 ### Added
+- The privacy page now promises that your data is never gathered and that nothing you make is used to train AI.
 - The Drum tab now ends with a link to the privacy policy.
 
 ### Fixed
@@ -35,18 +36,18 @@ Newest first. One entry per session or version: what was done, decided, rejected
 - Project template updated to v0.27.0-22-g98390dc.
 - Project template updated to v0.27.0-799-g29442dac.
 
-## 2026-12-27 · the promise on the privacy page: blocked, no word changed (row PV-7)
+## 2026-12-27 · the promise on the privacy page (row PV-7)
 
-PV-7 · 2026-12-27 · 19:26 to 19:30 UTC · 4 min
+PV-7 · 2026-12-27 · 19:26 to 19:32 UTC · 6 min
 
-Model: in the commit trailer. A worker session, led by a conductor session.
+Model: in the commit trailer. A worker session, led by a conductor session. The row is in the run of the conductor, for all privacy pages of Pedro; it has no file in `backlog/`.
 
-- **Blocked.** The approved words go under "What I collect" and under "Changes". `privacy.html` has neither heading: line 23 says "What the app collects", and no part of the page speaks about changes, so there is no sentence to replace. The order says to stop then and to write no words of our own. `privacy.html` is not changed, and its date stays 20 December 2026.
+- **The words.** The two texts that Pedro approved are in `privacy.html`, word for word, and its date is 27 December 2026. The order named the headings "What I collect" and "Changes"; the page had neither, so the row stopped first. The conductor session then gave the place: the first text under "What the app collects", after the first paragraph, the second under a new heading "Changes", before "Contact". No other word is changed.
 - **The check: the promise is true for the code of rdr.** No account, no analytics, no crash report, no tracker, no cookie, no code that sends. Of what the person makes, the app keeps only the saved progressions (`rdr.mine` in `localStorage`), on the device. "Everything that I publish" is a word of Pedro about his other apps; this repo cannot prove it.
 - **What the code of rdr sends out:** only the link "Privacy policy" at the end of the Drum tab, and only after a tap: the browser asks GitHub Pages for the page. GitHub sees the IP address and the browser name, as every web host does, and in the browser also the address of the app page. Nothing that the person made goes with it. The app takes no file and no address from outside. In the browser the site itself comes from GitHub Pages too.
 - **What the platform can do, outside the code of rdr:** Google Play shows a developer crash figures of people who agreed to share them (Android vitals); the WebView of Android can send its own diagnostics to Google, and has Safe Browsing on by default; the manifest sets no opt-out. `allowBackup` is false, but on some phones that does not stop a move of the data to a new phone. Read in the documents of Google, not measured.
 - **Measured:** the built page in Chromium, all five tabs, the view button, Play and Dice: every request went to its own files; one more went out after the tap on the link. The Android side is read in the source, not on a phone.
-- **Review:** a fresh agent: BLOCKED is correct, 0 errors, 3 should-fix, all on the scope of this entry, all done.
+- **Review:** a fresh agent on the check of the code: 0 errors, 3 should-fix, all on the scope of this entry, all done. A second one on the page: 0 errors, 1 should-fix, 3 minor. Done: the place of the row, and two lines of `docs/NEXT.md`. Left: "That promise" stands four headings below the promise; these are the approved words.
 - **No other copy.** No second copy of the page and no test of its text is in this repo; `pages.yml` copies `privacy.html` to the site.
 
 ## 2026-12-27 · store checks and the download link (row RD-8)
