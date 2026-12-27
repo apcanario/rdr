@@ -35,6 +35,22 @@ Newest first. One entry per session or version: what was done, decided, rejected
 - Project template updated to v0.27.0-22-g98390dc.
 - Project template updated to v0.27.0-799-g29442dac.
 
+## 2026-12-27 · the store listing is in `fastlane/` (row PL-11)
+
+PL-11 · 2026-12-27 · 06:04 to 06:10 UTC · 6 min
+
+Model: in the commit trailer. A worker session of the product pipeline.
+
+- **Moved, not copied.** `store/icon-512.png`, `store/feature-graphic-1024x500.png`, `store/phone/`, `store/tablet-7/` and `store/tablet-10/` are now `icon.png`, `featureGraphic.png`, `phoneScreenshots/`, `sevenInchScreenshots/` and `tenInchScreenshots/` in `fastlane/metadata/android/en-US/images/`. The name, the short and the full description went from `store/README.md` to `title.txt`, `short_description.txt` and `full_description.txt` beside them, word for word: 6, 63 and 933 characters.
+- **Stays in `store/`:** the guide to the Play Console and `forms.md`. The metadata folder has no place for them.
+- **The scripts** write to the new place: `tools/make_icon.py`, `tools/media/store.mjs`. After the move `npm run store` ran one time and gave the same bytes; in `media.lock` only the paths are new.
+- **Test.** `npm test` (`tests/page.test.mjs`) holds the lengths (30, 80, 4,000), the title "ks rdr", that `store/` has no picture and no second copy of the words, and Google's limits of the pictures as before. Red before the move. `release.py listing` reads the same folder.
+- **Ruling:** the language is `en-US`, the one that `release.py` takes when there is none. Cost if wrong: one folder to rename.
+- **A gap, not new.** A pull request that changes only `fastlane/**` runs only `release.py listing` in the gate: the lengths and the sizes of icon and banner, not the title or the screenshots. `store/**` ran nothing. The repair is in the guarded `.agent/gate.toml`: `parts = ["release", "front", "test"]` and `"fastlane/**" = ["release", "test"]`.
+- **The words against the app of today.** Reported, not changed: "Each carries a dot or two" (Max dots goes to 4); "When a dot crosses the line" (there are eight trigger points, one is on at the start); "turn at their own pace" (only when Drift is not 0). The text does not name the touch pad or the bloom side, which two screenshots show.
+- **Left:** the test looks for a second copy of the words only in `store/`, where the old one was.
+- **Not proved:** an upload with `fastlane supply`. Nothing was uploaded.
+
 ## 2026-12-26 · the new icon and the pictures of the store (rows ICON, STORE)
 
 ICON, STORE · 2026-12-26 · 22:40 to 23:12 UTC · 32 min

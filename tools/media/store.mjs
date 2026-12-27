@@ -5,11 +5,13 @@ import { createHash } from 'node:crypto';
 import { globSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { serve, browser } from '../../tests/front/app.mjs';
 
+// The folders of the pictures have the names that `fastlane supply` knows.
+const IMAGES = 'fastlane/metadata/android/en-US/images';
 // The frame at a width of 1080 px, and how many pictures of a kind there are. A wider picture has each number times width / 1080.
 const FRAME = { ground: '#1c1d1f', violet: '#C79BF2', margin: 80, type: 76, baseline: 160, circle: { x: 795.6, y: 240, r: 34 }, top: 320, corner: 24 };
-const SIZES = { phone: { width: 1080, height: 1920, scale: 40 / 17 }, 'tablet-7': { width: 1296, height: 2304, scale: 16 / 9 }, 'tablet-10': { width: 1620, height: 2880, scale: 2 } };
+const SIZES = { phoneScreenshots: { width: 1080, height: 1920, scale: 40 / 17 }, sevenInchScreenshots: { width: 1296, height: 2304, scale: 16 / 9 }, tenInchScreenshots: { width: 1620, height: 2880, scale: 2 } };
 
-// [file, caption, sizes, what a person does]. The captions stand in the listing (store/README.md) or in the app (plate.js, the name of the pad).
+// [file, caption, sizes, what a person does]. The captions stand in the listing (full_description.txt) or in the app (plate.js, the name of the pad).
 const set = (page, values) => page.evaluate(v => { for (const [k, x] of Object.entries(v)) { const i = document.getElementById(`s_${k}`); i.value = x; i.dispatchEvent(new Event('input', { bubbles: true })); } }, values);
 const tab = (page, name) => page.click(`#tabsL [data-tab=${name}]`);
 const play = async (page, seconds) => { await page.evaluate(s => { window.playFor = s; }, seconds); await page.click('#play'); };
@@ -17,9 +19,9 @@ const all = Object.keys(SIZES);
 const SCREENS = [
   ['01-melody', 'The radar', all, async page => { await set(page, { rings: 6, spread: 0.55, drift: 0.2 }); await play(page, 11.4); }],
   ['02-bloom', 'Chords that bloom', all, async page => { await page.click('#view'); await page.click('#view'); await tab(page, 'harmony'); await page.selectOption('#bprog', '1'); await play(page, 21); }],
-  ['03-pad', 'Touch pad', ['phone'], async page => { await page.click('#view'); await tab(page, 'sound'); await play(page, 9); await hold(page); }],
-  ['04-fx', 'Texture', ['phone'], async page => { await tab(page, 'harmony'); await page.selectOption('#prog', { index: 1 }); await tab(page, 'fx'); await set(page, { rings: 7, tone: 0.8, sweep: 0.3, drive: 0.15, chorus: 0.35, phaser: 0.2, echo: 0.45, space: 0.6 }); await play(page, 17.2); }],
-  ['05-drum', 'A soft thump', ['phone'], async page => { await tab(page, 'drum'); await set(page, { rings: 4, maxDots: 3, drum: 0.55, duck: 0.3, dHits: 4 }); await play(page, 27); }],
+  ['03-pad', 'Touch pad', ['phoneScreenshots'], async page => { await page.click('#view'); await tab(page, 'sound'); await play(page, 9); await hold(page); }],
+  ['04-fx', 'Texture', ['phoneScreenshots'], async page => { await tab(page, 'harmony'); await page.selectOption('#prog', { index: 1 }); await tab(page, 'fx'); await set(page, { rings: 7, tone: 0.8, sweep: 0.3, drive: 0.15, chorus: 0.35, phaser: 0.2, echo: 0.45, space: 0.6 }); await play(page, 17.2); }],
+  ['05-drum', 'A soft thump', ['phoneScreenshots'], async page => { await tab(page, 'drum'); await set(page, { rings: 4, maxDots: 3, drum: 0.55, duck: 0.3, dHits: 4 }); await play(page, 27); }],
 ];
 // Three fingers that draw on the pad and rest there.
 async function hold(page) {
@@ -58,7 +60,7 @@ const jobs = SCREENS.flatMap(s => s[2].map(size => [s, size]));
 try { await Promise.all([1, 2, 3].map(async () => { for (let j; (j = jobs.shift());) await picture(...j); })); } catch (e) { bad.push(e.message); }   // three at a time
 await chrome.close(); app.close();
 if (bad.length) { console.log(`store FAILED, no screenshot is changed:\n${bad.join('\n')}`); process.exit(1); }
-for (const size of all) { rmSync(`store/${size}`, { recursive: true, force: true }); mkdirSync(`store/${size}`, { recursive: true }); }
-for (const [size, name, png] of done) writeFileSync(`store/${size}/${name}.png`, png);
-writeFileSync('media.lock', globSync(['android/app/src/main/res/mipmap-*/*.png', 'icons/*.png', 'store/*.png', 'store/*/*.png', 'portfolio/shots/*.jpg']).sort().map(f => `${createHash('sha256').update(readFileSync(f)).digest('hex')}  ${f}\n`).join(''));
+for (const size of all) { rmSync(`${IMAGES}/${size}`, { recursive: true, force: true }); mkdirSync(`${IMAGES}/${size}`, { recursive: true }); }
+for (const [size, name, png] of done) writeFileSync(`${IMAGES}/${size}/${name}.png`, png);
+writeFileSync('media.lock', globSync(['android/app/src/main/res/mipmap-*/*.png', 'icons/*.png', `${IMAGES}/*.png`, `${IMAGES}/*/*.png`, 'portfolio/shots/*.jpg']).sort().map(f => `${createHash('sha256').update(readFileSync(f)).digest('hex')}  ${f}\n`).join(''));
 console.log('store ok: the pictures and media.lock are written');
