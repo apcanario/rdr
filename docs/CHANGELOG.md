@@ -38,7 +38,7 @@ Newest first. One entry per session or version: what was done, decided, rejected
 
 ## 2026-12-27 · the promise on the privacy page (row PV-7)
 
-PV-7 · 2026-12-27 · 19:26 to 19:44 UTC · 18 min
+PV-7 · 2026-12-27 · 19:26 to 19:49 UTC · 23 min
 
 Model: in the commit trailer. A worker session, led by a conductor session. The row is in the run of the conductor, for all privacy pages of Pedro; it has no file in `backlog/`.
 
@@ -49,7 +49,7 @@ Model: in the commit trailer. A worker session, led by a conductor session. The 
 - **Measured:** the built page in Chromium, all five tabs, the view button, Play and Dice: every request went to its own files; one more went out after the tap on the link. The Android side is read in the source, not on a phone.
 - **Review:** a fresh agent on the check of the code: 0 errors, 3 should-fix, all on the scope of this entry, all done. A second one on the page: 0 errors, 1 should-fix, 3 minor. Done: the place of the row, and two lines of `docs/NEXT.md`. Left: "That promise" stands four headings below the promise; these are the approved words. A third one on the copyright part: 0 errors, 1 should-fix, 2 minor, all in the records, all done.
 - **Copyright, added later to this row.** A paragraph "Copyright" after "Changes" and before "Contact", in the words that the conductor gave as approved by Pedro, and `<meta name="tdm-reservation" content="1">` (TDMRep, the signal for machines) in the head of `index.html` and `privacy.html`, the two published pages. The build copies `index.html`; `pages.yml` copies `privacy.html`.
-- **The MIT parts.** `lib/LICENSE` and `engines/LICENSE` are MIT, for the toolkit code of Pedro. The first words, "Parts made by others keep their own licences", did not cover them, so the row stopped. The new last sentence, "Parts that come with their own licence keep it.", does, and stays true if that licence changes. Neither file is touched. The licence of the toolkit code: Pedro gave two answers, the conductor asks him.
+- **The MIT parts.** `lib/LICENSE` and `engines/LICENSE` are MIT, for the toolkit code of Pedro. The first words, "Parts made by others keep their own licences", did not cover them, so the row stopped. The new last sentence, "Parts that come with their own licence keep it.", does. Neither file is touched. The licence of the toolkit code: Pedro first said "All rights reserved" in this session; his later answer, as the conductor reports it, is "yes, keep toolkit MIT". So it stays MIT, no licence change is planned, and `lib/` and `engines/` are not taken again for it.
 - Ruling: no archive copy of `index.html`: the tag changes nothing that a person sees or hears.
 - **No other copy.** No second copy of the page and no test of its text is in this repo; `pages.yml` copies `privacy.html` to the site.
 
