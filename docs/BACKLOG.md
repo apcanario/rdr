@@ -41,6 +41,10 @@ The colour clouds are most of what a picture costs: with no graphics chip 27 pic
 
 ## Done
 
+### 15-dt-6-desktop-layout · DT-6. The desktop layout (S · closed 2026-12-27)
+
+Pedro, 27 December 2026: "add desktop layouts for each app to the plan". rdr has a wide layout with three columns; its words are small and faint. Repair what is not legible or not reached, no new layout. The tasks, the words and their order are those of the phone; below 900 px nothing changes.
+
 ### 14-rd-8-download-link · RD-8. Store checks and the download link (S · closed 2026-12-27)
 
 A change of the store listing alone ran only a part of its checks, and its merge deployed the page and built the APK for nothing. And the APK build deleted the release `latest` with its tag on each run: in groovebox the likely cause of a release that became a draft, so that the download gave 404.

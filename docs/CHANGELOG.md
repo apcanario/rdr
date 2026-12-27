@@ -22,6 +22,8 @@ Newest first. One entry per session or version: what was done, decided, rejected
 - On a computer or a tablet the page no longer jumps while it loads.
 
 ### Changed
+- On a computer and on a tablet on its side all words are larger and brighter, and the tabs say the whole word, as on a phone.
+- With a mouse, a panel that goes on under its edge now shows a bar.
 - The app has a new icon: the letters rdr and a violet circle.
 - The name under the icon is now "ks rdr" when you install the app.
 - The shared library is the newest one (toolkit `1b80b05`). When you come back to the page with Back, each control shows its real value.
@@ -35,6 +37,22 @@ Newest first. One entry per session or version: what was done, decided, rejected
 - Project template updated to v0.23.0-24-g0aaecf9.
 - Project template updated to v0.27.0-22-g98390dc.
 - Project template updated to v0.27.0-799-g29442dac.
+
+## 2026-12-27 · the desktop layout (row DT-6)
+
+DT-6 · 2026-12-27 · 20:04 to 20:26 UTC · 22 min
+
+Model: in the commit trailer. A worker session, led by a conductor session. Before: `docs/archive/2026-12-27-v25-before-desk/`. Pictures: `docs/plans/dt-6/`.
+
+- **Seen.** In the layout with three columns the words were 10 to 12 px, 9 px on the pad, the grey ones with a contrast of 6. The tabs said "Mel", "Har", "Snd", "Drm". At 1024 x 768 the FX panel went on under its edge, and nothing said so. The mark of the focus was cut at the side of a panel.
+- **Done, in that layout alone.** One size for all words: 14 px, 16 px from 1400 x 800, 18 px from 1800 x 960; the note names on the pad too. A word that is not lit is brighter (contrast over 10); what is off has an opacity of 0.5 and not 0.35. The tabs say the whole words of the phone; under 1220 px a tab is as wide as its word needs. The columns of a slider follow the size of its words. In a window under 860 px high the rows are those of the phone (38 px, Play 52 px), so all is seen at 1024 x 768. A panel that still scrolls shows a bar to a mouse; the bar stands in the gap, so left and right stay equal. 3 px beside a panel are for the mark of the focus.
+- **The pad:** where two notes of a chord are so near that their names would lie on each other, only the lower one is named, on this layout.
+- **Ruling:** the desk and the tablet on its side are one layout, so the tablet gets this too. A window under 560 px high, and an upright one, keep the layout that they had: no new layout is in the row.
+- **Not needed:** a mouse held and dragged a note, turned a trigger point, picked a stage and moved each slider before this row too. Now a test holds it.
+- **Test:** `tests/front/desk.mjs`, a part of `npm run front`, at 1024, 1440 and 1920 px and in two low windows: size, contrast and room of each word, with each slider at both ends; equal sides; each control by the mouse and by Tab; the pad held and dragged. Red with the app of before.
+- **The record of the front end.** 180 states of phones and of the upright tablet: no value and no picture differs. The 69 states of the wide layout have 15 rules in `known.json`. 28 blocks of `behaviour.txt` are changed: words of tabs, drawings of the pad, and how far a panel scrolls. No line of sound or vibration changed. The rules hide the pictures of those 69 states until the record is made again from `main`.
+- **Review:** a fresh agent: 0 errors, 2 should-fix, 3 minor. Done: the time line of this entry; the test now also moves each slider by an arrow key, looks at the top and the foot of the mark of the focus (it was cut there in a low window, repaired), and measures the contrast of what is off. Left: the wide rules of `known.json`, until the record is made again.
+- **Found on the way:** the first "before" pictures came from an old `origin/main`, and a smaller file format changed their colours. Both are taken again, from c1d915b.
 
 ## 2026-12-27 · the promise on the privacy page (row PV-7)
 
