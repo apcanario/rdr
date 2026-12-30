@@ -38,6 +38,12 @@ Newest first. One entry per session or version: what was done, decided, rejected
 - Project template updated to v0.27.0-22-g98390dc.
 - Project template updated to v0.27.0-799-g29442dac.
 
+## 2026-12-30 · the Minto Pyramid Principle (row MP-1)
+
+MP-1 · 2026-12-30 · 13:35 to 13:36 UTC · 1 min
+
+`AGENTS.md` has one rule more: all text for Pedro follows the Minto Pyramid Principle.
+
 ## 2026-12-27 · the front record from `main` again (row DT-9)
 
 DT-9 · 2026-12-27 · 21:23 to 21:44 UTC · 21 min
