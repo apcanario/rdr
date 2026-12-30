@@ -54,6 +54,8 @@ Four engines that are pure maths, and one page that plays them. (`engines/` is a
 | `lib/` | | Keys and names for the tabs, and how the touch pad, the radar, the bloom side and the strip behave, with no look: a copy of the behaviour library of `apcanario/toolkit`. Do not edit it by hand. |
 | `engines/` | | Six small modules that other apps use too: the timer of the clock, the start of the audio, the canvas and its frames, vibration, the pitch of a note, the screen lock. A copy from `apcanario/toolkit`. Do not edit it by hand. |
 | `index.html` | 116 | The page: its markup and its look. |
+| `look.js` | 20 | What a theme of another home can say. That of rdr, `front/theme.js`, is empty. |
+| `rows.js`, `rows.css`, `flat.js` | 230 | The named places and the flat drawing, for a theme alone. |
 | `main.js` | 219 | The hands: controls, the three layouts, touches, and the wiring between the three above. |
 
 The engines hold no state, make no sound, draw nothing and do not know each other. The same settings and the same time always give the same answer. Time is measured in turns (one turn is one lap of the loop), so one tempo control stretches everything together. No framework, no runtime dependency, no build step: `npm run build` only copies the files into `dist/`. The formulas are in [docs/SPEC.md](docs/SPEC.md).
@@ -68,6 +70,8 @@ npm run build     # copies the app into dist/ (what Pages serves and the APK wra
 ```
 
 A merge to `main` deploys the site and builds the APK, unless it changes only docs, records or the checks' own files.
+
+**One app, two looks.** Another home of the app gives only a theme, a folder with its sheets and one script: `node tools/build.mjs --theme <folder> --out <folder> --name <name>`. The page of rdr loads none of it. See [docs/themes.md](docs/themes.md).
 
 ## The repo
 

@@ -1,0 +1,6 @@
+/* The names of the look of hikite, each colour one time for the light and the dark, as tools/apps.mjs there makes them. The letters are those of the system. */
+:root {
+  --big: light-dark(#efeeeb, #000000); --field: light-dark(#dcdbd6, #242425); --soft: light-dark(#53524e, #aaa8a3); --sun: light-dark(#ffa41c, #ffc04d); --letter: #161614; --around: light-dark(#e6e5e1, #19191a); --word: light-dark(#191918, #ebe9e4); --seam: light-dark(#848381, #656565);
+  --face: system-ui, sans-serif; --mono: ui-monospace, monospace; --door-time: 0.68s;
+  --door-way: linear(0, 0.006 8%, 0.026 14%, 0.066 20%, 0.131 26%, 0.224 32%, 0.4 40%, 0.563 46%, 0.693 52%, 0.794 58%, 0.87 64%, 0.925 70%, 0.962 76%, 0.984 82%, 0.995 88%, 1);
+}

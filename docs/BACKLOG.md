@@ -47,7 +47,13 @@ Found in row DT-9, 27 Dec 2026. The record of the front end is of `404457e`, whi
 
 The check `gate` at GitHub said it on 27 Dec 2026 (row DT-9): 5 min 23 s, the limit is 5. The slowest step is `front`, 307 s. It does not stop a merge.
 
+Row HK-60, 30 December 2026: `tests/front/look.mjs` adds about 50 s to `npm run front`, and the comment in `.agent/gate.toml` still says 1 min 40 s for all of it. It took 5 min 26 s in the container before that row. The files of `npm run front` do not depend on each other, so they can run beside each other.
+
 ## Done
+
+### 19-hk-60-a-second-theme · HK-60. The app can take a second theme (M · closed 2026-12-30)
+
+The part of chords in rdr, for hikite: named places, one file with all that a theme can say (`look.js`), and `node tools/build.mjs --theme <folder> --out <folder> --name <name>`. Pedro approved the drawing on 30 December 2026, 14:16 UTC. How it works: `docs/themes.md`.
 
 ### 16-dt-9-the-front-record-from-main-again · DT-9. The front record from main again (S · closed 2026-12-27)
 
