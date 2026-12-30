@@ -55,6 +55,7 @@ Each has `data-slot`. On a phone they stand from the top to the foot in this ord
 - On a phone on its side (up to 480 px high) the picture stands at the left and the rows beside it.
 - A row that is wider than its place is a `.lane`, with `data-left` and `data-right` for the arrows (`.go`).
 - A key has `data-key`; what is on has `aria-pressed`, a group `aria-selected`. A control has `data-item`.
+- A word behind a slider that begins with a number has `data-num`, for its letters.
 - `--at` on a slider is where it stands, 0 to 1, and `--room` how wide its longest word is.
 - A second press at the same place within 0.4 seconds does nothing after menu, done and the pull. A theme says `data-moves` on a key of its own.
 
@@ -63,6 +64,7 @@ Each has `data-slot`. On a phone they stand from the top to the foot in this ord
 |---|---|
 | An edited progression is "Mine 1" | it has the name that rdr gives: "Mine · Line cliché · A minor". What is saved opens in the same way |
 | "chromatic" is a scale | rdr does not offer it, and no sound changes here |
+| No phone on its side is drawn | the picture stands at the left and the rows beside it, as in fnt. In one column the picture would have about 70 px |
 | Order starts at "low to high" | "largest leap last", as in rdr |
 | One finger on the pad | four, each with its mark |
 | The lines show the pitches 30 to 88, the held notes 24 to 96 | the same, and more when a setting goes over that: no voice is out of view |

@@ -38,6 +38,24 @@ Newest first. One entry per session or version: what was done, decided, rejected
 - Project template updated to v0.27.0-22-g98390dc.
 - Project template updated to v0.27.0-799-g29442dac.
 
+## 2026-12-30 · the app can take a second theme (row HK-60)
+
+HK-60 · 2026-12-30 · 15:49 to 16:26 UTC · 37 min
+
+Model: in the commit trailer. A worker session, led by a conductor session. Before: `docs/archive/2026-12-30-v25-before-themes/`. Pictures: `docs/plans/hk-60/built.jpg`. How it works, and what was hard: `docs/themes.md`.
+
+rdr can now be built with the look of another home, and its own page is as it was.
+
+- **The page of rdr is equal to its record:** 249 pictures, 126 cases, 21 long runs, with no new rule in `known.json`. It loads two small files more, `look.js` and the empty `front/theme.js`. The name in the storage is still `rdr.mine`.
+- **A theme is a folder:** `node tools/build.mjs --theme <folder> --out <folder> --name <name>`, with the same words as esc and fnt. `look.js` has all that a theme can say. `rows.js` and `rows.css` put the controls of the page into named places, `flat.js` draws the approved flat picture. Only the build of a theme has these three. `files` in `package.json` keeps the package to the app.
+- **Two homes on one site keep apart:** a theme needs a key of its own for the storage, else the page stops with an error.
+- **Tests:** `tests/look.test.mjs` (in `npm test`) builds a theme from another folder with only what npm packs. `tests/front/look.mjs` (in `npm run front`, 51 s) goes 49 ways through the page with the drawing of Pedro as its theme (`tests/look/`), with movement on, at nine sizes: a drag over each slider at 360, 390 and 1280 px, each list, the doors with double taps, the storage. Four planted faults: all found.
+- **Rejected:** the flat picture in the theme. It needs the engines and a press on it needs its places, so it stands here, and a theme gives the colours.
+- **Found by the tests and repaired before the review:** the pad had no surface for a finger; the bar of a slider moved under the finger while its word got longer; the foot was 1 px higher than its place on small phones.
+- **Not changed:** sound, engines, `lib/`. The differences from the drawing are in `docs/themes.md`.
+- **Review:** a fresh agent: 1 error, 2 should-fix, 4 minor. The error: with the high contrast of the system all colours of the flat picture became one, and the bar of a slider was gone; repaired, with a test that was red before. Done too: numbers behind a slider have a mark (`data-num`), so a theme can set them in its own letters, as drawn; the phone on its side stands in the list of differences; a ring that sounds gets thin while its door moves; from the pad to Bloom the rings come back; `--out /` is refused. Left: the comment in `.agent/gate.toml` says that `npm run front` takes 1 min 40 s. That folder is closed for this row, so it stands in backlog 18.
+- **Confirmed** by the same agent on the repair: 0 errors, 1 minor. Left: Fine shows "0" in the letters of a number and "+5" in those of the words. The approved drawing has the same rule, so it stays.
+
 ## 2026-12-30 · the Minto Pyramid Principle (row MP-1)
 
 MP-1 · 2026-12-30 · 13:35 to 13:36 UTC · 1 min

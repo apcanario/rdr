@@ -12,6 +12,7 @@ const WORDS = {
   none: 'Press a stage in the picture', synced: 'Synced', free: 'Free', song: 'Of the song', own: 'Its own', mine: 'Your own chords', count: '{n} on this device', privacy: 'Privacy policy',
 };
 const FIRST = { melody: 'rings', harmony: 'root', bloom: 'bprog', sound: 'loop', fx: 'tone', drum: 'drum' }; // the control that is open first, on a phone
+const NUM = /^\d/; // a word behind a slider that is a number: data-num, for the letters of a theme
 const TWICE = 400; // ms: the second tap of a double tap is not for what the first one brought
 const word = (w, own = WORDS[w]) => LOOK.words[w] ?? own;
 
@@ -71,10 +72,10 @@ export function rows(app) {
   for (const p of Object.values(panes)) { p.lane = lane(p.names); tiles.append(p.lane); }
   redo.push(() => { const on = !!C.sel; row.hidden = !on; none.hidden = on; flag(steps, 'aria-label', $('#bsel').textContent); });
   /** The bar never moves under a finger: the word behind it has the room of its longest one. */
-  const pen = document.createElement('canvas').getContext('2d'), room = s => { const all = new Set(); for (let i = 0; i <= Math.round((s.max - s.min) / s.step); i++) all.add(String(s.say(+(s.min + i * s.step).toFixed(4)))); pen.font = getComputedStyle(s.out).font; return Math.ceil(Math.max(...[...all].map(t => pen.measureText(t).width))) + 1; };
+  const pen = document.createElement('canvas').getContext('2d'), room = s => { const all = new Set(); for (let i = 0; i <= Math.round((s.max - s.min) / s.step); i++) all.add(String(s.say(+(s.min + i * s.step).toFixed(4)))); const is = s.out.hasAttribute('data-num'), widest = num => { s.out.toggleAttribute('data-num', num); pen.font = getComputedStyle(s.out).font; return Math.max(0, ...[...all].filter(t => NUM.test(t) === num).map(t => pen.measureText(t).width)); }, most = Math.max(widest(true), widest(false)); s.out.toggleAttribute('data-num', is); return Math.ceil(most) + 1; };
   /** On a large screen all bars of a group have one length. */
   const fit = seen => { const most = seen.map(room); seen.forEach((s, i) => s.row.style.setProperty('--room', `${wide.matches ? Math.max(...most) : most[i]}px`)); };
-  let fitted = ''; const at = s => s.row.style.setProperty('--at', (s.input.value - s.min) / (s.max - s.min));
+  let fitted = ''; const at = s => { s.row.style.setProperty('--at', (s.input.value - s.min) / (s.max - s.min)); s.out.toggleAttribute('data-num', NUM.test(s.out.textContent)); };
   root.addEventListener('input', e => { const s = [fine, ...sliders].find(x => x.input === e.target); if (s) at(s); });
 
   // ---- the menu, a door over the rows ----

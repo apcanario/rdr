@@ -16,7 +16,7 @@ const reach = (low, high) => { const b = bp(), h = hp(), [lo, hi] = bloomSide() 
 /** front: the rings and the pad; back: the lines; low: the held notes. root: where the colours count. */
 export function flat({ front, back, low, root }, given) {
   let K = null, shift = C.view === 'pad' ? 1 : 0, last = 0; // the colours; 0 is the rings, 1 the pad, and between them one slides over the other
-  const probe = document.createElement('i'); probe.hidden = true; root.append(probe);
+  const probe = document.createElement('i'); probe.hidden = true; probe.style.setProperty('forced-color-adjust', 'none'); /* else a person's own colours make all of them one */ root.append(probe);
   const colour = c => { probe.style.color = ''; probe.style.color = c; return getComputedStyle(probe).color; }, colours = () => { const all = { ...COLOURS, ...given }; return { ...Object.fromEntries(Object.entries(all).filter(([k]) => k !== 'voices').map(([k, c]) => [k, colour(c)])), voices: all.voices.map(colour) }; };
   /** The canvas has the size of its box; what: draws on it. */
   function on(canvas, what) {
@@ -62,11 +62,11 @@ export function flat({ front, back, low, root }, given) {
     Plate.bloom.dispatchEvent(new CustomEvent('partchange', { bubbles: true, cancelable: true, detail: { stage: mod(Math.floor(T / b.stageLaps), Plate.stagesOf(b)), line: far[k] < NEAR ? k : -1, by: 'hand', item: surface } }));
   });
 
-  const goal = () => C.view === 'pad' ? 1 : C.view === 'radar' ? 0 : shift; // Bloom leaves the front as it stands
+  const goal = () => C.view === 'pad' ? 1 : 0;
   return {
     draw() {
       K ??= colours(); const now = performance.now(), dt = now - last < 200 ? (now - last) / 1000 : .016; last = now; C.thumps = [];
-      if (C.view !== 'radar') C.flashes = [];
+      if (C.view === 'pad' ? shift === 1 : C.view === 'bloom' && getComputedStyle(front).visibility === 'hidden') C.flashes = []; // a ring gets thin while its door still moves
       if (shift !== goal()) { shift += (goal() - shift) * (still.matches ? 1 : Math.min(1, dt * 9)); if (Math.abs(shift - goal()) < .002) shift = goal(); }
       on(back, lines); on(low, held);
       on(front, (g, w, h) => {
@@ -75,7 +75,7 @@ export function flat({ front, back, low, root }, given) {
       });
     },
     /** More pictures are wanted though nothing plays: the rings and the pad change places, or a ring still gets thin. */
-    moving: () => shift !== goal() || C.view === 'radar' && C.flashes.length > 0,
+    moving: () => shift !== goal() || C.flashes.length > 0,
     fresh() { K = null; },
   };
 }

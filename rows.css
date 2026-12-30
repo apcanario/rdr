@@ -35,4 +35,4 @@ body > main:not(.places) { visibility: hidden; } /* the page as it comes, until 
 /* a very low window, such as a large zoom on a desktop: the page scrolls, and the picture keeps some room */
 @media (max-height: 340px) { .places { --least: 180px; overflow-y: auto; } }
 /* a person who chose their own colours */
-@media (forced-colors: active) { .places button { border: 1px solid ButtonText; } .places button:is([aria-pressed=true], [aria-selected=true]) { outline: 3px solid Highlight; outline-offset: -3px; } }
+@media (forced-colors: active) { [data-slot=work], .sl input { forced-color-adjust: none; } .places button { border: 1px solid ButtonText; } .places button:is([aria-pressed=true], [aria-selected=true]) { outline: 3px solid Highlight; outline-offset: -3px; } }

@@ -6,6 +6,8 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url))), PARTS = ['radar', 'bloom', 'strip'].map(p => `lib/instruments/${p}.css`), START = 'main.js';
 const swap = (text, a, b, where) => { if (text.split(a).length !== 2) throw new Error(`${where}: ${a} is not there one time`); return text.replace(a, () => b); };
+/** Is b the folder a, or in it? */
+export const holds = (a, b) => (b + sep).startsWith(a.endsWith(sep) ? a : a + sep);
 const plain = name => name.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
 
 export function themed(args) {
@@ -13,7 +15,7 @@ export function themed(args) {
   if (!said.theme || !said.out) throw new Error('node tools/build.mjs --theme <folder> --out <folder> [--name <name>]');
   const theme = resolve(said.theme), out = resolve(said.out), { name } = said, gone = ['tokens.css', 'style.css', 'front/theme.js'].filter(f => !existsSync(join(theme, f))); if (gone.length) throw new Error(`the theme has no ${gone.join(', ')}`);
   // the folder is emptied first, so it never holds the app or the theme, and never lies in them
-  const holds = (a, b) => (b + sep).startsWith(a + sep); for (const [a, b] of [[out, ROOT], [out, theme], [out, process.cwd()], [ROOT, out], [theme, out]]) if (holds(a, b)) throw new Error(`${a} holds ${b}: choose another folder for --out`);
+  for (const [a, b] of [[out, ROOT], [out, theme], [out, process.cwd()], [ROOT, out], [theme, out]]) if (holds(a, b)) throw new Error(`${a} holds ${b}: choose another folder for --out`);
   rmSync(out, { recursive: true, force: true }); mkdirSync(out, { recursive: true });
 
   // the scripts that the page needs: from main.js on, what each one imports. The named places come in with look.js

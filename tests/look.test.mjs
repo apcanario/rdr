@@ -5,12 +5,14 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import own from '../front/theme.js';
 import { LOOK, stored } from '../look.js';
+import { holds } from '../tools/themed.mjs';
 
 const ROOT = resolve('.'), bad = [], ok = (c, m) => { if (!c) bad.push(m); }, read = f => readFileSync(f, 'utf8'), dir = mkdtempSync(join(tmpdir(), 'rdr-look-'));
 ok(JSON.stringify(own) === '{}' && LOOK.rows === null && LOOK.key === null, 'the theme of rdr is not empty');
 ok(stored('mine') === 'rdr.mine' && stored('mine', 'other') === 'other.mine', 'the name in the storage is changed');
 for (const f of readdirSync('.').filter(f => f.endsWith('.js') && f !== 'look.js')) ok(!/['"`]rdr\./.test(read(f)), `${f} names a thing in the storage by itself: use stored() of look.js`);
 const head = read('look.js').split('import ')[0]; for (const k of Object.keys(LOOK).filter(k => k !== 'rows')) ok(new RegExp(`^//   .*\\b${k}\\b`, 'm').test(head), `the head of look.js does not say what "${k}" is`);
+ok(holds('/', ROOT) && holds(ROOT, ROOT) && holds(ROOT, join(ROOT, 'x')) && !holds(ROOT, `${ROOT}-2`), 'the build does not know which folder holds the app'); // not tried with a build: that empties the folder
 const doc = read('docs/themes.md'); for (const k of Object.keys(LOOK).filter(k => k !== 'rows')) ok(doc.includes(`\`${k}`), `docs/themes.md does not say what "${k}" is`);
 
 try {
