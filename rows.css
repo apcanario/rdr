@@ -1,0 +1,38 @@
+/* The named places of rows.js, for a theme (tools/build.mjs puts this sheet under that of the theme; the page of rdr has it not).
+   Here stands only where things are, that they scroll, and that nothing for a finger is under 44 px. Colours, letters, lines and movement are of the theme. */
+html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; }
+[hidden] { display: none !important; }
+body > main:not(.places) { visibility: hidden; } /* the page as it comes, until the script has put the places */
+.places, .places * { box-sizing: border-box; } .places :is(p, h1, h2) { margin: 0; }
+.places { position: relative; height: 100dvh; overflow: hidden; display: grid; -webkit-tap-highlight-color: transparent; grid-template: "bar" auto "work" minmax(var(--least, 0px), 1fr) "own" auto "line" auto "tiles" auto "groups" auto "foot" auto / minmax(0, 1fr);
+  padding: max(env(safe-area-inset-top), var(--safe-area-inset-top, 0px)) max(env(safe-area-inset-right), var(--safe-area-inset-right, 0px)) max(env(safe-area-inset-bottom), var(--safe-area-inset-bottom, 0px)) max(env(safe-area-inset-left), var(--safe-area-inset-left, 0px)); }
+.places :is(button, a) { min-width: 44px; min-height: 44px; margin: 0; font: inherit; } .places button { cursor: pointer; } .places button:disabled { cursor: default; } .places :is(.lane, .names) button { touch-action: manipulation; }
+/* two fingers do not enlarge the instrument. On the words of the settings and in the menu they do */
+.places > :is([data-slot=bar], [data-slot=work], [data-slot=own], [data-slot=groups], [data-slot=foot]) { touch-action: pan-x pan-y; }
+.places > * { min-width: 0; min-height: 0; } [data-slot=bar] { grid-area: bar; display: flex; align-items: stretch; } [data-slot=bar] h1 { flex: 1; min-width: 0; display: flex; align-items: center; } [data-slot=bar-start], [data-slot=bar-end] { display: flex; }
+/* the picture: the rings and the pad on the front, the lines behind it, the held notes at the foot. --cut: how much of the width the front has */
+[data-slot=work] { grid-area: work; position: relative; overflow: hidden; --low: 30px; } [data-slot=work] canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+.behind, .front { position: absolute; inset: 0 0 var(--low); } .front { right: calc(100% - var(--cut, 100%)); font-size: 13px; } [data-view=bloom] .front { visibility: hidden; } .low { position: absolute; inset: auto 0 0; height: var(--low); }
+[data-key=pull] { position: absolute; top: calc(50% - var(--low) / 2 - 22px); left: 0; } .places:not([data-wide], [data-view=bloom]) [data-key=pull] { visibility: hidden; } [data-wide]:not([data-view=bloom]) [data-key=pull] { left: var(--cut); }
+/* the parts that a finger draws on cover their picture (lib/instruments/). A trigger point stands 24 px from the edge */
+[data-slot=work] [data-part] { position: absolute; inset: 0; height: auto; contain: size layout style; } [data-slot=work] [data-el=surface] { touch-action: none; user-select: none; -webkit-user-select: none; } .places [data-el=mark] { min-width: 0; min-height: 0; padding: 0; border: 0 !important; background: none !important; left: calc(50% + (var(--side) / 2 - 24px) * sin(var(--turn, 0) * 1turn)); top: calc(50% - (var(--side) / 2 - 24px) * cos(var(--turn, 0) * 1turn)); }
+[data-part=touch-pad] > input { position: absolute; top: 0; left: 0; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
+[data-part=touch-pad][data-focus]:focus-within [data-el=surface]::after { content: ""; box-sizing: border-box; position: absolute; left: calc(var(--x) * 100%); bottom: calc(var(--y) * 100%); width: 17px; height: 17px; margin: 0 0 -8.5px -8.5px; border: 1px solid; pointer-events: none; } [data-part=touch-pad][data-focus]:focus-within, [data-part=bloom]:focus-within { outline: 2px solid; outline-offset: -4px; }
+/* the rows */
+[data-slot=own] { grid-area: own; display: flex; } [data-slot=own] > button { flex: 1; } [data-slot=line] { grid-area: line; } [data-slot=tiles] { grid-area: tiles; } [data-slot=groups] { grid-area: groups; } [data-slot=foot] { grid-area: foot; display: flex; } .places [data-slot=main] { flex: 1; min-height: 60px; } .places [data-slot=second] { flex: none; min-width: 60px; }
+.lane { position: relative; } .names { display: flex; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; scroll-padding-inline: 48px; } .names::-webkit-scrollbar { display: none; } .names > button { flex: 1 0 auto; white-space: nowrap; }
+.places .go { position: absolute; z-index: 1; top: 0; bottom: 0; display: none; } .go[data-key=left] { left: 0; } .go[data-key=right] { right: 0; } [data-left] > .go[data-key=left], [data-right] > .go[data-key=right] { display: block; }
+.item .say { min-height: 44px; display: flex; align-items: center; } .places:not([data-wide]) .head { display: none; }
+/* one slider: its name, its bar, its word. The word has the room of its longest one (--most), so the bar never moves under the finger. --at: where it stands, 0 to 1 */
+.places .sl { display: grid; grid-template-columns: auto minmax(60px, 1fr) auto; align-items: center; column-gap: 14px; min-height: 44px; } .sl output { min-width: max(54px, calc(var(--most, 6) * 1ch)); text-align: right; white-space: nowrap; } .sl input { width: 100%; min-width: 0; height: 44px; margin: 0; cursor: pointer; }
+/* the menu: a door from the right, between the bar and the foot */
+[data-slot=door] { grid-area: work / 1 / groups / 2; z-index: 4; display: flex; visibility: hidden; } [data-door] > [data-slot=door] { visibility: visible; } .places [data-key=done] { flex: none; width: 48px; } .facts { flex: 1; min-width: 0; overflow-y: auto; } .fact { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; } .facts > a { display: flex; align-items: center; }
+/* a large screen: the groups at the left, all that the open one holds at the right, the picture between them, and part of the lines always in sight */
+[data-wide] { grid-template: "bar bar bar" auto "groups work tiles" minmax(0, 1fr) "second own main" auto / 208px minmax(0, 1fr) 360px; --cut: 66.667%; } [data-wide] > [data-slot=foot] { display: contents; } [data-wide] [data-slot=second] { grid-area: second; } [data-wide] [data-slot=main] { grid-area: main; } [data-wide] > [data-slot=line] { display: none; } [data-wide] > [data-slot=tiles] { overflow-y: auto; }
+[data-wide] > [data-slot=groups] .names { flex-direction: column; } [data-wide] > [data-slot=groups] .names > button { flex: none; } [data-wide] > [data-slot=tiles] .names { flex-wrap: wrap; } [data-wide] .sl { grid-template-columns: 124px minmax(0, 1fr) auto; } [data-wide] > [data-slot=door] { grid-area: 2 / 3 / 3 / 4; }
+/* a phone on its side: the picture at the left, the rows beside it */
+@media (max-height: 480px) and (min-width: 480px) { .places { grid-template: "bar bar" auto "work own" auto "work line" auto "work tiles" auto "work groups" auto "work ." minmax(0, 1fr) "work foot" auto / minmax(0, 1fr) minmax(0, 1fr); } [data-slot=door] { grid-area: 2 / 2 / 7 / 3; } }
+/* a very low window, such as a large zoom on a desktop: the page scrolls, and the picture keeps some room */
+@media (max-height: 340px) { .places { --least: 180px; overflow-y: auto; } }
+/* a person who chose their own colours */
+@media (forced-colors: active) { .places button { border: 1px solid ButtonText; } .places button:is([aria-pressed=true], [aria-selected=true]) { outline: 3px solid Highlight; outline-offset: -3px; } }
