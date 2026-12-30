@@ -71,7 +71,10 @@ export function rows(app) {
   for (const p of Object.values(panes)) { p.lane = lane(p.names); tiles.append(p.lane); }
   redo.push(() => { const on = !!C.sel; row.hidden = !on; none.hidden = on; flag(steps, 'aria-label', $('#bsel').textContent); });
   /** The bar never moves under a finger: the word behind it has the room of its longest one. */
-  const room = s => { let most = 0; for (let i = 0; i <= Math.round((s.max - s.min) / s.step); i++) most = Math.max(most, String(s.say(+(s.min + i * s.step).toFixed(4))).length); s.row.style.setProperty('--most', most); }, at = s => s.row.style.setProperty('--at', (s.input.value - s.min) / (s.max - s.min));
+  const pen = document.createElement('canvas').getContext('2d'), room = s => { const all = new Set(); for (let i = 0; i <= Math.round((s.max - s.min) / s.step); i++) all.add(String(s.say(+(s.min + i * s.step).toFixed(4)))); pen.font = getComputedStyle(s.out).font; return Math.ceil(Math.max(...[...all].map(t => pen.measureText(t).width))) + 1; };
+  /** On a large screen all bars of a group have one length. */
+  const fit = seen => { const most = seen.map(room); seen.forEach((s, i) => s.row.style.setProperty('--room', `${wide.matches ? Math.max(...most) : most[i]}px`)); };
+  let fitted = ''; const at = s => s.row.style.setProperty('--at', (s.input.value - s.min) / (s.max - s.min));
   root.addEventListener('input', e => { const s = [fine, ...sliders].find(x => x.input === e.target); if (s) at(s); });
 
   // ---- the menu, a door over the rows ----
@@ -97,11 +100,12 @@ export function rows(app) {
     for (const f of redo) f(); count.textContent = word('count').replace('{n}', String(C.mine.length));
     for (const [name, p] of Object.entries(panes)) { p.lane.hidden = name !== g || wide.matches; p.box.hidden = name !== g; if (name !== g) continue;
       const open = p.items.find(x => x.id === picked[g] && x.there()) ?? p.items.find(x => x.there());
-      for (const x of p.items) { const there = x.there(), seen = there && (wide.matches || x === open); x.b.hidden = !there; flag(x.b, 'aria-pressed', x === open); if (seen && x.slider && (x.e.hidden || !stands || x.id === 'dHits')) room(x.slider); x.e.hidden = !seen; if (seen && x.slider) at(x.slider); } }
+      for (const x of p.items) { const there = x.there(), seen = there && (wide.matches || x === open); x.b.hidden = !there; flag(x.b, 'aria-pressed', x === open); x.e.hidden = !seen; if (seen && x.slider) at(x.slider); }
+      const seen = p.items.filter(x => x.slider && !x.e.hidden).map(x => x.slider), now = `${wide.matches} ${seen.map(s => s.k)} ${C.P.loop}`; if (now !== fitted) { fitted = now; fit(seen); } } // the hits of the drum say the tempo, which the loop sets
     for (const l of lanes) l.look(); if (!stands) { stands = true; LOOK.start(root); } LOOK.drawn(root);
   }
   page.before(root); page.hidden = true; const picture = flat({ front, back, low, root }, LOOK.colours); drawWith(picture.draw); layout(); quiet();
   const paint = () => { picture.fresh(); app.draw(); if (LOOK.bar) $('meta[name=theme-color]').content = LOOK.bar[dark.matches ? 'dark' : 'light']; }; dark.addEventListener('change', paint); if (LOOK.bar) paint();
-  wide.addEventListener('change', () => { const had = document.activeElement; layout(); show(); near(root); if (had !== document.activeElement && root.contains(had)) /** @type {HTMLElement} */ (had).focus({ preventScroll: true }); }); new ResizeObserver(() => app.draw()).observe(work); document.fonts.ready.then(() => { near(root); app.draw(); });
+  wide.addEventListener('change', () => { const had = document.activeElement; layout(); show(); near(root); if (had !== document.activeElement && root.contains(had)) /** @type {HTMLElement} */ (had).focus({ preventScroll: true }); }); new ResizeObserver(() => app.draw()).observe(work); document.fonts.ready.then(() => { fitted = ''; show(); near(root); app.draw(); });
   return { show, moving: picture.moving, put(e, w) { put(e, w); root.toggleAttribute('data-playing', C.playing); if (stands) LOOK.drawn(root); } };
 }

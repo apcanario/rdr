@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url))), PARTS = ['radar', 'bloom', 'strip'].map(p => `lib/instruments/${p}.css`), START = 'main.js';
 const swap = (text, a, b, where) => { if (text.split(a).length !== 2) throw new Error(`${where}: ${a} is not there one time`); return text.replace(a, () => b); };
-const plain = name => name.replace(/[&<]/g, c => c === '&' ? '&amp;' : '&lt;');
+const plain = name => name.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
 
 export function themed(args) {
   const said = {}; for (let i = 0; i < args.length; i += 2) { const k = args[i].replace(/^--/, ''); if (!['theme', 'out', 'name'].includes(k) || !args[i + 1]) throw new Error(`${args[i]}: node tools/build.mjs --theme <folder> --out <folder> [--name <name>]`); said[k] = args[i + 1]; }
