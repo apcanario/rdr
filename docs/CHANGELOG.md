@@ -38,6 +38,10 @@ Newest first. One entry per session or version: what was done, decided, rejected
 - Project template updated to v0.27.0-22-g98390dc.
 - Project template updated to v0.27.0-799-g29442dac.
 
+## 2027-01-01 · a smaller download for hikite
+
+- The archive of the repo leaves `docs` and `fastlane` out (`.gitattributes`). hikite takes the app as an archive and needs neither. A clone has all as before, and nothing in the app changes.
+
 ## 2027-01-01 · the records brought up to the truth
 
 Records only; no file of the app. One worker session, no reader.
