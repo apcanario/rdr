@@ -38,6 +38,12 @@ Newest first. One entry per session or version: what was done, decided, rejected
 - Project template updated to v0.27.0-22-g98390dc.
 - Project template updated to v0.27.0-799-g29442dac.
 
+## 2027-01-01 · the records brought up to the truth
+
+Records only; no file of the app. One worker session, no reader.
+- **Dropped:** rows 02, 03 and 04. Each is as designed or as specified, and no complaint is on file.
+- **Put right:** row 06 says what is left of it; row 18 has the newest times of the check. `docs/NEXT.md` names row 17, and says that the theme in hikite is live.
+
 ## 2026-12-30 · the app can take a second theme (row HK-60)
 
 HK-60 · 2026-12-30 · 15:49 to 16:26 UTC · 37 min

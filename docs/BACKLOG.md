@@ -17,18 +17,6 @@ It waits for the media kit of `apcanario/toolkit`.
 
 ## Inbox
 
-### 02-dots-on-one-grid-step · Dots on one grid step
-
-Dots on different rings can land on the same grid step and sound together. This is by design; say so if it bothers.
-
-### 03-hand-change-with-glide-at-0 · Hand change with Glide at 0
-
-With Glide at 0, a hand change still takes a quarter of a lap.
-
-### 04-first-chord-from-one-note · First chord from one note
-
-The first chord blooms from one note only after Reset or a fresh start.
-
 ### 06-faults-that-the-front-proof-names · Faults that the front proof names
 
 Faults of today, found by `tests/front/` on 23 Dec 2026. The trigger points of the radar, the stages of the bloom side and the touch pad have keys and names since 24 Dec 2026. The name of the view button and Fine at its left end (-50) are repaired since 25 Dec 2026 (row RDR-7, second part). The lost focus on a tablet that turns is repaired since 25 Dec 2026 (row RDR-6).
@@ -39,6 +27,11 @@ Seven more that a fresh player named on 24 Dec 2026: the end of `docs/plans/rdr-
 
 The colour clouds are most of what a picture costs: with no graphics chip 27 pictures in a second with them and 60 without (25 Dec 2026, row RDR-6). A small picture that is made larger could cost less and could look a little different. Not measured on a phone.
 
+**What is left, 1 January 2027:**
+- Three choices for Pedro, numbers 3, 4 and 7 of that list: the settings are about one slider high on a phone on its side; a tap on the bloom while its lines are close together takes the stage and no voice; Add copies the first stage and not the chosen one.
+- The cost of the colour clouds, to be measured on a phone.
+- The repaired taps on a real phone: flick the settings up, then tap Dice at once, ten times. Each tap must work.
+
 ### 17-seven-idle-rules-in-the-front-proof · Seven idle rules in the front proof
 
 Found in row DT-9, 27 Dec 2026. The record of the front end is of `404457e`, which has the changes of RDR-2, PL-8 and RD-3 in it. So their seven rules in `tests/front/known.json` hide no difference of today, but they still hide a new one in the same places: the box of the Drum card, `touch-action` of the rows, and the pictures that show the Drum card: on the upright tablet, two at 390 px, and 12 of the 69 of the wide layout. The repair: take the seven out; the comparison must stay equal. The list `names` stays, the record needs it.
@@ -48,6 +41,8 @@ Found in row DT-9, 27 Dec 2026. The record of the front end is of `404457e`, whi
 The check `gate` at GitHub said it on 27 Dec 2026 (row DT-9): 5 min 23 s, the limit is 5. The slowest step is `front`, 307 s. It does not stop a merge.
 
 Row HK-60, 30 December 2026: `tests/front/look.mjs` adds about 50 s to `npm run front`, and the comment in `.agent/gate.toml` still says 1 min 40 s for all of it. It took 5 min 26 s in the container before that row. The files of `npm run front` do not depend on each other, so they can run beside each other.
+
+**1 January 2027.** Still over the limit: the last check that ran `front` took 6 min 28 s for the whole run (HK-60, run 52791452360), and those of 27 December 5 min 29 s to 5 min 59 s. Row 17 comes first. The lines in `.agent/gate.toml` are guarded: they need Pedro's yes.
 
 ## Done
 
@@ -100,3 +95,21 @@ Google Play asks for a way to the privacy page inside the app. It is the last li
 ### 05-music-stops-with-the-screen-off · Music stops with the screen off (closed 2026-12-08)
 
 The music stops when the screen is off or the app is left. Settled as fine on 8 Dec 2026 (was proposed row R9).
+
+### 04-first-chord-from-one-note · First chord from one note (closed 2027-01-01)
+
+The first chord blooms from one note only after Reset or a fresh start.
+
+**Dropped, 1 January 2027.** As specified: before turn 0 every voice is on the start (`docs/SPEC.md`, "Timeline"). It comes back when it bothers Pedro.
+
+### 03-hand-change-with-glide-at-0 · Hand change with Glide at 0 (closed 2027-01-01)
+
+With Glide at 0, a hand change still takes a quarter of a lap.
+
+**Dropped, 1 January 2027.** As specified: at least a quarter of a lap (`docs/SPEC.md`, the view button; `change()` in `clock.js`). It comes back when it bothers Pedro.
+
+### 02-dots-on-one-grid-step · Dots on one grid step (closed 2027-01-01)
+
+Dots on different rings can land on the same grid step and sound together. This is by design; say so if it bothers.
+
+**Dropped, 1 January 2027.** By design, as the text says, and no complaint is on file. It comes back when it bothers Pedro.
